@@ -23,28 +23,28 @@ configuration:
       body: PingFang SC
       code: Cascadia Code
     colors:
-      # 蓝金配色（亮）：浅灰白底 + 皇家蓝主色 + 金黄点缀
+      # 实验记录本（亮）：冷白纸 + 墨色正文 + 钢笔蓝；荧光黄只用来划重点。见 DESIGN.md
       lightMode:
-        light: "#f6f8fc"
-        lightgray: "#dfe6f2"
-        gray: "#8792a8"
-        darkgray: "#2c3548"
-        dark: "#12203f"
-        secondary: "#1d428a"
-        tertiary: "#d99a00"
-        highlight: rgba(29, 66, 138, 0.07)
-        textHighlight: "#ffc72c66"
-      # 暗色：深海军蓝底 + 金黄主色 + 亮蓝副色
+        light: "#fbfcfd"
+        lightgray: "#dfe4ec"
+        gray: "#6b7383"
+        darkgray: "#1f2633"
+        dark: "#16203a"
+        secondary: "#1d3f7a"
+        tertiary: "#3d64a8"
+        highlight: rgba(29, 63, 122, 0.06)
+        textHighlight: "#ffd84d99"
+      # 暗色：深墨蓝纸 + 浅灰字
       darkMode:
-        light: "#0b1529"
-        lightgray: "#1e2b47"
-        gray: "#7d8bab"
-        darkgray: "#d5ddee"
-        dark: "#f4f7fd"
-        secondary: "#ffc72c"
-        tertiary: "#6d9cf0"
-        highlight: rgba(255, 199, 44, 0.08)
-        textHighlight: "#ffc72c40"
+        light: "#121826"
+        lightgray: "#26304a"
+        gray: "#8a93a6"
+        darkgray: "#dfe4ee"
+        dark: "#f1f4fa"
+        secondary: "#9db8ec"
+        tertiary: "#c3d3f3"
+        highlight: rgba(157, 184, 236, 0.08)
+        textHighlight: "#ffd84d47"
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -187,7 +187,7 @@ plugins:
       position: beforeBody
       priority: 10
   - source: "@quartz-community/content-meta"
-    enabled: true
+    enabled: false # 不显示页面日期和阅读时长
     layout:
       position: beforeBody
       priority: 20

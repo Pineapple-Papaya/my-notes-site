@@ -19,15 +19,15 @@ const SOURCES = [
       /^\.trash(\/|$)/,
       /^模板(\/|$)/, // 模板不发布
       /(^|\/)messages\.json$/, // 原始对话记录不公开
+      /^02 网站发布指南\.md$/, // 建站说明，不是学习笔记
     ],
     // 首页课程卡片用的信息
     course: {
-      folderTitle: "🤖 How-Agentic", // 左侧目录里显示的栏目名
+      folderTitle: "How-Agentic", // 左侧目录里显示的栏目名
       name: "How-Agentic：从零开始设计智能体",
       meta: "Datawhale 开源教程",
-      icon: "🤖",
       home: "00 How-Agentic 学习主页.md", // 章节进度从这篇的「- [x] 第 N 章」复选框读取
-      dailyFolder: "每日学习",
+      noteFolder: "学习笔记",
       conceptFolder: "概念",
       proofFolder: "学习证明",
       original: "https://datawhalechina.github.io/how-agentic/zh/",
@@ -116,12 +116,38 @@ for (const source of SOURCES) {
   for (const s of skipped) console.log(`    跳过 ${s}`)
 }
 
-// ---------------- 2. 生成首页 ----------------
+// ---------------- 2. 生成首页（实验记录本风格，见 DESIGN.md） ----------------
 const inFolder = (n, folder) => folder && n.rel.startsWith(folder + "/")
 const isProof = (n) => inFolder(n, n.source.course?.proofFolder) && path.basename(n.rel).includes("学习证明")
 const title = (n) => n.fm.title || path.basename(n.rel, ".md")
-const today = new Date().toLocaleDateString("sv-SE") // YYYY-MM-DD
+const plain = (s) => s.replace(/\*\*|__|`/g, "").replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g, "$2").trim()
+const chNum = (s) => (String(s ?? "").match(/第\s*(\d+)\s*章/) ?? [])[1]
+const isNote = (n) => inFolder(n, n.source.course?.noteFolder)
+// 笔记排序：按章节，正篇在前、补充在后
+const noteOrder = (a, b) =>
+  Number(chNum(a.fm.chapter) ?? 0) - Number(chNum(b.fm.chapter) ?? 0) ||
+  Number(title(a).includes("补充")) - Number(title(b).includes("补充")) ||
+  title(a).localeCompare(title(b), "zh")
 
+// 1. 方格纸摘录：最新一章正篇笔记里的「一句话总结」
+const withSummary = notes
+  .filter(isNote)
+  .map((n) => ({ n, m: n.text.match(/^>?\s*\*\*一句话总结\*\*\s*[：:]\s*(.+)$/m) }))
+  .filter((x) => x.m)
+  .sort((a, b) => noteOrder(b.n, a.n))
+let entry = ""
+if (withSummary.length) {
+  const { n, m } = withSummary[0]
+  const ch = chNum(n.fm.chapter)
+  entry =
+    `<div class="nb-entry">` +
+    (ch ? `<p class="nb-date">第 ${ch} 章</p>` : "") +
+    `<blockquote class="nb-quote"><p>${esc(plain(m[1]))}</p></blockquote>` +
+    `<span class="nb-cite">摘自 <a href="${href(n.source.dest, n.rel)}">${esc(title(n))}</a></span>` +
+    `</div>`
+}
+
+// 2. 课程目录页
 let chaptersDone = 0
 let chaptersTotal = 0
 const courseHtml = []
@@ -129,102 +155,62 @@ for (const source of SOURCES.filter((s) => s.course)) {
   const c = source.course
   const mine = notes.filter((n) => n.source === source)
   const home = mine.find((n) => n.rel === c.home)
-  const chapters = [...(home?.text ?? "").matchAll(/^- \[( |x)\] (第 ?\d+ ?章[^\n·]*)/gm)].map((m) => ({
+  const proofs = mine.filter(isProof)
+  const chapters = [...(home?.text ?? "").matchAll(/^- \[( |x)\] 第 ?(\d+) ?章\s*([^\n·]*)/gm)].map((m) => ({
     done: m[1] === "x",
-    name: m[2].trim(),
+    num: m[2],
+    name: m[3].trim(),
   }))
   const done = chapters.filter((ch) => ch.done).length
   chaptersDone += done
   chaptersTotal += chapters.length
-  const pct = chapters.length ? Math.round((done / chapters.length) * 100) : 0
-  const dates = mine.map((n) => n.fm.date).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort()
-  const latestProof = mine.filter(isProof).sort((a, b) => (a.fm.date ?? "").localeCompare(b.fm.date ?? "")).pop()
-  const dots = chapters
-    .map((ch) => `<span class="dot${ch.done ? " done" : ""}">${ch.done ? "✓ " : ""}${esc(ch.name.replace(/^第 ?(\d+) ?章\s*/, "第$1章 "))}</span>`)
+  const rows = chapters
+    .map((ch) => {
+      const proof = proofs.find((p) => chNum(p.fm.chapter) === ch.num)
+      const meta = ch.done ? (proof ? `<a href="${href(source.dest, proof.rel)}">✓ 学习证明</a>` : "✓") : ""
+      return (
+        `<li class="${ch.done ? "done" : ""}"><span class="ch">第 ${ch.num} 章</span>` +
+        `<span class="t">${esc(ch.name)}</span><span class="leader"></span>` +
+        `<span class="meta">${meta}</span></li>`
+      )
+    })
     .join("")
-  const links = [
-    home && `<a href="${href(source.dest, home.rel)}">课程总览</a>`,
-    latestProof && `<a href="${href(source.dest, latestProof.rel)}">学习证明</a>`,
-    c.original && `<a href="${esc(c.original)}">原文</a>`,
-  ]
-    .filter(Boolean)
-    .join("")
+  const courseTitle = home ? `<a href="${href(source.dest, home.rel)}">${esc(c.name)}</a>` : esc(c.name)
   courseHtml.push(
-    `<div class="course-card">` +
-      `<div class="course-head"><div class="course-icon">${esc(c.icon)}</div><div>` +
-      `<p class="course-name">${esc(c.name)}</p>` +
-      `<p class="course-meta">${esc(c.meta)}${dates[0] ? ` · 开始于 ${dates[0]}` : ""}</p></div></div>` +
-      `<div class="progress"><span style="width:${Math.max(pct, 3)}%"></span></div>` +
-      `<div class="progress-label"><span>已完成 ${done} / ${chapters.length} 章</span><span>${pct}%</span></div>` +
-      `<div class="chapter-dots">${dots}</div>` +
-      `<div class="course-links">${links}</div>` +
-      `</div>`,
+    `<p class="nb-h">${courseTitle}<span class="nb-count">${done} / ${chapters.length} 章</span></p>` +
+      `<p class="nb-sub">${esc(c.meta)}，<a href="${esc(c.original)}">在线阅读原文</a></p>` +
+      `<ol class="nb-toc">${rows}</ol>`,
   )
 }
 
-const daily = notes.filter((n) => inFolder(n, n.source.course?.dailyFolder))
+// 3. 笔记：按章节排，正篇、补充、学习证明
+const daily = notes.filter(isNote)
 const concepts = notes.filter((n) => inFolder(n, n.source.course?.conceptFolder))
-const allDates = notes.map((n) => n.fm.date).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort()
-const studyDays = allDates.length
-  ? Math.floor((new Date(today) - new Date(allDates[0])) / 86400000) + 1
-  : 0
-
-const stats =
-  `<div class="home-stats">` +
-  `<div class="stat"><span class="num">${studyDays}</span><span class="label">学习天数</span></div>` +
-  `<div class="stat"><span class="num">${daily.length}</span><span class="label">打卡笔记</span></div>` +
-  `<div class="stat"><span class="num">${concepts.length}</span><span class="label">概念卡片</span></div>` +
-  `<div class="stat"><span class="num">${chaptersDone}/${chaptersTotal}</span><span class="label">完成章节</span></div>` +
-  `</div>`
-
-const recentNotes = notes
-  .filter(
-    (n) => inFolder(n, n.source.course?.dailyFolder) || isProof(n),
-  )
-  .filter((n) => /^\d{4}-\d{2}-\d{2}$/.test(n.fm.date ?? ""))
-  .sort((a, b) => (b.fm.date + title(b)).localeCompare(a.fm.date + title(a), "zh"))
-  .slice(0, 6)
+const listed = [...daily.sort(noteOrder), ...notes.filter(isProof).sort(noteOrder)]
 const recent =
-  `<ul class="note-list">` +
-  recentNotes
-    .map((n) => {
-      const [, mm, dd] = n.fm.date.split("-")
-      const sub = [n.fm.chapter, n.fm.status].filter(Boolean).join(" · ")
-      return (
-        `<li><a class="note-item" href="${href(n.source.dest, n.rel)}">` +
-        `<span class="date-badge"><b>${dd}</b>${Number(mm)}月</span>` +
-        `<span><span class="note-title">${esc(title(n))}</span><span class="note-sub">${esc(sub)}</span></span>` +
-        `</a></li>`
-      )
-    })
-    .join("") +
+  `<ul class="nb-log">` +
+  listed.map((n) => `<li><a href="${href(n.source.dest, n.rel)}">${esc(title(n))}</a></li>`).join("") +
   `</ul>`
 
+// 4. 概念：一段用顿号连起来的链接，重点（★★★）排前面
 const conceptHtml =
-  `<div class="concept-grid">` +
+  `<p class="nb-concepts">` +
   concepts
     .sort((a, b) => (b.fm.depth ?? "").length - (a.fm.depth ?? "").length || title(a).localeCompare(title(b), "zh"))
-    .map(
-      (n) =>
-        `<a class="concept" href="${href(n.source.dest, n.rel)}">` +
-        `<span class="concept-name">${esc(title(n))}</span>` +
-        `<span class="concept-depth">${esc(n.fm.depth ?? "")}</span> ` +
-        `<span class="note-sub">${esc(n.fm.chapter ?? "")}</span></a>`,
-    )
-    .join("") +
-  `</div>`
+    .map((n) => `<a href="${href(n.source.dest, n.rel)}">${esc(title(n))}</a>`)
+    .join("、") +
+  `</p>`
 
 const template = fs.readFileSync(path.join(SITE, "scripts", "home.template.md"), "utf8")
-const home = template
+const homePage = template
   .replace(/<!--[\s\S]*?-->\n*/g, "") // 模板里的说明注释不放进网站
-  .replaceAll("{{today}}", today)
-  .replace("{{stats}}", stats)
+  .replace("{{entry}}", entry)
   .replace("{{courses}}", courseHtml.join("\n"))
   .replace("{{recent}}", recent)
   .replace("{{concepts}}", conceptHtml)
-fs.writeFileSync(path.join(SITE, "content", "index.md"), home, "utf8")
+fs.writeFileSync(path.join(SITE, "content", "index.md"), homePage, "utf8")
 
 console.log(
-  `✓ 首页已生成：学习 ${studyDays} 天 · 打卡 ${daily.length} 篇 · 概念 ${concepts.length} 张 · 完成 ${chaptersDone}/${chaptersTotal} 章`,
+  `✓ 首页已生成：笔记 ${daily.length} 篇，概念 ${concepts.length} 个，完成 ${chaptersDone}/${chaptersTotal} 章，摘录${entry ? "已更新" : "（没找到「一句话总结」）"}`,
 )
 console.log(`同步完成，共 ${total} 个文件。`)

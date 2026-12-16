@@ -1,6 +1,5 @@
 ---
 title: How-Agentic 学习主页
-date: 2026-12-14
 tags:
   - how-agentic
 aliases:
@@ -13,27 +12,26 @@ aliases:
 > [!abstract] 课程
 > **How-Agentic：从零开始设计智能体**（Datawhale）——从会回答，到会行动。
 > 教程地址：[datawhalechina.github.io/how-agentic/zh](https://datawhalechina.github.io/how-agentic/zh/)
-> 开始日期：2026-12-14
 
 > [!info] 学习方式
-> 1. 按章节顺序学习，每次学习写一篇 **打卡笔记**（放在 `每日学习/`）。
-> 2. 有疑问随时问 Claude，问答整理进当天打卡笔记的「问答」部分。
+> 1. 按章节顺序学习，每章写一篇 **学习笔记**（放在 `学习笔记/`）。
+> 2. 有疑问随时问 Claude，问答整理进该章笔记的「问答」部分。
 > 3. 值得单独记住的概念提炼成 **概念卡片**（放在 `概念/`），互相用 `[[ ]]` 链接。
 > 4. 学完一章，写一份 **学习证明**（放在 `学习证明/`，记录学了什么内容、经过了哪些过程、得到了什么结果），在下面「章节进度」里打勾。
 
 > [!tip] 代码与环境
-> 仓库在 `D:\ai-coding-projects\how-agentic`，练习代码在 `D:\ai-coding-projects\how-agentic-练习`，环境配置见 [[01 运行环境准备]]，个人网站见 [[02 网站发布指南]]，线上地址 <https://pineapple-papaya.github.io/my-notes-site/>。
+> 仓库在 `D:\ai-coding-projects\how-agentic`，练习代码在 `D:\ai-coding-projects\how-agentic-练习`，环境配置见 [[01 运行环境准备]]。笔记同步发布在 <https://pineapple-papaya.github.io/my-notes-site/>（发布方法见本库的「02 网站发布指南」）。
 
 > [!example]- 目录说明
 > | 位置 | 放什么 |
 > |---|---|
-> | `00 How-Agentic 学习主页` | 总入口：进度、打卡表、概念表、证明表 |
+> | `00 How-Agentic 学习主页` | 总入口：进度、笔记表、概念表、证明表 |
 > | `01 运行环境准备` | 仓库位置、各章环境与 API 配置 |
-> | `每日学习/` | 打卡笔记：`DayNN 日期 · 主题`，补充讲解用 `DayNN 补充 · 主题` |
+> | `学习笔记/` | 每章笔记：`第N章 · 主题`，补充讲解用 `第N章 补充 · 主题` |
 > | `概念/` | 概念卡片，一个概念一张 |
 > | `学习证明/` | 每章一份学习证明；`运行记录/` 里放原样归档的运行产物 |
 > | `附件/` | 原书配图、截图 |
-> | `模板/` | 打卡、概念、学习证明模板 |
+> | `模板/` | 章节笔记、概念、学习证明模板 |
 
 ## 章节进度
 
@@ -43,7 +41,7 @@ aliases:
 
 **上篇：智能体基础**
 
-- [x] 第 1 章 认识智能体 · 2026-12-14 ~ 12-16 · [[第1章 学习证明|学习证明]]
+- [x] 第 1 章 认识智能体 · [[第1章 学习证明|学习证明]]
 - [ ] 第 2 章 工具与执行
 - [ ] 第 3 章 理解上下文
 - [ ] 第 4 章 知识与记忆
@@ -58,30 +56,27 @@ aliases:
 - [ ] 第 9 章 具身智能体
 - [ ] 第 10 章 Agent Infra
 
-## 每日打卡
+## 学习笔记
 
 ```base
 filters:
   and:
-    - file.inFolder("how-agentic/每日学习")
+    - file.inFolder("how-agentic/学习笔记")
 properties:
   file.name:
     displayName: 笔记
-  note.day:
-    displayName: 天
   note.chapter:
     displayName: 章节
   note.status:
     displayName: 状态
 views:
   - type: table
-    name: 打卡
+    name: 笔记
     sort:
-      - property: day
+      - property: file.name
         direction: ASC
     order:
       - file.name
-      - day
       - chapter
       - status
 ```
@@ -123,20 +118,17 @@ properties:
     displayName: 笔记
   note.chapter:
     displayName: 章节
-  note.period:
-    displayName: 学习时段
   note.status:
     displayName: 状态
 views:
   - type: table
     name: 证明
     sort:
-      - property: date
+      - property: file.name
         direction: ASC
     order:
       - file.name
       - chapter
-      - period
       - status
 ```
 

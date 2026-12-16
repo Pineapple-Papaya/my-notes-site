@@ -1,106 +1,132 @@
 @use "./variables.scss" as *;
+@use "./lxgw"; // 霞鹜文楷（自托管，按需加载）
 
 // =====================================================================
-//  蓝金主题（亮：浅灰白底 + 皇家蓝 + 金黄；暗：深海军蓝底 + 金黄）
-//  基础颜色在 quartz.config.yaml 的 theme.colors 里，这里是细节样式
+//  实验记录本（设计说明见项目根目录 DESIGN.md）
+//  颜色基础值在 quartz.config.yaml 的 theme.colors
 // =====================================================================
 
-// ---------- 中文字体：用访客电脑自带的字体 ----------
 :root:root {
-  --headerFont: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC",
-    sans-serif;
+  --hand: "LXGW WenKai Screen", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  --headerFont: var(--hand);
   --bodyFont: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC",
     sans-serif;
   --codeFont: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
 }
 
-// ---------- 主题色 ----------
 :root {
-  --blue: #1d428a;
-  --blue-deep: #12306b;
-  --navy: #0e2350;
-  --gold: #ffc72c;
-  --gold-deep: #d99a00;
-  --sky: #6d9cf0;
-  --accent-text: var(--blue); // 数字、强调文字
-  --card-bg: #ffffff;
-  --card-border: #e1e7f2;
-  --card-shadow: 0 1px 2px rgba(18, 32, 63, 0.05), 0 10px 28px -14px rgba(18, 32, 63, 0.22);
-  --radius: 16px;
+  --marker: #ffd84d;
+  --marker-soft: rgba(255, 216, 77, 0.55);
+  --grid: #e3e9f2;
 }
 :root[saved-theme="dark"] {
-  --accent-text: var(--gold);
-  --card-bg: #111e38;
-  --card-border: #22335a;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -14px rgba(0, 0, 0, 0.7);
+  --marker-soft: rgba(255, 216, 77, 0.28);
+  --grid: rgba(157, 184, 236, 0.09);
 }
 
-// ---------- 背景：左上一抹蓝、右上一点金 ----------
+// ---------- 全局 ----------
 body {
-  background-image:
-    radial-gradient(1100px 520px at 100% -12%, rgba(255, 199, 44, 0.12), transparent 60%),
-    radial-gradient(1000px 600px at -10% -10%, rgba(29, 66, 138, 0.08), transparent 60%);
-  background-attachment: fixed;
+  background: var(--light);
 }
-:root[saved-theme="dark"] body {
-  background-image:
-    radial-gradient(1100px 520px at 100% -12%, rgba(255, 199, 44, 0.07), transparent 60%),
-    radial-gradient(1000px 600px at -10% -10%, rgba(109, 156, 240, 0.1), transparent 60%);
+a {
+  color: var(--secondary);
+}
+article a.internal,
+article a.external {
+  background: none;
+  padding: 0;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+article a.internal:hover,
+article a.external:hover {
+  text-decoration-color: var(--secondary);
 }
 ::selection {
-  background: rgba(255, 199, 44, 0.45);
+  background: var(--marker-soft);
+}
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-// ---------- 站点标题：蓝字 + 金色底条 ----------
-.page-title a {
-  color: var(--blue) !important;
-  font-weight: 800;
-  background-image: linear-gradient(var(--gold), var(--gold));
-  background-size: 100% 0.32em;
-  background-position: 0 88%;
-  background-repeat: no-repeat;
-  padding: 0 2px;
+// 荧光笔：Obsidian 的 ==高亮==
+mark,
+.text-highlight {
+  background: linear-gradient(transparent 45%, var(--marker-soft) 45%) !important;
+  color: inherit !important;
+  padding: 0 0.1em;
 }
-:root[saved-theme="dark"] .page-title a {
-  color: #fff !important;
+
+// ---------- 站点名 ----------
+.page-title {
+  font-family: var(--hand);
+  font-weight: 400;
+}
+.page-title a {
+  color: var(--dark) !important;
 }
 
 // ---------- 正文排版 ----------
 article {
   line-height: 1.85;
+  max-width: 44rem;
 }
 article h1,
-article h2,
-article h3 {
-  letter-spacing: 0.01em;
+article h2 {
+  font-family: var(--hand);
+  font-weight: 400;
+  color: var(--dark);
+  letter-spacing: 0.02em;
+}
+.article-title {
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 2.1rem;
+  line-height: 1.35;
 }
 article h2 {
-  margin-top: 2.4rem;
-  padding: 0.1rem 0 0.4rem 0.75rem;
-  border-left: 5px solid var(--gold);
-  border-bottom: 1px solid var(--card-border);
-  border-radius: 2px;
+  font-size: 1.55rem;
+  margin-top: 2.6rem;
+  margin-bottom: 0.6rem;
 }
 article h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
   color: var(--secondary);
+  margin-top: 1.8rem;
 }
-a.internal {
-  border-radius: 5px;
-  padding: 0 3px;
+article h4 {
+  font-weight: 700;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--lightgray);
+  margin: 2.2rem 0;
+}
+.content-meta {
+  color: var(--gray);
 }
 
-// ---------- 提示框（callout） ----------
+// ---------- 提示框：贴在本子上的便签，扁平、左边一道色线 ----------
 .callout {
-  border-radius: 12px !important;
-  border-width: 1px !important;
-  box-shadow: 0 6px 20px -16px rgba(18, 32, 63, 0.4);
+  border-radius: 3px !important;
+  border: none !important;
+  border-left: 3px solid var(--color) !important;
+  box-shadow: none !important;
+  background: color-mix(in srgb, var(--color) 6%, transparent) !important;
+}
+.callout > .callout-title {
+  font-weight: 700;
 }
 
-// ---------- 表格：蓝色表头 ----------
+// ---------- 表格：记录本横线 ----------
 .table-container {
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  background: var(--card-bg);
+  border: none;
 }
 article table {
   border-collapse: collapse;
@@ -108,424 +134,60 @@ article table {
   margin: 0;
 }
 article table th {
-  background: var(--blue);
-  color: #fff;
-  font-weight: 600;
+  background: none;
+  color: var(--dark);
+  font-weight: 700;
+  border: none !important;
+  border-bottom: 1.5px solid var(--darkgray) !important;
+  padding: 0.5rem 0.75rem !important;
 }
-article table th a {
-  color: var(--gold) !important;
-}
-article table th,
 article table td {
   border: none !important;
-  border-bottom: 1px solid var(--card-border) !important;
-  padding: 0.55rem 0.9rem !important;
-}
-article table tr:last-child td {
-  border-bottom: none !important;
-}
-article table tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--blue) 3%, transparent);
+  border-bottom: 1px solid var(--lightgray) !important;
+  padding: 0.5rem 0.75rem !important;
 }
 article table tbody tr:hover {
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  background: var(--highlight);
 }
 
 // ---------- 代码 ----------
 pre {
-  border-radius: 12px !important;
-  border: 1px solid var(--card-border) !important;
-}
-code {
-  border-radius: 5px;
+  border-radius: 4px !important;
+  border: 1px solid var(--lightgray) !important;
 }
 p > code,
 li > code,
 td > code {
-  background: color-mix(in srgb, var(--gold) 20%, transparent) !important;
+  background: var(--highlight) !important;
+  border-radius: 3px;
   color: var(--darkgray);
 }
 
-// ---------- 图片 / 流程图 ----------
+// ---------- 图片：像贴进本子的照片，一圈细边 ----------
 article img {
-  border-radius: 12px;
+  border: 1px solid var(--lightgray);
+  border-radius: 2px;
   background: #fff;
-  padding: 6px;
-  box-shadow: var(--card-shadow);
-}
-.mermaid-diagram,
-.mermaid {
-  border-radius: 12px;
 }
 
 // ---------- 侧边栏 ----------
 .explorer .nav-file-title,
 .explorer .folder-title {
-  border-radius: 8px;
-  transition: background 0.15s ease;
-}
-.explorer .nav-file-title:hover,
-.explorer .nav-folder-title:hover {
-  background: var(--highlight);
+  border-radius: 2px;
 }
 .explorer .is-active,
 .explorer .active > .nav-file-title {
-  background: color-mix(in srgb, var(--gold) 22%, transparent);
-  box-shadow: inset 3px 0 0 var(--gold);
+  background: linear-gradient(transparent 50%, var(--marker-soft) 50%);
 }
 .search > .search-button,
 .search-button {
-  border-radius: 10px !important;
-  background: var(--card-bg) !important;
-  border: 1px solid var(--card-border) !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--lightgray) !important;
+  background: transparent !important;
 }
-.graph > .graph-outer,
 .graph .graph-outer {
-  border-radius: 14px !important;
-  border-color: var(--card-border) !important;
-  background: var(--card-bg);
-}
-hr {
-  border-color: var(--card-border);
-}
-
-// =====================================================================
-//  首页组件（content/index.md 由 scripts/sync-notes.mjs 生成）
-// =====================================================================
-.home-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 2.3rem 2.3rem 2rem;
-  margin: 0.5rem 0 1.4rem;
-  border-radius: 22px;
-  color: #fff;
-  background:
-    repeating-linear-gradient(-55deg, transparent 0 22px, rgba(255, 199, 44, 0.09) 22px 30px),
-    radial-gradient(500px 260px at 100% 0%, rgba(255, 199, 44, 0.35), transparent 70%),
-    linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 55%, var(--navy) 100%);
-  box-shadow: 0 18px 40px -22px rgba(18, 48, 107, 0.75);
-}
-.home-hero::after {
-  // 底部金色条
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 6px;
-  background: linear-gradient(90deg, var(--gold), #ffdd75, var(--gold));
-}
-.home-hero .hero-kicker {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.18rem 0.8rem;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--navy);
-  margin: 0 0 0.7rem;
-}
-.home-hero .hero-title {
-  font-family: var(--headerFont);
-  font-size: 2.15rem;
-  font-weight: 800;
-  line-height: 1.3;
-  margin: 0 0 0.45rem;
-  color: #fff;
-}
-.home-hero .hero-title .grad {
-  color: var(--gold);
-}
-.home-hero .hero-sub {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.82);
-  max-width: 34em;
-}
-.home-hero .hero-deco {
-  position: absolute;
-  right: 1.8rem;
-  top: 1.4rem;
-  font-size: 3rem;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
-  user-select: none;
-}
-
-// 计分板风格的统计
-.home-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.9rem;
-  margin: 0 0 1.6rem;
-}
-.home-stats .stat {
-  position: relative;
-  overflow: hidden;
-  padding: 1.05rem 1.1rem 0.95rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--card-border);
-  background: var(--card-bg);
-  box-shadow: var(--card-shadow);
-}
-.home-stats .stat::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 4px;
-  background: var(--gold);
-}
-.home-stats .stat:nth-child(even)::before {
-  background: var(--blue);
-}
-:root[saved-theme="dark"] .home-stats .stat:nth-child(even)::before {
-  background: var(--sky);
-}
-.home-stats .stat .num {
-  display: block;
-  font-size: 1.9rem;
-  font-weight: 800;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-text);
-}
-.home-stats .stat .label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--gray);
-}
-
-.home-section-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--headerFont);
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin: 1.9rem 0 0.8rem;
-  color: var(--dark);
-}
-.home-section-title::after {
-  content: "";
-  flex: 1;
-  height: 2px;
-  margin-left: 0.4rem;
-  background: linear-gradient(90deg, var(--gold), transparent);
-  border-radius: 2px;
-}
-
-.course-card {
-  display: block;
-  padding: 1.4rem 1.5rem;
-  border-radius: 20px;
-  border: 1px solid var(--card-border);
-  background: var(--card-bg);
-  box-shadow: var(--card-shadow);
-  margin-bottom: 1rem;
-}
-.course-card .course-head {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
-.course-card .course-icon {
-  flex: none;
-  width: 3.1rem;
-  height: 3.1rem;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 1.6rem;
-  background: linear-gradient(135deg, var(--blue), var(--navy));
-  box-shadow: inset 0 -4px 0 var(--gold);
-}
-.course-card .course-name {
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin: 0;
-  color: var(--dark);
-}
-.course-card .course-meta {
-  margin: 0.1rem 0 0;
-  font-size: 0.85rem;
-  color: var(--gray);
-}
-.progress {
-  margin: 1.15rem 0 0.4rem;
-  height: 12px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--blue) 12%, transparent);
-  overflow: hidden;
-}
-:root[saved-theme="dark"] .progress {
-  background: color-mix(in srgb, var(--sky) 18%, transparent);
-}
-.progress > span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
-}
-.progress-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--gray);
-}
-.chapter-dots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0.9rem 0 0.2rem;
-}
-.chapter-dots .dot {
-  font-size: 0.78rem;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid var(--card-border);
-  color: var(--gray);
-}
-.chapter-dots .dot.done {
-  border-color: transparent;
-  background: var(--gold);
-  color: var(--navy);
-  font-weight: 700;
-}
-.course-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-.course-links a,
-.pill-link {
-  display: inline-block;
-  padding: 0.32rem 0.95rem;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  background: var(--blue);
-  color: #fff !important;
-  text-decoration: none;
-  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-}
-.course-links a:hover,
-.pill-link:hover {
-  transform: translateY(-1px);
-  background: var(--gold);
-  color: var(--navy) !important;
-}
-
-.note-list {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.note-list li {
-  margin: 0;
-}
-.note-list > li > .list-bullet {
-  display: none;
-}
-.note-list > li::marker {
-  content: "";
-}
-.note-list a.note-item {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.75rem 1rem;
-  border-radius: 14px;
-  border: 1px solid var(--card-border);
-  background: var(--card-bg);
-  text-decoration: none;
-  color: var(--darkgray) !important;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.note-list a.note-item:hover {
-  transform: translateY(-2px);
-  border-color: var(--gold);
-  box-shadow: var(--card-shadow);
-}
-.note-item .date-badge {
-  flex: none;
-  min-width: 3.4rem;
-  text-align: center;
-  padding: 0.3rem 0.4rem;
-  border-radius: 10px;
-  font-size: 0.75rem;
-  line-height: 1.3;
-  background: var(--blue);
-  color: rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 -3px 0 var(--gold);
-}
-.note-item .date-badge b {
-  display: block;
-  font-size: 1.1rem;
-  color: #fff;
-}
-.note-item .note-title {
-  font-weight: 700;
-}
-.note-item .note-sub {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--gray);
-}
-
-.concept-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 0.7rem;
-}
-.concept-grid a.concept {
-  display: block;
-  padding: 0.85rem 1rem;
-  border-radius: 14px;
-  border: 1px solid var(--card-border);
-  border-left: 4px solid var(--blue);
-  background: var(--card-bg);
-  text-decoration: none;
-  color: var(--darkgray) !important;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-:root[saved-theme="dark"] .concept-grid a.concept {
-  border-left-color: var(--sky);
-}
-.concept-grid a.concept:hover {
-  transform: translateY(-2px);
-  border-color: var(--gold);
-  border-left-color: var(--gold);
-}
-.concept .concept-name {
-  display: block;
-  font-weight: 700;
-}
-.concept .concept-depth {
-  font-size: 0.8rem;
-  color: var(--gold-deep);
-  letter-spacing: 0.1em;
-}
-:root[saved-theme="dark"] .concept .concept-depth {
-  color: var(--gold);
-}
-
-.home-footer-note {
-  margin-top: 2rem;
-  font-size: 0.85rem;
-  color: var(--gray);
-  text-align: center;
-}
-
-// 首页：隐藏标题/日期行（封面区代替）
-body[data-slug="index"] .page-header .article-title,
-body[data-slug="index"] .page-header .content-meta {
-  display: none;
+  border-radius: 4px !important;
+  border-color: var(--lightgray) !important;
 }
 
 // 笔记开头的一级标题和页面标题重复，隐藏笔记里的那个
@@ -533,26 +195,233 @@ body[data-slug="index"] .page-header .content-meta {
   display: none;
 }
 
+// =====================================================================
+//  首页（content/index.md 由 scripts/sync-notes.mjs 生成）
+// =====================================================================
+body[data-slug="index"] .page-header .article-title,
+body[data-slug="index"] .page-header .content-meta {
+  display: none;
+}
+
+// 1. 方格纸上的摘录：全站唯一的「大胆」元素
+.nb-entry {
+  margin: 0.5rem 0 2rem;
+  padding: 1.6rem 1.8rem 1.4rem;
+  background-color: var(--light);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+  border: 1px solid var(--lightgray);
+}
+.nb-entry .nb-date {
+  margin: 0 0 0.6rem;
+  font-size: 0.92rem;
+  color: var(--gray);
+  font-variant-numeric: tabular-nums;
+}
+.nb-entry blockquote.nb-quote {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.nb-entry blockquote.nb-quote p {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.85rem;
+  line-height: 1.6;
+  color: var(--dark);
+}
+.nb-entry .nb-cite {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.92rem;
+  color: var(--gray);
+  text-align: right;
+}
+
+.nb-intro {
+  font-size: 1.02rem;
+  color: var(--darkgray);
+  margin: 0 0 2.4rem;
+}
+
+.nb-h {
+  font-family: var(--hand);
+  font-size: 1.4rem;
+  color: var(--dark);
+  margin: 2.4rem 0 0.4rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.nb-h .nb-count {
+  font-family: var(--bodyFont);
+  font-size: 0.9rem;
+  color: var(--gray);
+  font-variant-numeric: tabular-nums;
+}
+.nb-sub {
+  margin: 0 0 0.8rem;
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+// 2. 课程目录页
+ol.nb-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--darkgray);
+}
+ol.nb-toc > li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--lightgray);
+  color: var(--gray);
+}
+ol.nb-toc > li > .list-bullet,
+ul.nb-log > li > .list-bullet {
+  display: none;
+}
+ol.nb-toc .ch {
+  flex: none;
+  width: 4.2rem;
+  font-variant-numeric: tabular-nums;
+}
+ol.nb-toc .t {
+  flex: none;
+}
+ol.nb-toc .leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--lightgray);
+  transform: translateY(-0.3em);
+}
+ol.nb-toc .meta {
+  flex: none;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+ol.nb-toc li.done {
+  color: var(--darkgray);
+}
+ol.nb-toc li.done .ch {
+  color: var(--secondary);
+}
+ol.nb-toc li.done .t {
+  background: linear-gradient(transparent 55%, var(--marker-soft) 55%);
+}
+ol.nb-toc li.done .meta {
+  color: var(--secondary);
+}
+ol.nb-toc li.next .meta {
+  color: var(--darkgray);
+}
+
+// 3. 最近记录
+ul.nb-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--darkgray);
+}
+ul.nb-log > li {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr auto;
+  gap: 0.9rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--lightgray);
+}
+ul.nb-log .d {
+  color: var(--gray);
+  font-variant-numeric: tabular-nums;
+}
+ul.nb-log .s {
+  font-size: 0.86rem;
+  color: var(--gray);
+  text-align: right;
+}
+
+// 4. 概念
+.nb-concepts {
+  margin: 0.6rem 0 0;
+  line-height: 2;
+}
+
+.nb-foot {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lightgray);
+  font-size: 0.86rem;
+  color: var(--gray);
+}
+
 @media (max-width: 800px) {
-  .home-stats {
-    grid-template-columns: repeat(2, 1fr);
+  .nb-entry {
+    padding: 1.2rem 1.1rem 1rem;
   }
-  .home-hero {
-    padding: 1.7rem 1.4rem 1.6rem;
+  .nb-entry blockquote.nb-quote p {
+    font-size: 1.4rem;
   }
-  .home-hero .hero-title {
-    font-size: 1.6rem;
-  }
-  .home-hero .hero-deco {
+  ol.nb-toc .leader {
     display: none;
+  }
+  ol.nb-toc .meta {
+    margin-left: auto;
+  }
+  ul.nb-log > li {
+    grid-template-columns: 3.2rem 1fr;
+  }
+  ul.nb-log .s {
+    grid-column: 2;
+    text-align: left;
   }
 }
 
-// 课程按钮里的外链小箭头跟随文字颜色
-.course-links a .external-icon {
-  fill: currentColor;
-  stroke: currentColor;
-  color: inherit;
-  margin-left: 0.15rem;
-  height: 0.7em;
+// ---------- 自查修正 ----------
+// 手写体只给正文标题和首页摘录用；站点名不加粗，侧栏小标题、表头回到黑体
+.page-title,
+.page-title a {
+  font-weight: 400 !important;
+}
+.left .explorer .title-button h2,
+.explorer h2,
+.graph > h3,
+.toc .toc-header h3,
+.backlinks > h3,
+.right h3,
+article table th {
+  font-family: var(--bodyFont) !important;
+}
+.graph > h3,
+.toc .toc-header h3,
+.backlinks > h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray);
+}
+.nb-h .nb-count {
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  ul.nb-log > li {
+    row-gap: 0.1rem;
+  }
+}
+
+// 笔记列表不显示日期；目录页、标签页的列表也不显示日期
+ul.nb-log > li {
+  display: block;
+}
+.section-li .meta,
+.page-listing .meta {
+  display: none;
 }

@@ -1,28 +1,20 @@
 ---
 title: 我的学习笔记
-date: 2026-12-16
-description: 用 Obsidian 记录的学习笔记、打卡与学习证明
+description: 跟着 Datawhale How-Agentic 学写智能体的笔记和学习证明
 ---
 
-<div class="home-hero">
-<span class="hero-deco">🏀</span>
-<p class="hero-kicker">STAY CURIOUS · 每天进步一点</p>
-<p class="hero-title">你好，欢迎来到<span class="grad">我的学习笔记</span></p>
-<p class="hero-sub">像练投篮一样学习：每天出手，记录命中。这里记录每天的打卡、提炼出的概念卡片，以及每一章的学习证明。</p>
-</div>
+<div class="nb-entry"><p class="nb-date">第 1 章</p><blockquote class="nb-quote"><p>智能体 = 一个循环。模型说「我想做什么」，程序去真的做，再把结果交还给模型，模型接着决定下一步，直到它不再要求做事为止。</p></blockquote><span class="nb-cite">摘自 <a href="./how-agentic/学习笔记/第1章-·-认识智能体">第1章 · 认识智能体</a></span></div>
 
-<div class="home-stats"><div class="stat"><span class="num">3</span><span class="label">学习天数</span></div><div class="stat"><span class="num">3</span><span class="label">打卡笔记</span></div><div class="stat"><span class="num">5</span><span class="label">概念卡片</span></div><div class="stat"><span class="num">1/10</span><span class="label">完成章节</span></div></div>
+<p class="nb-intro">我在跟着 Datawhale 的 How-Agentic 教程学写智能体。每学一节记一篇笔记；每学完一章写一份学习证明，记下读了什么、跑了哪些代码、结果怎样。</p>
 
-<p class="home-section-title">📚 正在学</p>
+<p class="nb-h"><a href="./how-agentic/00-how-agentic-学习主页">How-Agentic：从零开始设计智能体</a><span class="nb-count">1 / 10 章</span></p><p class="nb-sub">Datawhale 开源教程，<a href="https://datawhalechina.github.io/how-agentic/zh/">在线阅读原文</a></p><ol class="nb-toc"><li class="done"><span class="ch">第 1 章</span><span class="t">认识智能体</span><span class="leader"></span><span class="meta"><a href="./how-agentic/学习证明/第1章-学习证明">✓ 学习证明</a></span></li><li class=""><span class="ch">第 2 章</span><span class="t">工具与执行</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 3 章</span><span class="t">理解上下文</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 4 章</span><span class="t">知识与记忆</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 5 章</span><span class="t">智能体记忆</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 6 章</span><span class="t">多智能体协作</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 7 章</span><span class="t">自进化智能体</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 8 章</span><span class="t">Agentic RL</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 9 章</span><span class="t">具身智能体</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 10 章</span><span class="t">Agent Infra</span><span class="leader"></span><span class="meta"></span></li></ol>
 
-<div class="course-card"><div class="course-head"><div class="course-icon">🤖</div><div><p class="course-name">How-Agentic：从零开始设计智能体</p><p class="course-meta">Datawhale 开源教程 · 开始于 2026-12-14</p></div></div><div class="progress"><span style="width:10%"></span></div><div class="progress-label"><span>已完成 1 / 10 章</span><span>10%</span></div><div class="chapter-dots"><span class="dot done">✓ 第1章 认识智能体</span><span class="dot">第2章 工具与执行</span><span class="dot">第3章 理解上下文</span><span class="dot">第4章 知识与记忆</span><span class="dot">第5章 智能体记忆</span><span class="dot">第6章 多智能体协作</span><span class="dot">第7章 自进化智能体</span><span class="dot">第8章 Agentic RL</span><span class="dot">第9章 具身智能体</span><span class="dot">第10章 Agent Infra</span></div><div class="course-links"><a href="./how-agentic/00-how-agentic-学习主页">课程总览</a><a href="./how-agentic/学习证明/第1章-学习证明">学习证明</a><a href="https://datawhalechina.github.io/how-agentic/zh/">原文</a></div></div>
+<p class="nb-h">笔记</p>
 
-<p class="home-section-title">🕒 最近更新</p>
+<ul class="nb-log"><li><a href="./how-agentic/学习笔记/第1章-·-认识智能体">第1章 · 认识智能体</a></li><li><a href="./how-agentic/学习笔记/第1章-补充-·-思考题详解">第1章 补充 · 思考题详解</a></li><li><a href="./how-agentic/学习笔记/第1章-补充-·-小白读懂-1.3-核心代码">第1章 补充 · 小白读懂 1.3 核心代码</a></li><li><a href="./how-agentic/学习证明/第1章-学习证明">第1章 学习证明</a></li></ul>
 
-<ul class="note-list"><li><a class="note-item" href="./how-agentic/每日学习/day01-补充-·-思考题详解"><span class="date-badge"><b>16</b>12月</span><span><span class="note-title">Day01 补充 · 思考题详解</span><span class="note-sub">第 1 章 · 6 题已解答</span></span></a></li><li><a class="note-item" href="./how-agentic/学习证明/第1章-学习证明"><span class="date-badge"><b>16</b>12月</span><span><span class="note-title">第1章 学习证明</span><span class="note-sub">第 1 章 · 已完成</span></span></a></li><li><a class="note-item" href="./how-agentic/每日学习/day01-补充-·-小白读懂-1.3-核心代码"><span class="date-badge"><b>15</b>12月</span><span><span class="note-title">Day01 补充 · 小白读懂 1.3 核心代码</span><span class="note-sub">第 1 章 · 已讲解</span></span></a></li><li><a class="note-item" href="./how-agentic/每日学习/day01-2026-12-15-·-认识智能体"><span class="date-badge"><b>15</b>12月</span><span><span class="note-title">Day01 · 认识智能体</span><span class="note-sub">第 1 章 · 已读讲解，代码已跑通</span></span></a></li></ul>
+<p class="nb-h">概念</p>
 
-<p class="home-section-title">🧩 概念卡片</p>
+<p class="nb-concepts"><a href="./how-agentic/概念/工作流与智能体">工作流与智能体</a>、<a href="./how-agentic/概念/函数调用（function-calling）">函数调用（Function Calling）</a>、<a href="./how-agentic/概念/上下文（context）">上下文（Context）</a>、<a href="./how-agentic/概念/agent-loop">Agent Loop</a>、<a href="./how-agentic/概念/agent-harness">Agent Harness</a></p>
 
-<div class="concept-grid"><a class="concept" href="./how-agentic/概念/工作流与智能体"><span class="concept-name">工作流与智能体</span><span class="concept-depth">★★★</span> <span class="note-sub">第 1 章</span></a><a class="concept" href="./how-agentic/概念/函数调用（function-calling）"><span class="concept-name">函数调用（Function Calling）</span><span class="concept-depth">★★★</span> <span class="note-sub">第 1 章</span></a><a class="concept" href="./how-agentic/概念/上下文（context）"><span class="concept-name">上下文（Context）</span><span class="concept-depth">★★★</span> <span class="note-sub">第 1 章</span></a><a class="concept" href="./how-agentic/概念/agent-loop"><span class="concept-name">Agent Loop</span><span class="concept-depth">★★★</span> <span class="note-sub">第 1 章</span></a><a class="concept" href="./how-agentic/概念/agent-harness"><span class="concept-name">Agent Harness</span><span class="concept-depth">★★</span> <span class="note-sub">第 1 章</span></a></div>
-
-<p class="home-footer-note">笔记由我本人学习、提问、动手实验，Claude 协助讲解与整理 · 最后同步于 2026-12-16</p>
+<p class="nb-foot">笔记由我学习、提问、动手实验后整理，Claude 帮忙讲解和排版。</p>

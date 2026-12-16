@@ -43,4 +43,4 @@ sequenceDiagram
 
 **相关概念**：[[Agent Loop]]、[[Agent Harness]]
 
-来源：[[Day01 2026-12-15 · 认识智能体]]
+来源：[[第1章 · 认识智能体]]

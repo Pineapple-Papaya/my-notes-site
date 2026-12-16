@@ -43,4 +43,4 @@ for _ in range(max_calls):
 
 **相关概念**：[[上下文（Context）]]、[[函数调用（Function Calling）]]、[[Agent Harness]]
 
-来源：[[Day01 2026-12-15 · 认识智能体]]
+来源：[[第1章 · 认识智能体]]
