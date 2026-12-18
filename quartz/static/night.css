@@ -1,4 +1,5 @@
 @import url("./night-review.css");
+@import url("./night-tech.css");
 /* Nightfall uses Quartz's theme switch and leaves the original components in place. */
 :root:root:root {
   --bodyFont: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;

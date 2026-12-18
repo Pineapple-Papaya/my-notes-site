@@ -1,6 +1,6 @@
 ---
 title: 我的学习笔记
-description: 跟着 Datawhale 开源教程学智能体、智能体强化学习和 AI Infra，一门课一本笔记
+description: 跟着 Datawhale 开源教程学智能体、智能体强化学习和 AI Infra，再加六本 AI 书的精读笔记，一门课一本笔记
 ---
 
 <!--

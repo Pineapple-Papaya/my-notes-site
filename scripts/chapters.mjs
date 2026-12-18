@@ -1,11 +1,11 @@
 // Shared, server-rendered course outlines. Keep every note accessible without JavaScript.
-function section(code, title, content, status, open = false) {
+export function section(code, title, content, status, open = false) {
   const heading = `<span class="n-code">${code}</span><strong>${title}</strong><small>${status}</small>`
   if (!content) return `<div class="n-planned">${heading}</div>`
   return `<details class="n-chapter"${open ? " open" : ""}><summary>${heading}</summary><div class="n-items">${content}</div></details>`
 }
 
-const row = (type, anchor, extra = "") =>
+export const row = (type, anchor, extra = "") =>
   `<div class="n-row"><span class="n-type">${type}</span>${anchor}${extra}</div>`
 
 export function studyOutline(

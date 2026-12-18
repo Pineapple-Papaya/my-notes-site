@@ -160,6 +160,9 @@ plugins:
     enabled: true
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+      # AI 书单精读：左侧目录里每本书显示成「00 全书复习卡、01 绪论、02 …」，复习卡排在最前
+      mapFn: '(node) => { if (node.isFolder || !node.data || !String(node.data.slug || "").startsWith("ai-books/")) return; const t = node.displayName || ""; const m = t.match(/^第(\d+)章\s*/); if (m) node.displayName = m[1].padStart(2, "0") + " " + t.slice(m[0].length); else if (t.startsWith("全书复习卡")) node.displayName = "00 全书复习卡" }'
     layout:
       position: left
       priority: 50

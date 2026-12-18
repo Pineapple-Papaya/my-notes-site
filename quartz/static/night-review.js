@@ -131,15 +131,60 @@ const decks = [
       path: "ai-infra/if03-部署方式怎么选",
     },
   ],
+  [
+    {
+      course: 3,
+      unit: "实践 8",
+      q: "缩放点积注意力为什么要除以 √d？",
+      a: "若查询和键的各分量相互独立、均值为 0、方差为 1，点积的方差就是 d。不缩放时维度越高分数越大，Softmax 越接近“只选一个”，梯度也变小。除以 √d 把分数尺度拉回与维度无关；训练后的分量未必满足这个假设，所以这是动机，不是保证。",
+      path: "ai-books/nndl-practice/03-08-注意力机制",
+    },
+    {
+      course: 3,
+      unit: "实践 10",
+      q: "LoRA 的 B 初始化为 0，训练第一步谁在动？",
+      a: "此时 BA = 0，模型输出和原模型完全一样；A 的梯度要乘以 B，也是 0，所以第一步只有 B 在动，B 离开 0 之后 A 才开始收到梯度。A、B 都初始化为 0，就永远学不动。",
+      path: "ai-books/nndl-practice/03-10-大语言模型与智能体",
+    },
+    {
+      course: 3,
+      unit: "实践 9",
+      q: "8 层 GCN 准确率掉到 50%，能说是过度平滑吗？",
+      a: "不能直接下结论。本机复现时，8 层模型连两个训练节点都没拟合好，训练损失停在 0.57，更像优化失败；只做传播、不训练的控制实验里，节点表示才会一步步趋同。",
+      path: "ai-books/nndl-practice/03-09-图神经网络",
+    },
+    {
+      course: 3,
+      unit: "大模型 6",
+      q: "Llama 3.1 70B 跑 128K 上下文，一条序列的 KV 缓存有多大？",
+      a: "每个词元要存 K 和 V：2 × 80 层 × 8 个 KV 头 × 128 维 × 2 字节 = 320 KiB；128K 个词元约 40 GiB，超过一张 80 GB 卡的一半。长上下文的瓶颈常常不是参数，而是 KV 缓存。",
+      path: "ai-books/llm-agent/04-06-大模型工程",
+    },
+    {
+      course: 3,
+      unit: "通识 10",
+      q: "每步 95% 正确，50 步全对的概率是多少？前提是什么？",
+      a: "若每一步在前面都正确的条件下，正确率恒为 95%，全对的概率是 0.95^50 ≈ 7.7%。只知道单步的平均正确率不够：如果各步共享同一个失败原因，结论会完全不同。",
+      path: "ai-books/nndl-ge/02-10-ai-智能体",
+    },
+    {
+      course: 3,
+      unit: "实践 10",
+      q: "DPO 训练刚开始时，损失为什么应该是 ln 2？",
+      a: "策略和参考模型完全相同、关闭暂退时，两个对数概率比都是 0，损失为 −log σ(0) = ln 2 ≈ 0.693。起点不是 ln 2，多半是忘了关暂退，或者参考模型不是同一份权重。",
+      path: "ai-books/nndl-practice/03-10-大语言模型与智能体",
+    },
+  ],
 ]
 
-// Cyan is shared across all three courses. The two other hues identify the subject.
+// Cyan is shared across all the courses. The other two hues identify the subject.
 const hues = [
   ["#78ffd0", "#48ddef", "#bdfff0"],
   ["#c4a0ff", "#60dffa", "#9286ff"],
   ["#86baff", "#56fff7", "#7095ff"],
+  ["#ffcf86", "#5ee6f2", "#ffb26b"],
 ]
-const courseNames = ["How-Agentic", "Agentic RL", "AI Infra"]
+const courseNames = ["How-Agentic", "Agentic RL", "AI Infra", "AI 书单精读"]
 const glyph = (d) =>
   '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none" aria-hidden="true"><path d="' +
   d +

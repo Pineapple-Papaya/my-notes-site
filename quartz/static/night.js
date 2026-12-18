@@ -1,15 +1,17 @@
 import { attachReview } from "./night-review.js"
+import { tech, techMotion, homeExtras, beamStrip } from "./night-tech.js"
 let reviewMotion
 // Night navigation augments the existing Quartz frame; articles, search and SPA stay native.
 const root = new URL("../", import.meta.url)
 const $ = (s, parent = document) => parent.querySelector(s)
 const all = (s, parent = document) => [...parent.querySelectorAll(s)]
 const seq = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("")
-const colors = ["#97f4c4", "#c3aaff", "#8fcaff"]
+const colors = ["#97f4c4", "#c3aaff", "#8fcaff", "#ffcf8a"]
 const courses = [
   ["how-agentic", "How-Agentic", "从零开始设计智能体", "book"],
   ["agentic-rl", "Agentic RL", "智能体强化学习实验", "rl"],
   ["ai-infra", "AI Infra", "在 AMD 平台上部署、微调与写算子", "chip"],
+  ["ai-books", "AI 书单精读", "六本 AI 书的复习卡与逐节精读", "books"],
 ]
 const safe = (s) =>
   String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;")
@@ -40,6 +42,7 @@ const paths = {
   rl: "M2 12h5l3-8 4 16 3-8h5",
   chip: "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 19v3m6-3v3",
   lab: "M8 3h8M10 3v7L3 20q-1 2 2 2h14q3 0 2-2l-7-10V3M7 15h10",
+  books: "M4 4h4v16H4zM10 7h4v13h-4zM16.2 6.2l3.4-.9 3.2 14.1-3.4.9z",
   arrow: "M4 12h16m-7-7 7 7-7 7",
   go: "M9 5l7 7-7 7",
   search: "M16 16l5 5 M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10",
@@ -70,7 +73,10 @@ function tile(i) {
         ) + '<circle cx="40" cy="40" r="4" fill="currentColor"/>'
       : i == 1
         ? seq(12, (n) => `<path d="M5 ${39 + n} Q22 ${-1 + 2 * n} 39 39 T75 ${27 + n}"/>`)
-        : seq(6, (n) => `<path d="M12 ${29 + 4 * n}l28 -14 28 14-28 14Z"/>`)
+        : i == 2
+          ? seq(6, (n) => `<path d="M12 ${29 + 4 * n}l28 -14 28 14-28 14Z"/>`)
+          : seq(7, (n) => `<rect x="23" y="17" width="34" height="46" rx="3" transform="rotate(${-21 + n * 7} 40 62)"/>`) +
+            '<path d="M33 30h14M33 36h14M33 42h9"/>'
   return `<span class="tile"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width=".95">${a}</svg></span>`
 }
 function animate() {
@@ -273,6 +279,8 @@ function navigation(slug) {
  <dialog id="n-saved" class="n-dialog"><div class="n-head">我的收藏${button("close", "关闭", "close")}</div><div class="n-results"></div></dialog>`,
   )
 }
+// "x/index#y" → "x/#y": folder pages are served from their directory
+const clean = (path) => String(path).replace(/(^|\/)index(?=#|$)/, "$1")
 function home(article) {
   const cards = all(".nb-course", article),
     starts = all(".nb-go a", article)
@@ -284,17 +292,31 @@ function home(article) {
   const rows = cards
     .map((card, i) => {
       const [folder, name, sub] = courses[i],
-        exp = Number(card.dataset.experiments),
+        d = card.dataset,
         dest = url(folder + "/")
-      const count = $(".nb-count", card).textContent.split("，")[0] + (i ? "笔记" : "")
-      const quick = i === 0 ? starts[0].href : dest + "#labs"
+      // The sync script writes the metric and the quick link; older home pages fall back to the counts.
+      const count = d.metric || $(".nb-count", card).textContent.split("，")[0] + (i ? "笔记" : "")
+      const quick = d.quick ? url(clean(d.quick)) : i === 0 ? starts[0].href : dest + "#labs"
       const quickTitle =
-        i === 0 ? starts[0].textContent.match(/第\s*\d+\s*章/)?.[0] || "最新笔记" : exp + " 个实验"
-      return `<div class="n-book" style="--ac:${colors[i]}">
-   <a class="n-primary" href="${dest}">${tile(i)}<span><strong>${name}</strong><small>${sub}</small></span></a>
-   <div class="n-metric"><span>${safe(count)}</span><a href="${safe(quick)}">${ic(i ? "lab" : "book")}${i ? "" : "读"}${safe(quickTitle)}</a></div>${ic("go")}</div>`
+        d.quickLabel ||
+        (i === 0
+          ? "读" + (starts[0].textContent.match(/第\s*\d+\s*章/)?.[0] || "最新笔记")
+          : Number(d.experiments) + " 个实验")
+      return `<div class="n-book nt-spot nt-reveal" style="--ac:${colors[i]};--i:${i}">
+   <a class="n-primary" href="${dest}">${tile(i)}<span><span class="nt-idx nt-scramble">${String(i + 1).padStart(2, "0")}</span><strong>${name}</strong><small>${sub}</small></span></a>
+   <div class="n-metric"><span>${safe(count)}</span><a href="${safe(quick)}">${ic(d.quickIcon || (i ? "lab" : "book"))}${safe(quickTitle)}</a></div>${ic("go")}</div>`
     })
     .join("")
+  const books = cards.find((c) => c.dataset.course === "ai-books")
+  const badge = books
+    ? `<a class="nt-badge" href="${url("ai-books/")}"><i class="nt-pulse"></i><b>新栏目</b><span>AI 书单精读：${safe($(".nb-count", books).textContent)}</span>${ic("go")}</a>`
+    : '<div class="n-kicker">学习手册</div>'
+  const stats = all(".nb-stats span[data-k]", article).map((s) => [
+    s.dataset.k,
+    s.dataset.v,
+    s.textContent.replace(/^[\d,]+\s*/, ""),
+  ])
+  const extras = homeExtras({ stats })
   const original = $(".markdown-rendered", article)
   const details = document.createElement("details")
   details.className = "n-more"
@@ -304,10 +326,11 @@ function home(article) {
   article.insertAdjacentHTML(
     "afterbegin",
     `<div class="n-home">
- <section class="n-hero"><div class="n-intro"><div class="n-kicker">学习手册</div>
- <h1>我的 <strong>AI</strong> 学习笔记</h1><p>跟着 Datawhale 学原理，写代码，做实验。</p>
- <a class="n-go" href="${safe(target)}" title="${safe(resume ? previous.title : "试试 GRPO 实验")}" ${resume ? 'data-resume="true"' : 'data-router-ignore data-no-popover="true"'}>${ic(resume ? "book" : "lab")}${resume ? "继续阅读" : "试试 GRPO 实验"}${ic("arrow")}</a></div>
+ <section class="n-hero nt-frame"><div class="n-intro">${badge}
+ <h1 class="nt-words"><span style="--i:0">我的</span> <span style="--i:1"><strong>AI</strong></span> <span style="--i:2">学习笔记</span></h1><p>跟着 Datawhale 学原理，写代码，做实验；再把六本 AI 书一章一章读透。</p>
+ <a class="n-go nt-shiny" href="${safe(target)}" title="${safe(resume ? previous.title : "试试 GRPO 实验")}" ${resume ? 'data-resume="true"' : 'data-router-ignore data-no-popover="true"'}>${ic(resume ? "book" : "lab")}${resume ? "继续阅读" : "试试 GRPO 实验"}${ic("arrow")}</a></div>
  <canvas aria-label="移动指针改变波峰，点击产生涟漪"></canvas>${button("motion", "暂停波形", "pause")}</section>
+ ${extras.after}${beamStrip(colors, `${cards.length} 门课 → 一套笔记`)}
  <div class="n-head"><h2>全部课程</h2><span>${cards.length} 门课程　${labs} 个交互实验</span></div>${rows}</div>`,
   )
 }
@@ -417,6 +440,7 @@ function setupArticle(slug) {
 }
 function motion() {
   reviewMotion?.()
+  techMotion(paused)
   document.documentElement.classList.toggle("n-still", paused)
   for (const btn of all(".n-motion"))
     btn.innerHTML =
@@ -442,7 +466,10 @@ function mount() {
     })
     resize.observe($(".n-hero"))
   }
-  const course = courses.findIndex(([path]) => slug === path + "/index")
+  // A course page, or a page inside it that carries its own catalog (a book in AI 书单精读)
+  const course = courses.findIndex(
+    ([path]) => slug === path + "/index" || (slug.startsWith(path + "/") && slug.endsWith("/index")),
+  )
   reviewMotion = attachReview({
     before: $(".n-catalog-title, .n-more", article || document),
     hero: $(".n-hero .n-go"),
@@ -453,6 +480,7 @@ function mount() {
     paused: () => paused,
     signal: events.signal,
   })
+  tech({ slug, article, paused: () => paused, signal: events.signal, colors })
   refresh()
   motion()
 }

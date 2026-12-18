@@ -26,6 +26,11 @@
   --wash: #193f66;
   --edge: #355878;
 }
+.nr[data-course="3"] {
+  --spark: #ffd59a;
+  --wash: #4a3620;
+  --edge: #6a5131;
+}
 .nr svg,
 .nr-jump svg {
   display: block;

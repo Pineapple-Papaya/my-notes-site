@@ -1,0 +1,12 @@
+---
+title: "05 深入理解 AI Infra"
+description: "《深入理解 AI Infra》，讲“跑在什么上”：用数量级估算推导训练与推理系统设计"
+---
+
+<p class="nb-sub">《深入理解 AI Infra》，李博杰 著，12 章 / 536 页，难度 ★★★★</p>
+
+<p class="nb-intro">讲“跑在什么上”：用数量级估算推导训练与推理系统设计。先读全书复习卡建立框架，再按章节读逐节精读。</p>
+
+<p class="n-catalog-title">本书目录<span>复习卡 1 篇，逐节精读 12 篇</span></p>
+
+<div class="n-outline n-books"><div class="n-start"><div class="n-row"><span class="n-type">复习卡</span><a href="ai-books/infra-book/05-深入理解-ai-infra">全书复习卡</a><span class="n-desc">每章一节：一句话、思维导图、阅读重点、难点、思考题</span></div></div><details class="n-chapter" open><summary><span class="n-code">1–12</span><strong>逐节精读</strong><small>12 篇</small></summary><div class="n-items"><div class="n-row"><span class="n-type">第 1 章</span><a href="ai-books/infra-book/05-01-初识-ai-infra">初识 AI Infra</a><span class="n-desc">p11-32　难点 2 个</span></div><div class="n-row"><span class="n-type">第 2 章</span><a href="ai-books/infra-book/05-02-模型架构">模型架构</a><span class="n-desc">p33-83　难点 6 个</span></div><div class="n-row"><span class="n-type">第 3 章</span><a href="ai-books/infra-book/05-03-推理与训练负载">推理与训练负载</a><span class="n-desc">p84-117　难点 5 个</span></div><div class="n-row"><span class="n-type">第 4 章</span><a href="ai-books/infra-book/05-04-加速器架构">加速器架构</a><span class="n-desc">p118-171　难点 6 个</span></div><div class="n-row"><span class="n-type">第 5 章</span><a href="ai-books/infra-book/05-05-算子与运行时">算子与运行时</a><span class="n-desc">p172-216　难点 8 个</span></div><div class="n-row"><span class="n-type">第 6 章</span><a href="ai-books/infra-book/05-06-超节点">超节点</a><span class="n-desc">p217-270　难点 6 个</span></div><div class="n-row"><span class="n-type">第 7 章</span><a href="ai-books/infra-book/05-07-数据中心网络">数据中心网络</a><span class="n-desc">p271-326　难点 9 个</span></div><div class="n-row"><span class="n-type">第 8 章</span><a href="ai-books/infra-book/05-08-推理优化">推理优化</a><span class="n-desc">p327-363　难点 5 个</span></div><div class="n-row"><span class="n-type">第 9 章</span><a href="ai-books/infra-book/05-09-分布式推理">分布式推理</a><span class="n-desc">p364-409　难点 6 个</span></div><div class="n-row"><span class="n-type">第 10 章</span><a href="ai-books/infra-book/05-10-训练系统">训练系统</a><span class="n-desc">p410-457　难点 6 个</span></div><div class="n-row"><span class="n-type">第 11 章</span><a href="ai-books/infra-book/05-11-资源调度与运行环境">资源调度与运行环境</a><span class="n-desc">p458-499　难点 4 个</span></div><div class="n-row"><span class="n-type">第 12 章</span><a href="ai-books/infra-book/05-12-端边云协同">端边云协同</a><span class="n-desc">p500-536　难点 5 个</span></div></div></details></div>

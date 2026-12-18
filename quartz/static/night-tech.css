@@ -1,0 +1,805 @@
+/* Nightfall · tech layer. Pairs with night-tech.js; see DESIGN.md for where each effect comes from.
+   Every animation here stops when the "动态效果" switch is off (html.nt-still / html.n-still)
+   or when the system asks for reduced motion. */
+@property --nt-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+:root {
+  --nt-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --nt-a1: #96f6c5;
+  --nt-a2: #7cc9ff;
+  --nt-a3: #c3aaff;
+  --nt-a4: #ffcf8a;
+  --nt-grad: linear-gradient(100deg, var(--nt-a1), var(--nt-a2) 52%, var(--nt-a3));
+  --nt-line: rgba(8, 109, 85, 0.075);
+  --nt-glow: rgba(8, 140, 110, 0.07);
+  --nt-plus: rgba(8, 109, 85, 0.45);
+  --nt-x: 60vw;
+  --nt-y: 20vh;
+}
+:root[saved-theme="dark"] {
+  --nt-line: rgba(150, 246, 197, 0.07);
+  --nt-glow: rgba(124, 201, 255, 0.075);
+  --nt-plus: rgba(150, 246, 197, 0.55);
+}
+:root[saved-theme="light"] {
+  --nt-a1: #0a8a68;
+  --nt-a2: #1f7fc4;
+  --nt-a3: #6d4fd6;
+  --nt-a4: #b8741e;
+}
+
+/* ---------- ambient grid + pointer spotlight (Eldora UI "Grid", Awwwards line grids) ---------- */
+.nt-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#quartz-root {
+  position: relative;
+  z-index: 1;
+}
+.nt-bg > i {
+  position: absolute;
+  inset: 0;
+}
+.nt-grid {
+  background-image:
+    linear-gradient(var(--nt-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nt-line) 1px, transparent 1px);
+  background-size: 46px 46px;
+  background-position: -1px -1px;
+  -webkit-mask-image:
+    radial-gradient(520px circle at var(--nt-x) var(--nt-y), #000 0%, transparent 72%),
+    radial-gradient(ellipse 70% 52% at 62% 0%, #000 0%, transparent 78%);
+  mask-image:
+    radial-gradient(520px circle at var(--nt-x) var(--nt-y), #000 0%, transparent 72%),
+    radial-gradient(ellipse 70% 52% at 62% 0%, #000 0%, transparent 78%);
+}
+.nt-glow {
+  background:
+    radial-gradient(420px circle at var(--nt-x) var(--nt-y), var(--nt-glow), transparent 70%),
+    radial-gradient(ellipse 50% 38% at 78% -6%, color-mix(in srgb, var(--nt-a3) 9%, transparent), transparent 70%);
+}
+.nt-grain {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+:root[saved-theme="light"] .nt-grain {
+  opacity: 0.035;
+}
+:root[data-nt-page="article"] .nt-grid,
+:root[data-nt-page="other"] .nt-grid {
+  opacity: 0.5;
+}
+:root[data-nt-page="article"] .nt-glow {
+  opacity: 0.6;
+}
+
+/* ---------- corner crosshairs + travelling border light (Eldora UI "Grid") ---------- */
+.nt-frame {
+  position: relative;
+}
+.nt-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  --c: var(--nt-plus);
+  background:
+    linear-gradient(var(--c), var(--c)) 9px 3px / 1px 13px,
+    linear-gradient(var(--c), var(--c)) 3px 9px / 13px 1px,
+    linear-gradient(var(--c), var(--c)) calc(100% - 9px) 3px / 1px 13px,
+    linear-gradient(var(--c), var(--c)) calc(100% - 3px) 9px / 13px 1px,
+    linear-gradient(var(--c), var(--c)) 9px calc(100% - 3px) / 1px 13px,
+    linear-gradient(var(--c), var(--c)) 3px calc(100% - 9px) / 13px 1px,
+    linear-gradient(var(--c), var(--c)) calc(100% - 9px) calc(100% - 3px) / 1px 13px,
+    linear-gradient(var(--c), var(--c)) calc(100% - 3px) calc(100% - 9px) / 13px 1px;
+  background-repeat: no-repeat;
+}
+.nt-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--nt-angle),
+    transparent 0deg 300deg,
+    color-mix(in srgb, var(--nt-a2) 70%, transparent) 330deg,
+    var(--nt-a1) 352deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: nt-spin 7s linear infinite;
+}
+@keyframes nt-spin {
+  to {
+    --nt-angle: 360deg;
+  }
+}
+
+/* ---------- hero: badge, blur-in headline, shiny button ---------- */
+#quartz-root .n-hero .nt-badge {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #2f4a4a;
+  background: linear-gradient(180deg, #13212acc, #0f1820cc);
+  color: #cfe8df;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+#quartz-root .n-hero .nt-badge:hover {
+  border-color: #4f8a77;
+  transform: translateY(-1px);
+}
+.nt-badge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--nt-a1), transparent);
+  animation: nt-skim 3.6s ease-in-out infinite;
+}
+@keyframes nt-skim {
+  0% {
+    left: -40%;
+  }
+  60%,
+  100% {
+    left: 110%;
+  }
+}
+#quartz-root .n-hero .nt-badge {
+  max-width: 100%;
+}
+.nt-badge > span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nt-badge b {
+  flex: none;
+  white-space: nowrap;
+  font: 600 11px/1 var(--nt-mono);
+  letter-spacing: 0.08em;
+  color: #0f261c;
+  background: var(--nt-a1);
+  padding: 4px 7px;
+  border-radius: 999px;
+}
+.nt-badge .i {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+.nt-pulse {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nt-a1);
+  box-shadow: 0 0 10px var(--nt-a1);
+  flex: none;
+}
+.nt-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--nt-a1);
+  animation: nt-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes nt-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  80%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+#quartz-root .n-hero h1.nt-words > span {
+  display: inline-block;
+  animation: nt-blur-in 0.95s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 0.13s + 0.08s);
+}
+@keyframes nt-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+#quartz-root .n-hero h1 strong {
+  background: linear-gradient(100deg, #96f6c5, #7cc9ff 45%, #c3aaff 75%, #96f6c5);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nt-flow 7s linear infinite;
+}
+@keyframes nt-flow {
+  to {
+    background-position: -220% 0;
+  }
+}
+#quartz-root .n-hero .n-go.nt-shiny {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 0 0 1px #c9ffe6 inset,
+    0 8px 26px -10px #96f6c5b0;
+}
+.nt-shiny::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, #ffffffb3 48%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  animation: nt-sheen 3.4s ease-in-out infinite;
+}
+@keyframes nt-sheen {
+  0% {
+    background-position: 160% 0;
+  }
+  55%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+/* ---------- stats strip with number tickers ---------- */
+.nt-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 18px 0 0;
+  border: 1px solid var(--lightgray);
+  border-radius: 14px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--n-card) 70%, transparent);
+}
+.nt-stat {
+  position: relative;
+  padding: 16px 20px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nt-stat + .nt-stat {
+  border-left: 1px solid var(--lightgray);
+}
+.nt-stat::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--nt-grad);
+}
+.nt-stat b {
+  font: 600 clamp(26px, 2.6vw, 36px) / 1.15 var(--nt-mono);
+  letter-spacing: -0.02em;
+  background: var(--nt-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.nt-stat span {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+/* ---------- keyword marquee ---------- */
+.nt-marquee {
+  margin: 14px 0 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.nt-track {
+  display: flex;
+  width: max-content;
+  animation: nt-marquee 52s linear infinite;
+}
+.nt-marquee:hover .nt-track {
+  animation-play-state: paused;
+}
+.nt-track span {
+  font: 12.5px/2.4 var(--nt-mono);
+  color: var(--gray);
+  padding: 0 16px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.nt-track span::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  border: 1px solid color-mix(in srgb, var(--nt-a1) 60%, transparent);
+  margin-left: 16px;
+}
+@keyframes nt-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- photon beam strip (Eldora UI "Photon Beam") ---------- */
+.nt-beam {
+  position: relative;
+  height: 86px;
+  margin: 10px 0 0;
+}
+.nt-beam canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nt-beam > span {
+  position: absolute;
+  right: 4px;
+  top: 6px;
+  font: 11.5px/1 var(--nt-mono);
+  letter-spacing: 0.06em;
+  color: var(--gray);
+}
+:root[saved-theme="light"] .nt-beam {
+  border-radius: 12px;
+  border: 1px solid #2a3b44;
+  background: linear-gradient(115deg, #17232b, #121b25 55%, #121a24);
+}
+:root[saved-theme="light"] .nt-beam > span {
+  color: #9fb3c2;
+  right: 12px;
+  top: 8px;
+}
+
+/* ---------- spotlight cards ---------- */
+.nt-spot {
+  --sx: 50%;
+  --sy: 50%;
+}
+/* 识别色是给深色背景调的；浅色下文字和描边用加深的版本 */
+.n-book,
+.n-volume {
+  --ink: var(--ac);
+}
+:root[saved-theme="light"] .n-book,
+:root[saved-theme="light"] .n-volume {
+  --ink: color-mix(in srgb, var(--ac) 46%, #0f2b35);
+}
+.nt-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--sx) var(--sy),
+    color-mix(in srgb, var(--ac, var(--nt-a1)) 13%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.nt-spot:hover::before {
+  opacity: 1;
+}
+.n-book.nt-spot > * {
+  position: relative;
+  z-index: 1;
+}
+.nt-idx {
+  display: block;
+  font: 600 11px/1.2 var(--nt-mono);
+  letter-spacing: 0.14em;
+  color: var(--ink, var(--ac));
+  opacity: 0.85;
+  margin-bottom: 3px;
+}
+
+/* ---------- AI 书单精读: shelf of six books ---------- */
+.n-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 8px 0 22px;
+}
+#quartz-root a.n-volume {
+  --ac: var(--nt-a1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 20px 20px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--lightgray);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ac) 6%, var(--n-card)), var(--n-card) 60%);
+  color: var(--darkgray);
+  text-decoration: none;
+  font-weight: 400;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.65, 0.3, 1),
+    border-color 0.3s,
+    box-shadow 0.35s;
+}
+#quartz-root a.n-volume:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--ac) 55%, var(--lightgray));
+  box-shadow: 0 18px 40px -26px var(--ac);
+}
+#quartz-root a.n-volume::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(color-mix(in srgb, var(--ac) 55%, transparent), color-mix(in srgb, var(--ac) 55%, transparent)) 10px 4px / 1px 11px,
+    linear-gradient(color-mix(in srgb, var(--ac) 55%, transparent), color-mix(in srgb, var(--ac) 55%, transparent)) 5px 9px / 11px 1px,
+    linear-gradient(color-mix(in srgb, var(--ac) 55%, transparent), color-mix(in srgb, var(--ac) 55%, transparent)) calc(100% - 10px) calc(100% - 4px) / 1px 11px,
+    linear-gradient(color-mix(in srgb, var(--ac) 55%, transparent), color-mix(in srgb, var(--ac) 55%, transparent)) calc(100% - 5px) calc(100% - 9px) / 11px 1px;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+#quartz-root a.n-volume:hover::after {
+  opacity: 1;
+}
+.n-volume > * {
+  position: relative;
+  z-index: 1;
+}
+.n-vol-no {
+  font: 600 38px/1 var(--nt-mono);
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 80%, transparent);
+  transition:
+    color 0.3s,
+    text-shadow 0.3s;
+}
+.n-volume:hover .n-vol-no {
+  color: var(--ink);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--ac) 50%, transparent);
+}
+.n-vol-stars {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+#quartz-root .n-volume strong {
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--dark);
+}
+.n-volume small {
+  font-size: 12.5px;
+  color: var(--gray);
+}
+.n-vol-line {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--darkgray);
+  margin: 4px 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.n-vol-meta {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--lightgray);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font: 12px/1.5 var(--nt-mono);
+  color: var(--gray);
+}
+/* 书单目录：总览、自测两张入口卡，说明写在链接下面 */
+.n-outline.n-books .n-start > .n-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 0;
+  align-items: center;
+}
+.n-outline.n-books .n-start > .n-row > .n-type {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: auto;
+}
+.n-outline.n-books .n-start > .n-row > a:first-of-type {
+  grid-column: 2;
+  grid-row: 1;
+  padding-bottom: 0;
+}
+.n-outline.n-books .n-start > .n-row > .n-desc {
+  grid-column: 2;
+  grid-row: 2;
+  padding-bottom: 6px;
+}
+.n-outline.n-books .n-start > .n-row > .n-star {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+.n-outline.n-books .n-chapter > summary strong em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--gray);
+  margin-left: 10px;
+}
+
+/* ---------- typed build log (Eldora UI "Terminal") ---------- */
+#quartz-root .nt-term {
+  margin: 4px 0 24px;
+  border: 1px solid #22303d;
+  border-radius: 12px;
+  background: #0b1117;
+  box-shadow: 0 24px 50px -34px #000;
+  overflow: hidden;
+}
+.nt-term-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #1d2833;
+  background: #0f1720;
+}
+.nt-term-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff6b6b99;
+}
+.nt-term-bar i:nth-child(2) {
+  background: #ffcf6b99;
+}
+.nt-term-bar i:nth-child(3) {
+  background: #63e6a099;
+}
+.nt-term-bar span {
+  margin-left: 8px;
+  font: 12px/1 var(--nt-mono);
+  color: #7f91a3;
+}
+#quartz-root .nt-term pre {
+  margin: 0;
+  padding: 16px 18px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: 13px/1.85 var(--nt-mono);
+  color: #c9dbe6;
+  white-space: normal;
+  overflow: visible;
+}
+.nt-line {
+  display: block;
+  white-space: pre-wrap;
+}
+.nt-line b {
+  color: #96f6c5;
+  font-weight: 600;
+}
+.nt-line[data-p="$"] {
+  color: #ffffff;
+}
+.nt-line[data-p="✓"] b,
+.nt-line[data-p="✓"] {
+  color: #96f6c5;
+}
+.nt-line em {
+  font-style: normal;
+  color: #ffcf8a;
+}
+.nt-term.nt-ready:not(.nt-done) .nt-line {
+  clip-path: inset(0 100% 0 0);
+}
+.nt-term.nt-run:not(.nt-done) .nt-line {
+  animation-name: nt-type;
+  animation-duration: var(--t, 0.6s);
+  animation-delay: var(--d, 0s);
+  animation-fill-mode: forwards;
+}
+@keyframes nt-type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.nt-term.nt-done pre::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  margin: 6px 0 0;
+  background: #96f6c5;
+  animation: nt-blink 1.05s steps(1) infinite;
+}
+@keyframes nt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- scroll reveal ---------- */
+.nt-reveal {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.nt-armed .nt-reveal:not(.nt-in) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+#quartz-root a.n-volume.nt-reveal {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1),
+    border-color 0.3s,
+    box-shadow 0.35s;
+}
+#quartz-root a.n-volume.nt-reveal.nt-in:hover {
+  transition-delay: 0s;
+}
+
+/* ---------- article pages: calmer, but with the same signals ---------- */
+#quartz-root .markdown-rendered > h2 {
+  position: relative;
+  padding-left: 14px;
+}
+#quartz-root .markdown-rendered > h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.32em;
+  bottom: 0.32em;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(var(--nt-a1), var(--nt-a2));
+}
+:root[saved-theme="dark"] #quartz-root .markdown-rendered > h2::before {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--nt-a1) 60%, transparent);
+}
+:root[saved-theme="dark"] #quartz-root .markdown-rendered .callout {
+  border-radius: 10px !important;
+  border: 1px solid color-mix(in srgb, var(--color) 22%, transparent) !important;
+  border-left: 3px solid var(--color) !important;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--color) 9%, transparent),
+    color-mix(in srgb, var(--color) 3%, transparent) 70%
+  ) !important;
+}
+:root[saved-theme="dark"] #quartz-root .markdown-rendered .callout[data-callout="danger"] {
+  box-shadow: 0 14px 34px -26px var(--color) !important;
+}
+.n-progress {
+  background: var(--nt-grad) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--nt-a2) 60%, transparent);
+}
+
+/* ---------- motion off ---------- */
+.nt-still .nt-frame::before,
+.nt-still .nt-badge::before,
+.nt-still .nt-pulse::after,
+.nt-still .nt-shiny::after,
+.nt-still .nt-track,
+.nt-still #quartz-root .n-hero h1 strong,
+.nt-still #quartz-root .n-hero h1.nt-words > span,
+.nt-still .nt-term.nt-done pre::after,
+.n-still .nt-frame::before,
+.n-still .nt-badge::before,
+.n-still .nt-pulse::after,
+.n-still .nt-shiny::after,
+.n-still .nt-track,
+.n-still #quartz-root .n-hero h1 strong,
+.n-still #quartz-root .n-hero h1.nt-words > span {
+  animation: none !important;
+}
+.nt-still .nt-reveal,
+.n-still .nt-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nt-frame::before,
+  .nt-badge::before,
+  .nt-pulse::after,
+  .nt-shiny::after,
+  .nt-track,
+  #quartz-root .n-hero h1 strong,
+  #quartz-root .n-hero h1.nt-words > span,
+  .nt-term.nt-done pre::after {
+    animation: none !important;
+  }
+  .nt-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 900px) {
+  .n-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nt-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nt-stat:nth-child(3) {
+    border-left: 0;
+  }
+  .nt-stat:nth-child(n + 3) {
+    border-top: 1px solid var(--lightgray);
+  }
+}
+@media (max-width: 600px) {
+  .n-shelf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nt-beam {
+    height: 64px;
+  }
+  .nt-beam > span {
+    display: none;
+  }
+  #quartz-root .nt-term pre {
+    font-size: 12px;
+  }
+}

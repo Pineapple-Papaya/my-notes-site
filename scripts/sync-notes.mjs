@@ -7,6 +7,7 @@
 //   /<dest>/      课程首页（content/<dest>/index.md，本脚本生成）：只有这门课的摘录、目录、笔记、概念
 //   /<dest>/...   这门课的笔记、附件、网页版
 import { labOutline, studyOutline } from "./chapters.mjs"
+import { copyBooks, bookPages } from "./books.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -90,6 +91,24 @@ const SOURCES = [
       toc: "IF 课程笔记目录.md",
       start: "IF导读 学习地图.md",
       original: "https://github.com/datawhalechina/hello-rocm",
+    },
+  },
+  {
+    // 六本 AI 书的读书笔记：复习卡 + 逐节精读。勘误清单、复核任务是整理用的工作文件，不发布
+    src: "D:/Obsidian 知识库/ai/AI 书单精读",
+    dest: "ai-books",
+    course: {
+      kind: "books",
+      folderTitle: "AI 书单精读",
+      subtitle: "六本 AI 书的复习卡与逐节精读",
+      meta: "邱锡鹏、李博杰的六本中文 AI 书",
+      blurb:
+        "从神经网络基础读到大模型、算力系统和智能体工程。每本书一份全书复习卡，每章一篇逐节精读：思维导图、难点、折叠的思考题，实践书里的数字在本机重跑核对过。",
+      intro:
+        "六本书按“为什么 → 是什么 → 怎么写 → 大模型 → 跑在什么上 → 怎样做成可靠的 Agent”排开。每本书先读全书复习卡建立框架，再按章节读逐节精读；零基础建议从通识版开始，总览里有三条阅读路线和术语表。",
+      overview: "00 AI 书单精读·总览.md",
+      report: "07 高中生试读报告与难点地图.md",
+      deepFolder: "精读",
     },
   },
 ]
@@ -221,7 +240,11 @@ for (const source of SOURCES) {
   }
   writers.set(dest, write)
 
-  if (c?.kind === "notes") {
+  if (c?.kind === "books") {
+    source.data = copyBooks(source, write, notes)
+    const s = source.data.stats
+    console.log(`✓ ${src} → content/${dest}：${source.data.shelf.length} 本书，笔记 ${s.notes} 篇（逐节精读 ${s.chapters} 篇）`)
+  } else if (c?.kind === "notes") {
     const noteDir = path.join(src, source.notesFolder)
     const attachDir = path.join(src, source.attachFolder)
     const used = new Set()
@@ -328,12 +351,21 @@ for (const source of SOURCES.filter((s) => s.course)) {
   const describe = (text) =>
     text.replace("{{count}}", String(mine.length))
       .replace("{{labs}}", String(mine.filter((n) => n.text.includes(".htm#w-")).length))
-  const original = `<a href="${esc(c.original)}">在线阅读原文</a>`
+  const original = c.original ? `<a href="${esc(c.original)}">在线阅读原文</a>` : ""
   const body = [] // 课程首页的内容，从上到下
   let count = "" // 课名后面写的进度或篇数
   let go = "" // 总首页入口里「从哪篇开始」
+  let quick = { metric: "", href: "", label: "", icon: "" } // 总首页卡片右侧的小标签和快捷入口
 
-  if (c.kind === "notes") {
+  if (c.kind === "books") {
+    const r = bookPages(source, source.data, { esc, href, link, entryHtml, write: writers.get(source.dest) })
+    body.push(...r.body)
+    count = r.count
+    go = r.go
+    quick = { metric: r.metric, href: r.quick, label: r.quickLabel, icon: "books" }
+    stats.push(r.stat)
+    source.data.totals = r.stats
+  } else if (c.kind === "notes") {
     // 目录顺序取自「课程笔记目录」的表格：| 篇 | [[笔记]] | 分组 | 一句话 |
     const tocText = fs.readFileSync(path.join(source.src, source.notesFolder, c.toc), "utf8")
     const rows = [...tocText.matchAll(/^\|\s*([^|]+?)\s*\|\s*\[\[([^\]|]+)(?:\|[^\]]*)?\]\]\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|/gm)]
@@ -350,6 +382,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
     )
     const start = mine.find((n) => n.rel === c.start)
     if (start) go = `从这里开始：${link(start)}`
+    quick = { metric: `${rows.length} 篇笔记`, href: `${href(source.dest, "index.md")}#labs`, label: `${describe("{{labs}}")} 个实验`, icon: "lab" }
     stats.push(`${c.folderTitle} ${rows.length} 篇`)
   } else {
     const home = mine.find((n) => n.rel === c.home)
@@ -371,6 +404,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
       excerpt(source, mine),
     )
     if (latest) go = `最近一篇：${link(latest)}`
+    quick = { metric: count.split("，")[0], href: latest ? href(source.dest, latest.rel) : "", label: latestNum ? `读第${latestNum}章` : "最新笔记", icon: "book" }
     stats.push(`${c.folderTitle} 完成 ${done}/${chapters.length} 章、笔记 ${daily.length} 篇、概念 ${concepts.length} 个`)
   }
 
@@ -379,24 +413,38 @@ for (const source of SOURCES.filter((s) => s.course)) {
   writers.get(source.dest)(
     "index.md",
     `---\ntitle: ${JSON.stringify(c.folderTitle)}\ndescription: ${JSON.stringify(`${c.subtitle}。${describe(c.blurb)}`)}\n${aliases}---\n\n` +
-      `<p class="nb-sub">${esc(c.subtitle)}。${esc(c.meta)}，${original}</p>\n\n` +
+      `<p class="nb-sub">${esc(c.subtitle)}。${esc(c.meta)}${original ? "，" + original : ""}</p>\n\n` +
       body.filter(Boolean).join("\n\n") +
       "\n",
   )
 
   // 总首页上这门课的入口：课名、篇数或进度、一句介绍、从哪篇开始
   homeCards.push(
-    `<p class="nb-h nb-course" data-experiments="${describe("{{labs}}")}"><a href="${href(source.dest, "index.md")}">${esc(c.folderTitle)}：${esc(c.subtitle)}</a><span class="nb-count">${count}</span></p>` +
-      `<p class="nb-sub">${esc(c.meta)}，${original}</p>` +
+    `<p class="nb-h nb-course" data-course="${esc(source.dest)}" data-experiments="${c.kind === "notes" ? describe("{{labs}}") : 0}" data-metric="${esc(quick.metric)}" data-quick="${esc(quick.href)}" data-quick-label="${esc(quick.label)}" data-quick-icon="${esc(quick.icon)}"><a href="${href(source.dest, "index.md")}">${esc(c.folderTitle)}：${esc(c.subtitle)}</a><span class="nb-count">${count}</span></p>` +
+      `<p class="nb-sub">${esc(c.meta)}${original ? "，" + original : ""}</p>` +
       `<p class="nb-desc">${esc(describe(c.blurb))}</p>` +
       (go ? `<p class="nb-go">${go}</p>` : ""),
   )
 }
 
+// 总首页的数字条：几门课、多少篇笔记、多少个交互实验、多少篇逐节精读（纯文字，脚本再做成数字滚动）
+function homeStats() {
+  const courses = SOURCES.filter((s) => s.course)
+  const labs = notes.filter((n) => n.source.course?.kind === "notes" && n.text.includes(".htm#w-")).length
+  const books = courses.find((s) => s.course.kind === "books")?.data?.totals
+  const cells = [
+    ["courses", courses.length, "门课程"],
+    ["notes", notes.length, "篇笔记"],
+    ["labs", labs, "个交互实验"],
+    ...(books ? [["hard", books.hard, "个难点框"]] : []),
+  ]
+  return `<p class="nb-stats">${cells.map(([k, v, u]) => `<span data-k="${k}" data-v="${v}">${v} ${u}</span>`).join("")}</p>`
+}
+
 const template = fs.readFileSync(path.join(SITE, "scripts", "home.template.md"), "utf8")
 const homePage = template
   .replace(/<!--[\s\S]*?-->\n*/g, "") // 模板里的说明注释不放进网站
-  .replace("{{courses}}", homeCards.join("\n\n"))
+  .replace("{{courses}}", homeCards.join("\n\n") + "\n\n" + homeStats())
 fs.writeFileSync(path.join(SITE, "content", "index.md"), homePage, "utf8")
 
 console.log(`✓ 总首页和课程首页已生成：${stats.join("；")}`)
