@@ -6,6 +6,7 @@
 //   /             总首页（content/index.md，模板 scripts/home.template.md）：只放每门课的入口
 //   /<dest>/      课程首页（content/<dest>/index.md，本脚本生成）：只有这门课的摘录、目录、笔记、概念
 //   /<dest>/...   这门课的笔记、附件、网页版
+import { labOutline, studyOutline } from "./chapters.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -184,7 +185,8 @@ function rewriteCourseNote(text) {
 
 // 网页版是自包含的 HTML。复制成 .htm：Quartz 会把 .html 当成页面地址去掉扩展名，.htm 原样发布
 function rewriteWebPage(html, dir) {
-  return html.replace(/href="([^"]*)"/g, (m, url) => {
+  const assets = '<link rel="stylesheet" href="../../static/night-lab.css"><script defer src="../../static/night-lab.js"></script>'
+  return html.replace("</head>", assets + "</head>").replace(/href="([^"]*)"/g, (m, url) => {
     if (/^(https?:|mailto:|#|data:)/.test(url)) return m
     let mm
     if (/^\.\.\/index\.html(#.*)?$/.test(url)) return `href="../"` // 总目录 → 本课的课程首页
@@ -337,21 +339,13 @@ for (const source of SOURCES.filter((s) => s.course)) {
     const rows = [...tocText.matchAll(/^\|\s*([^|]+?)\s*\|\s*\[\[([^\]|]+)(?:\|[^\]]*)?\]\]\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|/gm)]
       .map(([, num, file, group, line]) => ({ num, file, group, line, note: mine.find((n) => n.rel === `${file}.md`) }))
       .filter((r) => r.note)
-    const items = rows
-      .map((r) => {
-        const name = r.file.replace(new RegExp(`^${c.prefix}(\\d+|导读)\\s*`), "")
-        return (
-          `<li class="note"><span class="ch">${esc(r.num)}</span>` +
-          `<span class="t">${link(r.note, name)}<span class="d">${esc(r.line)}</span></span>` +
-          `<span class="leader"></span><span class="meta">${esc(r.group)}</span></li>`
-        )
-      })
-      .join("")
+    const items = labOutline(rows, c.prefix, { esc, link, webAnchor })
     count = `${rows.length} 篇`
     body.push(
-      excerpt(source, mine),
       `<p class="nb-intro">${esc(describe(c.intro))}</p>`,
-      `<p class="nb-h">目录<span class="nb-count">${count}</span></p><ol class="nb-toc">${items}</ol>`,
+      `<p class="n-catalog-title">章节目录<span>${count}</span></p>`,
+      items,
+      excerpt(source, mine),
       `<p class="nb-foot">原教程 <a href="${esc(c.original)}">${esc(c.repo)}</a> 以 ${esc(c.license)} 协议开源；这里的讲解、配图和网页版是 Claude 帮我整理的。</p>`,
     )
     const start = mine.find((n) => n.rel === c.start)
@@ -359,44 +353,22 @@ for (const source of SOURCES.filter((s) => s.course)) {
     stats.push(`${c.folderTitle} ${rows.length} 篇`)
   } else {
     const home = mine.find((n) => n.rel === c.home)
-    const proofs = mine.filter(isProof).sort(noteOrder)
     const chapters = [...(home?.text ?? "").matchAll(/^- \[( |x)\] 第 ?(\d+) ?章\s*([^\n·]*)/gm)].map((m) => ({
       done: m[1] === "x",
       num: m[2],
       name: m[3].trim(),
     }))
     const done = chapters.filter((ch) => ch.done).length
-    const rows = chapters
-      .map((ch) => {
-        const chapterNote = mine.find(
-          (n) => isNote(n) && chNum(n.fm.chapter) === ch.num && !title(n).includes("补充"),
-        )
-        const proof = proofs.find((p) => chNum(p.fm.chapter) === ch.num)
-        const meta = ch.done ? (proof ? `<a href="${href(source.dest, proof.rel)}">✓ 学习证明</a>` : "✓") : ""
-        return (
-          `<li class="${ch.done ? "done" : ""}"><span class="ch">第 ${ch.num} 章</span>` +
-          `<span class="t">${chapterNote ? link(chapterNote, ch.name) : esc(ch.name)}</span><span class="leader"></span>` +
-          `<span class="meta">${meta}</span></li>`
-        )
-      })
-      .join("")
-    // 笔记：库根目录的准备篇在前，然后按章节排正篇、补充，最后是学习证明
     const daily = mine.filter(isNote).sort(noteOrder)
-    const extra = mine.filter((n) => !n.rel.includes("/") && n.rel !== c.home)
-    const listed = [...extra, ...daily, ...proofs]
-    // 概念：一段用顿号连起来的链接，重点（★★★）排前面
-    const concepts = mine
-      .filter((n) => inFolder(n, c.conceptFolder))
-      .sort((a, b) => (b.fm.depth ?? "").length - (a.fm.depth ?? "").length || title(a).localeCompare(title(b), "zh"))
+    const concepts = mine.filter((n) => inFolder(n, c.conceptFolder))
     const latest = daily.filter((n) => !title(n).includes("补充")).at(-1)
     const latestNum = chNum(latest?.fm.chapter)
     count = `已完成 ${done} / ${chapters.length} 章` + (latestNum ? `，笔记更新至第 ${latestNum} 章` : "")
     body.push(
-      excerpt(source, mine),
       `<p class="nb-intro">${esc(c.intro).replace("{{home}}", home ? link(home, "学习主页") : "学习主页")}</p>`,
-      `<p class="nb-h">目录<span class="nb-count">${count}</span></p><ol class="nb-toc">${rows}</ol>`,
-      listed.length ? `<p class="nb-h">笔记</p><ul class="nb-log">${listed.map((n) => `<li>${link(n)}</li>`).join("")}</ul>` : "",
-      concepts.length ? `<p class="nb-h">概念</p><p class="nb-concepts">${concepts.map((n) => link(n)).join("、")}</p>` : "",
+      `<p class="n-catalog-title">章节目录<span>${count}</span></p>`,
+      studyOutline(chapters, mine, latestNum, { link, esc, chNum, title, isNote, isProof }),
+      excerpt(source, mine),
     )
     if (latest) go = `最近一篇：${link(latest)}`
     stats.push(`${c.folderTitle} 完成 ${done}/${chapters.length} 章、笔记 ${daily.length} 篇、概念 ${concepts.length} 个`)
@@ -414,7 +386,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
 
   // 总首页上这门课的入口：课名、篇数或进度、一句介绍、从哪篇开始
   homeCards.push(
-    `<p class="nb-h nb-course"><a href="${href(source.dest, "index.md")}">${esc(c.folderTitle)}：${esc(c.subtitle)}</a><span class="nb-count">${count}</span></p>` +
+    `<p class="nb-h nb-course" data-experiments="${describe("{{labs}}")}"><a href="${href(source.dest, "index.md")}">${esc(c.folderTitle)}：${esc(c.subtitle)}</a><span class="nb-count">${count}</span></p>` +
       `<p class="nb-sub">${esc(c.meta)}，${original}</p>` +
       `<p class="nb-desc">${esc(describe(c.blurb))}</p>` +
       (go ? `<p class="nb-go">${go}</p>` : ""),

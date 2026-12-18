@@ -117,6 +117,11 @@ export default (() => {
         {js
           .filter((resource) => resource.loadTime === "beforeDOMReady")
           .map((res) => JSResourceToScriptElement(res, true))}
+        <link rel="stylesheet" href={joinSegments(baseDir, "static/night.css")} data-persist="true" />
+        <script data-persist="true" dangerouslySetInnerHTML={{ __html:
+          'try{if (!localStorage.getItem("theme")) document.documentElement.setAttribute("saved-theme","dark")}catch{}',
+        }} />
+        <script type="module" src={joinSegments(baseDir, "static/night.js")} data-persist="true"></script>
         {additionalHead.map((resource) => {
           if (typeof resource === "function") {
             return resource(fileData)

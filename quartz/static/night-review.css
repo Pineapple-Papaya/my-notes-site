@@ -1,0 +1,501 @@
+/* Night review: each face participates in layout so long answers fit at any zoom. */
+.nr,
+.nr *,
+.nr-jump {
+  box-sizing: border-box;
+}
+.nr {
+  --spark: #90f9cb;
+  --wash: #23493e;
+  --edge: #34594f;
+  --nr-line: var(--lightgray, #293340);
+  --nr-dim: var(--gray, #a3b2c3);
+  container-type: inline-size;
+  margin: 21px 0 27px;
+  min-width: 0;
+  font: normal 14px/1.55 var(--bodyFont, "Microsoft YaHei", sans-serif);
+  scroll-margin-block: 90px;
+}
+.nr[data-course="1"] {
+  --spark: #cfb8ff;
+  --wash: #403268;
+  --edge: #534779;
+}
+.nr[data-course="2"] {
+  --spark: #9cd5ff;
+  --wash: #193f66;
+  --edge: #355878;
+}
+.nr svg,
+.nr-jump svg {
+  display: block;
+  color: inherit;
+  flex: none;
+  margin: 0;
+}
+.nr button,
+.nr a.nr-source,
+.nr-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.nr button:focus-visible,
+.nr a:focus-visible,
+.nr-jump:focus-visible {
+  outline: 2px solid var(--secondary, #96f6c5);
+  outline-offset: 3px;
+}
+.nr button.nr-flip {
+  position: relative;
+  display: block;
+  width: 100%;
+  perspective: 1400px;
+  border-radius: 16px;
+  text-align: left;
+  isolation: isolate;
+}
+.nr .nr-turn {
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.24, 0.76, 0.19, 1);
+}
+.nr-flip[aria-pressed="true"] .nr-turn {
+  transform: rotateY(180deg);
+}
+.nr .nr-face {
+  grid-area: 1/1;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 180px;
+  gap: 13px;
+  padding: 22px clamp(20px, 3cqw, 36px);
+  background:
+    radial-gradient(ellipse 70% 180% at 103% 80%, var(--wash), transparent 76%),
+    linear-gradient(110deg, #141d29, #0c101c 63%);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  color: #f3f7ff;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.nr .nr-front {
+  transform: translateZ(0.1px);
+}
+.nr .nr-back {
+  transform: rotateY(180deg) translateZ(0.1px);
+  background: radial-gradient(ellipse 76% 180% at 100% 5%, var(--wash), transparent 87%), #141d29;
+}
+.nr .nr-face[aria-hidden="true"] {
+  pointer-events: none;
+}
+.nr .nr-face:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, #b3d6ff13 1px, transparent 1px),
+    linear-gradient(to bottom, #b3d6ff13 1px, transparent 1px);
+  background-size: 31px 31px;
+  mask-image: linear-gradient(96deg, transparent 30%, #000 96%);
+}
+.nr .nr-back:after {
+  content: "";
+  position: absolute;
+  inset: 12% 0 auto auto;
+  width: 21%;
+  height: 76%;
+  z-index: -1;
+  opacity: 0.14;
+  background: repeating-radial-gradient(
+    ellipse at 100% 50%,
+    transparent 0 7px,
+    var(--spark) 8px 9px,
+    transparent 10px 13px
+  );
+  mask-image: radial-gradient(ellipse 85% 55% at 100% 50%, black, transparent);
+}
+.nr .nr-front canvas {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 51%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 32%);
+  z-index: -1;
+}
+.nr .nr-title,
+.nr .nr-hint,
+.nr .nr-unit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nr .nr-title {
+  font-size: 13px;
+  color: var(--spark);
+  letter-spacing: 0.04em;
+  font-weight: 650;
+}
+.nr .nr-unit {
+  color: #beccdf;
+  letter-spacing: 0;
+  font: 500 12px/1.35 var(--bodyFont, system-ui);
+  gap: 12px;
+  margin-left: 4px;
+  white-space: pre;
+}
+.nr .nr-unit:before {
+  content: "";
+  width: 1px;
+  height: 12px;
+  background: #91a2bc54;
+}
+.nr .nr-q,
+.nr .nr-a {
+  display: block;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.nr .nr-q {
+  font-size: clamp(20px, 2.6cqw, 27px);
+  line-height: 1.46;
+  font-weight: 650;
+  max-width: 62%;
+  text-wrap: balance;
+}
+.nr .nr-a {
+  font-size: clamp(16px, 1.82cqw, 19px);
+  line-height: 1.68;
+  max-width: 88%;
+  font-weight: 500;
+}
+.nr .nr-hint {
+  font-size: 13px;
+  color: #acbdd2;
+  gap: 6px;
+  padding: 8px 12px 8px 0;
+  margin: -5px 0 -6px;
+}
+.nr .nr-hint svg {
+  width: 15px;
+  height: 15px;
+}
+.nr .nr-hint:hover {
+  color: var(--spark);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nr-flip:hover .nr-face {
+    border-color: color-mix(in srgb, var(--spark) 55%, #142539);
+  }
+  html:not(.n-still) body:not(.paused) .nr-front .nr-hint span {
+    font-size: 0;
+  }
+  html:not(.n-still) body:not(.paused) .nr-front .nr-hint span:before {
+    content: "悬停此处或点击翻面";
+    font-size: 13px;
+  }
+}
+.nr .nr-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 7px 3px 6px;
+  color: var(--nr-dim);
+}
+.nr .nr-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.nr .nr-bar :is(a, button) {
+  font-weight: 500;
+  font-size: 13px;
+  min-height: 38px;
+  gap: 4px;
+}
+.nr .nr-bar :is(a, button):hover,
+.nr .nr-mark[aria-pressed="true"] {
+  color: var(--secondary, #96f6c5);
+}
+.nr .nr-bar svg {
+  width: 16px;
+  height: 16px;
+}
+.nr .nr-number {
+  color: var(--dark, #e1e9f5);
+  font:
+    500 13px/1 ui-monospace,
+    Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nr .nr-nav button {
+  border: 1px solid var(--nr-line);
+  width: 36px;
+  min-height: 34px;
+  border-radius: 9px;
+}
+.nr .nr-nav button:hover {
+  background: var(--n-panel, #1b2736);
+}
+.nr .nr-steps {
+  display: flex;
+  gap: 5px;
+}
+.nr-steps i {
+  height: 3px;
+  flex: 1;
+  border-radius: 4px;
+  background: var(--nr-line);
+}
+.nr-steps .known {
+  background: var(--secondary, #96f6c5);
+}
+.nr-steps .current {
+  background: var(--spark);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--spark) 36%, transparent);
+}
+:root[saved-theme="light"] .nr-steps .current {
+  background: var(--tertiary);
+}
+button.nr-jump {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  z-index: 2;
+  color: var(--dark, #eff6fb);
+  font-size: 14px;
+  font-weight: 550;
+  margin-left: 14px;
+  min-height: 42px;
+  vertical-align: middle;
+  padding-inline: 5px;
+  gap: 7px;
+}
+button.nr-jump:hover {
+  color: var(--secondary, #96f6c5);
+}
+:is(.n-hero, .hero):has(.nr-jump) .n-go,
+.hero:has(.nr-jump) .go {
+  vertical-align: middle;
+}
+.nr-changing .nr-turn,
+.n-still .nr-turn,
+.paused .nr-turn {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nr .nr-turn {
+    transition: none;
+  }
+}
+@container (max-width:630px) {
+  .nr .nr-face {
+    min-height: 188px;
+    padding: 17px 18px;
+    gap: 10px;
+  }
+  .nr .nr-front canvas {
+    width: 52%;
+    height: 80%;
+    top: 20%;
+    mask-image: linear-gradient(90deg, transparent 3%, #000 62%);
+  }
+  .nr .nr-q {
+    max-width: 68%;
+    font-size: 19px;
+  }
+  .nr .nr-a {
+    max-width: none;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .nr .nr-bar {
+    padding: 6px 0;
+    gap: 12px;
+  }
+  .nr .nr-nav {
+    gap: 7px;
+  }
+  .nr .nr-nav button {
+    width: 40px;
+    min-height: 40px;
+  }
+  .nr .nr-number {
+    font-size: 12px;
+  }
+  .nr .nr-title {
+    font-size: 12px;
+  }
+  .nr .nr-bar :is(a, button) {
+    font-size: 12px;
+    gap: 2px;
+  }
+}
+@container (max-width:366px) {
+  .nr .nr-q {
+    max-width: 70%;
+    font-size: 18px;
+  }
+  .nr .nr-bar {
+    gap: 8px;
+  }
+  .nr .nr-nav {
+    gap: 5px;
+  }
+  .nr .nr-source svg {
+    display: none;
+  }
+  .nr .nr-face {
+    padding: 15px 14px;
+  }
+  .nr .nr-unit {
+    font-size: 11px;
+    gap: 7px;
+    margin-left: 0;
+  }
+  .nr .nr-nav button {
+    width: 36px;
+  }
+  .nr .nr-number {
+    letter-spacing: -0.6px;
+  }
+}
+@media (max-width: 800px) {
+  button.nr-jump {
+    margin-left: 8px;
+    font-size: 13px;
+    padding: 0 2px;
+    gap: 5px;
+  }
+  .nr {
+    margin: 16px 0 22px;
+  }
+}
+@media (max-width: 365px) {
+  button.nr-jump {
+    margin-left: 6px;
+    font-size: 12px;
+  }
+  button.nr-jump svg {
+    display: none;
+  }
+}
+.nr .nr-flip {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.hero .intro:has(.nr-jump) .go {
+  display: inline-flex;
+}
+.hero .intro button.nr-jump {
+  margin-top: 26px;
+}
+@media (max-width: 800px) {
+  .hero .intro button.nr-jump {
+    margin-top: 17px;
+  }
+}
+@media (max-width: 385px) {
+  .hero .intro:has(.nr-jump) .go,
+  #quartz-root .n-hero:has(.nr-jump) .n-go {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .hero .intro .go svg:last-child,
+  #quartz-root .n-hero .n-go svg:last-child {
+    display: none;
+  }
+  .hero .intro button.nr-jump,
+  #quartz-root .n-hero button.nr-jump {
+    margin-left: 14px;
+    font-size: 13px;
+  }
+}
+@media (pointer: coarse) {
+  .nr-front .nr-hint span {
+    font-size: 0;
+  }
+  .nr-front .nr-hint span:before {
+    content: "点按翻面 · 左右滑动换题";
+    font-size: 12px;
+  }
+}
+.nr {
+  position: relative;
+}
+.nr button.nr-fold {
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  right: 8px;
+  border-radius: 10px;
+  width: 38px;
+  min-height: 38px;
+  color: #cfdbef;
+  background: #0b132660;
+}
+.nr .nr-fold:hover {
+  background: #0b1326b0;
+  color: white;
+}
+.nr.nr-folded > :not(.nr-fold) {
+  display: none;
+}
+.nr.nr-folded button.nr-fold {
+  position: static;
+  width: 100%;
+  height: 48px;
+  gap: 9px;
+  justify-content: flex-start;
+  padding: 0 16px;
+  font-size: 14px;
+  background: var(--n-panel, #131a25);
+  color: var(--dark, #eff6fb);
+  border: 1px solid var(--nr-line);
+}
+.nr-folded .nr-fold small {
+  color: var(--nr-dim);
+  margin-left: auto;
+  font-size: 12px;
+}
+.nr-folded .nr-fold svg:first-child {
+  color: var(--secondary, #96f6c5);
+}
+.nr .nr-back .nr-title {
+  padding-right: 32px;
+}
+
+.nr .nr-q:has(span) {
+  text-wrap: wrap;
+}
