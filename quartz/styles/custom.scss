@@ -425,3 +425,58 @@ ul.nb-log > li {
 .page-listing .meta {
   display: none;
 }
+
+// ---------- 多门课：总首页只放入口，每门课有自己的课程首页，互不混放 ----------
+// 总首页：每门课一个入口，课与课之间一条双线
+.nb-h.nb-course {
+  margin-top: 3.2rem;
+  padding-top: 1.3rem;
+  border-top: 3px double var(--lightgray);
+}
+.nb-desc {
+  margin: 0.6rem 0 0.4rem;
+  color: var(--darkgray);
+}
+.nb-go {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--gray);
+}
+// 课程首页（/how-agentic/ 等）：课名下面一行出处，目录已经列全，不再重复列出全部页面
+body[data-slug="how-agentic/index"],
+body[data-slug="agentic-rl/index"],
+body[data-slug="ai-infra/index"] {
+  .page-listing {
+    display: none;
+  }
+  article > .nb-sub:first-child,
+  .markdown-preview-view > .nb-sub:first-child {
+    margin: -0.4rem 0 1.4rem;
+  }
+}
+// 整门课的图文讲解：每篇都能点开；不用荧光黄（荧光黄只表示「学完了」）
+ol.nb-toc li.note {
+  color: var(--darkgray);
+}
+ol.nb-toc li.note .ch {
+  width: 2.6rem;
+  color: var(--gray);
+}
+ol.nb-toc li.note .t {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+ol.nb-toc li.note .d {
+  margin-left: 0.7em;
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+ol.nb-toc li.note .meta {
+  color: var(--gray);
+}
+@media (max-width: 800px) {
+  ol.nb-toc li.note .d {
+    display: block;
+    margin-left: 0;
+  }
+}

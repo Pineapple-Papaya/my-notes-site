@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>00 Getting Started · Agentic RL 图文笔记</title>
+<script>
+window.LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+(function(){var k='notes-theme',r=document.documentElement,s=LS.get(k);if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=dark?'light':'dark';r.setAttribute('data-theme',n);LS.set(k,n);};})();
+</script>
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFDF9;--fg:#3A3732;--fg2:#5B544B;--mut:#7E766B;--line:#E6DFD3;--line2:#D6CCBD;--sage:#4F7A48;--sage-s:#A7C59F;--sage-bg:#EEF5EB;--sky:#436E9A;--sky-s:#A0BBD6;--sky-bg:#EAF1F8;--lilac:#6A5BA3;--lilac-s:#B7ABD8;--lilac-bg:#F2EFF9;--peach:#A85F38;--peach-s:#EAB999;--peach-bg:#FCF0E8;--butter:#86691F;--butter-s:#DEC98D;--butter-bg:#FAF4E1;--rose:#9E4F5F;--rose-s:#DFACB4;--rose-bg:#FAEDEF;--mint:#3A7D71;--mint-s:#97CABF;--mint-bg:#E8F5F2;--code:#F4F0E9;--hl:#FBEFC8;--shadow:0 1px 2px rgba(80,60,40,.05),0 12px 32px -14px rgba(80,60,40,.16);--figfilter:none}
+:root[data-theme=dark]{--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.86 'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sky) 30%,transparent)}
+a:hover{border-bottom-color:var(--sky)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;font-size:14px}
+.top a{border:0;color:var(--fg2)}.top a:hover{color:var(--fg)}
+.top .crumb{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.top .nav a{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);margin-left:6px;white-space:nowrap}
+.top button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--fg2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;padding:0 22px}
+aside.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:30px 4px 30px 0;font-size:13.5px;line-height:1.6}
+aside.toc .tt{font-weight:700;color:var(--mut);letter-spacing:.08em;font-size:12px;margin-bottom:10px}
+aside.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+aside.toc li{margin:2px 0}
+aside.toc a{display:block;border:0;color:var(--fg2);padding:5px 10px;border-radius:9px;border-left:3px solid transparent}
+aside.toc a:hover{background:var(--paper)}
+aside.toc a.on{background:var(--paper);color:var(--fg);border-left-color:var(--lilac-s);font-weight:600}
+aside.toc .side{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line2);color:var(--mut);font-size:12.5px}
+main{min-width:0;max-width:820px;padding:30px 0 90px}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}aside.toc{display:none}}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px 36px 30px;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;right:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-bg),transparent);opacity:.95}
+.hero .no{position:relative;font:800 15px/1 Consolas,monospace;color:var(--accent);letter-spacing:.12em}
+.hero h1{position:relative;font-size:34px;line-height:1.3;margin:12px 0 6px;font-weight:800;letter-spacing:.01em}
+.hero .sub{position:relative;font-size:18px;color:var(--fg2);margin:0 0 16px}
+.hero .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--fg2)}
+.hero .promise{position:relative;margin:0;padding:14px 16px;border-radius:14px;background:var(--accent-bg);color:var(--fg);font-size:15.5px}
+.hero .promise b{color:var(--accent)}
+h2{font-size:24px;line-height:1.4;margin:58px 0 16px;font-weight:800;display:flex;gap:12px;align-items:baseline}
+h2:before{content:"";flex:none;width:8px;height:22px;border-radius:4px;background:var(--accent-s);transform:translateY(3px)}
+h3{font-size:18.5px;margin:34px 0 10px;color:var(--fg)}
+h4{font-size:16.5px;margin:24px 0 6px;color:var(--fg2)}
+p{margin:12px 0}
+strong{color:var(--fg);font-weight:700}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px}
+ul,ol{padding-left:1.5em}li{margin:5px 0}li::marker{color:var(--mut)}
+hr{border:0;border-top:1px dashed var(--line2);margin:36px 0}
+code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.88em;background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:15px 18px;overflow:auto;font:13.6px/1.7 Consolas,'Cascadia Mono',monospace;margin:14px 0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}
+.hc{color:var(--sage)}.hs{color:var(--peach)}.hk{color:var(--lilac);font-weight:600}.hn{color:var(--sky)}
+.codecard{margin:20px 0}.codecard .cap{font-size:13px;color:var(--mut);margin:0 0 -6px 4px}
+.tbl{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--paper));text-align:left;font-weight:700;color:var(--fg2)}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.m{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:1.06em;white-space:nowrap;color:var(--fg)}
+.formula{margin:20px 0;padding:18px 20px;border-radius:16px;background:var(--paper);border:1px dashed var(--line2);text-align:center}
+.formula .fm{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:22px;line-height:1.7}
+.formula .fm.multi{font-size:18.5px;line-height:1.95}
+.formula .fm .nt{font-family:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif;font-size:13.5px;color:var(--mut);margin-left:6px}
+.formula .fcap{font-size:13.5px;color:var(--mut);margin-top:6px}
+.c1{color:var(--sky);font-weight:700}.c2{color:var(--peach);font-weight:700}.c3{color:var(--lilac);font-weight:700}.c4{color:var(--sage);font-weight:700}.c5{color:var(--rose);font-weight:700}.c6{color:var(--butter);font-weight:700}
+.fig{margin:24px 0;padding:0}
+.fig .svgbox{background:#FFFDF9;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);filter:var(--figfilter)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13.5px;color:var(--mut);margin:9px 6px 0;line-height:1.65}
+.fig figcaption b{color:var(--fg2)}
+.fig.photo img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig.photo.zoomed{position:fixed;inset:0;z-index:200;margin:0;background:rgba(30,28,25,.88);overflow:auto;padding:24px;cursor:zoom-out}
+.fig.photo.zoomed .svgbox{display:inline-block;min-width:100%;border:0;border-radius:6px;background:#fff}
+.fig.photo.zoomed img{width:auto;max-width:none;cursor:zoom-out}
+.fig.photo.zoomed figcaption{color:#EDE7DD;position:sticky;left:0}
+.fig.photo.zoomed figcaption b{color:#fff}
+.src-tag{display:inline-block;margin-left:8px;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.co{margin:22px 0;padding:15px 20px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--line2);background:var(--paper)}
+.co .ct{font-weight:800;font-size:15px;margin-bottom:4px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.co .ct .sep{color:var(--mut);font-weight:400}
+.co .cb>:first-child{margin-top:4px}.co .cb>:last-child{margin-bottom:2px}
+.co.hook{background:var(--peach-bg);border-color:color-mix(in srgb,var(--peach-s) 55%,transparent);border-left-color:var(--peach-s)}.co.hook .ct{color:var(--peach)}
+.co.levels{background:var(--butter-bg);border-color:color-mix(in srgb,var(--butter-s) 55%,transparent);border-left-color:var(--butter-s)}.co.levels .ct{color:var(--butter)}
+.co.key{background:var(--lilac-bg);border-color:color-mix(in srgb,var(--lilac-s) 55%,transparent);border-left-color:var(--lilac-s)}.co.key .ct{color:var(--lilac)}
+.co.key .cb{font-size:17px}
+.co.tip{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.tip .ct{color:var(--sage)}
+.co.warn{background:var(--rose-bg);border-color:color-mix(in srgb,var(--rose-s) 55%,transparent);border-left-color:var(--rose-s)}.co.warn .ct{color:var(--rose)}
+.co.real{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.real .ct{color:var(--sky)}
+.co.prereq{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint-s) 55%,transparent);border-left-color:var(--mint-s)}.co.prereq .ct{color:var(--mint)}
+.co.see{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.see .ct{color:var(--sky)}
+.co.note,.co.paper,.co.map{background:var(--paper)}.co.note .ct,.co.paper .ct,.co.map .ct{color:var(--fg2)}
+.co.quiz{background:var(--paper);border-left-color:var(--lilac-s)}.co.quiz .ct{color:var(--lilac);font-size:17px}
+.co.now{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.now .ct{color:var(--sage);font-size:17px}
+.co.now ul{list-style:none;padding-left:4px}.co.now li{padding-left:28px;position:relative}
+.co.now li:before{content:"✓";position:absolute;left:2px;top:0;color:var(--sage);font-weight:800}
+.co.cheer{background:linear-gradient(135deg,var(--peach-bg),var(--lilac-bg));border-color:color-mix(in srgb,var(--peach-s) 45%,transparent);border-left-color:var(--peach-s)}.co.cheer .ct{color:var(--peach);font-size:17px}
+.co.cheer .cb{font-size:16.5px}
+details.co.deep{background:var(--paper);border-left-color:var(--lilac-s)}
+details.co.deep summary{cursor:pointer;font-weight:800;color:var(--lilac);font-size:15px;list-style:none}
+details.co.deep summary::-webkit-details-marker{display:none}
+details.co.deep summary:after{content:" ▸ 点开";font-weight:400;color:var(--mut);font-size:13px}
+details.co.deep[open] summary:after{content:" ▾ 收起"}
+.quizlist{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+.quizlist>li{counter-increment:q;position:relative;padding:12px 16px 12px 52px;margin:12px 0;border-radius:14px;background:var(--lilac-bg);border:1px solid color-mix(in srgb,var(--lilac-s) 40%,transparent)}
+.quizlist>li:before{content:counter(q);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--lilac-s);color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:26px}
+.quizlist .q>:first-child{margin-top:0}.quizlist .q>:last-child{margin-bottom:4px}
+.quizlist summary{cursor:pointer;color:var(--lilac);font-size:14px;font-weight:600}
+.quizlist .a{margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px dashed var(--line2)}
+.quizlist .a>:first-child{margin-top:0}.quizlist .a>:last-child{margin-bottom:0}
+.lv{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap;font-weight:700}
+.lv i{font-style:normal;font-weight:600}
+.lv3{background:var(--peach-bg);color:var(--peach);border:1px solid var(--peach-s)}
+.lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
+table.levels td:first-child{width:118px}
+.widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
+.widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.widget .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.widget input[type=range]{accent-color:var(--lilac);width:220px}
+.widget button{font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);cursor:pointer}
+.widget button.on{background:var(--lilac-bg);border-color:var(--lilac-s);color:var(--lilac);font-weight:700}
+.widget .out{font-family:Consolas,monospace;font-size:14px;color:var(--fg2)}
+.widget svg{display:block;width:100%;height:auto;background:#FFFDF9;border-radius:12px;border:1px solid var(--line);filter:var(--figfilter)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.pager a{display:block;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 18px;color:var(--fg)}
+.pager a:hover{border-color:var(--accent-s)}
+.pager small{display:block;color:var(--mut);font-size:12.5px}
+.pager .nx{text-align:right}
+.done{margin:40px 0 0;text-align:center}
+.done button{font:inherit;font-size:15px;padding:9px 22px;border-radius:999px;border:1px solid var(--sage-s);background:var(--sage-bg);color:var(--sage);cursor:pointer;font-weight:700}
+.done button.on{background:var(--sage-s);color:#fff}
+.src{font-size:13px;color:var(--mut);margin-top:28px;padding-top:14px;border-top:1px dashed var(--line2)}
+@media print{.top,aside.toc,.pager,.done{display:none}.wrap{display:block}details{display:block}}
+
+:root{--accent:var(--lilac);--accent-s:var(--lilac-s);--accent-bg:var(--lilac-bg)}</style></head>
+<body>
+<header class="top"><div class="in"><a href="../">🏠 总目录</a><span class="crumb">Datawhale · agentic-rl-lab</span><span class="sp"></span><span class="nav"><a href="intro.htm" title="导读 学习地图 · 一张图串起 19 章">← 上一章</a><a href="01-loss-functions.htm" title="01 Loss Functions · 从直觉理解强化学习损失">下一章 →</a></span><button onclick="toggleTheme()" title="切换深浅色">◐</button></div></header>
+<div class="wrap">
+<aside class="toc"><div class="tt">本章目录</div><ol><li><a href="#s1">一、先搞清楚谁在干什么</a></li><li><a href="#s2">二、装环境：uv 三步走</a></li><li><a href="#s3">三、两个账号：PyTRIO 与 SwanLab</a></li><li><a href="#s4">四、读懂代码的最小词汇表</a></li><li><a href="#s5">五、第一次训练：命令逐个拆</a></li><li><a href="#s6">六、命令速查</a></li></ol><div class="side">Agentic RL · 第 00 篇<br>先看图，再看字；★★★ 的地方多停一会儿。</div></aside>
+<main>
+<section class="hero"><div class="no">AGENTIC RL · 00</div><h1>Getting Started</h1><p class="sub">环境配置与基础概念</p><div class="chips"><span class="chip">开始之前</span><span class="chip">难度 ★☆☆</span><span class="chip">阅读约 17 分钟</span><span class="chip">10 张图</span><span class="chip"><a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/getting-started/" target="_blank" rel="noopener">原文 ↗</a></span></div><p class="promise">读完你能：说清 <strong>本地 / PyTRIO / SwanLab</strong> 各管什么；独立装好环境、登录两个账号；看懂第一次训练命令的每个参数；用 9 个基础词读懂后面章节的代码。</p></section>
+<div class="co hook"><div class="ct">✨ 眼前一亮<span class="sep">·</span>一台没有显卡的笔记本，也能训练 40 亿参数的模型</div><div class="cb"><p>这门课从头到尾不需要你有 GPU。你要训练的 Qwen3.5-4B 放在 PyTRIO 的云端显卡上，前向、反向、更新权重、采样都在那边做。</p>
+<p>真正决定模型往哪个方向长的东西却在你电脑上：<strong>reward 函数</strong>。它可能只有二三十行 Python，作用是告诉模型“这个回答好不好”。DeepSeek-R1-Zero 的规则奖励只看答案对不对、格式对不对，没有用任何神经网络打分。靠这样的规则加上 GRPO，它在 AIME 2024 上的 pass@1 从 15.6% 升到了 71.0%。</p>
+<p>所以这一章其实就讲两件事：<strong>谁在算，谁在指挥。</strong></p>
+</div></div>
+<div class="co levels"><div class="ct">🎯 本章重点与深度</div><div class="cb"><div class="tbl"><table class="levels"><thead><tr><th>深度</th><th>知识点</th><th>学到什么程度</th></tr></thead><tbody><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>三方分工</td><td>能画出一次训练里数据在 <strong>本地 → PyTRIO → SwanLab</strong> 之间怎么流动</td></tr><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>9 个基础词</td><td>能用自己的话说清 SFT/RL、policy、rollout、on-policy、reward、advantage、logprob 与 ratio、LoRA</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>uv 与虚拟环境</td><td>知道 <code>uv sync</code> / <code>uv run</code> 各在做什么，遇到 <code>command not found</code> 能自己排查</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>第一次训练命令</td><td>说得出 <code>--steps</code> <code>--batch-size</code> <code>--group-size</code> <code>--max-tokens</code> 各管什么，能估算采样量</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>OPD 与 observation mask</td><td>知道它们是什么、在哪一章展开</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>SwanLab 四种模式</td><td>知道 online / local / offline / disabled 的区别，交作业用 online</td></tr></tbody></table></div></div></div>
+<h2 id="s1">一、先搞清楚谁在干什么</h2>
+<p>这门课的代码分成三块，跑在三个地方：</p>
+<figure class="fig" id="fig-roles"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f1m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8676BC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f1m1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#6E9A66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="370" rx="16" fill="#FFFDF9"/><text x="390.0" y="32.0" font-size="16" fill="#3B3833" text-anchor="middle" font-weight="700">一次训练里，三方各管什么</text><rect x="30.0" y="62.0" width="250.0" height="236.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="155.0" y="145.2" font-size="16" fill="#32506D" text-anchor="middle" font-weight="700">你的电脑 · 本地</text><text x="155.0" y="166.2" font-size="13.5" fill="#56718C" text-anchor="middle">数据集 · tokenizer</text><text x="155.0" y="186.5" font-size="13.5" fill="#56718C" text-anchor="middle">reward 函数（打分）</text><text x="155.0" y="206.7" font-size="13.5" fill="#56718C" text-anchor="middle">训练循环（调度一切）</text><text x="155.0" y="227.0" font-size="13.5" fill="#56718C" text-anchor="middle">自定义 loss（CPU 版 torch）</text><rect x="510.0" y="52.0" width="240.0" height="150.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="630.0" y="103.3" font-size="16" fill="#4C4278" text-anchor="middle" font-weight="700">PyTRIO · 云端 GPU</text><text x="630.0" y="123.8" font-size="13" fill="#6A6195" text-anchor="middle">前向 / 反向 / 优化器更新</text><text x="630.0" y="143.4" font-size="13" fill="#6A6195" text-anchor="middle">采样（sampler）</text><text x="630.0" y="163.1" font-size="13" fill="#6A6195" text-anchor="middle">保存 LoRA 权重 trio://</text><rect x="510.0" y="226.0" width="240.0" height="92.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="630.0" y="267.9" font-size="16" fill="#3A5836" text-anchor="middle" font-weight="700">SwanLab · 记录员</text><text x="630.0" y="288.4" font-size="13" fill="#5A7755" text-anchor="middle">reward / loss 曲线 · 超参 · 日志</text><path d="M284.0 108.0 L504.0 96.0" fill="none" stroke="#8676BC" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f1m0)"/><rect x="321.5" y="92.3" width="145.0" height="19.4" rx="4" fill="#FFFDF9" opacity="0.94"/><text x="394.0" y="106.3" font-size="12" fill="#5F584F" text-anchor="middle">① 训练数据 + 用哪种 loss</text><path d="M504.0 160.0 L284.0 172.0" fill="none" stroke="#8676BC" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f1m0)"/><rect x="322.2" y="156.3" width="143.6" height="19.4" rx="4" fill="#FFFDF9" opacity="0.94"/><text x="394.0" y="170.3" font-size="12" fill="#5F584F" text-anchor="middle">② 采样的回答 + logprobs</text><path d="M284.0 252.0 L504.0 268.0" fill="none" stroke="#6E9A66" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f1m1)"/><rect x="348.4" y="250.3" width="91.3" height="19.4" rx="4" fill="#FFFDF9" opacity="0.94"/><text x="394.0" y="264.3" font-size="12" fill="#5F584F" text-anchor="middle">③ 写入各项指标</text><text x="390.0" y="350.0" font-size="12.5" fill="#8C847A" text-anchor="middle">本地 torch 只在「自定义 loss」时才用（cispo / DAPO / GSPO）；内置 loss 全在云端算</text></svg></div><figcaption><b>图 1</b>　三方分工：本地代码是“总调度”，PyTRIO 是“厨房”，SwanLab 是“记录员”。</figcaption></figure>
+<div class="tbl"><table><thead>
+<tr>
+  <th>组件</th>
+  <th>跑在哪</th>
+  <th>负责什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>PyTRIO</strong>（<code>pytrio</code>）</td>
+  <td>云端 GPU</td>
+  <td>前向、反向、优化器更新、采样、保存权重</td>
+</tr>
+<tr>
+  <td><strong>SwanLab</strong>（<code>swanlab</code>）</td>
+  <td>云端 + 本地日志</td>
+  <td>记录曲线、超参数、终端输出</td>
+</tr>
+<tr>
+  <td><strong>仓库里的代码</strong></td>
+  <td>你的电脑</td>
+  <td>数据集、tokenizer、reward、训练循环，负责把上面两家串起来</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co tip"><div class="ct">💡 打个比方</div><div class="cb"><p>把训练想成开一家餐厅。<strong>PyTRIO 是后厨</strong>，灶台和大锅都在那里（GPU），菜在那边做。<strong>你是主厨兼店长</strong>：定菜单（数据）、试吃打分（reward）、决定下一锅怎么调（训练循环）。<strong>SwanLab 是墙上的营业记录板</strong>，每天卖了多少、口碑如何，一目了然。</p>
+</div></div>
+<p>本地依赖里的 torch 是 <strong>CPU 版</strong>（<code>pyproject.toml</code> 指定了 CPU 源），也不需要换成 CUDA 版。它只在<strong>自定义 loss</strong> 时才派上用场：</p>
+<ul>
+<li>内置 loss（<code>cross_entropy</code>、<code>importance_sampling</code>、<code>ppo</code>）全在云端算，本地 torch 不参与；</li>
+<li>自定义 loss（第 02 章的 <code>cispo</code>、DAPO、GSPO 等）走 <code>forward_backward_custom</code>：云端把可求导的 logprob 传回来，<strong>你电脑上的 torch</strong> 算 loss 和梯度。</li>
+</ul>
+<p>一个训练 step 里，这三方的配合是这样的：</p>
+<figure class="fig" id="fig-onestep"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f2m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f2m1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#D08158" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="350" rx="16" fill="#FFFDF9"/><text x="390.0" y="30.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">一个训练 step 的六个动作（on-policy：每步都用最新权重采样）</text><rect x="40.0" y="62.0" width="200.0" height="70.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="140.0" y="93.0" font-size="14.5" fill="#4C4278" text-anchor="middle" font-weight="700">① 存权重，拿 sampler</text><text x="140.0" y="112.1" font-size="12" fill="#6A6195" text-anchor="middle">save_weights_for_sampler</text><rect x="290.0" y="62.0" width="200.0" height="70.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="390.0" y="93.0" font-size="14.5" fill="#4C4278" text-anchor="middle" font-weight="700">② 采样</text><text x="390.0" y="112.1" font-size="12" fill="#6A6195" text-anchor="middle">每道题采 group_size 个回答</text><rect x="540.0" y="62.0" width="200.0" height="70.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="640.0" y="93.0" font-size="14.5" fill="#32506D" text-anchor="middle" font-weight="700">③ reward 打分</text><text x="640.0" y="112.1" font-size="12" fill="#56718C" text-anchor="middle">本地函数：答对 1，答错 0</text><rect x="540.0" y="200.0" width="200.0" height="70.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="640.0" y="231.0" font-size="14.5" fill="#32506D" text-anchor="middle" font-weight="700">④ 算 advantage</text><text x="640.0" y="250.1" font-size="12" fill="#56718C" text-anchor="middle">reward − 组内平均</text><rect x="290.0" y="200.0" width="200.0" height="70.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="390.0" y="231.0" font-size="14.5" fill="#4C4278" text-anchor="middle" font-weight="700">⑤ 更新权重</text><text x="390.0" y="250.1" font-size="12" fill="#6A6195" text-anchor="middle">forward_backward + optim_step</text><rect x="40.0" y="200.0" width="200.0" height="70.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="140.0" y="231.0" font-size="14.5" fill="#3A5836" text-anchor="middle" font-weight="700">⑥ 记录指标</text><text x="140.0" y="250.1" font-size="12" fill="#5A7755" text-anchor="middle">SwanLab 曲线</text><path d="M242.0 97.0 L288.0 97.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f2m0)"/><path d="M492.0 97.0 L538.0 97.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f2m0)"/><path d="M640.0 134.0 L640.0 198.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f2m0)"/><path d="M538.0 235.0 L492.0 235.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f2m0)"/><path d="M288.0 235.0 L242.0 235.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f2m0)"/><path d="M140.0 198.0 L140.0 134.0" fill="none" stroke="#D08158" stroke-width="2" stroke-linecap="round" marker-end="url(#f2m1)"/><rect x="102.9" y="156.3" width="74.2" height="19.4" rx="4" fill="#FFFDF9" opacity="0.94"/><text x="140.0" y="170.3" font-size="12" fill="#5F584F" text-anchor="middle">下一个 step</text><rect x="230.0" y="306.0" width="14.0" height="14.0" rx="4" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"/><text x="252.0" y="318.0" font-size="12.5" fill="#5F584F" text-anchor="start">云端 PyTRIO</text><rect x="360.0" y="306.0" width="14.0" height="14.0" rx="4" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="382.0" y="318.0" font-size="12.5" fill="#5F584F" text-anchor="start">本地代码</text><rect x="490.0" y="306.0" width="14.0" height="14.0" rx="4" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="512.0" y="318.0" font-size="12.5" fill="#5F584F" text-anchor="start">SwanLab</text></svg></div><figcaption><b>图 2</b>　一个 step 的完整流程。紫色在云端，蓝色在你电脑上，绿色是 SwanLab。</figcaption></figure>
+<div class="co key"><div class="ct">🔑 一句话记住</div><div class="cb"><p>每个 step 都先存一次权重、拿新的 sampler 再采样。保证“采样用的就是当前这版模型”，这就是 <strong>on-policy</strong>。</p>
+</div></div>
+<h2 id="s2">二、装环境：uv 三步走</h2>
+<p><strong>uv</strong> 是一个很快的 Python 包和环境管理器。你可以把它理解成 <code>pip + venv</code> 的升级版：照着项目清单，把一模一样的环境复刻到你电脑上。</p>
+<figure class="fig" id="fig-uv"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f3m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="250" rx="16" fill="#FFFDF9"/><text x="390.0" y="30.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">uv 做的事：按清单把环境原样复刻出来</text><rect x="24.0" y="58.0" width="150.0" height="56.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="99.0" y="81.7" font-size="13.5" fill="#524C45" text-anchor="middle" font-weight="700">pyproject.toml</text><text x="99.0" y="100.5" font-size="12" fill="#746D64" text-anchor="middle">要哪些包</text><rect x="24.0" y="128.0" width="150.0" height="56.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="99.0" y="151.7" font-size="13.5" fill="#524C45" text-anchor="middle" font-weight="700">uv.lock</text><text x="99.0" y="170.5" font-size="12" fill="#746D64" text-anchor="middle">精确到每个版本号</text><rect x="222.0" y="96.0" width="110.0" height="52.0" rx="12" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="277.0" y="127.4" font-size="15" fill="#62521E" text-anchor="middle" font-weight="700">uv sync</text><rect x="380.0" y="70.0" width="190.0" height="104.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="475.0" y="99.5" font-size="14" fill="#32506D" text-anchor="middle" font-weight="700">.venv 虚拟环境</text><text x="475.0" y="118.4" font-size="12" fill="#56718C" text-anchor="middle">Python 3.13</text><text x="475.0" y="136.8" font-size="12" fill="#56718C" text-anchor="middle">pytrio · swanlab</text><text x="475.0" y="155.1" font-size="12" fill="#56718C" text-anchor="middle">torch（CPU 版）</text><rect x="614.0" y="92.0" width="146.0" height="60.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="687.0" y="117.9" font-size="14" fill="#3A5836" text-anchor="middle" font-weight="700">uv run …</text><text x="687.0" y="136.8" font-size="12" fill="#5A7755" text-anchor="middle">在 .venv 里执行</text><path d="M176.0 86.0 L220.0 114.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f3m0)"/><path d="M176.0 156.0 L220.0 132.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f3m0)"/><path d="M334.0 122.0 L378.0 122.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f3m0)"/><path d="M572.0 122.0 L612.0 122.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f3m0)"/><text x="390.0" y="214.0" font-size="12.5" fill="#75404A" text-anchor="middle">trio、swanlab 这两个命令也装在 .venv 里：直接在终端敲会 command not found → 加 uv run 前缀</text></svg></div><figcaption><b>图 3</b>　<code>uv sync</code> 按 <code>uv.lock</code> 复刻环境，<code>uv run</code> 在环境里执行命令。</figcaption></figure>
+<ol>
+<li><strong>装 uv</strong>（装过就跳过）。Windows 在 PowerShell 里执行官方安装脚本；也可以 <code>pip install uv</code>。</li>
+<li><strong>clone 仓库并同步依赖</strong>：<code>git clone</code> 之后在仓库目录里执行 <code>uv sync</code>。它按 <code>uv.lock</code> 建好 <code>.venv</code>，版本和仓库完全一致；本地 Python 低于 3.13 时，uv 还会自动下载合适的版本。</li>
+<li><strong>之后所有命令都加 <code>uv run</code> 前缀</strong>，或者先激活虚拟环境（PowerShell：<code>.venv\Scripts\Activate.ps1</code>）。</li>
+</ol>
+<pre class="code" data-lang="powershell"><code><span class="hk">uv</span> run <span class="hk">python</span> -c <span class="hs">&quot;from importlib.metadata import version; print(version(&#x27;pytrio&#x27;), version(&#x27;swanlab&#x27;))&quot;</span>
+</code></pre>
+<p>能打印出版本号（<code>0.2.9 0.10.4</code> 或更高）就说明装好了。</p>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>三个最常见的坑</div><div class="cb"><ul>
+<li><strong><code>trio</code> / <code>swanlab</code> 报 command not found</strong>：这两个命令装在 <code>.venv</code> 里，系统终端找不到。加 <code>uv run</code> 前缀就好。</li>
+<li><strong>PowerShell 提示“禁止运行脚本”</strong>：执行一次 <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>；或者干脆不激活，全部用 <code>uv run</code>。</li>
+<li><strong>ALFWorld、TEMPO、AgentOPSD、ReTool、Tournament-GRPO 在 Windows 原生跑不了</strong>：它们依赖的 <code>textworld</code> 只有 macOS/Linux 版，ReTool 的沙箱和 Tournament-GRPO 的文件锁又用到了 POSIX API。到了这几章需要 WSL2，其余章节可以原生运行。</li>
+</ul>
+</div></div>
+<details class="co deep"><summary>🔍 想多懂一点：网络不顺时的两个镜像</summary><div class="cb"><ul>
+<li><code>uv sync</code> 慢：加 <code>--default-index https://mirrors.cernet.edu.cn/pypi/web/simple</code>。</li>
+<li>GSM8K 等 HuggingFace 数据集下载超时：PowerShell 里设 <code>$env:HF_ENDPOINT = &quot;https://hf-mirror.com&quot;</code>，只对当前窗口生效；想一直生效就 <code>setx HF_ENDPOINT https://hf-mirror.com</code>，然后重开终端。部分章节的数据走 ModelScope，不用翻墙。</li>
+</ul>
+</div></details>
+<h2 id="s3">三、两个账号：PyTRIO 与 SwanLab</h2>
+<h3>PyTRIO：远程“后训练”服务</h3>
+<p>PyTRIO 的工作方式是：本地脚本把数据和 loss 发过去，云端算梯度、更新权重、返回采样结果。思路和 Thinking Machines 的 Tinker 很像，<a href="intro.htm">导读页</a>里有两者的对照。</p>
+<ol>
+<li>在 pytrio.com 用邮箱注册，到控制台复制 API Key。</li>
+<li>终端执行 <code>uv run trio login</code>，按提示粘贴 key。<strong>粘贴时屏幕上什么都不显示，这是正常的</strong>，粘完直接回车。注意命令是 <code>trio</code>，不是 <code>pytrio</code>。</li>
+<li>验证连通：打印支持的模型清单。这一步几乎不花额度。</li>
+</ol>
+<pre class="code" data-lang="powershell"><code><span class="hk">uv</span> run <span class="hk">python</span> -c <span class="hs">&quot;import pytrio as trio; print(*trio.ServiceClient().get_supported_models(), sep=&#x27;\n&#x27;)&quot;</span>
+</code></pre>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>关于钥匙</div><div class="cb"><p>API Key 相当于你账户的钥匙：<strong>只在你自己的终端里输入</strong>，不要贴进聊天、笔记或代码。有些章节从各自目录的 <code>.env</code> 读 key，<code>.env</code> 已被 gitignore，千万别把它提交进仓库。训练和采样会消耗账户额度，跑之前先看一眼控制台余额。</p>
+</div></div>
+<h3>SwanLab：实验记录员</h3>
+<p>SwanLab 负责记录 reward 和 loss 曲线、超参数和终端输出。它是国内服务，不用翻墙。注册后执行 <code>uv run swanlab login</code> 粘贴 key，再用 <code>uv run swanlab verify</code> 检查。</p>
+<div class="tbl"><table><thead>
+<tr>
+  <th>模式</th>
+  <th>数据去向</th>
+  <th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>online</code></td>
+  <td>本地 + 云端</td>
+  <td><strong>默认</strong>；组队学习交作业要训练记录链接，就用它</td>
+</tr>
+<tr>
+  <td><code>local</code></td>
+  <td>仅本地，用 <code>swanlab watch</code> 看</td>
+  <td>不想注册账号</td>
+</tr>
+<tr>
+  <td><code>offline</code></td>
+  <td>仅本地，之后 <code>swanlab sync</code> 补传</td>
+  <td>机器暂时没网</td>
+</tr>
+<tr>
+  <td><code>disabled</code></td>
+  <td>不记录</td>
+  <td>纯跑训练，不看曲线</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co note"><div class="ct">📌 小注</div><div class="cb"><p>GRPO 那三个脚本只支持 <code>online</code> 和 <code>disabled</code>，其他章节多数四种都有，以各脚本的 <code>--help</code> 为准。</p>
+</div></div>
+<h2 id="s4">四、读懂代码的最小词汇表</h2>
+<p>后面每一章的代码，几乎都由下面这 9 个词拼起来。先看它们怎么串成一条链：</p>
+<figure class="fig" id="fig-vocab"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f4m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f4m1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8676BC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f4m2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#B8983E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f4m3" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#4F9C8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="380" rx="16" fill="#FFFDF9"/><text x="390.0" y="30.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">9 个基础词，串成一条训练链</text><rect x="26.0" y="58.0" width="122.0" height="66.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="87.0" y="87.5" font-size="15" fill="#4C4278" text-anchor="middle" font-weight="700">policy</text><text x="87.0" y="106.2" font-size="11.5" fill="#6A6195" text-anchor="middle">当前权重</text><rect x="178.0" y="58.0" width="122.0" height="66.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="239.0" y="87.5" font-size="15" fill="#32506D" text-anchor="middle" font-weight="700">rollout</text><text x="239.0" y="106.2" font-size="11.5" fill="#56718C" text-anchor="middle">采样一条回答</text><rect x="330.0" y="58.0" width="122.0" height="66.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="391.0" y="87.5" font-size="15" fill="#79482F" text-anchor="middle" font-weight="700">reward</text><text x="391.0" y="106.2" font-size="11.5" fill="#94664D" text-anchor="middle">给回答打分</text><rect x="482.0" y="58.0" width="122.0" height="66.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="543.0" y="87.5" font-size="15" fill="#79482F" text-anchor="middle" font-weight="700">advantage</text><text x="543.0" y="106.2" font-size="11.5" fill="#94664D" text-anchor="middle">比组内平均好多少</text><rect x="634.0" y="58.0" width="122.0" height="66.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="695.0" y="87.5" font-size="15" fill="#4C4278" text-anchor="middle" font-weight="700">loss</text><text x="695.0" y="106.2" font-size="11.5" fill="#6A6195" text-anchor="middle">把 A 变成梯度</text><path d="M150.0 91.0 L176.0 91.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f4m0)"/><path d="M302.0 91.0 L328.0 91.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f4m0)"/><path d="M454.0 91.0 L480.0 91.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f4m0)"/><path d="M606.0 91.0 L632.0 91.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f4m0)"/><path d="M695.0 126.0 L695.0 160.0 L87.0 160.0 L87.0 128.0" fill="none" stroke="#8676BC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f4m1)"/><rect x="253.7" y="150.3" width="274.6" height="19.4" rx="4" fill="#FFFDF9" opacity="0.94"/><text x="391.0" y="164.3" font-size="12" fill="#5F584F" text-anchor="middle">更新 LoRA，下一步用新权重再采样（on-policy）</text><rect x="30.0" y="232.0" width="200.0" height="84.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="130.0" y="260.9" font-size="14.5" fill="#524C45" text-anchor="middle" font-weight="700">SFT</text><text x="130.0" y="279.9" font-size="12" fill="#746D64" text-anchor="middle">不采样也不打分</text><text x="130.0" y="298.3" font-size="12" fill="#746D64" text-anchor="middle">直接学标准答案（A ≡ 1）</text><rect x="290.0" y="232.0" width="200.0" height="84.0" rx="12" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="390.0" y="260.9" font-size="14.5" fill="#62521E" text-anchor="middle" font-weight="700">OPD 蒸馏</text><text x="390.0" y="279.9" font-size="12" fill="#7F6F3A" text-anchor="middle">老师逐 token 批改</text><text x="390.0" y="298.3" font-size="12" fill="#7F6F3A" text-anchor="middle">用 reverse KL 当 A</text><rect x="550.0" y="232.0" width="200.0" height="84.0" rx="12" fill="#E4F4F0" stroke="#97CABF" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="650.0" y="260.9" font-size="14.5" fill="#2E5D55" text-anchor="middle" font-weight="700">observation mask</text><text x="650.0" y="279.9" font-size="12" fill="#4F7971" text-anchor="middle">工具 / 环境说的话</text><text x="650.0" y="298.3" font-size="12" fill="#4F7971" text-anchor="middle">只看不学（mask = 0）</text><path d="M130.0 230.0 L239.0 126.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#f4m0)"/><path d="M390.0 230.0 L540.0 126.0" fill="none" stroke="#B8983E" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#f4m2)"/><path d="M650.0 230.0 L690.0 126.0" fill="none" stroke="#4F9C8E" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#f4m3)"/><text x="390.0" y="352.0" font-size="12.5" fill="#8C847A" text-anchor="middle">虚线框：后面章节才展开的三个“变体”——它们改的都是同一条链上的某一环</text></svg></div><figcaption><b>图 4</b>　最小词汇表：上面一排是 GRPO 的主线，下面三个虚线框是后续章节的变体。</figcaption></figure>
+<h3>1. SFT 与 RL</h3>
+<ul>
+<li><strong>SFT（监督微调）</strong>：给模型标准答案，让它照着模仿，用 <code>cross_entropy</code> 学。</li>
+<li><strong>RL（强化学习）</strong>：让模型<strong>自己作答</strong>，用 reward 打分，把好的回答强化、差的压下去。</li>
+</ul>
+<p>SFT 可以看成 RL 的特例：回答不是模型自己采的，而是人写好的，并且每个回答的“好坏分”都固定为 1。课程里 GRPO 往后都是 RL 或蒸馏，SFT 只在 Spec-o3、Medical OPD 等章节当“热启动”出现。</p>
+<h3>2. policy、rollout、on-policy</h3>
+<ul>
+<li><strong>policy（策略）</strong> = 当前正在训练的那份权重，也就是“模型现在的脾气”。</li>
+<li><strong>rollout</strong> = 从一个 prompt 出发，模型生成的一整条回答。</li>
+<li><strong>on-policy</strong> = 训练数据由<strong>当前</strong>权重采样而来，所以 demo 每一步都要先存权重、再采样、再更新。用旧权重采的数据叫 <strong>off-policy</strong>，新旧之间的偏差靠下面的“重要性比率”来补偿。</li>
+</ul>
+<h3>3. reward</h3>
+<p>reward 就是给一条回答打的分。GSM8K 数学题用 0/1：<code>\boxed{}</code> 里的答案对就是 1，不对就是 0。Search-R1 还会加上格式分和搜索行为分，ALFWorld 看家务任务有没有完成。</p>
+<div class="co key"><div class="ct">🔑 一句话记住</div><div class="cb"><p>reward 的设计往往比算法本身更影响结果。每一章的 readme 都会专门解释自己的 reward，读的时候重点看这一段。</p>
+</div></div>
+<h3>4. advantage 与“组”</h3>
+<p>GRPO 对同一道题采 <code>group_size</code> 个回答，然后让它们<strong>组内比较</strong>：</p>
+<div class="formula"><div class="fm"><span class="c2">A</span> = reward − 组内平均 reward</div><div class="fcap">优势 = 这条回答比同组平均好多少</div></div>
+<figure class="fig" id="fig-group"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="330" rx="16" fill="#FFFDF9"/><text x="390.0" y="30.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">同一道题采 8 个回答：比平均好的被推高，比平均差的被压低</text><text x="390.0" y="54.0" font-size="13" fill="#5F584F" text-anchor="middle">组内平均 reward = 3 / 8 = 0.375</text><line x1="50.0" y1="170.0" x2="740.0" y2="170.0" stroke="#8C847A" stroke-width="1.2" stroke-linecap="round"/><text x="46.0" y="174.0" font-size="11.5" fill="#8C847A" text-anchor="end">A = 0</text><rect x="70" y="88.8" width="50" height="81.2" rx="4" fill="#3D84C6"><title>回答1: reward 1, advantage +0.625</title></rect><text x="95.0" y="80.8" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="600">+0.625</text><rect x="68.5" y="289.0" width="53.0" height="22.0" rx="11.0" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1"/><text x="95.0" y="304.1" font-size="11.5" fill="#32506D" text-anchor="middle" font-weight="600">✓ 答对</text><rect x="154" y="170.0" width="50" height="48.8" rx="4" fill="#D9804A"><title>回答2: reward 0, advantage -0.375</title></rect><text x="179.0" y="236.8" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="600">-0.375</text><rect x="152.5" y="289.0" width="53.0" height="22.0" rx="11.0" fill="#FCEDE3" stroke="#EAB999" stroke-width="1"/><text x="179.0" y="304.1" font-size="11.5" fill="#79482F" text-anchor="middle" font-weight="600">✗ 答错</text><rect x="238" y="170.0" width="50" height="48.8" rx="4" fill="#D9804A"><title>回答3: reward 0, advantage -0.375</title></rect><text x="263.0" y="236.8" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="600">-0.375</text><rect x="236.5" y="289.0" width="53.0" height="22.0" rx="11.0" fill="#FCEDE3" stroke="#EAB999" stroke-width="1"/><text x="263.0" y="304.1" font-size="11.5" fill="#79482F" text-anchor="middle" font-weight="600">✗ 答错</text><rect x="322" y="88.8" width="50" height="81.2" rx="4" fill="#3D84C6"><title>回答4: reward 1, advantage +0.625</title></rect><text x="347.0" y="80.8" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="600">+0.625</text><rect x="320.5" y="289.0" width="53.0" height="22.0" rx="11.0" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1"/><text x="347.0" y="304.1" font-size="11.5" fill="#32506D" text-anchor="middle" font-weight="600">✓ 答对</text><rect x="406" y="88.8" width="50" height="81.2" rx="4" fill="#3D84C6"><title>回答5: reward 1, advantage +0.625</title></rect><text x="431.0" y="80.8" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="600">+0.625</text><rect x="404.5" y="289.0" width="53.0" height="22.0" rx="11.0" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1"/><text x="431.0" y="304.1" font-size="11.5" fill="#32506D" text-anchor="middle" font-weight="600">✓ 答对</text><rect x="490" y="170.0" width="50" height="48.8" rx="4" fill="#D9804A"><title>回答6: reward 0, advantage -0.375</title></rect><text x="515.0" y="236.8" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="600">-0.375</text><rect x="488.5" y="289.0" width="53.0" height="22.0" rx="11.0" fill="#FCEDE3" stroke="#EAB999" stroke-width="1"/><text x="515.0" y="304.1" font-size="11.5" fill="#79482F" text-anchor="middle" font-weight="600">✗ 答错</text><rect x="574" y="170.0" width="50" height="48.8" rx="4" fill="#D9804A"><title>回答7: reward 0, advantage -0.375</title></rect><text x="599.0" y="236.8" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="600">-0.375</text><rect x="572.5" y="289.0" width="53.0" height="22.0" rx="11.0" fill="#FCEDE3" stroke="#EAB999" stroke-width="1"/><text x="599.0" y="304.1" font-size="11.5" fill="#79482F" text-anchor="middle" font-weight="600">✗ 答错</text><rect x="658" y="170.0" width="50" height="48.8" rx="4" fill="#D9804A"><title>回答8: reward 0, advantage -0.375</title></rect><text x="683.0" y="236.8" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="600">-0.375</text><rect x="656.5" y="289.0" width="53.0" height="22.0" rx="11.0" fill="#FCEDE3" stroke="#EAB999" stroke-width="1"/><text x="683.0" y="304.1" font-size="11.5" fill="#79482F" text-anchor="middle" font-weight="600">✗ 答错</text><text x="740.0" y="100.0" font-size="12.5" fill="#5F584F" text-anchor="end">↑ 被鼓励（蓝）</text><text x="740.0" y="262.0" font-size="12.5" fill="#5F584F" text-anchor="end">↓ 被压低（橙）</text></svg></div><figcaption><b>图 5</b>　组内比较的一个例子：8 个回答里 3 个答对。</figcaption></figure>
+<p>比平均好的被鼓励，比平均差的被压低。不需要再训练一个“评委模型”（critic），这是 GRPO 相对 PPO 最大的简化。如果整组 reward 完全一样，全对或全错，advantage 就全是 0，这组等于白采，日志里叫 <strong>degenerate group</strong>。</p>
+<div class="widget" id="w-group">
+<h5>🖐️ 动手：给 8 个回答判对错，看 advantage 怎么变</h5>
+<p class="hint">点按钮切换 ✓ / ✗。蓝色向上 = 被鼓励，橙色向下 = 被压低。试试“全对”或“全错”会发生什么。</p>
+<div class="row" id="ga-btns"></div>
+<svg id="ga-svg" viewBox="0 0 720 240" role="img"></svg>
+<p class="out" id="ga-out"></p>
+<script>
+(function(){
+  var r=[1,0,0,1,1,0,0,0],btns=document.getElementById('ga-btns'),svg=document.getElementById('ga-svg'),out=document.getElementById('ga-out');
+  function draw(){
+    var mean=r.reduce(function(a,b){return a+b;},0)/r.length;
+    btns.innerHTML='';
+    r.forEach(function(v,i){var b=document.createElement('button');b.textContent=(v?'✓ ':'✗ ')+'回答'+(i+1);if(v)b.className='on';b.onclick=function(){r[i]=1-r[i];draw();};btns.appendChild(b);});
+    var s='<text x="20" y="24" font-size="14" fill="#5F584F">组内平均 reward = '+mean.toFixed(3)+'</text>';
+    s+='<line x1="20" y1="120" x2="700" y2="120" stroke="#8C847A" stroke-width="1.2"/>';
+    r.forEach(function(v,i){var a=v-mean,x=40+i*82,h=Math.abs(a)*90,y=a>=0?120-h:120;
+      var c=a>0?'#3D84C6':(a<0?'#D9804A':'#CDC4B6');
+      s+='<rect x="'+x+'" y="'+y+'" width="50" height="'+Math.max(h,2)+'" rx="4" fill="'+c+'"></rect>';
+      s+='<text x="'+(x+25)+'" y="'+(a>=0?y-7:y+h+17)+'" font-size="13" text-anchor="middle" fill="#3B3833">'+(a>0?'+':'')+a.toFixed(3)+'</text>';
+      s+='<text x="'+(x+25)+'" y="232" font-size="12.5" text-anchor="middle" fill="#5F584F">'+(v?'✓':'✗')+' 回答'+(i+1)+'</text>';});
+    svg.innerHTML=s;
+    var same=r.every(function(v){return v===r[0];});
+    out.textContent=same?'⚠ 整组 reward 一样 → advantage 全是 0 → 这一组白采了（日志里的 degenerate group）'
+      :'比平均好的 '+r.filter(function(v){return v>mean;}).length+' 个被推高；比平均差的 '+r.filter(function(v){return v<mean;}).length+' 个被压低。答对的越少，每个答对的回答被推得越猛。';
+  }
+  draw();
+})();
+</script>
+</div>
+<h3>5. logprob 与重要性比率</h3>
+<ul>
+<li><strong>logprob</strong>：模型生成某个 token 的概率取对数。概率在 0 到 1 之间，所以 logprob 永远 ≤ 0，越接近 0 说明越“有把握”。</li>
+<li><strong>重要性比率 ratio</strong>：同一个 token 在新旧 policy 下的概率之比。</li>
+</ul>
+<div class="formula"><div class="fm">ratio = p<sub>新</sub> ÷ p<sub>旧</sub> = e<sup>(新 logprob − 旧 logprob)</sup></div></div>
+<p>ratio = 1.5 的意思是：这次更新之后，模型生成这个 token 的可能性变成了原来的 1.5 倍。RL 的 loss 基本都在“ratio × advantage”上做文章：<code>ppo</code> 给 ratio 加上裁剪（clip），<code>cispo</code> 换了裁剪的位置。这些在 <a href="01-loss-functions.htm">01 Loss Functions</a> 里细讲，建议先读它再读 GRPO。</p>
+<h3>6. LoRA 与权重</h3>
+<figure class="fig" id="fig-lora"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="290" rx="16" fill="#FFFDF9"/><text x="390.0" y="30.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">LoRA：原权重冻住不动，只训练旁边一对“细长”的小矩阵</text><rect x="30.0" y="62.0" width="150.0" height="160.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="105.0" y="132.4" font-size="26" fill="#524C45" text-anchor="middle" font-weight="700">W</text><text x="105.0" y="155.1" font-size="12.5" fill="#746D64" text-anchor="middle">原模型权重</text><text x="105.0" y="174.1" font-size="12.5" fill="#746D64" text-anchor="middle">冻结 ❄</text><text x="198.0" y="150.0" font-size="30" fill="#5F584F" text-anchor="middle" font-weight="300">+</text><rect x="218.0" y="62.0" width="30.0" height="160.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="233.0" y="240.0" font-size="14" fill="#79482F" text-anchor="middle" font-weight="700">B</text><text x="266.0" y="82.0" font-size="22" fill="#5F584F" text-anchor="middle">×</text><rect x="286.0" y="62.0" width="170.0" height="30.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="371.0" y="112.0" font-size="14" fill="#79482F" text-anchor="middle" font-weight="700">A</text><text x="371.0" y="160.0" font-size="18" fill="#79482F" text-anchor="middle" font-weight="700" font-family="'Cambria Math',Cambria,'Times New Roman',serif">ΔW = B × A</text><text x="371.0" y="186.0" font-size="12.5" fill="#5F584F" text-anchor="middle">细的那条边 = rank</text><text x="371.0" y="206.0" font-size="12" fill="#8C847A" text-anchor="middle">（demo 里是 32）</text><rect x="490.0" y="62.0" width="260.0" height="160.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="620.0" y="118.5" font-size="14" fill="#32506D" text-anchor="middle" font-weight="700">以一层 4096×4096 为例</text><text x="620.0" y="138.0" font-size="12.5" fill="#56718C" text-anchor="middle">全量训练：约 1678 万个参数</text><text x="620.0" y="157.0" font-size="12.5" fill="#56718C" text-anchor="middle">LoRA rank 32：约 26 万个</text><text x="620.0" y="176.0" font-size="12.5" fill="#56718C" text-anchor="middle">（只占 1.6%）</text><text x="390.0" y="268.0" font-size="12.5" fill="#8C847A" text-anchor="middle">保存的就是这对小矩阵：save_weights_for_sampler → 给采样/评测用；save_state → 完整断点，用来续训</text></svg></div><figcaption><b>图 6</b>　LoRA 的直觉：只训练一个“补丁”。参数量按 4096×4096 的一层估算，仅作量级示意。</figcaption></figure>
+<p>LoRA 不动原模型，只训练一个低秩适配器，demo 里 rank = 32。训练结束保存的就是这个小“补丁”，地址是 <code>trio://</code> 开头的云端路径：</p>
+<ul>
+<li><code>save_weights_for_sampler</code>：存一份给采样和评测用；</li>
+<li><code>save_state</code>：存完整的断点，用来续训。</li>
+</ul>
+<h3>7. OPD：让老师逐 token 批改</h3>
+<figure class="fig" id="fig-opd"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="300" rx="16" fill="#FFFDF9"/><text x="390.0" y="30.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">同样是“学生自己作答”，信号来源不一样</text><text x="30.0" y="82.0" font-size="14" fill="#79482F" text-anchor="start" font-weight="700">RL（GRPO）</text><rect x="150.0" y="62.0" width="31.0" height="32.0" rx="7" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.1"/><text x="165.5" y="82.7" font-size="13" fill="#79482F" text-anchor="middle" font-weight="500">先</text><rect x="187.0" y="62.0" width="31.0" height="32.0" rx="7" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.1"/><text x="202.5" y="82.7" font-size="13" fill="#79482F" text-anchor="middle" font-weight="500">算</text><rect x="224.0" y="62.0" width="57.4" height="32.0" rx="7" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.1"/><text x="252.7" y="82.7" font-size="13" fill="#79482F" text-anchor="middle" font-weight="500">23×47</text><rect x="287.4" y="62.0" width="28.8" height="32.0" rx="7" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.1"/><text x="301.8" y="82.7" font-size="13" fill="#79482F" text-anchor="middle" font-weight="500">=</text><rect x="322.2" y="62.0" width="50.2" height="32.0" rx="7" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.1"/><text x="347.3" y="82.7" font-size="13" fill="#79482F" text-anchor="middle" font-weight="500">1081</text><rect x="378.4" y="62.0" width="31.0" height="32.0" rx="7" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.1"/><text x="393.9" y="82.7" font-size="13" fill="#79482F" text-anchor="middle" font-weight="500">。</text><text x="560.0" y="70.0" font-size="12.5" fill="#5F584F" text-anchor="start">整条回答只有一个分数</text><text x="560.0" y="90.0" font-size="12.5" fill="#8C847A" text-anchor="start">（答对 1 / 答错 0）</text><text x="30.0" y="172.0" font-size="14" fill="#62521E" text-anchor="start" font-weight="700">OPD 蒸馏</text><rect x="150.0" y="152.0" width="31.0" height="32.0" rx="7" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.1"/><text x="165.5" y="172.7" font-size="13" fill="#3A5836" text-anchor="middle" font-weight="500">先</text><text x="165.5" y="199.5" font-size="10.5" fill="#5A7755" text-anchor="middle">+</text><rect x="187.0" y="152.0" width="31.0" height="32.0" rx="7" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.1"/><text x="202.5" y="172.7" font-size="13" fill="#3A5836" text-anchor="middle" font-weight="500">算</text><text x="202.5" y="199.5" font-size="10.5" fill="#5A7755" text-anchor="middle">+</text><rect x="224.0" y="152.0" width="57.4" height="32.0" rx="7" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.1"/><text x="252.7" y="172.7" font-size="13" fill="#62521E" text-anchor="middle" font-weight="500">23×47</text><text x="252.7" y="199.5" font-size="10.5" fill="#7F6F3A" text-anchor="middle">?</text><rect x="287.4" y="152.0" width="28.8" height="32.0" rx="7" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.1"/><text x="301.8" y="172.7" font-size="13" fill="#3A5836" text-anchor="middle" font-weight="500">=</text><text x="301.8" y="199.5" font-size="10.5" fill="#5A7755" text-anchor="middle">+</text><rect x="322.2" y="152.0" width="50.2" height="32.0" rx="7" fill="#FAE9EB" stroke="#DFACB4" stroke-width="1.1"/><text x="347.3" y="172.7" font-size="13" fill="#75404A" text-anchor="middle" font-weight="500">1081</text><text x="347.3" y="199.5" font-size="10.5" fill="#915F68" text-anchor="middle">−</text><rect x="378.4" y="152.0" width="31.0" height="32.0" rx="7" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.1"/><text x="393.9" y="172.7" font-size="13" fill="#3A5836" text-anchor="middle" font-weight="500">。</text><text x="393.9" y="199.5" font-size="10.5" fill="#5A7755" text-anchor="middle">+</text><text x="560.0" y="160.0" font-size="12.5" fill="#5F584F" text-anchor="start">每个 token 都有老师的分</text><text x="560.0" y="180.0" font-size="12.5" fill="#8C847A" text-anchor="start">（老师觉得不像样的地方被压低）</text><text x="390.0" y="250.0" font-size="12.5" fill="#5F584F" text-anchor="middle">OPD：老师模型对学生的回答逐 token 算 logprob，差距（reverse KL）当作 advantage</text><text x="390.0" y="274.0" font-size="12.5" fill="#8C847A" text-anchor="middle">OPSD：老师就是第 0 步的自己，只是在 prompt 里多给了参考解答</text></svg></div><figcaption><b>图 7</b>　RL 与 OPD 的区别：一个分数管整条回答，还是每个 token 都有老师的分。</figcaption></figure>
+<p>OPD（On-Policy Distillation）同样让学生自己采样，但信号不来自 reward。<strong>老师模型</strong>对学生回答里的每个 token 算 logprob，再把学生和老师的差距（reverse KL）当作 advantage，相当于老师拿红笔逐字批改。OPSD 更进一步：老师就是第 0 步的自己，只是 prompt 里多给了参考解答。详见 <a href="05-general-opd.htm">05 General OPD</a> 和 <a href="09-opsd.htm">09 OPSD</a>。</p>
+<h3>8. 多轮交互与 observation mask</h3>
+<p>Agentic RL 让模型在回答中途调用工具，比如搜索、代码解释器或 TextWorld 游戏环境。工具返回的内容叫 <strong>observation</strong>，会拼进上下文给模型看，但<strong>不参与 loss</strong>：</p>
+<figure class="fig" id="fig-mask"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="250" rx="16" fill="#FFFDF9"/><text x="390.0" y="30.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">多轮对话里，模型说的话才学；工具 / 环境说的话只看不学</text><rect x="30.0" y="84.0" width="80.5" height="32.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="70.2" y="104.5" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="500">我先算一下</text><rect x="116.5" y="84.0" width="59.2" height="32.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="146.1" y="104.5" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="500">&lt;code&gt;</text><rect x="181.8" y="84.0" width="95.4" height="32.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="229.4" y="104.5" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="500">print(23*47)</text><rect x="283.1" y="84.0" width="66.1" height="32.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="316.2" y="104.5" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="500">&lt;/code&gt;</text><rect x="355.2" y="84.0" width="73.0" height="32.0" rx="7" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.1" stroke-dasharray="4 3"/><text x="391.8" y="104.5" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="500">&lt;output&gt;</text><rect x="434.2" y="84.0" width="49.0" height="32.0" rx="7" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.1" stroke-dasharray="4 3"/><text x="458.8" y="104.5" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="500">1081</text><rect x="489.2" y="84.0" width="79.9" height="32.0" rx="7" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.1" stroke-dasharray="4 3"/><text x="529.2" y="104.5" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="500">&lt;/output&gt;</text><rect x="575.1" y="84.0" width="80.5" height="32.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="615.4" y="104.5" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="500">所以答案是</text><rect x="661.6" y="84.0" width="49.0" height="32.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="686.1" y="104.5" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="500">1081</text><path d="M30.2 127.0 L30.2 134.0 L346.2 134.0 L346.2 127.0" fill="none" stroke="#5F86B0" stroke-width="1.3" stroke-linejoin="round"/><text x="188.2" y="152.0" font-size="12" fill="#5F584F" text-anchor="middle">模型的动作：mask = 1，参与 loss</text><path d="M361.8 127.0 L361.8 134.0 L561.2 134.0 L561.2 127.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linejoin="round"/><text x="461.5" y="152.0" font-size="12" fill="#5F584F" text-anchor="middle">环境的观察：mask = 0</text><path d="M573.4 127.0 L573.4 134.0 L708.1 134.0 L708.1 127.0" fill="none" stroke="#5F86B0" stroke-width="1.3" stroke-linejoin="round"/><text x="640.8" y="152.0" font-size="12" fill="#5F584F" text-anchor="middle">模型：参与 loss</text><text x="390.0" y="210.0" font-size="12.5" fill="#5F584F" text-anchor="middle">代码里的做法：observation 这几个 token 的 logprobs 和 advantages 都填 0 → 对梯度没有贡献</text></svg></div><figcaption><b>图 8</b>　observation mask：工具返回的内容进入上下文，但不进入 loss。</figcaption></figure>
+<div class="co tip"><div class="ct">💡 为什么环境说的话不能学？</div><div class="cb"><p>reward 奖励的是“模型做了什么”。环境返回的 <code>1081</code> 是 Python 算出来的，模型自己并没有做这件事。要是连它也强化，等于教模型<strong>自己编造工具结果</strong>，以后可能干脆不调用工具，直接“脑补”一个输出。</p>
+</div></div>
+<h3>9. 把 9 个词装进一个公式</h3>
+<figure class="fig" id="fig-knobs"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 268" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="268" rx="16" fill="#FFFDF9"/><text x="390.0" y="34.0" font-size="15" fill="#5F584F" text-anchor="middle" font-weight="700">整门课的主线：一个公式，三个旋钮</text><text x="390.0" y="84.0" font-size="27" text-anchor="middle" font-family="'Cambria Math',Cambria,'Times New Roman',serif"><tspan fill="#3B3833" font-weight="400">loss = − Σ  </tspan><tspan fill="#5F86B0" font-weight="700">mask</tspan><tspan fill="#3B3833" font-weight="400">  ×  </tspan><tspan fill="#D08158" font-weight="700">A</tspan><tspan fill="#3B3833" font-weight="400">  ×  </tspan><tspan fill="#8676BC" font-weight="700">f(ratio)</tspan></text><rect x="30.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="145.0" y="143.1" font-size="15.5" fill="#32506D" text-anchor="middle" font-weight="700">① mask</text><text x="145.0" y="162.9" font-size="12.5" fill="#56718C" text-anchor="middle">哪些 token 参与学习</text><text x="145.0" y="204.0" font-size="12.5" fill="#32506D" text-anchor="middle"><tspan x="145.0" dy="0.0">例：observation mask</tspan><tspan x="145.0" dy="18.1">工具输出不参与学习</tspan></text><rect x="113.0" y="106.0" width="64.0" height="20.0" rx="10.0" fill="#5F86B0" stroke="#5F86B0" stroke-width="1"/><text x="145.0" y="120.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">本章重点</text><rect x="275.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="390.0" y="143.1" font-size="15.5" fill="#79482F" text-anchor="middle" font-weight="700">② A 信号</text><text x="390.0" y="162.9" font-size="12.5" fill="#94664D" text-anchor="middle">好坏从哪来、有多大</text><text x="390.0" y="204.0" font-size="12.5" fill="#79482F" text-anchor="middle"><tspan x="390.0" dy="0.0">例：reward − 组平均</tspan><tspan x="390.0" dy="18.1">OPD 里老师的逐 token 打分</tspan></text><rect x="358.0" y="106.0" width="64.0" height="20.0" rx="10.0" fill="#D08158" stroke="#D08158" stroke-width="1"/><text x="390.0" y="120.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">本章重点</text><rect x="520.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="635.0" y="143.1" font-size="15.5" fill="#4C4278" text-anchor="middle" font-weight="700">③ f(ratio)</text><text x="635.0" y="162.9" font-size="12.5" fill="#6A6195" text-anchor="middle">每步怎么更新、走多远</text><text x="635.0" y="204.0" font-size="12.5" fill="#4C4278" text-anchor="middle"><tspan x="635.0" dy="0.0">例：重要性比率 ratio</tspan><tspan x="635.0" dy="18.1">PPO 裁剪（第 01 章细讲）</tspan></text><rect x="603.0" y="106.0" width="64.0" height="20.0" rx="10.0" fill="#8676BC" stroke="#8676BC" stroke-width="1"/><text x="635.0" y="120.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">本章重点</text></svg></div><figcaption><b>图 9</b>　后面 18 章都可以看成在拧这三个旋钮之一。第一次见不用全懂，记住形状就好。</figcaption></figure>
+<h2 id="s5">五、第一次训练：命令逐个拆</h2>
+<figure class="fig" id="fig-cmd"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="300" rx="16" fill="#FFFDF9"/><text x="390.0" y="30.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">第一次训练命令，逐个参数拆开看</text><rect x="24.0" y="52.0" width="732.0" height="44.0" rx="10" fill="#F4F0E9" stroke="#DDD5C9" stroke-width="1.2"/><text x="390.0" y="80.0" font-size="12.2" fill="#3B3833" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">uv run python experiments/grpo/01-demo-sync.py --steps 10 --batch-size 4 --group-size 8 --max-tokens 512</text><rect x="30.0" y="122.0" width="172.0" height="66.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="116.0" y="150.5" font-size="14" fill="#4C4278" text-anchor="middle" font-weight="700">--steps 10</text><text x="116.0" y="170.0" font-size="12.5" fill="#6A6195" text-anchor="middle">更新 10 次权重</text><rect x="216.0" y="122.0" width="172.0" height="66.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="302.0" y="150.5" font-size="14" fill="#32506D" text-anchor="middle" font-weight="700">--batch-size 4</text><text x="302.0" y="170.0" font-size="12.5" fill="#56718C" text-anchor="middle">每步取 4 道题</text><rect x="402.0" y="122.0" width="172.0" height="66.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="488.0" y="150.5" font-size="14" fill="#79482F" text-anchor="middle" font-weight="700">--group-size 8</text><text x="488.0" y="170.0" font-size="12.5" fill="#94664D" text-anchor="middle">每题采 8 个回答</text><rect x="588.0" y="122.0" width="172.0" height="66.0" rx="12" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="674.0" y="150.5" font-size="14" fill="#62521E" text-anchor="middle" font-weight="700">--max-tokens 512</text><text x="674.0" y="170.0" font-size="12.5" fill="#7F6F3A" text-anchor="middle">每个回答最多 512 token</text><rect x="130.0" y="214.0" width="520.0" height="60.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="390.0" y="239.9" font-size="15" fill="#3A5836" text-anchor="middle" font-weight="700">每步 4 × 8 = 32 条回答；10 步一共 320 条</text><text x="390.0" y="259.6" font-size="12.5" fill="#5A7755" text-anchor="middle">每步最多采样 32 × 512 ≈ 1.6 万个 token（实际回答通常更短）</text></svg></div><figcaption><b>图 10</b>　第一次训练命令拆解。这一步会消耗 PyTRIO 额度，跑之前先看控制台余额。</figcaption></figure>
+<pre class="code" data-lang="powershell"><code><span class="hk">uv</span> run <span class="hk">python</span> experiments/grpo/<span class="hn">01</span>-demo-sync.py --steps <span class="hn">10</span> --batch-size <span class="hn">4</span> --group-size <span class="hn">8</span> --max-tokens <span class="hn">512</span> --swanlab-mode online
+</code></pre>
+<p>跑起来以后，终端每步会打印一行 <code>Step 3 | reward: … | degenerate: …% | …</code>，SwanLab 里重点看这三条曲线（名字就是脚本里 <code>swanlab.log</code> 写的键）：</p>
+<ul>
+<li><strong><code>reward</code></strong>：这一步所有回答的平均分，应该慢慢往上走，但会抖；</li>
+<li><strong><code>frac_degenerate</code></strong>：整组 reward 一样的题目占比。太高说明题目对当前模型太难或太简单，很多组白采了；</li>
+<li><strong><code>rollout/avg_gen_len</code></strong>：平均回答长度。RL 训练中常能看到模型“想得越来越长”。</li>
+</ul>
+<div class="co real"><div class="ct">🔧 在真实项目里<span class="sep">·</span>这一步就是组队学习的 Task01</div><div class="cb"><p>Datawhale 组队学习的 Task01 就对应本章：装好环境、注册两个账号、跑通第一次训练，再把 SwanLab 的 online 记录链接交上去。真实项目里也是这个顺序：<strong>先用最小配置跑通整条链路，看懂日志，再加步数、换模型。</strong></p>
+</div></div>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>花钱的那一步</div><div class="cb"><p>这条命令会消耗 PyTRIO 额度。按我们的约定，跑之前先看余额、估算消耗，确认没问题再执行。本仓库的 demo 参数都很小（几道题、几个采样、十来步），目的是算法级复现，不是刷榜。</p>
+</div></div>
+<h2 id="s6">六、命令速查</h2>
+<pre class="code" data-lang="powershell"><code><span class="hk">uv</span> sync                         <span class="hc"># 装 / 恢复依赖</span>
+<span class="hk">uv</span> run trio login               <span class="hc"># PyTRIO 登录</span>
+<span class="hk">uv</span> run swanlab login            <span class="hc"># SwanLab 登录</span>
+<span class="hk">uv</span> run swanlab verify           <span class="hc"># 检查 SwanLab 凭据</span>
+<span class="hk">uv</span> run swanlab watch experiments/grpo/swanlog   <span class="hc"># 本地看日志，浏览器开 http://127.0.0.1:5092</span>
+</code></pre>
+<div class="co quiz"><div class="ct">📝 考验一下</div><div class="cb"><ol class="quizlist"><li><div class="q"><p>训练进行中，你的电脑断网了，会发生什么？如果只是 SwanLab 连不上呢？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p><strong>电脑断网，训练会停。</strong> 训练循环在你电脑上，每一步都要和 PyTRIO 来回通信（发数据、收采样结果），断网就断了“指挥线”。
+<strong>只是 SwanLab 连不上，训练本身通常不受影响。</strong> SwanLab 只是记录员，日志会先留在本地（readme 提到“模式意外回退”时用 <code>swanlab ping</code> 查网络），之后可以补传。</p>
+</div></details></li><li><div class="q"><p>为什么这门课用 CPU 版 torch 就够了？什么时候本地 torch 才会真的参与计算？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>大模型的前向、反向和更新都在 PyTRIO 云端做，内置 loss（<code>cross_entropy</code> / <code>importance_sampling</code> / <code>ppo</code>）也在云端算。只有<strong>自定义 loss</strong>（cispo、DAPO、GSPO 等，走 <code>forward_backward_custom</code>）时，云端才把可求导的 logprob 传回来，由本地 torch 计算 loss 和梯度。这部分计算量很小，CPU 足够。</p>
+</div></details></li><li><div class="q"><p>一组 8 个回答的 reward 全是 1，它们的 advantage 是多少？这组数据有用吗？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>组内平均是 1，每个回答的 A = 1 − 1 = 0。advantage 全为 0，loss 对它们没有任何推力，这组算是<strong>白采</strong>了，也就是 degenerate group。太简单的题全对、太难的题全错，都会出现这种情况。第 07 章 DAPO 的“动态采样”就是专门治这个问题的。</p>
+</div></details></li><li><div class="q"><p><code>--steps 10 --batch-size 4 --group-size 8</code> 一共会采样多少条回答？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>每步 4 道题 × 每题 8 个回答 = 32 条；10 步共 <strong>320 条</strong>。再乘上每条最多 512 token，就能估出采样量的上限。</p>
+</div></details></li><li><div class="q"><p>某个 token 的旧 logprob = −2.0，新 logprob = −1.0。ratio 是多少？说明了什么？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>ratio = e<sup>(−1.0 − (−2.0))</sup> = e<sup>1</sup> ≈ 2.72。更新之后，模型生成这个 token 的概率变成了原来的约 2.7 倍，变化相当大。PPO 这类方法会对这么大的 ratio 加以限制（下一章细讲）。</p>
+</div></details></li><li><div class="q"><p>在 ReTool 里，模型写了 <code>print(23*47)</code>，Python 返回 <code>1081</code>。这个 <code>1081</code> 该不该参与 loss？为什么？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p><strong>不该。</strong> 它是环境（Python 解释器）的输出，不是模型的动作。强化它等于教模型自己编造工具结果。代码里会把这些 observation token 的 logprob 和 advantage 置 0，也就是 observation mask。</p>
+</div></details></li></ol></div></div>
+<div class="co now"><div class="ct">🌱 学之前 → 现在你能</div><div class="cb"><ul>
+<li>画出“本地调度、PyTRIO 计算、SwanLab 记录”的三方分工图，说出每一步数据怎么流</li>
+<li>用 <code>uv sync</code> / <code>uv run</code> 管理环境，知道 <code>command not found</code> 该怎么排查</li>
+<li>看懂第一次训练命令，算出它会采多少条回答</li>
+<li>用 9 个基础词读懂后面章节的代码：policy、rollout、on-policy、reward、advantage、logprob、ratio、LoRA、observation mask</li>
+<li>知道这门课的主线是 <code>loss = −Σ mask × A × f(ratio)</code>：后面每一章都在拧其中一个旋钮</li>
+</ul>
+</div></div>
+<div class="co cheer"><div class="ct">💌 给你的话</div><div class="cb"><p>第一章最难的地方往往不在知识上，而在“环境能不能跑起来”。这一关你已经过了：uv、PyTRIO、SwanLab 都装好、登录好了，很多人在这里就劝退了。</p>
+<p>接下来的内容会一章比一章有意思，因为每一章都在回答同一个问题：<strong>怎样让模型更聪明地从自己的尝试里学习？</strong> 你已经有了读懂答案的全部词汇。慢慢来，先把第 01 章那张 PPO 裁剪图看明白，后面的路就顺了。</p>
+</div></div>
+
+<div class="done"><button id="donebtn" data-key="notes-read-rl-00">✓ 我读完这一章了</button></div>
+<nav class="pager"><a href="intro.htm"><small>← 上一章</small>导读 学习地图 · 一张图串起 19 章</a><a class="nx" href="01-loss-functions.htm"><small>下一章 →</small>01 Loss Functions · 从直觉理解强化学习损失</a></nav>
+<div class="src">笔记依据：Datawhale · agentic-rl-lab · <code>experiments/getting-started/readme.md</code>（主要依据本地仓库 main@75fbe27（2026-11-17）；17 ToolRL、18 SWE-Gym 依据 GitHub main@6065110（2026-12-07））。图均为笔记自绘；数字以原文为准。</div>
+</main></div>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('aside.toc a[href^="#"]'));
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var hs=[].slice.call(document.querySelectorAll('main h2[id]'));
+function spy(){var cur=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<120)cur=hs[i].id;}
+links.forEach(function(a){a.classList.remove('on');});if(cur&&map[cur])map[cur].classList.add('on');}
+document.addEventListener('scroll',spy,{passive:true});spy();
+var b=document.getElementById('donebtn');if(b){var key=b.getAttribute('data-key');
+function paint(){var on=LS.get(key)==='1';b.classList.toggle('on',on);b.textContent=on?'✓ 已读完（再点一下取消）':'✓ 我读完这一章了';}
+b.onclick=function(){LS.set(key,LS.get(key)==='1'?'0':'1');paint();};paint();}
+})();
+</script>
+
+</body></html>

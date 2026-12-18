@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 多模态与全模态 · AI Infra 图文笔记</title>
+<script>
+window.LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+(function(){var k='notes-theme',r=document.documentElement,s=LS.get(k);if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=dark?'light':'dark';r.setAttribute('data-theme',n);LS.set(k,n);};})();
+</script>
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFDF9;--fg:#3A3732;--fg2:#5B544B;--mut:#7E766B;--line:#E6DFD3;--line2:#D6CCBD;--sage:#4F7A48;--sage-s:#A7C59F;--sage-bg:#EEF5EB;--sky:#436E9A;--sky-s:#A0BBD6;--sky-bg:#EAF1F8;--lilac:#6A5BA3;--lilac-s:#B7ABD8;--lilac-bg:#F2EFF9;--peach:#A85F38;--peach-s:#EAB999;--peach-bg:#FCF0E8;--butter:#86691F;--butter-s:#DEC98D;--butter-bg:#FAF4E1;--rose:#9E4F5F;--rose-s:#DFACB4;--rose-bg:#FAEDEF;--mint:#3A7D71;--mint-s:#97CABF;--mint-bg:#E8F5F2;--code:#F4F0E9;--hl:#FBEFC8;--shadow:0 1px 2px rgba(80,60,40,.05),0 12px 32px -14px rgba(80,60,40,.16);--figfilter:none}
+:root[data-theme=dark]{--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.86 'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sky) 30%,transparent)}
+a:hover{border-bottom-color:var(--sky)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;font-size:14px}
+.top a{border:0;color:var(--fg2)}.top a:hover{color:var(--fg)}
+.top .crumb{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.top .nav a{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);margin-left:6px;white-space:nowrap}
+.top button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--fg2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;padding:0 22px}
+aside.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:30px 4px 30px 0;font-size:13.5px;line-height:1.6}
+aside.toc .tt{font-weight:700;color:var(--mut);letter-spacing:.08em;font-size:12px;margin-bottom:10px}
+aside.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+aside.toc li{margin:2px 0}
+aside.toc a{display:block;border:0;color:var(--fg2);padding:5px 10px;border-radius:9px;border-left:3px solid transparent}
+aside.toc a:hover{background:var(--paper)}
+aside.toc a.on{background:var(--paper);color:var(--fg);border-left-color:var(--lilac-s);font-weight:600}
+aside.toc .side{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line2);color:var(--mut);font-size:12.5px}
+main{min-width:0;max-width:820px;padding:30px 0 90px}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}aside.toc{display:none}}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px 36px 30px;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;right:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-bg),transparent);opacity:.95}
+.hero .no{position:relative;font:800 15px/1 Consolas,monospace;color:var(--accent);letter-spacing:.12em}
+.hero h1{position:relative;font-size:34px;line-height:1.3;margin:12px 0 6px;font-weight:800;letter-spacing:.01em}
+.hero .sub{position:relative;font-size:18px;color:var(--fg2);margin:0 0 16px}
+.hero .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--fg2)}
+.hero .promise{position:relative;margin:0;padding:14px 16px;border-radius:14px;background:var(--accent-bg);color:var(--fg);font-size:15.5px}
+.hero .promise b{color:var(--accent)}
+h2{font-size:24px;line-height:1.4;margin:58px 0 16px;font-weight:800;display:flex;gap:12px;align-items:baseline}
+h2:before{content:"";flex:none;width:8px;height:22px;border-radius:4px;background:var(--accent-s);transform:translateY(3px)}
+h3{font-size:18.5px;margin:34px 0 10px;color:var(--fg)}
+h4{font-size:16.5px;margin:24px 0 6px;color:var(--fg2)}
+p{margin:12px 0}
+strong{color:var(--fg);font-weight:700}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px}
+ul,ol{padding-left:1.5em}li{margin:5px 0}li::marker{color:var(--mut)}
+hr{border:0;border-top:1px dashed var(--line2);margin:36px 0}
+code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.88em;background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:15px 18px;overflow:auto;font:13.6px/1.7 Consolas,'Cascadia Mono',monospace;margin:14px 0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}
+.hc{color:var(--sage)}.hs{color:var(--peach)}.hk{color:var(--lilac);font-weight:600}.hn{color:var(--sky)}
+.codecard{margin:20px 0}.codecard .cap{font-size:13px;color:var(--mut);margin:0 0 -6px 4px}
+.tbl{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--paper));text-align:left;font-weight:700;color:var(--fg2)}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.m{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:1.06em;white-space:nowrap;color:var(--fg)}
+.formula{margin:20px 0;padding:18px 20px;border-radius:16px;background:var(--paper);border:1px dashed var(--line2);text-align:center}
+.formula .fm{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:22px;line-height:1.7}
+.formula .fm.multi{font-size:18.5px;line-height:1.95}
+.formula .fm .nt{font-family:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif;font-size:13.5px;color:var(--mut);margin-left:6px}
+.formula .fcap{font-size:13.5px;color:var(--mut);margin-top:6px}
+.c1{color:var(--sky);font-weight:700}.c2{color:var(--peach);font-weight:700}.c3{color:var(--lilac);font-weight:700}.c4{color:var(--sage);font-weight:700}.c5{color:var(--rose);font-weight:700}.c6{color:var(--butter);font-weight:700}
+.fig{margin:24px 0;padding:0}
+.fig .svgbox{background:#FFFDF9;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);filter:var(--figfilter)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13.5px;color:var(--mut);margin:9px 6px 0;line-height:1.65}
+.fig figcaption b{color:var(--fg2)}
+.fig.photo img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig.photo.zoomed{position:fixed;inset:0;z-index:200;margin:0;background:rgba(30,28,25,.88);overflow:auto;padding:24px;cursor:zoom-out}
+.fig.photo.zoomed .svgbox{display:inline-block;min-width:100%;border:0;border-radius:6px;background:#fff}
+.fig.photo.zoomed img{width:auto;max-width:none;cursor:zoom-out}
+.fig.photo.zoomed figcaption{color:#EDE7DD;position:sticky;left:0}
+.fig.photo.zoomed figcaption b{color:#fff}
+.src-tag{display:inline-block;margin-left:8px;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.co{margin:22px 0;padding:15px 20px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--line2);background:var(--paper)}
+.co .ct{font-weight:800;font-size:15px;margin-bottom:4px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.co .ct .sep{color:var(--mut);font-weight:400}
+.co .cb>:first-child{margin-top:4px}.co .cb>:last-child{margin-bottom:2px}
+.co.hook{background:var(--peach-bg);border-color:color-mix(in srgb,var(--peach-s) 55%,transparent);border-left-color:var(--peach-s)}.co.hook .ct{color:var(--peach)}
+.co.levels{background:var(--butter-bg);border-color:color-mix(in srgb,var(--butter-s) 55%,transparent);border-left-color:var(--butter-s)}.co.levels .ct{color:var(--butter)}
+.co.key{background:var(--lilac-bg);border-color:color-mix(in srgb,var(--lilac-s) 55%,transparent);border-left-color:var(--lilac-s)}.co.key .ct{color:var(--lilac)}
+.co.key .cb{font-size:17px}
+.co.tip{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.tip .ct{color:var(--sage)}
+.co.warn{background:var(--rose-bg);border-color:color-mix(in srgb,var(--rose-s) 55%,transparent);border-left-color:var(--rose-s)}.co.warn .ct{color:var(--rose)}
+.co.real{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.real .ct{color:var(--sky)}
+.co.prereq{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint-s) 55%,transparent);border-left-color:var(--mint-s)}.co.prereq .ct{color:var(--mint)}
+.co.see{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.see .ct{color:var(--sky)}
+.co.note,.co.paper,.co.map{background:var(--paper)}.co.note .ct,.co.paper .ct,.co.map .ct{color:var(--fg2)}
+.co.quiz{background:var(--paper);border-left-color:var(--lilac-s)}.co.quiz .ct{color:var(--lilac);font-size:17px}
+.co.now{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.now .ct{color:var(--sage);font-size:17px}
+.co.now ul{list-style:none;padding-left:4px}.co.now li{padding-left:28px;position:relative}
+.co.now li:before{content:"✓";position:absolute;left:2px;top:0;color:var(--sage);font-weight:800}
+.co.cheer{background:linear-gradient(135deg,var(--peach-bg),var(--lilac-bg));border-color:color-mix(in srgb,var(--peach-s) 45%,transparent);border-left-color:var(--peach-s)}.co.cheer .ct{color:var(--peach);font-size:17px}
+.co.cheer .cb{font-size:16.5px}
+details.co.deep{background:var(--paper);border-left-color:var(--lilac-s)}
+details.co.deep summary{cursor:pointer;font-weight:800;color:var(--lilac);font-size:15px;list-style:none}
+details.co.deep summary::-webkit-details-marker{display:none}
+details.co.deep summary:after{content:" ▸ 点开";font-weight:400;color:var(--mut);font-size:13px}
+details.co.deep[open] summary:after{content:" ▾ 收起"}
+.quizlist{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+.quizlist>li{counter-increment:q;position:relative;padding:12px 16px 12px 52px;margin:12px 0;border-radius:14px;background:var(--lilac-bg);border:1px solid color-mix(in srgb,var(--lilac-s) 40%,transparent)}
+.quizlist>li:before{content:counter(q);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--lilac-s);color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:26px}
+.quizlist .q>:first-child{margin-top:0}.quizlist .q>:last-child{margin-bottom:4px}
+.quizlist summary{cursor:pointer;color:var(--lilac);font-size:14px;font-weight:600}
+.quizlist .a{margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px dashed var(--line2)}
+.quizlist .a>:first-child{margin-top:0}.quizlist .a>:last-child{margin-bottom:0}
+.lv{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap;font-weight:700}
+.lv i{font-style:normal;font-weight:600}
+.lv3{background:var(--peach-bg);color:var(--peach);border:1px solid var(--peach-s)}
+.lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
+table.levels td:first-child{width:118px}
+.widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
+.widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.widget .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.widget input[type=range]{accent-color:var(--lilac);width:220px}
+.widget button{font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);cursor:pointer}
+.widget button.on{background:var(--lilac-bg);border-color:var(--lilac-s);color:var(--lilac);font-weight:700}
+.widget .out{font-family:Consolas,monospace;font-size:14px;color:var(--fg2)}
+.widget svg{display:block;width:100%;height:auto;background:#FFFDF9;border-radius:12px;border:1px solid var(--line);filter:var(--figfilter)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.pager a{display:block;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 18px;color:var(--fg)}
+.pager a:hover{border-color:var(--accent-s)}
+.pager small{display:block;color:var(--mut);font-size:12.5px}
+.pager .nx{text-align:right}
+.done{margin:40px 0 0;text-align:center}
+.done button{font:inherit;font-size:15px;padding:9px 22px;border-radius:999px;border:1px solid var(--sage-s);background:var(--sage-bg);color:var(--sage);cursor:pointer;font-weight:700}
+.done button.on{background:var(--sage-s);color:#fff}
+.src{font-size:13px;color:var(--mut);margin-top:28px;padding-top:14px;border-top:1px dashed var(--line2)}
+@media print{.top,aside.toc,.pager,.done{display:none}.wrap{display:block}details{display:block}}
+
+:root{--accent:var(--mint);--accent-s:var(--mint-s);--accent-bg:var(--mint-bg)}</style></head>
+<body>
+<header class="top"><div class="in"><a href="../">🏠 总目录</a><span class="crumb">Datawhale · hello-rocm</span><span class="sp"></span><span class="nav"><a href="04-models.htm" title="04 模型与显存 · Gemma 4 为什么“小而强”，一张卡能装下多大的模型">← 上一章</a><a href="06-finetune.htm" title="06 微调总览 · 数据怎么喂、LoRA 改哪里、参数怎么调">下一章 →</a></span><button onclick="toggleTheme()" title="切换深浅色">◐</button></div></header>
+<div class="wrap">
+<aside class="toc"><div class="tt">本章目录</div><ol><li><a href="#s1">一、模型怎么“看图”</a></li><li><a href="#s2">二、MiniCPM-o 4.5：听、看、说</a></li><li><a href="#s3">三、10 个文件和显存</a></li><li><a href="#s4">四、跑起来：编译、命令行和 Web Demo</a></li><li><a href="#s5">五、对照：在你的 RTX 4060 上</a></li></ol><div class="side">AI Infra · 第 05 篇<br>先看图，再看字；★★★ 的地方多停一会儿。</div></aside>
+<main>
+<section class="hero"><div class="no">AI INFRA · 05</div><h1>多模态与全模态</h1><p class="sub">让模型看图、听声音、开口说话</p><div class="chips"><span class="chip">01 部署</span><span class="chip">难度 ★★☆</span><span class="chip">阅读约 9 分钟</span><span class="chip">6 张图</span><span class="chip"><a href="https://github.com/datawhalechina/hello-rocm/blob/master/docs/zh/01-deploy/minicpm-o/index.md" target="_blank" rel="noopener">原文 ↗</a></span></div><p class="promise">读完你能：画出视觉语言模型“视觉编码器 → 投影层 → 语言模型”的结构；知道 MiniCPM-V 为什么要多加载一个 mmproj 文件；说出 MiniCPM-o 4.5 的四个骨干和十个模型文件；分清轮询、半双工、全双工；说出 Web Demo 三层进程和端口；知道 gfx1151 上 Tensile 报错的原因。</p></section>
+<div class="co hook"><div class="ct">✨ 眼前一亮<span class="sep">·</span>一个可以随时被打断的模型</div><div class="cb"><p>大多数聊天机器人像对讲机：你说完，它再说。MiniCPM-o 4.5 更像打电话：它一边听一边说，你可以随时插话打断它；开着摄像头时，它大约每秒看一次输入，还会根据画面<strong>主动开口</strong>。hello-rocm 把这样一个“能听会说”的模型完整搬到了 AMD 的核显上。</p>
+<p><figure class="fig" id="fig-modes"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f169m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="350" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">对讲机还是打电话？三种对话方式</text><text x="20.0" y="80.0" font-size="14" fill="#3B3833" text-anchor="start" font-weight="700">轮询</text><text x="20.0" y="100.0" font-size="11" fill="#5F584F" text-anchor="start">一问一答，最稳定</text><text x="186.0" y="77.0" font-size="11" fill="#8C847A" text-anchor="end">你</text><line x1="196.0" y1="73.0" x2="756.0" y2="73.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round"/><rect x="196.0" y="62.0" width="168.0" height="22.0" rx="6" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="280.0" y="77.0" font-size="10.5" fill="#3B3833" text-anchor="middle">说一段（音频文件）</text><text x="186.0" y="104.0" font-size="11" fill="#8C847A" text-anchor="end">模型</text><line x1="196.0" y1="100.0" x2="756.0" y2="100.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round"/><rect x="408.8" y="89.0" width="235.2" height="22.0" rx="6" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="526.4" y="104.0" font-size="10.5" fill="#3B3833" text-anchor="middle">回复文字 + 语音</text><text x="20.0" y="170.0" font-size="14" fill="#3B3833" text-anchor="start" font-weight="700">半双工</text><text x="20.0" y="190.0" font-size="11" fill="#5F584F" text-anchor="start">实时麦克风，说完再等</text><text x="186.0" y="167.0" font-size="11" fill="#8C847A" text-anchor="end">你</text><line x1="196.0" y1="163.0" x2="756.0" y2="163.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round"/><rect x="196.0" y="152.0" width="156.8" height="22.0" rx="6" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="274.4" y="167.0" font-size="10.5" fill="#3B3833" text-anchor="middle">对着麦克风说</text><rect x="476.0" y="152.0" width="89.6" height="22.0" rx="6" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"/><text x="520.8" y="167.0" font-size="10.5" fill="#5F584F" text-anchor="middle">插话：不会打断</text><text x="186.0" y="194.0" font-size="11" fill="#8C847A" text-anchor="end">模型</text><line x1="196.0" y1="190.0" x2="756.0" y2="190.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round"/><rect x="375.2" y="179.0" width="257.6" height="22.0" rx="6" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="504.0" y="194.0" font-size="10.5" fill="#3B3833" text-anchor="middle">回复语音</text><text x="20.0" y="260.0" font-size="14" fill="#3B3833" text-anchor="start" font-weight="700">全双工</text><text x="20.0" y="280.0" font-size="11" fill="#5F584F" text-anchor="start">边听边说，可以打断</text><text x="186.0" y="257.0" font-size="11" fill="#8C847A" text-anchor="end">你</text><line x1="196.0" y1="253.0" x2="756.0" y2="253.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round"/><rect x="196.0" y="242.0" width="134.4" height="22.0" rx="6" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="263.2" y="257.0" font-size="10.5" fill="#3B3833" text-anchor="middle">说</text><rect x="442.4" y="242.0" width="89.6" height="22.0" rx="6" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="487.2" y="257.0" font-size="10.5" fill="#3B3833" text-anchor="middle">打断：等一下</text><text x="186.0" y="284.0" font-size="11" fill="#8C847A" text-anchor="end">画面</text><line x1="196.0" y1="280.0" x2="756.0" y2="280.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round"/><rect x="196.0" y="269.0" width="560.0" height="22.0" rx="6" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2" stroke-dasharray="5 4"/><text x="476.0" y="284.0" font-size="10.5" fill="#5F584F" text-anchor="middle">摄像头画面持续输入（纯语音全双工没有这一行）</text><text x="186.0" y="311.0" font-size="11" fill="#8C847A" text-anchor="end">模型</text><line x1="196.0" y1="307.0" x2="756.0" y2="307.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round"/><rect x="347.2" y="296.0" width="112.0" height="22.0" rx="6" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="403.2" y="311.0" font-size="10.5" fill="#3B3833" text-anchor="middle">回复…（被打断）</text><rect x="554.4" y="296.0" width="190.4" height="22.0" rx="6" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="649.6" y="311.0" font-size="10.5" fill="#3B3833" text-anchor="middle">接着新问题回答</text><path d="M196.0 330.0 L756.0 330.0" fill="none" stroke="#8C847A" stroke-width="1.2" stroke-linecap="round" marker-end="url(#f169m0)"/><text x="756.0" y="322.0" font-size="10.5" fill="#8C847A" text-anchor="end">时间</text><text x="196.0" y="346.0" font-size="10.5" fill="#8C847A" text-anchor="start">示意：色块长短不代表真实延迟。全双工下模型约每秒检查一次输入，能根据画面主动开口</text></svg></div><figcaption><b>图 1</b>　MiniCPM-o 支持的对话方式，示意图（依据 hello-rocm 的模式说明绘制）。</figcaption></figure></p>
+</div></div>
+<div class="co levels"><div class="ct">🎯 本章重点与深度</div><div class="cb"><div class="tbl"><table class="levels"><thead><tr><th>深度</th><th>知识点</th><th>学到什么程度</th></tr></thead><tbody><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>视觉语言模型的结构</td><td>画出“视觉编码器 → 投影层 → 语言模型”，说清 mmproj 文件是什么</td></tr><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>全模态的四个骨干</td><td>说出 MiniCPM-o 4.5 的语言、视觉、音频、语音合成分别由什么模型担任</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>对话方式</td><td>分清轮询、半双工、全双工，知道全双工为什么难</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>部署结构</td><td>说出 Web Demo 的 Gateway、Worker、llama-server 三层和各自端口</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>编译与排错</td><td>知道 GGML_HIP、AMDGPU_TARGETS 两个编译选项，以及 gfx1151 的 Tensile 报错</td></tr></tbody></table></div></div></div>
+<div class="co prereq"><div class="ct">🧱 前置补给<span class="sep">·</span>三个新词</div><div class="cb"><ul>
+<li><strong>编码器（encoder）</strong>：把图片、声音变成一串向量的网络。图片常用 SigLIP 这类视觉编码器，语音常用 Whisper 这类音频编码器；</li>
+<li><strong>投影层（projector）</strong>：一个小网络，把编码器输出的向量“翻译”成语言模型认识的词向量，好和文字放在一起处理；</li>
+<li><strong>声码器（vocoder）</strong>：把模型生成的“语音 token”还原成可以播放的声音波形。</li>
+</ul>
+</div></div>
+<h2 id="s1">一、模型怎么“看图”</h2>
+<figure class="fig" id="fig-vlm"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f170m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="330" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">模型怎么“看图”：先把图片变成它读得懂的 token</text><rect x="16.0" y="64.0" width="120.0" height="92.0" rx="8" fill="#FFFDF9" stroke="#C8C0B4" stroke-width="1.2"/><circle cx="104" cy="88" r="11" fill="#DEC98D"/><path d="M24 148 L62 98 L86 126 L102 110 L128 148 Z" fill="#A7C59F"/><text x="76.0" y="176.0" font-size="12" fill="#3B3833" text-anchor="middle" font-weight="600">一张图片</text><rect x="160.0" y="44.0" width="318.0" height="118.0" rx="12" fill="none" stroke="#B7ABD8" stroke-width="1.2" stroke-dasharray="5 4"/><text x="319.0" y="62.0" font-size="11.5" fill="#4C4278" text-anchor="middle" font-weight="700">mmproj 文件（llama.cpp 里装着这两部分）</text><rect x="176.0" y="74.0" width="134.0" height="70.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="243.0" y="104.8" font-size="13" fill="#4C4278" text-anchor="middle" font-weight="700">视觉编码器</text><text x="243.0" y="123.0" font-size="11.5" fill="#6A6195" text-anchor="middle">SigLIP2</text><rect x="334.0" y="74.0" width="130.0" height="70.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="399.0" y="105.1" font-size="13" fill="#79482F" text-anchor="middle" font-weight="700">投影层</text><text x="399.0" y="122.8" font-size="11" fill="#94664D" text-anchor="middle">翻译成“词向量”</text><path d="M138.0 110.0 L172.0 110.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f170m0)"/><path d="M312.0 110.0 L330.0 110.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f170m0)"/><path d="M400.0 148.0 L400.0 214.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f170m0)"/><text x="410.0" y="200.0" font-size="11" fill="#5F584F" text-anchor="start">图像 token 和文字 token 排成一列</text><rect x="180.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.1"/><text x="193.5" y="242.7" font-size="13" fill="#4C4278" text-anchor="middle" font-weight="500">▣</text><rect x="211.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.1"/><text x="224.5" y="242.7" font-size="13" fill="#4C4278" text-anchor="middle" font-weight="500">▣</text><rect x="242.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.1"/><text x="255.5" y="242.7" font-size="13" fill="#4C4278" text-anchor="middle" font-weight="500">▣</text><rect x="273.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.1"/><text x="286.5" y="242.7" font-size="13" fill="#4C4278" text-anchor="middle" font-weight="500">▣</text><rect x="304.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="317.5" y="242.7" font-size="13" fill="#32506D" text-anchor="middle" font-weight="500">这</text><rect x="335.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="348.5" y="242.7" font-size="13" fill="#32506D" text-anchor="middle" font-weight="500">张</text><rect x="366.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="379.5" y="242.7" font-size="13" fill="#32506D" text-anchor="middle" font-weight="500">图</text><rect x="397.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="410.5" y="242.7" font-size="13" fill="#32506D" text-anchor="middle" font-weight="500">里</text><rect x="428.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="441.5" y="242.7" font-size="13" fill="#32506D" text-anchor="middle" font-weight="500">有</text><rect x="459.0" y="223.0" width="40.0" height="30.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="479.0" y="242.7" font-size="13" fill="#32506D" text-anchor="middle" font-weight="500">什么</text><rect x="503.0" y="223.0" width="27.0" height="30.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.1"/><text x="516.5" y="242.7" font-size="13" fill="#32506D" text-anchor="middle" font-weight="500">？</text><text x="240.0" y="272.0" font-size="10.5" fill="#4C4278" text-anchor="middle">图像 token</text><text x="417.0" y="272.0" font-size="10.5" fill="#32506D" text-anchor="middle">文字 token</text><path d="M536.0 238.0 L600.0 238.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f170m0)"/><rect x="604.0" y="202.0" width="160.0" height="72.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="684.0" y="234.6" font-size="13.5" fill="#32506D" text-anchor="middle" font-weight="700">语言模型</text><text x="684.0" y="251.9" font-size="10.5" fill="#56718C" text-anchor="middle">MiniCPM-V 4.6：Qwen3.5</text><text x="684.0" y="300.0" font-size="11.5" fill="#3B3833" text-anchor="middle" font-weight="600">回答：“一座山，和太阳”</text><path d="M684.0 276.0 L684.0 288.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f170m0)"/><text x="20.0" y="318.0" font-size="10.5" fill="#8C847A" text-anchor="start">MiniCPM-V 4.6 共约 1.3B 参数；主干 Q4_K_M 约 505 MB，mmproj 约 1.1 GB（装着整个视觉编码器，通常不做 4 位量化，所以比主干还大）</text></svg></div><figcaption><b>图 2</b>　视觉语言模型的基本结构，以 MiniCPM-V 4.6 为例；▣ 代表图像 token，数量为示意。</figcaption></figure>
+<p>MiniCPM-V 4.6 是面壁智能和清华 NLP 实验室（OpenBMB）的端侧多模态模型，只有约 1.3B 参数：SigLIP2 视觉编码器加 Qwen3.5 语言主干。所以用 llama.cpp 部署时，<strong>除了 GGUF 权重，还要加载 <code>mmproj</code> 多模态投影文件</strong>：</p>
+<ul>
+<li>命令行测试用 <code>llama-mtmd-cli</code>（mtmd 是 multimodal 的缩写）；</li>
+<li>起服务用 <code>llama-server --mmproj …</code>，之后就能用 OpenAI 格式把图片发给它；</li>
+<li>hello-rocm 在 Radeon 8060S（gfx1151）上测得文本和多模态解码都约 <strong>190 tokens/s</strong>（原测试用 ROCm 7.13，首次带图的请求还要加上图像编码时间）。</li>
+</ul>
+<div class="co tip"><div class="ct">💡 打个比方</div><div class="cb"><p>视觉编码器像一位翻译官的眼睛，把画面描述成“内部笔记”；投影层把这份笔记改写成语言模型的“母语”；语言模型读完笔记和你的问题，再开口回答。</p>
+</div></div>
+<h2 id="s2">二、MiniCPM-o 4.5：听、看、说</h2>
+<figure class="fig" id="fig-omni"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f171m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="330" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">MiniCPM-o 4.5：四个骨干拼成一个“能听会说”的模型（共约 9B）</text><rect x="16.0" y="54.0" width="124.0" height="44.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="78.0" y="80.5" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">文字</text><rect x="16.0" y="128.0" width="124.0" height="44.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="78.0" y="154.5" font-size="12.5" fill="#4C4278" text-anchor="middle" font-weight="700">图片 / 视频</text><rect x="16.0" y="202.0" width="124.0" height="44.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="78.0" y="228.5" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="700">语音（麦克风）</text><rect x="176.0" y="128.0" width="148.0" height="44.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="250.0" y="146.3" font-size="12.5" fill="#4C4278" text-anchor="middle" font-weight="700">SigLIP2</text><text x="250.0" y="163.3" font-size="10.5" fill="#6A6195" text-anchor="middle">视觉编码器</text><rect x="176.0" y="202.0" width="148.0" height="44.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="250.0" y="220.3" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="700">Whisper-medium</text><text x="250.0" y="237.3" font-size="10.5" fill="#56718C" text-anchor="middle">音频编码器</text><path d="M142.0 150.0 L172.0 150.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f171m0)"/><path d="M142.0 224.0 L172.0 224.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f171m0)"/><rect x="366.0" y="56.0" width="150.0" height="212.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="441.0" y="158.5" font-size="14" fill="#3A5836" text-anchor="middle" font-weight="700">Qwen3-8B</text><text x="441.0" y="176.4" font-size="11" fill="#5A7755" text-anchor="middle">语言骨干</text><text x="441.0" y="200.0" font-size="10.5" fill="#5A7755" text-anchor="middle">理解一切输入</text><text x="441.0" y="216.0" font-size="10.5" fill="#5A7755" text-anchor="middle">决定说什么</text><path d="M142.0 76.0 L362.0 76.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f171m0)"/><rect x="236.0" y="66.3" width="32.0" height="19.4" rx="4" fill="#FFFDF9" opacity="0.94"/><text x="252.0" y="80.3" font-size="12" fill="#5F584F" text-anchor="middle">分词</text><path d="M326.0 150.0 L362.0 150.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f171m0)"/><path d="M326.0 224.0 L362.0 224.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f171m0)"/><rect x="556.0" y="56.0" width="208.0" height="44.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="660.0" y="82.5" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">文字回答</text><rect x="556.0" y="128.0" width="208.0" height="50.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="660.0" y="149.3" font-size="12" fill="#79482F" text-anchor="middle" font-weight="700">TTS 语言模型 + 投影</text><text x="660.0" y="165.9" font-size="10.2" fill="#94664D" text-anchor="middle">基于 CosyVoice2，生成语音 token</text><rect x="556.0" y="206.0" width="208.0" height="50.0" rx="12" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="660.0" y="227.3" font-size="12" fill="#62521E" text-anchor="middle" font-weight="700">token2wav 声码器</text><text x="660.0" y="243.9" font-size="10.2" fill="#7F6F3A" text-anchor="middle">语音 token → 声音波形</text><path d="M518.0 78.0 L552.0 78.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f171m0)"/><path d="M518.0 153.0 L552.0 153.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f171m0)"/><path d="M660.0 180.0 L660.0 202.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f171m0)"/><path d="M660.0 258.0 L660.0 276.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f171m0)"/><text x="660.0" y="294.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">🔊 说出来</text><text x="20.0" y="320.0" font-size="11" fill="#8C847A" text-anchor="start">各模块之间用稠密特征端到端连接；部署时在 llama.cpp-omni 里，每个模块是一个独立的 GGUF 文件</text></svg></div><figcaption><b>图 3</b>　MiniCPM-o 4.5 的四个骨干模块（来自 hello-rocm 的模型介绍）。</figcaption></figure>
+<div class="tbl"><table><thead>
+<tr>
+  <th>骨干</th>
+  <th>基础模型</th>
+  <th>负责什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>语言骨干</td>
+  <td>Qwen3-8B</td>
+  <td>理解所有输入，决定说什么</td>
+</tr>
+<tr>
+  <td>视觉编码器</td>
+  <td>SigLIP2</td>
+  <td>图片（最高约 180 万像素）和视频（最高 10 帧/秒）</td>
+</tr>
+<tr>
+  <td>音频编码器</td>
+  <td>Whisper-medium</td>
+  <td>实时理解语音，中英双语</td>
+</tr>
+<tr>
+  <td>语音合成</td>
+  <td>CosyVoice2</td>
+  <td>生成自然语音，支持音色克隆、情感控制、超过 1 分钟的长语音</td>
+</tr>
+</tbody>
+</table></div>
+<p>原文给出的全双工响应延迟约 <strong>800 毫秒</strong>，已经接近实时对话。</p>
+<div class="co note"><div class="ct">📌 小注<span class="sep">·</span>为什么不能直接用 vLLM 或 Ollama？</div><div class="cb"><p>MiniCPM-o 有独立的语音编码器、视觉编码器和语音合成（含 token2wav 声码器）等子模块，主流推理框架还不原生支持。hello-rocm 用的是 OpenBMB 官方的 <strong>llama.cpp-omni</strong>，一个专门为它改造的 llama.cpp 分支。</p>
+</div></div>
+<h2 id="s3">三、10 个文件和显存</h2>
+<figure class="fig" id="fig-files"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="420" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">10 个模型文件：主干量化了，子模型没有</text><text x="240.0" y="65.0" font-size="11.5" fill="#3B3833" text-anchor="end">LLM 主干（Qwen3-8B）</text><rect x="250" y="52" width="392.0" height="18" rx="4" fill="#3D84C6"><title>LLM 主干（Qwen3-8B）：约 4.9 GB</title></rect><text x="650.0" y="66.0" font-size="11" fill="#3B3833" text-anchor="start">约 4.9 GB</text><text x="240.0" y="93.0" font-size="11.5" fill="#3B3833" text-anchor="end">音频编码器</text><rect x="250" y="80" width="96.0" height="18" rx="4" fill="#D9804A"><title>音频编码器：约 1.2 GB</title></rect><text x="354.0" y="94.0" font-size="11" fill="#3B3833" text-anchor="start">约 1.2 GB</text><text x="240.0" y="121.0" font-size="11.5" fill="#3B3833" text-anchor="end">视觉编码器（SigLIP2）</text><rect x="250" y="108" width="72.0" height="18" rx="4" fill="#D9804A"><title>视觉编码器（SigLIP2）：约 0.9 GB</title></rect><text x="330.0" y="122.0" font-size="11" fill="#3B3833" text-anchor="start">约 0.9 GB</text><text x="240.0" y="149.0" font-size="11.5" fill="#3B3833" text-anchor="end">token2wav 声码器（5 个文件）</text><rect x="250" y="136" width="56.0" height="18" rx="4" fill="#D9804A"><title>token2wav 声码器（5 个文件）：约 0.7 GB</title></rect><text x="314.0" y="150.0" font-size="11" fill="#3B3833" text-anchor="start">约 0.7 GB</text><text x="240.0" y="177.0" font-size="11.5" fill="#3B3833" text-anchor="end">TTS 语言模型</text><rect x="250" y="164" width="40.0" height="18" rx="4" fill="#D9804A"><title>TTS 语言模型：约 0.5 GB</title></rect><text x="298.0" y="178.0" font-size="11" fill="#3B3833" text-anchor="start">约 0.5 GB</text><text x="240.0" y="205.0" font-size="11.5" fill="#3B3833" text-anchor="end">TTS 投影层</text><rect x="250" y="192" width="8.0" height="18" rx="4" fill="#D9804A"><title>TTS 投影层：约 0.1 GB</title></rect><text x="266.0" y="206.0" font-size="11" fill="#3B3833" text-anchor="start">约 0.1 GB</text><rect x="250" y="226" width="12" height="12" rx="3" fill="#3D84C6"/><text x="268.0" y="236.0" font-size="11" fill="#5F584F" text-anchor="start">Q4_K_M 量化</text><rect x="370" y="226" width="12" height="12" rx="3" fill="#D9804A"/><text x="388.0" y="236.0" font-size="11" fill="#5F584F" text-anchor="start">F16（未量化）</text><text x="510.0" y="236.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700">合计约 8.3 GB</text><line x1="16.0" y1="254.0" x2="764.0" y2="254.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round"/><text x="390.0" y="278.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">不同用法要加载的模块不同，显存需求也不同（4096 上下文）</text><text x="240.0" y="306.0" font-size="11.5" fill="#3B3833" text-anchor="end">纯文本对话</text><rect x="250" y="294" width="200.0" height="17" rx="4" fill="#8C6DC9"><title>纯文本对话：约 5 GB</title></rect><text x="458.0" y="307.0" font-size="11" fill="#3B3833" text-anchor="start">约 5 GB</text><text x="240.0" y="332.0" font-size="11.5" fill="#3B3833" text-anchor="end">文本 + 图像理解</text><rect x="250" y="320" width="240.0" height="17" rx="4" fill="#8C6DC9"><title>文本 + 图像理解：约 6 GB</title></rect><text x="498.0" y="333.0" font-size="11" fill="#3B3833" text-anchor="start">约 6 GB</text><text x="240.0" y="358.0" font-size="11.5" fill="#3B3833" text-anchor="end">文本 + 语音输入</text><rect x="250" y="346" width="260.0" height="17" rx="4" fill="#8C6DC9"><title>文本 + 语音输入：约 6.5 GB</title></rect><text x="518.0" y="359.0" font-size="11" fill="#3B3833" text-anchor="start">约 6.5 GB</text><text x="240.0" y="384.0" font-size="11.5" fill="#3B3833" text-anchor="end">全模态（听、看、说）</text><rect x="250" y="372" width="360.0" height="17" rx="4" fill="#8C6DC9"><title>全模态（听、看、说）：约 9 GB</title></rect><text x="618.0" y="385.0" font-size="11" fill="#3B3833" text-anchor="start">约 9 GB</text><line x1="570.0" y1="286.0" x2="570.0" y2="396.0" stroke="#5F584F" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="5 4"/><text x="576.0" y="408.0" font-size="11" fill="#3B3833" text-anchor="start" font-weight="700">RTX 4060：8 GB</text><text x="20.0" y="408.0" font-size="10.5" fill="#8C847A" text-anchor="start">上下文到 8192 时 KV 缓存再多 1–2 GB</text></svg></div><figcaption><b>图 4</b>　上：模型文件大小；下：不同用法的显存估算。数据来自 hello-rocm 的 MiniCPM-o 模型介绍。</figcaption></figure>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>目录结构要一模一样</div><div class="cb"><p><code>llama-server</code> 按固定的相对路径查找子模型：<code>vision/</code>、<code>audio/</code>、<code>tts/</code>、<code>token2wav-gguf/</code> 四个子目录，文件名也不能改。下载不全或放错位置，启动时会找不到模块。国内可以从 ModelScope 下载，速度更快。</p>
+</div></div>
+<h2 id="s4">四、跑起来：编译、命令行和 Web Demo</h2>
+<div class="codecard"><div class="cap">📄 用 HIP 编译并测试 llama.cpp-omni（按 hello-rocm 原文整理，省略了几个次要参数）</div><pre class="code" data-lang="bash"><code><span class="hk">export</span> LLAMACPP_ROCM_ARCH=gfx1151      <span class="hc"># 换成你的 gfx 代号</span>
+cmake -B build -DCMAKE_BUILD_TYPE=Release \
+    -DGGML_HIP=ON \
+    -DAMDGPU_TARGETS=<span class="hs">&quot;$LLAMACPP_ROCM_ARCH&quot;</span>
+cmake --build build --target llama-server llama-omni-cli -j$(nproc)
+
+<span class="hc"># 测试音频要求 16kHz 单声道 WAV</span>
+ffmpeg -i input.mp3 -ar <span class="hn">16000</span> -ac <span class="hn">1</span> /tmp/test0000.wav
+./build/bin/llama-omni-cli -m ~/omni/models/MiniCPM-o-4_5-Q4_K_M.gguf \
+    -ngl <span class="hn">99</span> -c <span class="hn">4096</span> --test /tmp/test <span class="hn">1</span>
+</code></pre>
+</div>
+<ul>
+<li>小坑：原文把录音存成 <code>/tmp/test.wav</code>，但 <code>--test /tmp/test 1</code> 读取的是 <code>/tmp/test0000.wav</code>，所以上面直接存成后者；</li>
+<li><code>-DGGML_HIP=ON</code> 让 llama.cpp 用 HIP 编译 GPU 代码（NVIDIA 上对应 <code>-DGGML_CUDA=ON</code>）；<code>AMDGPU_TARGETS</code> 决定为哪种 gfx 架构生成机器码，第 00 篇查到的代号在这里派上用场；</li>
+<li>在 Ryzen AI Max+ 395 上（原测试用 ROCm 7.12 加 TheRock 7.12.0a），prefill 约 <strong>282–290 tokens/s</strong>，decode 约 <strong>39 tokens/s</strong>；</li>
+<li>想要浏览器里实时对话，就搭 Web Demo：</li>
+</ul>
+<figure class="fig" id="fig-webdemo"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 262" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f173m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="262" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">Web Demo 的三层进程：浏览器只和 Gateway 说话</text><rect x="16.0" y="56.0" width="148.0" height="70.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="90.0" y="87.6" font-size="13.5" fill="#524C45" text-anchor="middle" font-weight="700">浏览器</text><text x="90.0" y="104.9" font-size="10.5" fill="#746D64" text-anchor="middle">麦克风 · 摄像头</text><rect x="216.0" y="56.0" width="148.0" height="70.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="290.0" y="87.6" font-size="13.5" fill="#32506D" text-anchor="middle" font-weight="700">Gateway</text><text x="290.0" y="104.9" font-size="10.5" fill="#56718C" text-anchor="middle">Web 界面 + API</text><text x="290.0" y="146.0" font-size="12" fill="#3B3833" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">:8040</text><rect x="416.0" y="56.0" width="148.0" height="70.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="490.0" y="87.6" font-size="13.5" fill="#4C4278" text-anchor="middle" font-weight="700">Worker</text><text x="490.0" y="104.9" font-size="10.5" fill="#6A6195" text-anchor="middle">管理会话状态</text><text x="490.0" y="146.0" font-size="12" fill="#3B3833" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">:22440</text><rect x="616.0" y="56.0" width="148.0" height="70.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="690.0" y="87.6" font-size="13.5" fill="#79482F" text-anchor="middle" font-weight="700">llama-server</text><text x="690.0" y="104.9" font-size="10.5" fill="#94664D" text-anchor="middle">llama.cpp-omni</text><text x="690.0" y="146.0" font-size="12" fill="#3B3833" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">:19080</text><path d="M168.0 91.0 L212.0 91.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f173m0)"/><text x="190.0" y="82.0" font-size="12" fill="#5F584F" text-anchor="middle">①</text><path d="M368.0 91.0 L412.0 91.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f173m0)"/><text x="390.0" y="82.0" font-size="12" fill="#5F584F" text-anchor="middle">②</text><path d="M568.0 91.0 L612.0 91.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f173m0)"/><text x="590.0" y="82.0" font-size="12" fill="#5F584F" text-anchor="middle">③</text><text x="20.0" y="182.0" font-size="11" fill="#5F584F" text-anchor="start">① 浏览器 ↔ Gateway：HTTPS / WebSocket</text><text x="20.0" y="202.0" font-size="11" fill="#5F584F" text-anchor="start">② Gateway → Worker：内部 HTTP</text><text x="20.0" y="222.0" font-size="11" fill="#5F584F" text-anchor="start">③ Worker 按需启动 llama-server 子进程，走 /v1/stream/ 流式接口</text><rect x="616.0" y="176.0" width="148.0" height="40.0" rx="12" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="690.0" y="200.3" font-size="12" fill="#62521E" text-anchor="middle" font-weight="700">10 个 GGUF 文件</text><path d="M690.0 154.0 L690.0 172.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f173m0)"/><text x="20.0" y="250.0" font-size="11" fill="#8C847A" text-anchor="start">只有 Gateway 的 8040 端口给浏览器访问；Worker 和 llama-server 只在本机内部通信</text></svg></div><figcaption><b>图 5</b>　MiniCPM-o Web Demo 的多进程结构和默认端口。</figcaption></figure>
+<div class="co real"><div class="ct">🔧 在真实项目里<span class="sep">·</span>编译通过，一启动就报错</div><div class="cb"><p>在 gfx1151（Strix Halo）上，有人遇到 <code>hipErrorInvalidImage</code> 和 <code>Tensile: hipModuleLoadData failed</code>。原因是较早的系统 ROCm（如 7.12）里，rocBLAS 的 Tensile 库还没有这块 GPU 完整的矩阵乘内核。原文的修复办法是装一个与系统 ROCm 主版本一致的 TheRock nightly SDK 再重新编译；不过 <strong>ROCm 10.0.0 已经官方支持 gfx1151</strong>，原文也建议先按常规流程直接试，真遇到这个报错再修。</p>
+<p>这件事说明：GPU 程序能编译，不代表能运行。运行时还要找到<strong>为你这块 GPU 的架构编好的内核</strong>，这正是第 00 篇反复强调 gfx 代号的原因。</p>
+</div></div>
+<h2 id="s5">五、对照：在你的 RTX 4060 上</h2>
+<p>按原文的估算，全模态（听、看、说）约需 9 GB，8 GB 显存会很紧；只用“文本 + 图像”（约 6 GB）或“文本 + 语音输入”（约 6.5 GB）比较现实。llama.cpp-omni 是 llama.cpp 的分支，按 llama.cpp 的惯例，NVIDIA 显卡用 <code>-DGGML_CUDA=ON</code> 编译。（这一节是笔者补充，没有在 4060 上实测。）</p>
+<figure class="fig" id="fig-where"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f174m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#D08158" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f174m1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#B8983E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f174m2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#4F9C8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="370" rx="16" fill="#FFFDF9"/><text x="390.0" y="32.0" font-size="15" fill="#5F584F" text-anchor="middle" font-weight="700">这一章在 AI 软件栈的哪一层？</text><rect x="40.0" y="52.0" width="488.0" height="40.0" rx="10" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="58.0" y="77.0" font-size="14.5" fill="#79482F" text-anchor="start" font-weight="700">应用与 Agent</text><text x="190.0" y="77.0" font-size="11.5" fill="#94664D" text-anchor="start">聊天机器人 · RAG · 智能体 · 你的项目</text><path d="M534.0 72.0 L562.0 72.0" fill="none" stroke="#D08158" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f174m0)"/><text x="569.0" y="77.0" font-size="12.5" fill="#79482F" text-anchor="start" font-weight="600">全双工语音对话</text><rect x="40.0" y="102.0" width="488.0" height="40.0" rx="10" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="58.0" y="127.0" font-size="14.5" fill="#62521E" text-anchor="start" font-weight="700">推理 / 训练框架</text><text x="190.0" y="127.0" font-size="11.5" fill="#7F6F3A" text-anchor="start">vLLM · llama.cpp · Ollama · LM Studio · PyTorch</text><path d="M534.0 122.0 L562.0 122.0" fill="none" stroke="#B8983E" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f174m1)"/><text x="569.0" y="127.0" font-size="12.5" fill="#62521E" text-anchor="start" font-weight="600">llama.cpp-omni</text><rect x="40.0" y="152.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="177.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">加速计算库</text><text x="190.0" y="177.0" font-size="11.5" fill="#A39B90" text-anchor="start">rocBLAS · MIOpen · RCCL（≈ cuBLAS · cuDNN · NCCL）</text><rect x="40.0" y="202.0" width="488.0" height="40.0" rx="10" fill="#E4F4F0" stroke="#97CABF" stroke-width="1.2"></rect><text x="58.0" y="227.0" font-size="14.5" fill="#2E5D55" text-anchor="start" font-weight="700">编程模型与编译器</text><text x="190.0" y="227.0" font-size="11.5" fill="#4F7971" text-anchor="start">HIP · hipcc（≈ CUDA · nvcc）</text><path d="M534.0 222.0 L562.0 222.0" fill="none" stroke="#4F9C8E" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f174m2)"/><text x="569.0" y="227.0" font-size="12.5" fill="#2E5D55" text-anchor="start" font-weight="600">用 HIP 编译推理引擎</text><rect x="40.0" y="252.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="277.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">驱动与运行时</text><text x="190.0" y="277.0" font-size="11.5" fill="#A39B90" text-anchor="start">ROCm 运行时 · amdgpu 内核驱动（≈ CUDA Driver）</text><rect x="40.0" y="302.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="327.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">硬件</text><text x="190.0" y="327.0" font-size="11.5" fill="#A39B90" text-anchor="start">Radeon / Instinct GPU · Ryzen AI NPU（≈ NVIDIA GPU）</text></svg></div><figcaption><b>图 6</b>　这一篇从应用一直走到编译：推理引擎要用 HIP 为你的 gfx 架构编译。</figcaption></figure>
+<div class="co quiz"><div class="ct">📝 考验一下</div><div class="cb"><ol class="quizlist"><li><div class="q"><p>MiniCPM-V 用 llama.cpp 部署时，除了 GGUF 权重还要加载什么？用哪个命令测试？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>mmproj 多模态投影文件；命令行用 llama-mtmd-cli，起服务用 llama-server --mmproj。</p>
+</div></details></li><li><div class="q"><p>MiniCPM-o 4.5 的语言骨干、视觉编码器、音频编码器、语音合成分别基于什么模型？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>Qwen3-8B、SigLIP2、Whisper-medium、CosyVoice2。</p>
+</div></details></li><li><div class="q"><p>半双工和全双工最大的区别是什么？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>全双工能同时听和说，你可以随时打断它；半双工要等一方说完，插话不会打断模型。</p>
+</div></details></li><li><div class="q"><p>浏览器访问 Web Demo 用哪个端口？Worker 和 llama-server 呢？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>Gateway 的 8040；Worker 用 22440，llama-server 用 19080，都只在本机内部通信。</p>
+</div></details></li><li><div class="q"><p>LLM 主干已经量化到 4 位，为什么 10 个文件加起来还有约 8.3 GB？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>视觉、音频、语音合成等子模型目前只有 F16 版本，没有量化。</p>
+</div></details></li></ol></div></div>
+<div class="co now"><div class="ct">🌱 学之前 → 现在你能</div><div class="cb"><ul>
+<li>画出视觉语言模型的三段结构</li>
+<li>说清 mmproj 文件是什么</li>
+<li>说出全模态模型的四个骨干和文件组成</li>
+<li>分清三种对话方式</li>
+<li>看懂 llama.cpp 的 HIP 编译选项和 Web Demo 的端口</li>
+</ul>
+</div></div>
+<div class="co cheer"><div class="ct">💌 给你的话</div><div class="cb"><p>从文字到图片，再到声音，你已经看完了 hello-rocm 部署篇里最复杂的一个模型。全模态听起来很玄，拆开就是几个编码器、一个语言模型和一个声码器，再加上一套让它们实时配合的服务。会拆，就不怕复杂。</p>
+<p>部署篇到这里结束。下一篇进入微调：怎么让一个现成的模型学会你的数据。</p>
+</div></div>
+
+<div class="done"><button id="donebtn" data-key="notes-read-infra-05">✓ 我读完这一章了</button></div>
+<nav class="pager"><a href="04-models.htm"><small>← 上一章</small>04 模型与显存 · Gemma 4 为什么“小而强”，一张卡能装下多大的模型</a><a class="nx" href="06-finetune.htm"><small>下一章 →</small>06 微调总览 · 数据怎么喂、LoRA 改哪里、参数怎么调</a></nav>
+<div class="src">笔记依据：Datawhale · hello-rocm · <code>docs/zh/01-deploy/minicpm-o/index.md</code>（依据 GitHub master@c7ff1f2，2026-12-08 的版本）。图均为笔记自绘；数字以原文为准。</div>
+</main></div>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('aside.toc a[href^="#"]'));
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var hs=[].slice.call(document.querySelectorAll('main h2[id]'));
+function spy(){var cur=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<120)cur=hs[i].id;}
+links.forEach(function(a){a.classList.remove('on');});if(cur&&map[cur])map[cur].classList.add('on');}
+document.addEventListener('scroll',spy,{passive:true});spy();
+var b=document.getElementById('donebtn');if(b){var key=b.getAttribute('data-key');
+function paint(){var on=LS.get(key)==='1';b.classList.toggle('on',on);b.textContent=on?'✓ 已读完（再点一下取消）':'✓ 我读完这一章了';}
+b.onclick=function(){LS.set(key,LS.get(key)==='1'?'0':'1');paint();};paint();}
+})();
+</script>
+
+</body></html>

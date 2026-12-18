@@ -1,26 +1,19 @@
 ---
 title: 我的学习笔记
-description: 跟着 Datawhale How-Agentic 学写智能体的笔记和学习证明
+description: 跟着 Datawhale 开源教程学智能体、智能体强化学习和 AI Infra，一门课一本笔记
 ---
 
 <!--
-  网站首页模板。改这里的文字，运行 preview.ps1 / publish.ps1 时会自动生成 content/index.md。
-  {{entry}} {{courses}} {{recent}} {{concepts}} 会被替换成最新数据，不要删。
+  网站总首页模板。改这里的文字，运行 preview.ps1 / publish.ps1 时会自动生成 content/index.md。
+  总首页只放每门课的入口，几门课的内容完全分开：每门课的目录、摘录、笔记在它自己的课程首页（/<栏目>/）。
+  {{courses}} 会被替换成每门课的入口，不要删。每门课的介绍文字在 scripts/sync-notes.mjs 的 SOURCES 里改。
   HTML 块内部不要留空行。设计说明见项目根目录 DESIGN.md。
 -->
 
-{{entry}}
+<div class="nb-entry nb-cover"><p class="nb-date">我的学习笔记</p><blockquote class="nb-quote"><p>一门课，一本笔记。</p></blockquote><span class="nb-cite">跟着 Datawhale 开源教程，边学边记</span></div>
 
-<p class="nb-intro">我在跟着 Datawhale 的 How-Agentic 教程学写智能体。每学一节记一篇笔记；每学完一章写一份学习证明，记下读了什么、跑了哪些代码、结果怎样。</p>
+<p class="nb-intro">每门课单独一本笔记，互不混放。点课名进入那门课的首页，里面只有这门课的目录和笔记。</p>
 
 {{courses}}
-
-<p class="nb-h">笔记</p>
-
-{{recent}}
-
-<p class="nb-h">概念</p>
-
-{{concepts}}
 
 <p class="nb-foot">笔记由我学习、提问、动手实验后整理，Claude 帮忙讲解和排版。</p>

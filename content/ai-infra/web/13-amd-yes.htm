@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13 AMD YES 项目合集 · AI Infra 图文笔记</title>
+<script>
+window.LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+(function(){var k='notes-theme',r=document.documentElement,s=LS.get(k);if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=dark?'light':'dark';r.setAttribute('data-theme',n);LS.set(k,n);};})();
+</script>
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFDF9;--fg:#3A3732;--fg2:#5B544B;--mut:#7E766B;--line:#E6DFD3;--line2:#D6CCBD;--sage:#4F7A48;--sage-s:#A7C59F;--sage-bg:#EEF5EB;--sky:#436E9A;--sky-s:#A0BBD6;--sky-bg:#EAF1F8;--lilac:#6A5BA3;--lilac-s:#B7ABD8;--lilac-bg:#F2EFF9;--peach:#A85F38;--peach-s:#EAB999;--peach-bg:#FCF0E8;--butter:#86691F;--butter-s:#DEC98D;--butter-bg:#FAF4E1;--rose:#9E4F5F;--rose-s:#DFACB4;--rose-bg:#FAEDEF;--mint:#3A7D71;--mint-s:#97CABF;--mint-bg:#E8F5F2;--code:#F4F0E9;--hl:#FBEFC8;--shadow:0 1px 2px rgba(80,60,40,.05),0 12px 32px -14px rgba(80,60,40,.16);--figfilter:none}
+:root[data-theme=dark]{--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.86 'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sky) 30%,transparent)}
+a:hover{border-bottom-color:var(--sky)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;font-size:14px}
+.top a{border:0;color:var(--fg2)}.top a:hover{color:var(--fg)}
+.top .crumb{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.top .nav a{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);margin-left:6px;white-space:nowrap}
+.top button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--fg2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;padding:0 22px}
+aside.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:30px 4px 30px 0;font-size:13.5px;line-height:1.6}
+aside.toc .tt{font-weight:700;color:var(--mut);letter-spacing:.08em;font-size:12px;margin-bottom:10px}
+aside.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+aside.toc li{margin:2px 0}
+aside.toc a{display:block;border:0;color:var(--fg2);padding:5px 10px;border-radius:9px;border-left:3px solid transparent}
+aside.toc a:hover{background:var(--paper)}
+aside.toc a.on{background:var(--paper);color:var(--fg);border-left-color:var(--lilac-s);font-weight:600}
+aside.toc .side{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line2);color:var(--mut);font-size:12.5px}
+main{min-width:0;max-width:820px;padding:30px 0 90px}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}aside.toc{display:none}}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px 36px 30px;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;right:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-bg),transparent);opacity:.95}
+.hero .no{position:relative;font:800 15px/1 Consolas,monospace;color:var(--accent);letter-spacing:.12em}
+.hero h1{position:relative;font-size:34px;line-height:1.3;margin:12px 0 6px;font-weight:800;letter-spacing:.01em}
+.hero .sub{position:relative;font-size:18px;color:var(--fg2);margin:0 0 16px}
+.hero .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--fg2)}
+.hero .promise{position:relative;margin:0;padding:14px 16px;border-radius:14px;background:var(--accent-bg);color:var(--fg);font-size:15.5px}
+.hero .promise b{color:var(--accent)}
+h2{font-size:24px;line-height:1.4;margin:58px 0 16px;font-weight:800;display:flex;gap:12px;align-items:baseline}
+h2:before{content:"";flex:none;width:8px;height:22px;border-radius:4px;background:var(--accent-s);transform:translateY(3px)}
+h3{font-size:18.5px;margin:34px 0 10px;color:var(--fg)}
+h4{font-size:16.5px;margin:24px 0 6px;color:var(--fg2)}
+p{margin:12px 0}
+strong{color:var(--fg);font-weight:700}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px}
+ul,ol{padding-left:1.5em}li{margin:5px 0}li::marker{color:var(--mut)}
+hr{border:0;border-top:1px dashed var(--line2);margin:36px 0}
+code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.88em;background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:15px 18px;overflow:auto;font:13.6px/1.7 Consolas,'Cascadia Mono',monospace;margin:14px 0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}
+.hc{color:var(--sage)}.hs{color:var(--peach)}.hk{color:var(--lilac);font-weight:600}.hn{color:var(--sky)}
+.codecard{margin:20px 0}.codecard .cap{font-size:13px;color:var(--mut);margin:0 0 -6px 4px}
+.tbl{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--paper));text-align:left;font-weight:700;color:var(--fg2)}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.m{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:1.06em;white-space:nowrap;color:var(--fg)}
+.formula{margin:20px 0;padding:18px 20px;border-radius:16px;background:var(--paper);border:1px dashed var(--line2);text-align:center}
+.formula .fm{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:22px;line-height:1.7}
+.formula .fm.multi{font-size:18.5px;line-height:1.95}
+.formula .fm .nt{font-family:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif;font-size:13.5px;color:var(--mut);margin-left:6px}
+.formula .fcap{font-size:13.5px;color:var(--mut);margin-top:6px}
+.c1{color:var(--sky);font-weight:700}.c2{color:var(--peach);font-weight:700}.c3{color:var(--lilac);font-weight:700}.c4{color:var(--sage);font-weight:700}.c5{color:var(--rose);font-weight:700}.c6{color:var(--butter);font-weight:700}
+.fig{margin:24px 0;padding:0}
+.fig .svgbox{background:#FFFDF9;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);filter:var(--figfilter)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13.5px;color:var(--mut);margin:9px 6px 0;line-height:1.65}
+.fig figcaption b{color:var(--fg2)}
+.fig.photo img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig.photo.zoomed{position:fixed;inset:0;z-index:200;margin:0;background:rgba(30,28,25,.88);overflow:auto;padding:24px;cursor:zoom-out}
+.fig.photo.zoomed .svgbox{display:inline-block;min-width:100%;border:0;border-radius:6px;background:#fff}
+.fig.photo.zoomed img{width:auto;max-width:none;cursor:zoom-out}
+.fig.photo.zoomed figcaption{color:#EDE7DD;position:sticky;left:0}
+.fig.photo.zoomed figcaption b{color:#fff}
+.src-tag{display:inline-block;margin-left:8px;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.co{margin:22px 0;padding:15px 20px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--line2);background:var(--paper)}
+.co .ct{font-weight:800;font-size:15px;margin-bottom:4px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.co .ct .sep{color:var(--mut);font-weight:400}
+.co .cb>:first-child{margin-top:4px}.co .cb>:last-child{margin-bottom:2px}
+.co.hook{background:var(--peach-bg);border-color:color-mix(in srgb,var(--peach-s) 55%,transparent);border-left-color:var(--peach-s)}.co.hook .ct{color:var(--peach)}
+.co.levels{background:var(--butter-bg);border-color:color-mix(in srgb,var(--butter-s) 55%,transparent);border-left-color:var(--butter-s)}.co.levels .ct{color:var(--butter)}
+.co.key{background:var(--lilac-bg);border-color:color-mix(in srgb,var(--lilac-s) 55%,transparent);border-left-color:var(--lilac-s)}.co.key .ct{color:var(--lilac)}
+.co.key .cb{font-size:17px}
+.co.tip{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.tip .ct{color:var(--sage)}
+.co.warn{background:var(--rose-bg);border-color:color-mix(in srgb,var(--rose-s) 55%,transparent);border-left-color:var(--rose-s)}.co.warn .ct{color:var(--rose)}
+.co.real{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.real .ct{color:var(--sky)}
+.co.prereq{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint-s) 55%,transparent);border-left-color:var(--mint-s)}.co.prereq .ct{color:var(--mint)}
+.co.see{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.see .ct{color:var(--sky)}
+.co.note,.co.paper,.co.map{background:var(--paper)}.co.note .ct,.co.paper .ct,.co.map .ct{color:var(--fg2)}
+.co.quiz{background:var(--paper);border-left-color:var(--lilac-s)}.co.quiz .ct{color:var(--lilac);font-size:17px}
+.co.now{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.now .ct{color:var(--sage);font-size:17px}
+.co.now ul{list-style:none;padding-left:4px}.co.now li{padding-left:28px;position:relative}
+.co.now li:before{content:"✓";position:absolute;left:2px;top:0;color:var(--sage);font-weight:800}
+.co.cheer{background:linear-gradient(135deg,var(--peach-bg),var(--lilac-bg));border-color:color-mix(in srgb,var(--peach-s) 45%,transparent);border-left-color:var(--peach-s)}.co.cheer .ct{color:var(--peach);font-size:17px}
+.co.cheer .cb{font-size:16.5px}
+details.co.deep{background:var(--paper);border-left-color:var(--lilac-s)}
+details.co.deep summary{cursor:pointer;font-weight:800;color:var(--lilac);font-size:15px;list-style:none}
+details.co.deep summary::-webkit-details-marker{display:none}
+details.co.deep summary:after{content:" ▸ 点开";font-weight:400;color:var(--mut);font-size:13px}
+details.co.deep[open] summary:after{content:" ▾ 收起"}
+.quizlist{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+.quizlist>li{counter-increment:q;position:relative;padding:12px 16px 12px 52px;margin:12px 0;border-radius:14px;background:var(--lilac-bg);border:1px solid color-mix(in srgb,var(--lilac-s) 40%,transparent)}
+.quizlist>li:before{content:counter(q);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--lilac-s);color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:26px}
+.quizlist .q>:first-child{margin-top:0}.quizlist .q>:last-child{margin-bottom:4px}
+.quizlist summary{cursor:pointer;color:var(--lilac);font-size:14px;font-weight:600}
+.quizlist .a{margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px dashed var(--line2)}
+.quizlist .a>:first-child{margin-top:0}.quizlist .a>:last-child{margin-bottom:0}
+.lv{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap;font-weight:700}
+.lv i{font-style:normal;font-weight:600}
+.lv3{background:var(--peach-bg);color:var(--peach);border:1px solid var(--peach-s)}
+.lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
+table.levels td:first-child{width:118px}
+.widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
+.widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.widget .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.widget input[type=range]{accent-color:var(--lilac);width:220px}
+.widget button{font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);cursor:pointer}
+.widget button.on{background:var(--lilac-bg);border-color:var(--lilac-s);color:var(--lilac);font-weight:700}
+.widget .out{font-family:Consolas,monospace;font-size:14px;color:var(--fg2)}
+.widget svg{display:block;width:100%;height:auto;background:#FFFDF9;border-radius:12px;border:1px solid var(--line);filter:var(--figfilter)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.pager a{display:block;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 18px;color:var(--fg)}
+.pager a:hover{border-color:var(--accent-s)}
+.pager small{display:block;color:var(--mut);font-size:12.5px}
+.pager .nx{text-align:right}
+.done{margin:40px 0 0;text-align:center}
+.done button{font:inherit;font-size:15px;padding:9px 22px;border-radius:999px;border:1px solid var(--sage-s);background:var(--sage-bg);color:var(--sage);cursor:pointer;font-weight:700}
+.done button.on{background:var(--sage-s);color:#fff}
+.src{font-size:13px;color:var(--mut);margin-top:28px;padding-top:14px;border-top:1px dashed var(--line2)}
+@media print{.top,aside.toc,.pager,.done{display:none}.wrap{display:block}details{display:block}}
+
+:root{--accent:var(--mint);--accent-s:var(--mint-s);--accent-bg:var(--mint-bg)}</style></head>
+<body>
+<header class="top"><div class="in"><a href="../">🏠 总目录</a><span class="crumb">Datawhale · hello-rocm</span><span class="sp"></span><span class="nav"><a href="12-references.htm" title="12 参考资料与 hello-rocm Skill · 以后遇到问题，知道去哪里找答案">← 上一章</a></span><button onclick="toggleTheme()" title="切换深浅色">◐</button></div></header>
+<div class="wrap">
+<aside class="toc"><div class="tt">本章目录</div><ol><li><a href="#s1">一、项目地图</a></li><li><a href="#s2">二、Minesweeper Agent：Agent 是怎么“动手”的</a></li><li><a href="#s3">三、微信跳一跳：视觉模型的完整闭环</a></li><li><a href="#s4">四、在 128 GB 统一内存上跑超大模型</a></li><li><a href="#s5">五、其余几个项目</a></li><li><a href="#s6">六、对照：在你的 RTX 4060 上</a></li><li><a href="#s7">七、全课回顾</a></li></ol><div class="side">AI Infra · 第 13 篇<br>先看图，再看字；★★★ 的地方多停一会儿。</div></aside>
+<main>
+<section class="hero"><div class="no">AI INFRA · 13</div><h1>AMD YES 项目合集</h1><p class="sub">11 个实战项目，挑一个开始动手</p><div class="chips"><span class="chip">05 AMD YES</span><span class="chip">难度 ★★☆</span><span class="chip">阅读约 12 分钟</span><span class="chip">8 张图</span><span class="chip"><a href="https://github.com/datawhalechina/hello-rocm/blob/master/docs/zh/05-amd-yes/index.md" target="_blank" rel="noopener">原文 ↗</a></span></div><p class="promise">读完你能：说出 11 个项目各练什么、难度多大、需要什么硬件；看懂 Agent 的“观察—行动—反馈”循环和约束式设计；解释投机解码的速度为什么取决于内容好不好猜；估算超大 MoE 在 128 GB 统一内存上能不能放下；为自己挑一个合适的项目。</p></section>
+<div class="co hook"><div class="ct">✨ 眼前一亮<span class="sep">·</span>写代码比聊天快一倍</div><div class="cb"><p>同一台 Ryzen AI MAX+ 395，同一个约 126B 参数的 Qwen3.8-Flash 模型，同样的设置：生成代码 <strong>46.3 tok/s</strong>，结构化 JSON <strong>48.8 tok/s</strong>，中文闲聊却只有 <strong>22.9 tok/s</strong>。</p>
+<p><figure class="fig" id="fig-mtp_load"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="250" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">同一个模型、同一台机器：写代码 46 tok/s，聊中文只有 23 tok/s</text><line x1="236.0" y1="48.0" x2="236.0" y2="204.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/><text x="236.0" y="222.0" font-size="10.5" fill="#8C847A" text-anchor="middle">0</text><line x1="388.0" y1="48.0" x2="388.0" y2="204.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/><text x="388.0" y="222.0" font-size="10.5" fill="#8C847A" text-anchor="middle">20</text><line x1="540.0" y1="48.0" x2="540.0" y2="204.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/><text x="540.0" y="222.0" font-size="10.5" fill="#8C847A" text-anchor="middle">40</text><line x1="692.0" y1="48.0" x2="692.0" y2="204.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/><text x="692.0" y="222.0" font-size="10.5" fill="#8C847A" text-anchor="middle">60</text><text x="704.0" y="222.0" font-size="10.5" fill="#8C847A" text-anchor="start">tok/s</text><text x="224.0" y="71.0" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="700">中文闲聊</text><text x="224.0" y="87.0" font-size="10.6" fill="#5F584F" text-anchor="end">草稿接受率 28.9%</text><rect x="236" y="56" width="174.0" height="34" rx="4" fill="#3D84C6"><title>中文闲聊：22.9 tok/s（草稿接受率 28.9%）</title></rect><text x="418.0" y="78.0" font-size="12.5" fill="#3B3833" text-anchor="start" font-weight="700">22.9 tok/s</text><text x="224.0" y="121.0" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="700">代码生成</text><text x="224.0" y="137.0" font-size="10.6" fill="#5F584F" text-anchor="end">草稿接受率 90.0%</text><rect x="236" y="106" width="351.9" height="34" rx="4" fill="#3D84C6"><title>代码生成：46.3 tok/s（草稿接受率 90.0%）</title></rect><text x="595.9" y="128.0" font-size="12.5" fill="#3B3833" text-anchor="start" font-weight="700">46.3 tok/s</text><text x="224.0" y="171.0" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="700">结构化 JSON</text><text x="224.0" y="187.0" font-size="10.6" fill="#5F584F" text-anchor="end">草稿接受率 100%</text><rect x="236" y="156" width="370.9" height="34" rx="4" fill="#3D84C6"><title>结构化 JSON：48.8 tok/s（草稿接受率 100%）</title></rect><text x="614.9" y="178.0" font-size="12.5" fill="#3B3833" text-anchor="start" font-weight="700">48.8 tok/s</text><text x="390.0" y="244.0" font-size="10.6" fill="#8C847A" text-anchor="middle">Qwen3.8-Flash-CIRU（约 126B MoE）在 Ryzen AI MAX+ 395 上的 decode 速度，MTP 深度 4，原文实测</text></svg></div><figcaption><b>图 1</b>　投机解码的速度取决于内容好不好猜。</figcaption></figure></p>
+<p>差别不在模型大小，而在<strong>内容好不好猜</strong>。这个部署用了投机解码：一个小“草稿”先猜后面几个 token，大模型一次性核对。代码和 JSON 格式规整，草稿几乎全猜中；中文闲聊变化多，草稿大部分猜错，白跑一趟。这是 AMD YES 合集里的一个项目，这一篇带你逛一逛全部 11 个。</p>
+</div></div>
+<div class="co levels"><div class="ct">🎯 本章重点与深度</div><div class="cb"><div class="tbl"><table class="levels"><thead><tr><th>深度</th><th>知识点</th><th>学到什么程度</th></tr></thead><tbody><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>挑一个项目动手</td><td>按自己的硬件和兴趣选出合适的项目，知道它和本课哪几篇相关</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>Agent 循环</td><td>说出“观察 → 候选动作 → 模型选择 → 执行 → 反馈”，以及约束式设计为什么更稳</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>投机解码</td><td>解释草稿接受率怎样决定速度，为什么草稿不是猜得越多越好</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>超大 MoE 的内存账</td><td>知道 128 GB 统一内存放一个约 100 GiB 的模型意味着什么</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>其余项目</td><td>知道视觉、微调、推荐系统、具身智能、从零训练各有一个入口</td></tr></tbody></table></div></div></div>
+<h2 id="s1">一、项目地图</h2>
+<figure class="fig" id="fig-map"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 452" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="452" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">11 个项目，按难度排开</text><text x="134.0" y="58.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">⭐ 入门</text><rect x="16.0" y="70.0" width="236.0" height="38.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="28.0" y="94.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">toy-cli 终端助手</text><text x="242.0" y="94.0" font-size="10.3" fill="#5F584F" text-anchor="end">30 分钟</text><text x="388.0" y="58.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">⭐⭐ 进阶</text><rect x="270.0" y="70.0" width="236.0" height="38.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="282.0" y="94.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">Minesweeper Agent 扫雷</text><text x="496.0" y="94.0" font-size="10.3" fill="#5F584F" text-anchor="end">1 小时</text><rect x="270.0" y="116.0" width="236.0" height="38.0" rx="8" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="282.0" y="140.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">YOLOv10 微信跳一跳</text><text x="496.0" y="140.0" font-size="10.3" fill="#5F584F" text-anchor="end">1 小时</text><rect x="270.0" y="162.0" width="236.0" height="38.0" rx="8" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="282.0" y="186.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">Chat-甄嬛</text><text x="496.0" y="186.0" font-size="10.3" fill="#5F584F" text-anchor="end">1.5 小时</text><text x="642.0" y="58.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">⭐⭐⭐ 挑战</text><rect x="524.0" y="70.0" width="236.0" height="38.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="536.0" y="94.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">智能旅行规划助手</text><text x="750.0" y="94.0" font-size="10.3" fill="#5F584F" text-anchor="end">2 小时</text><rect x="524.0" y="116.0" width="236.0" height="38.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="536.0" y="140.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">OpenClaw 隐私助手</text><text x="750.0" y="140.0" font-size="10.3" fill="#5F584F" text-anchor="end">1.5 小时</text><rect x="524.0" y="162.0" width="236.0" height="38.0" rx="8" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"/><text x="536.0" y="186.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">Torch-RecHub 推荐系统</text><text x="750.0" y="186.0" font-size="10.3" fill="#5F584F" text-anchor="end">3 小时+</text><rect x="524.0" y="208.0" width="236.0" height="38.0" rx="8" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"/><text x="536.0" y="232.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">Every Embodied 具身智能</text><text x="750.0" y="232.0" font-size="10.3" fill="#5F584F" text-anchor="end">分阶段</text><rect x="524.0" y="254.0" width="236.0" height="38.0" rx="8" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"/><text x="536.0" y="278.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">DeepSeek-V4-Flash</text><text x="750.0" y="278.0" font-size="10.3" fill="#5F584F" text-anchor="end">Strix Halo</text><rect x="524.0" y="300.0" width="236.0" height="38.0" rx="8" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"/><text x="536.0" y="324.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">Qwen3.8-Flash-CIRU</text><text x="750.0" y="324.0" font-size="10.3" fill="#5F584F" text-anchor="end">Strix Halo</text><rect x="524.0" y="346.0" width="236.0" height="38.0" rx="8" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="536.0" y="370.0" font-size="11.8" fill="#3B3833" text-anchor="start" font-weight="600">Happy-LLM 从零训练</text><text x="750.0" y="370.0" font-size="10.3" fill="#5F584F" text-anchor="end">多卡，3 小时+</text><rect x="40.0" y="404.0" width="14.0" height="14.0" rx="3" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="60.0" y="416.0" font-size="11" fill="#5F584F" text-anchor="start">Agent 与应用</text><rect x="188.0" y="404.0" width="14.0" height="14.0" rx="3" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="208.0" y="416.0" font-size="11" fill="#5F584F" text-anchor="start">视觉与游戏</text><rect x="336.0" y="404.0" width="14.0" height="14.0" rx="3" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="356.0" y="416.0" font-size="11" fill="#5F584F" text-anchor="start">微调与训练</text><rect x="484.0" y="404.0" width="14.0" height="14.0" rx="3" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"/><text x="504.0" y="416.0" font-size="11" fill="#5F584F" text-anchor="start">本地大模型部署</text><rect x="632.0" y="404.0" width="14.0" height="14.0" rx="3" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"/><text x="652.0" y="416.0" font-size="11" fill="#5F584F" text-anchor="start">推荐系统与具身智能</text><text x="390.0" y="442.0" font-size="10.6" fill="#8C847A" text-anchor="middle">难度和时间取自原文。Happy-LLM 在原文里单独归为“集群部署（多卡）”</text></svg></div><figcaption><b>图 2</b>　AMD YES 的 11 个项目。</figcaption></figure>
+<p>原文建议的顺序是：<strong>先做 toy-cli 熟悉大模型调用，再挑感兴趣的案例深入，最后挑战 Happy-LLM 的分布式训练。</strong></p>
+<div class="tbl"><table><thead>
+<tr>
+  <th>项目</th>
+  <th>做什么</th>
+  <th>和本课的联系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>toy-cli</td>
+  <td>极简的命令行代码 Agent，本地 LM Studio 加载 4B 小模型</td>
+  <td>第 03 篇（部署方式）</td>
+</tr>
+<tr>
+  <td>Minesweeper Agent</td>
+  <td>让 Gemma 4 E4B 通过工具玩 4×4 扫雷</td>
+  <td>第 04 篇（Gemma 4）</td>
+</tr>
+<tr>
+  <td>微信跳一跳</td>
+  <td>YOLOv10 识别画面，自动控制手机跳跃</td>
+  <td>第 00 篇（ROCm + PyTorch）</td>
+</tr>
+<tr>
+  <td>Chat-甄嬛</td>
+  <td>用《甄嬛传》台词对 Llama-3.1-8B 做 LoRA 微调</td>
+  <td>第 06、07 篇（LoRA）</td>
+</tr>
+<tr>
+  <td>智能旅行规划助手</td>
+  <td>HelloAgents 框架 + MCP 调用高德地图，本地 30B 模型</td>
+  <td>Agent 与 MCP</td>
+</tr>
+<tr>
+  <td>OpenClaw</td>
+  <td>全本地的消息网关 + AI 助手，数据不出本机</td>
+  <td>第 04 篇（显存）</td>
+</tr>
+<tr>
+  <td>Torch-RecHub</td>
+  <td>DeepFM、DIN、DSSM、MMOE 等推荐模型，含 ONNX 导出</td>
+  <td>实验跟踪（SwanLab）</td>
+</tr>
+<tr>
+  <td>Every Embodied</td>
+  <td>在 MuJoCo 里复刻 ACT、SmolVLA、Pi0、Pi0.5 抓取策略</td>
+  <td>模仿学习、VLA</td>
+</tr>
+<tr>
+  <td>DeepSeek-V4-Flash</td>
+  <td>在 Strix Halo 上用原生 HIP 部署超大 MoE</td>
+  <td>第 09 篇（带宽）</td>
+</tr>
+<tr>
+  <td>Qwen3.8-Flash-CIRU</td>
+  <td>在 Strix Halo 上部署约 126B 的 MoE，带投机解码</td>
+  <td>第 09 篇</td>
+</tr>
+<tr>
+  <td>Happy-LLM</td>
+  <td>从零实现并训练 LLaMA2，再用 DeepSpeed 多卡训练</td>
+  <td>第 06 篇（预训练 → SFT）</td>
+</tr>
+</tbody>
+</table></div>
+<div class="widget" id="w-pick">
+<h5>🧭 按你的硬件挑一个项目</h5>
+<p class="hint">笔者根据原文写的硬件要求粗略判断，仅供参考。✅ 可以直接做；🟡 需要调整；⛔ 硬件不够。</p>
+<div class="row"><label>我的设备 <select id="pk-h">
+<option value="nv8" selected>NVIDIA 8 GB 显卡（如 RTX 4060）</option>
+<option value="amd8">8–16 GB 的 AMD 显卡</option>
+<option value="big">24 GB 以上显存的显卡</option>
+<option value="halo">Ryzen AI MAX+ 395（128 GB 统一内存）</option>
+<option value="multi">多卡服务器</option>
+<option value="none">暂时没有独立显卡</option></select></label>
+<label>想学 <select id="pk-k"><option value="all">全部方向</option><option value="agent">Agent 与应用</option><option value="train">微调与训练</option><option value="vision">视觉与游戏</option><option value="deploy">本地大模型部署</option><option value="other">推荐系统与具身智能</option></select></label></div>
+<div id="pk-list" style="margin-top:6px"></div>
+<p class="out" id="pk-out"></p>
+<script>
+(function(){
+  var P=[["toy-cli 终端助手", "⭐", "30 分钟", "agent", "第 03 篇（LM Studio）", {"nv8": ["ok", "用 LM Studio 加载 4B 小模型即可"], "amd8": ["ok", "原文用 LM Studio 加载 AgentCPM-Explore 4B"], "big": ["ok", ""], "halo": ["ok", ""], "multi": ["ok", ""], "none": ["mid", "可以把端点改成云端 API（笔者补充）"]}], ["Minesweeper Agent 扫雷", "⭐⭐", "1 小时", "agent", "第 04 篇（Gemma 4）、RL 课第 13 篇", {"nv8": ["ok", "Gemma 4 E4B 的 Q4_K_M 约 5.4 GB，用 CUDA 版 llama.cpp 即可"], "amd8": ["ok", "原文用 llama.cpp 的 ROCm 版"], "big": ["ok", ""], "halo": ["ok", ""], "multi": ["ok", ""], "none": ["mid", "原文提供 AMD Radeon Cloud 在线体验"]}], ["YOLOv10 微信跳一跳", "⭐⭐", "1 小时", "vision", "第 00 篇（ROCm + PyTorch）", {"nv8": ["ok", "换成 CUDA 版 PyTorch；还需要一部安卓手机"], "amd8": ["ok", "还需要一部安卓手机和 ADB"], "big": ["ok", "还需要一部安卓手机"], "halo": ["ok", "还需要一部安卓手机"], "multi": ["ok", ""], "none": ["no", "训练 YOLO 需要显卡"]}], ["Chat-甄嬛", "⭐⭐", "1.5 小时", "train", "第 06、07 篇（LoRA）", {"nv8": ["mid", "原文微调 Llama-3.1-8B，8 GB 放不下 BF16 权重；可换小模型或 4-bit 量化（笔者估算）"], "amd8": ["mid", "同左：8B 模型的 BF16 权重约 16 GB（笔者估算）"], "big": ["ok", ""], "halo": ["ok", ""], "multi": ["ok", ""], "none": ["no", ""]}], ["智能旅行规划助手", "⭐⭐⭐", "2 小时", "agent", "MCP、Agent 框架", {"nv8": ["mid", "原文本地跑 30B 模型；8 GB 需换小模型（笔者估算）"], "amd8": ["mid", "同左"], "big": ["ok", "另需自己申请高德地图 API Key"], "halo": ["ok", "原文就在 AMD 395 上运行"], "multi": ["ok", ""], "none": ["no", ""]}], ["OpenClaw 隐私助手", "⭐⭐⭐", "1.5 小时", "agent", "第 04 篇（Gemma 4 26B A4B）", {"nv8": ["no", "原文建议至少 24 GB 显存：新对话就占 39K token 上下文"], "amd8": ["no", "同左"], "big": ["ok", ""], "halo": ["ok", "原文就在 AMD 395 Max 上部署"], "multi": ["ok", ""], "none": ["no", ""]}], ["Torch-RecHub 推荐系统", "⭐⭐⭐", "3 小时+", "other", "SwanLab 实验跟踪（RL 课用过）", {"nv8": ["ok", "框架本身支持 CUDA，样例数据很轻"], "amd8": ["ok", ""], "big": ["ok", ""], "halo": ["ok", ""], "multi": ["ok", ""], "none": ["mid", "框架支持 CPU，样例数据轻，可以先用 CPU 跑通"]}], ["Every Embodied 具身智能", "⭐⭐⭐", "分阶段", "other", "模仿学习、VLA", {"nv8": ["mid", "原文主要在 Ryzen AI MAX+ 395 上验证，大模型策略需要较多显存（笔者估算）"], "amd8": ["mid", "同左"], "big": ["mid", "原文的验证设备是 Ryzen AI MAX+ 395"], "halo": ["ok", "原文的验证设备"], "multi": ["mid", ""], "none": ["no", ""]}], ["DeepSeek-V4-Flash 原生 HIP", "⭐⭐⭐", "编译 + 约 100 GiB 下载", "deploy", "第 09 篇（带宽与速度）", {"nv8": ["no", "需要 Strix Halo 与 ≥ 120 GiB 统一内存"], "amd8": ["no", "同左"], "big": ["no", "同左"], "halo": ["ok", "常驻约 97–103 GiB"], "multi": ["no", "原文的方案专为 gfx1151 编译"], "none": ["no", ""]}], ["Qwen3.8-Flash-CIRU", "⭐⭐⭐", "编译 + 约 127 GiB 下载", "deploy", "第 09 篇、投机解码", {"nv8": ["no", "需要 gfx1151 + 128 GB"], "amd8": ["no", "同左"], "big": ["no", "同左"], "halo": ["ok", "和 DeepSeek-V4-Flash 不能同时开"], "multi": ["no", "原文的方案专为 gfx1151 编译"], "none": ["no", ""]}], ["Happy-LLM 从零训练", "⭐⭐⭐", "3 小时+", "train", "第 06 篇（预训练 → SFT）", {"nv8": ["mid", "原文归为多卡集群部署；单卡可以先读第 5 章"], "amd8": ["mid", "同左"], "big": ["mid", "同左"], "halo": ["mid", "同左"], "multi": ["ok", "第 6 章用 DeepSpeed 做多卡训练"], "none": ["no", ""]}]],H=document.getElementById('pk-h'),K=document.getElementById('pk-k'),L=document.getElementById('pk-list');
+  var icon={ok:'✅',mid:'🟡',no:'⛔'},order={ok:0,mid:1,no:2};
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function run(){
+    var h=H.value,k=K.value,rows=[],n={ok:0,mid:0,no:0};
+    P.forEach(function(p){if(k!=='all'&&p[3]!==k)return;var s=p[5][h];n[s[0]]++;rows.push([order[s[0]],p,s]);});
+    rows.sort(function(a,b){return a[0]-b[0];});
+    L.innerHTML=rows.map(function(r){var p=r[1],s=r[2];
+      return '<div style="padding:7px 0;border-bottom:1px dashed var(--line)'+(s[0]==='no'?';opacity:.55':'')+'"><b>'+icon[s[0]]+' '+esc(p[0])+'</b> <span style="font-size:12.5px;color:var(--mut)">'+p[1]+' · '+esc(p[2])+' · 关联：'+esc(p[4])+'</span>'+(s[1]?'<div style="font-size:13.5px;color:var(--fg2)">'+esc(s[1])+'</div>':'')+'</div>';}).join('');
+    document.getElementById('pk-out').textContent='可以直接做 '+n.ok+' 个，需要调整 '+n.mid+' 个，硬件不够 '+n.no+' 个。'+(n.ok?'原文建议从 toy-cli 开始。':'');
+  }
+  H.onchange=K.onchange=run;run();
+})();
+</script>
+</div>
+<h2 id="s2">二、Minesweeper Agent：Agent 是怎么“动手”的</h2>
+<p>聊天机器人只会回话，Agent 要和环境打交道：看状态、选动作、调工具、拿反馈，再来一轮。原文用一个 4×4 的扫雷棋盘把这个循环拆开来看：</p>
+<figure class="fig" id="fig-agentloop"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 286" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f232m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="286" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">Minesweeper Agent：一个完整的 Agent 循环</text><rect x="16.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="84.0" y="73.3" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">Observation</text><text x="84.0" y="90.3" font-size="10.5" fill="#746D64" text-anchor="middle">看棋盘</text><path d="M153.0 77.0 L167.0 77.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f232m0)"/><rect x="168.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="236.0" y="73.3" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="700">Candidate Actions</text><text x="236.0" y="90.3" font-size="10.5" fill="#56718C" text-anchor="middle">Python 列出合法动作</text><path d="M305.0 77.0 L319.0 77.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f232m0)"/><rect x="320.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="388.0" y="73.3" font-size="12.5" fill="#4C4278" text-anchor="middle" font-weight="700">LLM 选择</text><text x="388.0" y="90.3" font-size="10.5" fill="#6A6195" text-anchor="middle">Gemma 4 E4B 输出 JSON</text><path d="M457.0 77.0 L471.0 77.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f232m0)"/><rect x="472.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="540.0" y="73.3" font-size="12.5" fill="#79482F" text-anchor="middle" font-weight="700">工具执行</text><text x="540.0" y="90.3" font-size="10.5" fill="#94664D" text-anchor="middle">翻开一个格子</text><path d="M609.0 77.0 L623.0 77.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f232m0)"/><rect x="624.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="692.0" y="73.3" font-size="12.5" fill="#3A5836" text-anchor="middle" font-weight="700">Feedback</text><text x="692.0" y="90.3" font-size="10.5" fill="#5A7755" text-anchor="middle">新棋盘或踩雷</text><path d="M698 107 V128 H84 V110" fill="none" stroke="#8C847A" stroke-width="1.3" marker-end="url(#f232m0)"/><text x="390.0" y="144.0" font-size="11" fill="#5F584F" text-anchor="middle">下一步：带着新的观察再来一轮</text><rect x="16.0" y="160.0" width="364.0" height="90.0" rx="10" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="32.0" y="184.0" font-size="12.5" fill="#32506D" text-anchor="start" font-weight="700">约束式 Agent</text><text x="32.0" y="208.0" font-size="11.2" fill="#3B3833" text-anchor="start">Python 先算出合法的候选动作，模型只负责挑一个</text><text x="32.0" y="230.0" font-size="11.2" fill="#3B3833" text-anchor="start">稳：不会走出非法的一步</text><rect x="400.0" y="160.0" width="364.0" height="90.0" rx="10" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="416.0" y="184.0" font-size="12.5" fill="#79482F" text-anchor="start" font-weight="700">自主式 Agent</text><text x="416.0" y="208.0" font-size="11.2" fill="#3B3833" text-anchor="start">模型自己生成动作，带上动作历史，失败就重试</text><text x="416.0" y="230.0" font-size="11.2" fill="#3B3833" text-anchor="start">更灵活，也更容易出错</text><text x="390.0" y="276.0" font-size="10.8" fill="#8C847A" text-anchor="middle">原文的稳定性设计：候选动作约束、低 temperature、JSON 格式、fallback、动作历史</text></svg></div><figcaption><b>图 3</b>　Minesweeper Agent 的循环（依据原文的内容大纲整理）。</figcaption></figure>
+<div class="co tip"><div class="ct">💡 和 RL 课连起来</div><div class="cb"><p>这个“观察 → 动作 → 反馈”的循环，正是强化学习里 Agent 与环境的交互方式。<a href="../../agentic-rl/web/13-alfworld.htm">RL 课第 13 篇的 ALFWorld</a> 也是同样的结构，只是环境换成了家务任务，模型还要靠奖励来学习。</p>
+</div></div>
+<p>原文对比了两种做法：<strong>约束式</strong>由 Python 先算出合法动作，模型只负责挑；<strong>自主式</strong>让模型自己生成动作。小模型自己生成时容易出格，所以原文配了一整套稳定性设计。toy-cli 也给了类似的经验：模型越小，越要“降温”。</p>
+<div class="tbl"><table><thead>
+<tr>
+  <th>参数</th>
+  <th>4B / 8B 小模型</th>
+  <th>20B / 30B 中模型</th>
+  <th>120B MoE 大模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Temperature</td>
+  <td>0.1（或 0）</td>
+  <td>0.6</td>
+  <td>1.0</td>
+</tr>
+<tr>
+  <td>Top_p</td>
+  <td>0.7</td>
+  <td>0.85</td>
+  <td>1.0</td>
+</tr>
+<tr>
+  <td>上下文上限</td>
+  <td>8k–16k</td>
+  <td>32k</td>
+  <td>128k 以上</td>
+</tr>
+</tbody>
+</table></div>
+<p>上表取自 toy-cli 的参数建议。原文的解释是：小模型在温度 1.0 下容易乱码或陷入死循环，4B/8B 模型的有效注意力在 16k 以后会明显下降。</p>
+<h2 id="s3">三、微信跳一跳：视觉模型的完整闭环</h2>
+<figure class="fig" id="fig-jump"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 210" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f233m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="210" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">微信跳一跳：看懂画面，再算按多久</text><rect x="16.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="84.0" y="73.3" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">ADB 截图</text><text x="84.0" y="90.3" font-size="10.5" fill="#746D64" text-anchor="middle">手机画面传到电脑</text><path d="M153.0 77.0 L167.0 77.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f233m0)"/><rect x="168.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="236.0" y="73.3" font-size="12.5" fill="#79482F" text-anchor="middle" font-weight="700">YOLOv10n 检测</text><text x="236.0" y="90.3" font-size="10.5" fill="#94664D" text-anchor="middle">找出小人和平台</text><path d="M305.0 77.0 L319.0 77.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f233m0)"/><rect x="320.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="388.0" y="73.3" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="700">算距离</text><text x="388.0" y="90.3" font-size="10.5" fill="#56718C" text-anchor="middle">两个中心点的距离</text><path d="M457.0 77.0 L471.0 77.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f233m0)"/><rect x="472.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="540.0" y="73.3" font-size="12.5" fill="#4C4278" text-anchor="middle" font-weight="700">算按压时间</text><text x="540.0" y="90.3" font-size="10.5" fill="#6A6195" text-anchor="middle">时间 = 距离 × k</text><path d="M609.0 77.0 L623.0 77.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f233m0)"/><rect x="624.0" y="48.0" width="136.0" height="58.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="692.0" y="73.3" font-size="12.5" fill="#3A5836" text-anchor="middle" font-weight="700">ADB 按压</text><text x="692.0" y="90.3" font-size="10.5" fill="#5A7755" text-anchor="middle">小人起跳</text><path d="M698 107 V126 H84 V110" fill="none" stroke="#8C847A" stroke-width="1.3" marker-end="url(#f233m0)"/><text x="390.0" y="144.0" font-size="11" fill="#5F584F" text-anchor="middle">落地后再截一张图，进入下一跳</text><text x="390.0" y="176.0" font-size="11.3" fill="#3B3833" text-anchor="middle">训练：自己截图、标注，YOLOv10n 训练 500 个 epoch</text><text x="390.0" y="198.0" font-size="11" fill="#8C847A" text-anchor="middle">原文给出的指标：目标检测准确率 &gt; 99.5%，跳跃成功率 &gt; 90%</text></svg></div><figcaption><b>图 4</b>　微信跳一跳的检测与控制闭环。</figcaption></figure>
+<p>整个项目从自己截图、标注数据开始，到训练 YOLOv10n，再到用 ADB 控制手机，是一个很完整的“数据 → 训练 → 部署”小闭环。按压时间和距离成正比，系数 k 需要自己调。</p>
+<h2 id="s4">四、在 128 GB 统一内存上跑超大模型</h2>
+<p>两个最“硬核”的项目都跑在 Ryzen AI MAX+ 395（gfx1151，128 GB 统一内存）上：</p>
+<figure class="fig" id="fig-halo"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="250" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">128 GB 统一内存里装一个超大 MoE：两个模型只能开一个</text><line x1="210.0" y1="50.0" x2="210.0" y2="176.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/><text x="210.0" y="194.0" font-size="10.5" fill="#8C847A" text-anchor="middle">0 GiB</text><line x1="341.2" y1="50.0" x2="341.2" y2="176.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/><text x="341.2" y="194.0" font-size="10.5" fill="#8C847A" text-anchor="middle">32 GiB</text><line x1="472.4" y1="50.0" x2="472.4" y2="176.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/><text x="472.4" y="194.0" font-size="10.5" fill="#8C847A" text-anchor="middle">64 GiB</text><line x1="603.6" y1="50.0" x2="603.6" y2="176.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/><text x="603.6" y="194.0" font-size="10.5" fill="#8C847A" text-anchor="middle">96 GiB</text><line x1="734.8" y1="50.0" x2="734.8" y2="176.0" stroke="#CDC4B6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/><text x="734.8" y="194.0" font-size="10.5" fill="#8C847A" text-anchor="middle">128 GiB</text><line x1="722.1" y1="44.0" x2="722.1" y2="180.0" stroke="#5F584F" stroke-width="1.4" stroke-linecap="round"/><text x="716.1" y="44.0" font-size="10.5" fill="#5F584F" text-anchor="end">本机可用约 124.9 GiB</text><text x="210.0" y="44.0" font-size="10.5" fill="#5F584F" text-anchor="start">条形长度 = 常驻内存</text><text x="198.0" y="77.0" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="700">DeepSeek-V4-Flash</text><text x="198.0" y="94.0" font-size="10.6" fill="#5F584F" text-anchor="end">权重约 91.5 GiB</text><rect x="210" y="62" width="397.7" height="36" rx="4" fill="#3D84C6"><title>DeepSeek-V4-Flash：97–103 GiB</title></rect><rect x="607.7" y="62.0" width="24.6" height="36.0" rx="3" fill="#FFFDF9" stroke="#3D84C6" stroke-width="1.2" stroke-dasharray="5 4"/><text x="640.3" y="85.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="600">97–103 GiB</text><text x="198.0" y="135.0" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="700">Qwen3.8-Flash-CIRU</text><text x="198.0" y="152.0" font-size="10.6" fill="#5F584F" text-anchor="end">主权重 74 GiB</text><rect x="210" y="120" width="393.6" height="36" rx="4" fill="#3D84C6"><title>Qwen3.8-Flash-CIRU：约 96 GiB</title></rect><text x="611.6" y="143.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="600">约 96 GiB</text><text x="390.0" y="222.0" font-size="10.8" fill="#5F584F" text-anchor="middle">Qwen3.8 另有 49 GiB 的 PLE 数据放在 NVMe 上按需分页，只在内存里缓存 4 GiB 热页</text><text x="390.0" y="242.0" font-size="10.6" fill="#8C847A" text-anchor="middle">数字取自原文。虚线段：刚就绪约 96.5–97.9 GiB，跑完负载后约 100.6–102.1 GiB</text></svg></div><figcaption><b>图 5</b>　两个超大 MoE 在 Strix Halo 上的内存占用。</figcaption></figure>
+<div class="tbl"><table><thead>
+<tr>
+  <th>实测项</th>
+  <th>DeepSeek-V4-Flash</th>
+  <th>Qwen3.8-Flash-CIRU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>运行方式</td>
+  <td>lucebox 的 dflash_server，原生 HIP</td>
+  <td>CIRU 版 llama-server（带 PLE sidecar）</td>
+</tr>
+<tr>
+  <td>decode</td>
+  <td>24.7–25.1 tok/s，上下文上限从 8K 开到 256K 几乎不变</td>
+  <td>22.9–48.8 tok/s，看内容好不好猜</td>
+</tr>
+<tr>
+  <td>prefill</td>
+  <td>sparse 模式约 170–230 tok/s</td>
+  <td>512–8K 约 380–400 tok/s</td>
+</tr>
+<tr>
+  <td>下载</td>
+  <td>约 100 GiB</td>
+  <td>约 127 GiB</td>
+</tr>
+</tbody>
+</table></div>
+<details class="co deep"><summary>🔍 想多懂一点：投机解码是怎么回事？</summary><div class="cb"><p>生成文字时，大模型每一步只吐一个 token，而每一步都要把全部权重从显存里读一遍（第 09 篇）。投机解码让一个很小的“草稿”先连猜后面几个 token，大模型再用一次前向把这些猜测一起核对：猜对几个，就等于一步生成了几个。Qwen3.8 的部署用的草稿是 MTP（多 token 预测）头，约 3.9 GiB。</p>
+</div></details>
+<p>草稿猜得越多，猜对时赚得越多；可一旦前面猜错，后面猜的全部作废，核对的开销却已经花了。原文把草稿深度从 1 扫到 6：</p>
+<figure class="fig" id="fig-mtp_depth"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><clipPath id="f229c230"><rect x="88" y="58" width="564" height="204"/></clipPath></defs><rect width="780" height="330" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">草稿猜几个 token 最好？原文扫了一遍：4 个</text><line x1="90" y1="260.0" x2="650" y2="260.0" stroke="#EFE9E0" stroke-width="1"/><line x1="90" y1="215.6" x2="650" y2="215.6" stroke="#EFE9E0" stroke-width="1"/><line x1="90" y1="171.1" x2="650" y2="171.1" stroke="#EFE9E0" stroke-width="1"/><line x1="90" y1="126.7" x2="650" y2="126.7" stroke="#EFE9E0" stroke-width="1"/><line x1="90" y1="82.2" x2="650" y2="82.2" stroke="#EFE9E0" stroke-width="1"/><line x1="90" y1="260" x2="650" y2="260" stroke="#CDC4B6" stroke-width="1.2"/><line x1="90" y1="60" x2="90" y2="260" stroke="#CDC4B6" stroke-width="1.2"/><line x1="128.6" y1="260" x2="128.6" y2="264" stroke="#CDC4B6"/><text x="128.6" y="278.0" font-size="11.5" fill="#8C847A" text-anchor="middle">1</text><line x1="225.2" y1="260" x2="225.2" y2="264" stroke="#CDC4B6"/><text x="225.2" y="278.0" font-size="11.5" fill="#8C847A" text-anchor="middle">2</text><line x1="321.7" y1="260" x2="321.7" y2="264" stroke="#CDC4B6"/><text x="321.7" y="278.0" font-size="11.5" fill="#8C847A" text-anchor="middle">3</text><line x1="418.3" y1="260" x2="418.3" y2="264" stroke="#CDC4B6"/><text x="418.3" y="278.0" font-size="11.5" fill="#8C847A" text-anchor="middle">4</text><line x1="514.8" y1="260" x2="514.8" y2="264" stroke="#CDC4B6"/><text x="514.8" y="278.0" font-size="11.5" fill="#8C847A" text-anchor="middle">5</text><line x1="611.4" y1="260" x2="611.4" y2="264" stroke="#CDC4B6"/><text x="611.4" y="278.0" font-size="11.5" fill="#8C847A" text-anchor="middle">6</text><text x="82.0" y="264.0" font-size="11.5" fill="#8C847A" text-anchor="end">10</text><text x="82.0" y="219.6" font-size="11.5" fill="#8C847A" text-anchor="end">20</text><text x="82.0" y="175.1" font-size="11.5" fill="#8C847A" text-anchor="end">30</text><text x="82.0" y="130.7" font-size="11.5" fill="#8C847A" text-anchor="end">40</text><text x="82.0" y="86.2" font-size="11.5" fill="#8C847A" text-anchor="end">50</text><text x="90.0" y="48.0" font-size="12.5" fill="#5F584F" text-anchor="start">decode tok/s</text><text x="370.0" y="300.0" font-size="11.5" fill="#5F584F" text-anchor="middle">MTP 深度（草稿一次多猜几个 token）</text><line x1="321.7" y1="60.0" x2="321.7" y2="260.0" stroke="#CDC4B6" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/><text x="321.7" y="54.0" font-size="11.5" fill="#5F584F" text-anchor="middle">官方默认 3</text><line x1="418.3" y1="60.0" x2="418.3" y2="260.0" stroke="#8C847A" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/><text x="418.3" y="54.0" font-size="11.5" fill="#5F584F" text-anchor="middle">原文采用 4</text><path d="M128.6 178.7 L321.7 194.7 L418.3 188.0 L514.8 220.4 L611.4 231.6" fill="none" stroke="#3D84C6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#f229c230)" opacity="1"/><circle cx="128.6" cy="178.7" r="4.5" fill="#3D84C6" stroke="#FFFDF9" stroke-width="2"><title>中文，深度 1：28.3 tok/s</title></circle><circle cx="321.7" cy="194.7" r="4.5" fill="#3D84C6" stroke="#FFFDF9" stroke-width="2"><title>中文，深度 3：24.7 tok/s</title></circle><circle cx="418.3" cy="188.0" r="4.5" fill="#3D84C6" stroke="#FFFDF9" stroke-width="2"><title>中文，深度 4：26.2 tok/s</title></circle><circle cx="514.8" cy="220.4" r="4.5" fill="#3D84C6" stroke="#FFFDF9" stroke-width="2"><title>中文，深度 5：18.9 tok/s</title></circle><circle cx="611.4" cy="231.6" r="4.5" fill="#3D84C6" stroke="#FFFDF9" stroke-width="2"><title>中文，深度 6：16.4 tok/s</title></circle><text x="623.4" y="235.6" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="600">中文 16.4</text><path d="M128.6 150.2 L321.7 101.3 L418.3 74.2 L514.8 117.3 L611.4 93.3" fill="none" stroke="#D9804A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#f229c230)" opacity="1"/><circle cx="128.6" cy="150.2" r="4.5" fill="#D9804A" stroke="#FFFDF9" stroke-width="2"><title>代码，深度 1：34.7 tok/s</title></circle><circle cx="321.7" cy="101.3" r="4.5" fill="#D9804A" stroke="#FFFDF9" stroke-width="2"><title>代码，深度 3：45.7 tok/s</title></circle><circle cx="418.3" cy="74.2" r="4.5" fill="#D9804A" stroke="#FFFDF9" stroke-width="2"><title>代码，深度 4：51.8 tok/s</title></circle><circle cx="514.8" cy="117.3" r="4.5" fill="#D9804A" stroke="#FFFDF9" stroke-width="2"><title>代码，深度 5：42.1 tok/s</title></circle><circle cx="611.4" cy="93.3" r="4.5" fill="#D9804A" stroke="#FFFDF9" stroke-width="2"><title>代码，深度 6：47.5 tok/s</title></circle><text x="623.4" y="97.3" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="600">代码 47.5</text><path d="M128.6 146.2 L321.7 132.9 L418.3 87.1 L514.8 111.6 L611.4 109.3" fill="none" stroke="#8C6DC9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#f229c230)" opacity="1"/><circle cx="128.6" cy="146.2" r="4.5" fill="#8C6DC9" stroke="#FFFDF9" stroke-width="2"><title>JSON，深度 1：35.6 tok/s</title></circle><circle cx="321.7" cy="132.9" r="4.5" fill="#8C6DC9" stroke="#FFFDF9" stroke-width="2"><title>JSON，深度 3：38.6 tok/s</title></circle><circle cx="418.3" cy="87.1" r="4.5" fill="#8C6DC9" stroke="#FFFDF9" stroke-width="2"><title>JSON，深度 4：48.9 tok/s</title></circle><circle cx="514.8" cy="111.6" r="4.5" fill="#8C6DC9" stroke="#FFFDF9" stroke-width="2"><title>JSON，深度 5：43.4 tok/s</title></circle><circle cx="611.4" cy="109.3" r="4.5" fill="#8C6DC9" stroke="#FFFDF9" stroke-width="2"><title>JSON，深度 6：43.9 tok/s</title></circle><text x="623.4" y="113.3" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="600">JSON 43.9</text><line x1="250" y1="318" x2="274" y2="318" stroke="#3D84C6" stroke-width="2.4"/><text x="280.0" y="322.0" font-size="11.5" fill="#3B3833" text-anchor="start">中文</text><line x1="360" y1="318" x2="384" y2="318" stroke="#D9804A" stroke-width="2.4"/><text x="390.0" y="322.0" font-size="11.5" fill="#3B3833" text-anchor="start">代码</text><line x1="470" y1="318" x2="494" y2="318" stroke="#8C6DC9" stroke-width="2.4"/><text x="500.0" y="322.0" font-size="11.5" fill="#3B3833" text-anchor="start">JSON</text><text x="764.0" y="322.0" font-size="10.5" fill="#8C847A" text-anchor="end">原文没测深度 2</text></svg></div><figcaption><b>图 6</b>　MTP 深度扫描，数据来自原文。</figcaption></figure>
+<p>代码和 JSON 好猜，深度 4 时最快；中文闲聊难猜，深度 1 反而最好，深度 5 以后接受率掉到约 23%，速度明显下降。原文最后折中选了 4。</p>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>原文特别提醒的几个坑</div><div class="cb"><ul>
+<li>两个模型各要常驻约 100 GiB，<strong>不能同时开</strong>；</li>
+<li>不要设置 <code>HSA_OVERRIDE_GFX_VERSION</code>：覆盖成 11.0.0 会走错 Tensile 内核，sparse 模式容易直接中断。编译目标要写对 gfx1151，这又回到了第 00 篇的 gfx 代号；</li>
+<li>DeepSeek-V4-Flash 的 sparse prefill 和 expert top-4 都是近似计算，要绝对精确就得换回 exact 模式，prefill 会掉回约 24 tok/s。</li>
+</ul>
+</div></div>
+<h2 id="s5">五、其余几个项目</h2>
+<ul>
+<li><strong>OpenClaw</strong>：新开一个对话就带着约 39K token 的上下文（记忆、人设、技能、工具描述），所以原文建议至少 24 GB 显存。第 04 篇的显存计算器里，上下文那一项就是这笔账。原文亮点里写的是“35B 参数大模型”，教程实际推荐的是总参数 26B、激活 4B 的 gemma-4-26b-a4b，以教程步骤为准；</li>
+<li><strong>Every Embodied</strong>：用“抬起、搬运、释放、最终落点”组成严格的物理成功条件，并把纯策略、带辅助模块和带手写规则的结果分开报告，避免把脚本的成功算成模型的成功。这和 RL 课里反复强调的“评估要老实”是一回事；</li>
+<li><strong>Torch-RecHub</strong>：推荐系统的入门路线，实验跟踪支持 SwanLab，就是你在 RL 课装过的那个工具；</li>
+<li><strong>Happy-LLM</strong>：第 5 章用纯 PyTorch 从零实现 8000 万参数的 LLaMA2 并完成预训练和 SFT，第 6 章换成 Transformers + DeepSpeed 做多卡训练。</li>
+</ul>
+<h2 id="s6">六、对照：在你的 RTX 4060 上</h2>
+<p>不少项目本身并不绑定 AMD：toy-cli 只需要一个本地模型服务，Minesweeper Agent 用的 Gemma 4 E4B 在 4 位量化下约 5.4 GB，Torch-RecHub 的框架本身支持 CUDA。换成 CUDA 版的 PyTorch 或 llama.cpp，在 8 GB 的 4060 上就能动手。两个 Strix Halo 项目则离不开 128 GB 统一内存，这正是这类 APU 的独特之处。（判断为笔者补充，未在 4060 上实测。）</p>
+<figure class="fig" id="fig-where"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f236m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#D08158" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f236m1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#B8983E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="370" rx="16" fill="#FFFDF9"/><text x="390.0" y="32.0" font-size="15" fill="#5F584F" text-anchor="middle" font-weight="700">这一章在 AI 软件栈的哪一层？</text><rect x="40.0" y="52.0" width="488.0" height="40.0" rx="10" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="58.0" y="77.0" font-size="14.5" fill="#79482F" text-anchor="start" font-weight="700">应用与 Agent</text><text x="190.0" y="77.0" font-size="11.5" fill="#94664D" text-anchor="start">聊天机器人 · RAG · 智能体 · 你的项目</text><path d="M534.0 72.0 L562.0 72.0" fill="none" stroke="#D08158" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f236m0)"/><text x="569.0" y="77.0" font-size="12.5" fill="#79482F" text-anchor="start" font-weight="600">11 个实战项目</text><rect x="40.0" y="102.0" width="488.0" height="40.0" rx="10" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="58.0" y="127.0" font-size="14.5" fill="#62521E" text-anchor="start" font-weight="700">推理 / 训练框架</text><text x="190.0" y="127.0" font-size="11.5" fill="#7F6F3A" text-anchor="start">vLLM · llama.cpp · Ollama · LM Studio · PyTorch</text><path d="M534.0 122.0 L562.0 122.0" fill="none" stroke="#B8983E" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f236m1)"/><text x="569.0" y="127.0" font-size="12.5" fill="#62521E" text-anchor="start" font-weight="600">PyTorch、llama.cpp 等</text><rect x="40.0" y="152.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="177.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">加速计算库</text><text x="190.0" y="177.0" font-size="11.5" fill="#A39B90" text-anchor="start">rocBLAS · MIOpen · RCCL（≈ cuBLAS · cuDNN · NCCL）</text><rect x="40.0" y="202.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="227.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">编程模型与编译器</text><text x="190.0" y="227.0" font-size="11.5" fill="#A39B90" text-anchor="start">HIP · hipcc（≈ CUDA · nvcc）</text><rect x="40.0" y="252.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="277.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">驱动与运行时</text><text x="190.0" y="277.0" font-size="11.5" fill="#A39B90" text-anchor="start">ROCm 运行时 · amdgpu 内核驱动（≈ CUDA Driver）</text><rect x="40.0" y="302.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="327.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">硬件</text><text x="190.0" y="327.0" font-size="11.5" fill="#A39B90" text-anchor="start">Radeon / Instinct GPU · Ryzen AI NPU（≈ NVIDIA GPU）</text></svg></div><figcaption><b>图 7</b>　这一篇站在最上面的应用层。</figcaption></figure>
+<h2 id="s7">七、全课回顾</h2>
+<figure class="fig" id="fig-journey"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 236" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="236" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">回头看：这门课你走过的路</text><line x1="70.0" y1="86.0" x2="710.0" y2="86.0" stroke="#CDC4B6" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="86" r="9" fill="#97CABF" stroke="#FFFDF9" stroke-width="3"/><text x="70.0" y="64.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">00 环境</text><text x="70.0" y="112.0" font-size="10.3" fill="#8C847A" text-anchor="middle">第 00–02 篇</text><rect x="12.0" y="124.0" width="116.0" height="62.0" rx="8" fill="#E4F4F0" stroke="#97CABF" stroke-width="1.2"/><text x="70.0" y="150.0" font-size="11" fill="#3B3833" text-anchor="middle">装好 ROCm 10</text><text x="70.0" y="172.0" font-size="11" fill="#3B3833" text-anchor="middle">查对 gfx 代号</text><circle cx="198" cy="86" r="9" fill="#97CABF" stroke="#FFFDF9" stroke-width="3"/><text x="198.0" y="64.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">01 部署</text><text x="198.0" y="112.0" font-size="10.3" fill="#8C847A" text-anchor="middle">第 03–05 篇</text><rect x="140.0" y="124.0" width="116.0" height="62.0" rx="8" fill="#E4F4F0" stroke="#97CABF" stroke-width="1.2"/><text x="198.0" y="150.0" font-size="11" fill="#3B3833" text-anchor="middle">选对部署方式</text><text x="198.0" y="172.0" font-size="11" fill="#3B3833" text-anchor="middle">估算显存</text><circle cx="326" cy="86" r="9" fill="#97CABF" stroke="#FFFDF9" stroke-width="3"/><text x="326.0" y="64.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">02 微调</text><text x="326.0" y="112.0" font-size="10.3" fill="#8C847A" text-anchor="middle">第 06–07 篇</text><rect x="268.0" y="124.0" width="116.0" height="62.0" rx="8" fill="#E4F4F0" stroke="#97CABF" stroke-width="1.2"/><text x="326.0" y="150.0" font-size="11" fill="#3B3833" text-anchor="middle">用 LoRA 微调</text><text x="326.0" y="172.0" font-size="11" fill="#3B3833" text-anchor="middle">看懂训练日志</text><circle cx="454" cy="86" r="9" fill="#97CABF" stroke="#FFFDF9" stroke-width="3"/><text x="454.0" y="64.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">03 Infra</text><text x="454.0" y="112.0" font-size="10.3" fill="#8C847A" text-anchor="middle">第 08–11 篇</text><rect x="396.0" y="124.0" width="116.0" height="62.0" rx="8" fill="#E4F4F0" stroke="#97CABF" stroke-width="1.2"/><text x="454.0" y="150.0" font-size="11" fill="#3B3833" text-anchor="middle">看懂 GPU 内部</text><text x="454.0" y="172.0" font-size="11" fill="#3B3833" text-anchor="middle">手写融合算子</text><circle cx="582" cy="86" r="9" fill="#97CABF" stroke="#FFFDF9" stroke-width="3"/><text x="582.0" y="64.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">04 参考</text><text x="582.0" y="112.0" font-size="10.3" fill="#8C847A" text-anchor="middle">第 12 篇</text><rect x="524.0" y="124.0" width="116.0" height="62.0" rx="8" fill="#E4F4F0" stroke="#97CABF" stroke-width="1.2"/><text x="582.0" y="150.0" font-size="11" fill="#3B3833" text-anchor="middle">遇到问题</text><text x="582.0" y="172.0" font-size="11" fill="#3B3833" text-anchor="middle">知道去哪查</text><circle cx="710" cy="86" r="9" fill="#DEC98D" stroke="#FFFDF9" stroke-width="3"/><text x="710.0" y="64.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">05 AMD YES</text><text x="710.0" y="112.0" font-size="10.3" fill="#8C847A" text-anchor="middle">第 13 篇</text><rect x="652.0" y="124.0" width="116.0" height="62.0" rx="8" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"/><text x="710.0" y="150.0" font-size="11" fill="#3B3833" text-anchor="middle">挑一个项目</text><text x="710.0" y="172.0" font-size="11" fill="#3B3833" text-anchor="middle">亲手做出来</text><text x="390.0" y="222.0" font-size="11" fill="#5F584F" text-anchor="middle">你已经走到了最后一站</text></svg></div><figcaption><b>图 8</b>　整门 AI Infra 课的路线。</figcaption></figure>
+<div class="co quiz"><div class="ct">📝 考验一下</div><div class="cb"><ol class="quizlist"><li><div class="q"><p>原文建议按什么顺序做这些项目？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>先做 toy-cli 熟悉大模型调用，再挑感兴趣的案例深入，最后挑战 Happy-LLM 的分布式训练。</p>
+</div></details></li><li><div class="q"><p>同一个模型，为什么生成代码比中文闲聊快一倍？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>部署用了投机解码。代码和 JSON 格式规整，草稿的接受率有 90%–100%；中文闲聊只有约 29%，猜错的部分都白算了。</p>
+</div></details></li><li><div class="q"><p>MTP 草稿的深度是不是越大越好？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>不是。原文扫描发现深度 4 综合最好；深度 5、6 时中文接受率掉到约 23%，猜错浪费的开销超过了收益。</p>
+</div></details></li><li><div class="q"><p>Minesweeper Agent 的约束式和自主式有什么区别？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>约束式由 Python 算出合法的候选动作，模型只负责挑；自主式由模型自己生成动作，再靠动作历史和重试兜底。约束式更稳。</p>
+</div></details></li><li><div class="q"><p>为什么 OpenClaw 建议至少 24 GB 显存？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>新开一个对话就占约 39K token 的上下文，长上下文的 KV cache 加上模型权重，需要较大的显存。</p>
+</div></details></li><li><div class="q"><p>DeepSeek-V4-Flash 的 decode 速度会随上下文上限变慢吗？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>原文实测，上下文上限从 8K 开到 256K，decode 一直在 24.7–25.1 tok/s，内存也只多了约 1.5 GiB。</p>
+</div></details></li></ol></div></div>
+<div class="co now"><div class="ct">🌱 学之前 → 现在你能</div><div class="cb"><ul>
+<li>说出 11 个项目各练什么，按硬件和兴趣挑出适合自己的</li>
+<li>画出 Agent 的“观察—行动—反馈”循环，解释约束式设计</li>
+<li>解释投机解码的速度为什么取决于内容好不好猜</li>
+<li>算清超大 MoE 在 128 GB 统一内存上的内存账</li>
+<li>把整门 AI Infra 课串成一条线</li>
+</ul>
+</div></div>
+<div class="co cheer"><div class="ct">💌 给你的话</div><div class="cb"><p>恭喜你，走完了 AI Infra 这门课的全部 14 篇！</p>
+<p>从装好 ROCm、查对 gfx 代号，到部署模型、估算显存；从 LoRA 微调，到看懂 GPU 内部、亲手写出融合算子，再到知道去哪里找答案。回头看第一篇时的自己，你已经能把“模型为什么跑得快或慢”拆开来讲清楚了。</p>
+<p>接下来，挑一个让你心动的项目，哪怕只是 30 分钟的 toy-cli，亲手把它跑起来。学到的东西，在用起来的那一刻才真正属于你。期待看到你做出来的东西！</p>
+</div></div>
+
+<div class="done"><button id="donebtn" data-key="notes-read-infra-13">✓ 我读完这一章了</button></div>
+<nav class="pager"><a href="12-references.htm"><small>← 上一章</small>12 参考资料与 hello-rocm Skill · 以后遇到问题，知道去哪里找答案</a><span></span></nav>
+<div class="src">笔记依据：Datawhale · hello-rocm · <code>docs/zh/05-amd-yes/index.md</code>（依据 GitHub master@c7ff1f2，2026-12-08 的版本）。图均为笔记自绘；数字以原文为准。</div>
+</main></div>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('aside.toc a[href^="#"]'));
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var hs=[].slice.call(document.querySelectorAll('main h2[id]'));
+function spy(){var cur=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<120)cur=hs[i].id;}
+links.forEach(function(a){a.classList.remove('on');});if(cur&&map[cur])map[cur].classList.add('on');}
+document.addEventListener('scroll',spy,{passive:true});spy();
+var b=document.getElementById('donebtn');if(b){var key=b.getAttribute('data-key');
+function paint(){var on=LS.get(key)==='1';b.classList.toggle('on',on);b.textContent=on?'✓ 已读完（再点一下取消）':'✓ 我读完这一章了';}
+b.onclick=function(){LS.set(key,LS.get(key)==='1'?'0':'1');paint();};paint();}
+})();
+</script>
+
+</body></html>

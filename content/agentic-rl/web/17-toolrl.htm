@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17 ToolRL · Agentic RL 图文笔记</title>
+<script>
+window.LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+(function(){var k='notes-theme',r=document.documentElement,s=LS.get(k);if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=dark?'light':'dark';r.setAttribute('data-theme',n);LS.set(k,n);};})();
+</script>
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFDF9;--fg:#3A3732;--fg2:#5B544B;--mut:#7E766B;--line:#E6DFD3;--line2:#D6CCBD;--sage:#4F7A48;--sage-s:#A7C59F;--sage-bg:#EEF5EB;--sky:#436E9A;--sky-s:#A0BBD6;--sky-bg:#EAF1F8;--lilac:#6A5BA3;--lilac-s:#B7ABD8;--lilac-bg:#F2EFF9;--peach:#A85F38;--peach-s:#EAB999;--peach-bg:#FCF0E8;--butter:#86691F;--butter-s:#DEC98D;--butter-bg:#FAF4E1;--rose:#9E4F5F;--rose-s:#DFACB4;--rose-bg:#FAEDEF;--mint:#3A7D71;--mint-s:#97CABF;--mint-bg:#E8F5F2;--code:#F4F0E9;--hl:#FBEFC8;--shadow:0 1px 2px rgba(80,60,40,.05),0 12px 32px -14px rgba(80,60,40,.16);--figfilter:none}
+:root[data-theme=dark]{--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.86 'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sky) 30%,transparent)}
+a:hover{border-bottom-color:var(--sky)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;font-size:14px}
+.top a{border:0;color:var(--fg2)}.top a:hover{color:var(--fg)}
+.top .crumb{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.top .nav a{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);margin-left:6px;white-space:nowrap}
+.top button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--fg2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;padding:0 22px}
+aside.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:30px 4px 30px 0;font-size:13.5px;line-height:1.6}
+aside.toc .tt{font-weight:700;color:var(--mut);letter-spacing:.08em;font-size:12px;margin-bottom:10px}
+aside.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+aside.toc li{margin:2px 0}
+aside.toc a{display:block;border:0;color:var(--fg2);padding:5px 10px;border-radius:9px;border-left:3px solid transparent}
+aside.toc a:hover{background:var(--paper)}
+aside.toc a.on{background:var(--paper);color:var(--fg);border-left-color:var(--lilac-s);font-weight:600}
+aside.toc .side{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line2);color:var(--mut);font-size:12.5px}
+main{min-width:0;max-width:820px;padding:30px 0 90px}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}aside.toc{display:none}}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px 36px 30px;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;right:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-bg),transparent);opacity:.95}
+.hero .no{position:relative;font:800 15px/1 Consolas,monospace;color:var(--accent);letter-spacing:.12em}
+.hero h1{position:relative;font-size:34px;line-height:1.3;margin:12px 0 6px;font-weight:800;letter-spacing:.01em}
+.hero .sub{position:relative;font-size:18px;color:var(--fg2);margin:0 0 16px}
+.hero .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--fg2)}
+.hero .promise{position:relative;margin:0;padding:14px 16px;border-radius:14px;background:var(--accent-bg);color:var(--fg);font-size:15.5px}
+.hero .promise b{color:var(--accent)}
+h2{font-size:24px;line-height:1.4;margin:58px 0 16px;font-weight:800;display:flex;gap:12px;align-items:baseline}
+h2:before{content:"";flex:none;width:8px;height:22px;border-radius:4px;background:var(--accent-s);transform:translateY(3px)}
+h3{font-size:18.5px;margin:34px 0 10px;color:var(--fg)}
+h4{font-size:16.5px;margin:24px 0 6px;color:var(--fg2)}
+p{margin:12px 0}
+strong{color:var(--fg);font-weight:700}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px}
+ul,ol{padding-left:1.5em}li{margin:5px 0}li::marker{color:var(--mut)}
+hr{border:0;border-top:1px dashed var(--line2);margin:36px 0}
+code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.88em;background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:15px 18px;overflow:auto;font:13.6px/1.7 Consolas,'Cascadia Mono',monospace;margin:14px 0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}
+.hc{color:var(--sage)}.hs{color:var(--peach)}.hk{color:var(--lilac);font-weight:600}.hn{color:var(--sky)}
+.codecard{margin:20px 0}.codecard .cap{font-size:13px;color:var(--mut);margin:0 0 -6px 4px}
+.tbl{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--paper));text-align:left;font-weight:700;color:var(--fg2)}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.m{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:1.06em;white-space:nowrap;color:var(--fg)}
+.formula{margin:20px 0;padding:18px 20px;border-radius:16px;background:var(--paper);border:1px dashed var(--line2);text-align:center}
+.formula .fm{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:22px;line-height:1.7}
+.formula .fm.multi{font-size:18.5px;line-height:1.95}
+.formula .fm .nt{font-family:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif;font-size:13.5px;color:var(--mut);margin-left:6px}
+.formula .fcap{font-size:13.5px;color:var(--mut);margin-top:6px}
+.c1{color:var(--sky);font-weight:700}.c2{color:var(--peach);font-weight:700}.c3{color:var(--lilac);font-weight:700}.c4{color:var(--sage);font-weight:700}.c5{color:var(--rose);font-weight:700}.c6{color:var(--butter);font-weight:700}
+.fig{margin:24px 0;padding:0}
+.fig .svgbox{background:#FFFDF9;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);filter:var(--figfilter)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13.5px;color:var(--mut);margin:9px 6px 0;line-height:1.65}
+.fig figcaption b{color:var(--fg2)}
+.fig.photo img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig.photo.zoomed{position:fixed;inset:0;z-index:200;margin:0;background:rgba(30,28,25,.88);overflow:auto;padding:24px;cursor:zoom-out}
+.fig.photo.zoomed .svgbox{display:inline-block;min-width:100%;border:0;border-radius:6px;background:#fff}
+.fig.photo.zoomed img{width:auto;max-width:none;cursor:zoom-out}
+.fig.photo.zoomed figcaption{color:#EDE7DD;position:sticky;left:0}
+.fig.photo.zoomed figcaption b{color:#fff}
+.src-tag{display:inline-block;margin-left:8px;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.co{margin:22px 0;padding:15px 20px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--line2);background:var(--paper)}
+.co .ct{font-weight:800;font-size:15px;margin-bottom:4px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.co .ct .sep{color:var(--mut);font-weight:400}
+.co .cb>:first-child{margin-top:4px}.co .cb>:last-child{margin-bottom:2px}
+.co.hook{background:var(--peach-bg);border-color:color-mix(in srgb,var(--peach-s) 55%,transparent);border-left-color:var(--peach-s)}.co.hook .ct{color:var(--peach)}
+.co.levels{background:var(--butter-bg);border-color:color-mix(in srgb,var(--butter-s) 55%,transparent);border-left-color:var(--butter-s)}.co.levels .ct{color:var(--butter)}
+.co.key{background:var(--lilac-bg);border-color:color-mix(in srgb,var(--lilac-s) 55%,transparent);border-left-color:var(--lilac-s)}.co.key .ct{color:var(--lilac)}
+.co.key .cb{font-size:17px}
+.co.tip{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.tip .ct{color:var(--sage)}
+.co.warn{background:var(--rose-bg);border-color:color-mix(in srgb,var(--rose-s) 55%,transparent);border-left-color:var(--rose-s)}.co.warn .ct{color:var(--rose)}
+.co.real{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.real .ct{color:var(--sky)}
+.co.prereq{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint-s) 55%,transparent);border-left-color:var(--mint-s)}.co.prereq .ct{color:var(--mint)}
+.co.see{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.see .ct{color:var(--sky)}
+.co.note,.co.paper,.co.map{background:var(--paper)}.co.note .ct,.co.paper .ct,.co.map .ct{color:var(--fg2)}
+.co.quiz{background:var(--paper);border-left-color:var(--lilac-s)}.co.quiz .ct{color:var(--lilac);font-size:17px}
+.co.now{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.now .ct{color:var(--sage);font-size:17px}
+.co.now ul{list-style:none;padding-left:4px}.co.now li{padding-left:28px;position:relative}
+.co.now li:before{content:"✓";position:absolute;left:2px;top:0;color:var(--sage);font-weight:800}
+.co.cheer{background:linear-gradient(135deg,var(--peach-bg),var(--lilac-bg));border-color:color-mix(in srgb,var(--peach-s) 45%,transparent);border-left-color:var(--peach-s)}.co.cheer .ct{color:var(--peach);font-size:17px}
+.co.cheer .cb{font-size:16.5px}
+details.co.deep{background:var(--paper);border-left-color:var(--lilac-s)}
+details.co.deep summary{cursor:pointer;font-weight:800;color:var(--lilac);font-size:15px;list-style:none}
+details.co.deep summary::-webkit-details-marker{display:none}
+details.co.deep summary:after{content:" ▸ 点开";font-weight:400;color:var(--mut);font-size:13px}
+details.co.deep[open] summary:after{content:" ▾ 收起"}
+.quizlist{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+.quizlist>li{counter-increment:q;position:relative;padding:12px 16px 12px 52px;margin:12px 0;border-radius:14px;background:var(--lilac-bg);border:1px solid color-mix(in srgb,var(--lilac-s) 40%,transparent)}
+.quizlist>li:before{content:counter(q);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--lilac-s);color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:26px}
+.quizlist .q>:first-child{margin-top:0}.quizlist .q>:last-child{margin-bottom:4px}
+.quizlist summary{cursor:pointer;color:var(--lilac);font-size:14px;font-weight:600}
+.quizlist .a{margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px dashed var(--line2)}
+.quizlist .a>:first-child{margin-top:0}.quizlist .a>:last-child{margin-bottom:0}
+.lv{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap;font-weight:700}
+.lv i{font-style:normal;font-weight:600}
+.lv3{background:var(--peach-bg);color:var(--peach);border:1px solid var(--peach-s)}
+.lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
+table.levels td:first-child{width:118px}
+.widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
+.widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.widget .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.widget input[type=range]{accent-color:var(--lilac);width:220px}
+.widget button{font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);cursor:pointer}
+.widget button.on{background:var(--lilac-bg);border-color:var(--lilac-s);color:var(--lilac);font-weight:700}
+.widget .out{font-family:Consolas,monospace;font-size:14px;color:var(--fg2)}
+.widget svg{display:block;width:100%;height:auto;background:#FFFDF9;border-radius:12px;border:1px solid var(--line);filter:var(--figfilter)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.pager a{display:block;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 18px;color:var(--fg)}
+.pager a:hover{border-color:var(--accent-s)}
+.pager small{display:block;color:var(--mut);font-size:12.5px}
+.pager .nx{text-align:right}
+.done{margin:40px 0 0;text-align:center}
+.done button{font:inherit;font-size:15px;padding:9px 22px;border-radius:999px;border:1px solid var(--sage-s);background:var(--sage-bg);color:var(--sage);cursor:pointer;font-weight:700}
+.done button.on{background:var(--sage-s);color:#fff}
+.src{font-size:13px;color:var(--mut);margin-top:28px;padding-top:14px;border-top:1px dashed var(--line2)}
+@media print{.top,aside.toc,.pager,.done{display:none}.wrap{display:block}details{display:block}}
+
+:root{--accent:var(--lilac);--accent-s:var(--lilac-s);--accent-bg:var(--lilac-bg)}</style></head>
+<body>
+<header class="top"><div class="in"><a href="../">🏠 总目录</a><span class="crumb">Datawhale · agentic-rl-lab</span><span class="sp"></span><span class="nav"><a href="16-tournament-grpo.htm" title="16 Tournament-GRPO · 让研究报告打一场淘汰赛">← 上一章</a><a href="18-swegym.htm" title="18 SWE-Gym · 1577 行代码，开启你的第一次 Harness RL 训练">下一章 →</a></span><button onclick="toggleTheme()" title="切换深浅色">◐</button></div></header>
+<div class="wrap">
+<aside class="toc"><div class="tt">本章目录</div><ol><li><a href="#s1">一、ToolRL 的训练方式：只学“下一步”</a></li><li><a href="#s2">二、奖励设计：把“对不对”拆成三层</a></li><li><a href="#s3">三、论文的四个发现</a></li><li><a href="#s4">四、课程怎么复现的</a></li><li><a href="#s5">五、结果：学会了按规矩写</a></li></ol><div class="side">Agentic RL · 第 17 篇<br>先看图，再看字；★★★ 的地方多停一会儿。</div></aside>
+<main>
+<section class="hero"><div class="no">AGENTIC RL · 17</div><h1>ToolRL</h1><p class="sub">只靠奖励设计学会调用工具</p><div class="chips"><span class="chip">工具与环境</span><span class="chip">难度 ★★☆</span><span class="chip">阅读约 14 分钟</span><span class="chip">8 张图</span><span class="chip"><a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/toolrl/" target="_blank" rel="noopener">原文 ↗</a></span></div><p class="promise">读完你能：说清 ToolRL 的“单步”训练方式；按工具名、参数名、参数值三级手算正确性奖励；说出 Qwen3.5 模板和格式正则之间的两个坑；读懂结果，看出提升主要来自“写法”而不是选工具的能力；知道论文的四个结论。</p></section>
+<div class="co hook"><div class="ct">✨ 眼前一亮<span class="sep">·</span>不执行工具，也能学会调工具？</div><div class="cb"><p>Search-R1 和 ReTool 都只练一个固定的工具，可真实的 Agent 每次面对的工具列表都不一样。ToolRL 的论文标题很直接：<em>Reward is All Tool Learning Needs</em>（奖励就是工具学习需要的全部）。它不提新算法，就用 GRPO，把功夫全花在<strong>奖励怎么打</strong>上。</p>
+<p><figure class="fig" id="fig-hook"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="330" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">同一道题：Base 写成两个块、还编了回复；训练后学会了“按规矩写”</text><rect x="16.0" y="46.0" width="370.0" height="214.0" rx="12" fill="#FAE9EB" stroke="#DFACB4" stroke-width="1.2"></rect><text x="30.0" y="68.0" font-size="12.5" fill="#75404A" text-anchor="start" font-weight="700">Base 的第一条采样（格式奖励 0）</text><text x="30.0" y="90.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;think&gt; ... Let me make both tool calls</text><text x="30.0" y="107.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">simultaneously. &lt;/think&gt;</text><text x="30.0" y="124.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace"></text><text x="30.0" y="141.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;tool_call&gt;</text><text x="30.0" y="158.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">{&quot;name&quot;: &quot;drivers&quot;, &quot;parameters&quot;: {&quot;season_id&quot;: 2019}}</text><text x="30.0" y="175.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;/tool_call&gt;</text><text x="30.0" y="192.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;tool_call&gt;</text><text x="30.0" y="209.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">{&quot;name&quot;: &quot;get_supported_coins_handler&quot;, ...}</text><text x="30.0" y="226.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;/tool_call&gt;</text><text x="30.0" y="243.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;response&gt; Sure! Here are the results ...</text><rect x="398.0" y="46.0" width="366.0" height="214.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="412.0" y="68.0" font-size="12.5" fill="#3A5836" text-anchor="start" font-weight="700">训练后应有的写法（按格式要求示意）</text><text x="412.0" y="90.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;think&gt; ... &lt;/think&gt;</text><text x="412.0" y="107.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;tool_call&gt;</text><text x="412.0" y="124.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">{&quot;name&quot;: &quot;drivers&quot;, &quot;parameters&quot;: {&quot;season_id&quot;: 2019}}</text><text x="412.0" y="141.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">{&quot;name&quot;: &quot;get_supported_coins_handler&quot;,</text><text x="412.0" y="158.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">  &quot;parameters&quot;: {&quot;cursor&quot;: &quot;next_page&quot;}}</text><text x="412.0" y="175.0" font-size="9.8" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;/tool_call&gt;</text><text x="412.0" y="196.0" font-size="11.8" fill="#3A5836" text-anchor="start" font-weight="600">✓ 所有调用放进一个块，每行一个 JSON</text><text x="412.0" y="216.0" font-size="11.8" fill="#3A5836" text-anchor="start" font-weight="600">✓ 调用完就停，等工具结果再说话</text><text x="412.0" y="236.0" font-size="11.8" fill="#3A5836" text-anchor="start" font-weight="600">✓ &lt;/think&gt; 后只换一行</text><text x="30.0" y="284.0" font-size="11.8" fill="#75404A" text-anchor="start" font-weight="600">✗ 两个调用拆成了两个 &lt;tool_call&gt; 块　✗ 还没拿到工具结果，就编了一段回复</text><text x="390.0" y="316.0" font-size="12" fill="#5F584F" text-anchor="middle">BFCL Non-Live 从 54.8% 升到 90.6%，几乎全部来自这类“写法”问题被纠正（见第六节）</text></svg></div><figcaption><b>图 1</b>　左边是课程冒烟测试里 Base 的真实输出（有删节）；右边按格式要求示意，不是模型原样输出。</figcaption></figure></p>
+<p>课程用 Qwen3.5-4B 训练 20 步、花了<strong>不到 ¥8</strong>：格式通过率 30% → 90%，完全匹配率 30% → 60%，换到训练时没见过的 BFCL 评测，平均分从 54.8% 升到 90.6%。最有意思的是作者拆开结果后的发现：模型主要学会的是<strong>按规矩写</strong>，选工具、填参数的能力本身变化不大。</p>
+</div></div>
+<div class="co levels"><div class="ct">🎯 本章重点与深度</div><div class="cb"><div class="tbl"><table class="levels"><thead><tr><th>深度</th><th>知识点</th><th>学到什么程度</th></tr></thead><tbody><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>单步训练方式</td><td>说清“历史来自数据集、只学下一步、不执行工具”，以及每条样本工具列表都不同</td></tr><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>细粒度奖励</td><td>会按工具名、参数名、参数值三级算出正确性奖励，再加格式分</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>两个格式坑</td><td>知道空思考块和双换行，以及“所有调用放进一个块”</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>读懂结果</td><td>说清 BFCL 的提升几乎全来自 parallel 类，模型变得更爱调用工具</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>论文的结论</td><td>知道冷启动 GRPO、奖励粒度、长度奖励、PPO vs GRPO 四个发现</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>工程细节</td><td>知道退化组、micro-batch 加权、旧 logprob 必须来自采样时</td></tr></tbody></table></div></div></div>
+<div class="co prereq"><div class="ct">🧱 前置补给<span class="sep">·</span>工具调用、Jaccard 相似度和多重集合</div><div class="cb"><ul>
+<li><strong>工具调用长什么样</strong>：模型输出一行 JSON，<code>{&quot;name&quot;: 工具名, &quot;parameters&quot;: {参数名: 参数值}}</code>。工具名、参数名要和工具列表（schema）里写的一致，参数值要符合用户的要求；</li>
+<li><strong>Jaccard 相似度</strong> = 交集大小 ÷ 并集大小，衡量两个集合有多像。{A, B} 和 {A, C}：交集 {A} 1 个，并集 {A, B, C} 3 个，相似度 1/3；</li>
+<li><strong>多重集合</strong>：允许元素重复的集合。[&quot;f&quot;, &quot;f&quot;] 和 [&quot;f&quot;]：交集 1 个，并集 2 + 1 − 1 = 2 个，相似度 1/2。如果按普通集合算，两个 f 会合并成一个，相似度变成 1。</li>
+</ul>
+</div></div>
+<h2 id="s1">一、ToolRL 的训练方式：只学“下一步”</h2>
+<p>ToolRL 是 UIUC 的 Cheng Qian 等人在 2025 年提出的。它的每条样本都是一次<strong>单步决策</strong>：给定工具列表和对话历史，模型只生成下一步回复。</p>
+<figure class="fig" id="fig-single"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f125m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="330" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">ToolRL 的一条训练样本：给定历史，只学“下一步”</text><rect x="16.0" y="52.0" width="176.0" height="86.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="30.0" y="74.0" font-size="12.5" fill="#32506D" text-anchor="start" font-weight="700">system</text><text x="30.0" y="96.0" font-size="11.3" fill="#3B3833" text-anchor="start">这条样本自己的工具列表</text><text x="30.0" y="115.0" font-size="11" fill="#5F584F" text-anchor="start">（名称、描述、参数 schema）</text><text x="30.0" y="132.0" font-size="11" fill="#5F584F" text-anchor="start">+ 输出格式要求</text><rect x="202.0" y="52.0" width="216.0" height="86.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="216.0" y="74.0" font-size="12.5" fill="#32506D" text-anchor="start" font-weight="700">user：历史对话（数据集给定）</text><text x="216.0" y="96.0" font-size="10.5" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;user&gt; 用户的请求 &lt;/user&gt;</text><text x="216.0" y="115.0" font-size="10.5" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;tool_call&gt; 上一步 &lt;/tool_call&gt;</text><text x="216.0" y="132.0" font-size="10.5" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;obs&gt; 上一步的结果 &lt;/obs&gt;</text><path d="M422.0 95.0 L446.0 95.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f125m0)"/><rect x="450.0" y="52.0" width="150.0" height="86.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="525.0" y="74.0" font-size="12.5" fill="#4C4278" text-anchor="middle" font-weight="700">模型生成下一步</text><text x="525.0" y="98.0" font-size="10.5" fill="#3B3833" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;think&gt;…&lt;/think&gt;</text><text x="525.0" y="118.0" font-size="10.5" fill="#3B3833" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;tool_call&gt;…</text><text x="618.0" y="99.0" font-size="13" fill="#8C847A" text-anchor="middle" font-weight="700">vs</text><rect x="636.0" y="52.0" width="128.0" height="86.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="700.0" y="74.0" font-size="12.5" fill="#3A5836" text-anchor="middle" font-weight="700">标准答案</text><text x="700.0" y="98.0" font-size="11.3" fill="#3B3833" text-anchor="middle">这一步该调用</text><text x="700.0" y="118.0" font-size="11.3" fill="#3B3833" text-anchor="middle">什么工具、参数</text><path d="M608.0 140.0 L608.0 164.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f125m0)"/><rect x="532.1" y="165.0" width="151.8" height="26.0" rx="13.0" fill="#D08158" stroke="#D08158" stroke-width="1"/><text x="608.0" y="182.3" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="600">reward = 格式 + 正确性</text><rect x="16.0" y="206.0" width="244.0" height="86.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="30.0" y="228.0" font-size="13" fill="#32506D" text-anchor="start" font-weight="700">像 PRM</text><text x="30.0" y="251.0" font-size="11.2" fill="#3B3833" text-anchor="start">一条多步轨迹被拆成很多单步样本，</text><text x="30.0" y="270.0" font-size="11.2" fill="#3B3833" text-anchor="start">每一步都有自己的奖励，信号很稠密</text><rect x="268.0" y="206.0" width="244.0" height="86.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="282.0" y="228.0" font-size="13" fill="#4C4278" text-anchor="start" font-weight="700">像 ORM</text><text x="282.0" y="251.0" font-size="11.2" fill="#3B3833" text-anchor="start">落到每条样本上，只检查最后的</text><text x="282.0" y="270.0" font-size="11.2" fill="#3B3833" text-anchor="start">工具调用对不对，不给推理过程打分</text><rect x="520.0" y="206.0" width="244.0" height="86.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="534.0" y="228.0" font-size="13" fill="#3A5836" text-anchor="start" font-weight="700">像 SFT</text><text x="534.0" y="251.0" font-size="11.2" fill="#3B3833" text-anchor="start">历史用的是标准答案，不是模型</text><text x="534.0" y="270.0" font-size="11.2" fill="#3B3833" text-anchor="start">自己采样的（类似 teacher forcing）</text><text x="390.0" y="318.0" font-size="11.6" fill="#5F584F" text-anchor="middle">训练时不执行工具，没有沙箱也没有多轮 rollout；每条样本的工具列表都不一样，靠记工具名拿不到分</text></svg></div><figcaption><b>图 2</b>　ToolRL 的训练方式：单步决策，历史来自数据集，不执行工具。</figcaption></figure>
+<p>模型的输出格式是固定的，要么调用工具，要么直接回答：</p>
+<pre class="code" data-lang="text"><code>&lt;think&gt; 推理过程 &lt;/think&gt;
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;工具名&quot;, &quot;parameters&quot;: {...}}
+{&quot;name&quot;: &quot;另一个工具&quot;, &quot;parameters&quot;: {...}}
+&lt;/tool_call&gt;
+</code></pre>
+<pre class="code" data-lang="text"><code>&lt;think&gt; 推理过程 &lt;/think&gt;
+&lt;response&gt; 给用户的回复 &lt;/response&gt;
+</code></pre>
+<p>和 Search-R1、ReTool 比，有两点很不一样：</p>
+<ol>
+<li><strong>训练时不执行工具</strong>。官方把多步轨迹拆成单步样本，奖励只比较“模型想调用什么”和“标准答案调用了什么”，所以没有沙箱、没有搜索后端，也没有多轮 rollout；</li>
+<li><strong>每条样本的工具都不一样</strong>。数据里的 Hammer 部分甚至把工具名和参数名换成了随机字符串（例如 <code>5r2DApZIxAmzu8q</code>），逼着模型去读说明，而不是背名字。</li>
+</ol>
+<h2 id="s2">二、奖励设计：把“对不对”拆成三层</h2>
+<div class="formula"><div class="fm multi">R = R<sub>format</sub> + R<sub>correct</sub> <span class="nt">← 格式 0 或 1，正确性 −3～3，总分 −3～4</span><br>r<sub>match</sub> = r<sub>name</sub> + r<sub>param</sub> + r<sub>value</sub> <span class="nt">← 工具名、参数名、参数值三层相加</span><br>R<sub>correct</sub> = 6 × r<sub>match</sub> ÷ S<sub>max</sub> − 3 <span class="nt">← 线性映射到 −3～3</span></div><div class="fcap">ToolRL 的奖励</div></div>
+<ul>
+<li><strong>工具名</strong>：预测和标准答案的工具名做 Jaccard，最多 1 分；</li>
+<li><strong>参数名</strong>：每个标准调用和配上对的预测调用，比较参数名的 Jaccard，每个调用最多 1 分；</li>
+<li><strong>参数值</strong>：标准调用的每个参数，预测值完全相等记 1 分；</li>
+<li><strong>满分 S<sub>max</sub></strong> = 1 + 标准调用个数 + 标准参数总个数。</li>
+</ul>
+<figure class="fig" id="fig-reward"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 392" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="392" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">正确性奖励的三个层级：一个手算例子</text><rect x="16.0" y="44.0" width="370.0" height="100.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="30.0" y="66.0" font-size="12.5" fill="#3A5836" text-anchor="start" font-weight="700">标准答案（2 个调用）</text><text x="30.0" y="88.0" font-size="9.6" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">{&quot;name&quot;: &quot;drivers&quot;, &quot;parameters&quot;: {&quot;season_id&quot;: 2019}}</text><text x="30.0" y="105.0" font-size="9.6" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">{&quot;name&quot;: &quot;get_supported_coins_handler&quot;,</text><text x="30.0" y="122.0" font-size="9.6" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">  &quot;parameters&quot;: {&quot;cursor&quot;: &quot;next_page&quot;}}</text><rect x="398.0" y="44.0" width="366.0" height="100.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="412.0" y="66.0" font-size="12.5" fill="#4C4278" text-anchor="start" font-weight="700">模型预测</text><text x="412.0" y="88.0" font-size="9.6" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">{&quot;name&quot;: &quot;drivers&quot;, &quot;parameters&quot;: {&quot;season_id&quot;: &quot;2019&quot;}}</text><text x="412.0" y="105.0" font-size="9.6" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">{&quot;name&quot;: &quot;get_supported_coins&quot;,</text><text x="412.0" y="122.0" font-size="9.6" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">  &quot;parameters&quot;: {&quot;cursor&quot;: &quot;next_page&quot;}}</text><text x="390.0" y="172.0" font-size="12.3" fill="#3B3833" text-anchor="middle" font-weight="600">满分 S_max = 工具名 1 分 + 每个调用的参数名各 1 分 + 每个参数值各 1 分 = 1 + 2 + 2 = 5</text><text x="90.0" y="200.0" font-size="11.8" fill="#5F584F" text-anchor="middle" font-weight="600">工具名</text><rect x="22.0" y="210.0" width="136.0" height="36.0" rx="7" fill="#F4F1EC" stroke="#B7ABD8" stroke-width="1.2"/><rect x="22.0" y="210.0" width="45.3" height="36.0" rx="7" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"/><text x="90.0" y="234.0" font-size="14" fill="#4C4278" text-anchor="middle" font-weight="700">1/3 / 1</text><text x="90.0" y="266.0" font-size="11" fill="#5F584F" text-anchor="middle">多重集合 Jaccard：</text><text x="90.0" y="283.0" font-size="11" fill="#5F584F" text-anchor="middle">交集 1 ÷ 并集 3</text><text x="240.0" y="200.0" font-size="11.8" fill="#5F584F" text-anchor="middle" font-weight="600">调用 1 参数名</text><rect x="172.0" y="210.0" width="136.0" height="36.0" rx="7" fill="#F4F1EC" stroke="#A0BBD6" stroke-width="1.2"/><rect x="172.0" y="210.0" width="136.0" height="36.0" rx="7" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="240.0" y="234.0" font-size="14" fill="#32506D" text-anchor="middle" font-weight="700">1 / 1</text><text x="240.0" y="266.0" font-size="11" fill="#5F584F" text-anchor="middle">season_id 对上了</text><text x="390.0" y="200.0" font-size="11.8" fill="#5F584F" text-anchor="middle" font-weight="600">调用 1 参数值</text><rect x="322.0" y="210.0" width="136.0" height="36.0" rx="7" fill="#F4F1EC" stroke="#EAB999" stroke-width="1.2"/><text x="390.0" y="234.0" font-size="14" fill="#79482F" text-anchor="middle" font-weight="700">0 / 1</text><text x="390.0" y="266.0" font-size="11" fill="#5F584F" text-anchor="middle">&quot;2019&quot; ≠ 2019</text><text x="390.0" y="283.0" font-size="11" fill="#5F584F" text-anchor="middle">（字符串 vs 整数）</text><text x="540.0" y="200.0" font-size="11.8" fill="#5F584F" text-anchor="middle" font-weight="600">调用 2 参数名</text><rect x="472.0" y="210.0" width="136.0" height="36.0" rx="7" fill="#F4F1EC" stroke="#A0BBD6" stroke-width="1.2"/><text x="540.0" y="234.0" font-size="14" fill="#32506D" text-anchor="middle" font-weight="700">0 / 1</text><text x="540.0" y="266.0" font-size="11" fill="#5F584F" text-anchor="middle">没有同名的预测</text><text x="540.0" y="283.0" font-size="11" fill="#5F584F" text-anchor="middle">配不上对</text><text x="690.0" y="200.0" font-size="11.8" fill="#5F584F" text-anchor="middle" font-weight="600">调用 2 参数值</text><rect x="622.0" y="210.0" width="136.0" height="36.0" rx="7" fill="#F4F1EC" stroke="#EAB999" stroke-width="1.2"/><text x="690.0" y="234.0" font-size="14" fill="#79482F" text-anchor="middle" font-weight="700">0 / 1</text><text x="690.0" y="266.0" font-size="11" fill="#5F584F" text-anchor="middle">同左</text><text x="390.0" y="318.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">R_correct = 6 × (1/3 + 1 + 0 + 0 + 0) ÷ 5 − 3 = −1.4　　格式合格再加 1 分 → 总奖励 −0.4</text><line x1="110.0" y1="352.0" x2="670.0" y2="352.0" stroke="#CDC4B6" stroke-width="1.4" stroke-linecap="round"/><line x1="110.0" y1="348.0" x2="110.0" y2="356.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round"/><text x="110.0" y="372.0" font-size="10.5" fill="#8C847A" text-anchor="middle">−3</text><line x1="190.0" y1="348.0" x2="190.0" y2="356.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round"/><text x="190.0" y="372.0" font-size="10.5" fill="#8C847A" text-anchor="middle">−2</text><line x1="270.0" y1="348.0" x2="270.0" y2="356.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round"/><text x="270.0" y="372.0" font-size="10.5" fill="#8C847A" text-anchor="middle">−1</text><line x1="350.0" y1="348.0" x2="350.0" y2="356.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round"/><text x="350.0" y="372.0" font-size="10.5" fill="#8C847A" text-anchor="middle">0</text><line x1="430.0" y1="348.0" x2="430.0" y2="356.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round"/><text x="430.0" y="372.0" font-size="10.5" fill="#8C847A" text-anchor="middle">1</text><line x1="510.0" y1="348.0" x2="510.0" y2="356.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round"/><text x="510.0" y="372.0" font-size="10.5" fill="#8C847A" text-anchor="middle">2</text><line x1="590.0" y1="348.0" x2="590.0" y2="356.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round"/><text x="590.0" y="372.0" font-size="10.5" fill="#8C847A" text-anchor="middle">3</text><line x1="670.0" y1="348.0" x2="670.0" y2="356.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round"/><text x="670.0" y="372.0" font-size="10.5" fill="#8C847A" text-anchor="middle">4</text><rect x="110.0" y="346" width="480.0" height="12" rx="6" fill="#FCEDE3" opacity="0.8"/><text x="350.0" y="341.0" font-size="10.8" fill="#5F584F" text-anchor="middle">R_correct ∈ [−3, 3]，再加格式 0/1 → 总奖励 ∈ [−3, 4]</text><circle cx="238.0" cy="352" r="6" fill="#D9804A" stroke="#FFFDF9" stroke-width="2"><title>−1.4</title></circle><circle cx="318.0" cy="352" r="6" fill="#3D84C6" stroke="#FFFDF9" stroke-width="2"><title>−0.4</title></circle><text x="228.0" y="386.0" font-size="10.8" fill="#3B3833" text-anchor="end">正确性 −1.4</text><text x="328.0" y="386.0" font-size="10.8" fill="#3B3833" text-anchor="start">总奖励 −0.4</text></svg></div><figcaption><b>图 3</b>　按官方代码的规则手算：多重集合 Jaccard、同名贪心配对、值用 == 严格比较。</figcaption></figure>
+<div class="widget" id="w-toolreward">
+<h5>🧮 ToolRL 奖励计算器：改一处，看分数怎么变</h5>
+<p class="hint">标准答案固定为上面的两个调用。点按钮修改模型的输出，下面按官方代码的规则（多重集合 Jaccard、同名贪心配对、值用 == 比较）实时算分。</p>
+<div class="row" data-g="fmt"><b>格式</b><button data-v="one" class="on">一个块</button><button data-v="two">拆成两个块</button><button data-v="extra">开头多一句话</button><button data-v="json">JSON 写坏了</button></div>
+<div class="row" data-g="n1"><b>调用 1 工具名</b><button data-v="drivers" class="on">drivers</button><button data-v="driver">driver（拼错）</button></div>
+<div class="row" data-g="k1"><b>调用 1 参数名</b><button data-v="season_id" class="on">season_id</button><button data-v="season">season</button></div>
+<div class="row" data-g="v1"><b>调用 1 参数值</b><button data-v="2019" class="on">2019</button><button data-v="s2019">"2019"（字符串）</button><button data-v="2020">2020</button></div>
+<div class="row" data-g="c2"><b>调用 2</b><button data-v="ok" class="on">写对</button><button data-v="name">工具名少了 _handler</button><button data-v="val">cursor 写成 "next"</button><button data-v="miss">漏掉</button></div>
+<div id="tr-code" style="white-space:pre-wrap;font-family:Consolas,monospace;font-size:13px;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--fg)"></div>
+<svg id="tr-svg" viewBox="0 0 720 150" role="img"></svg>
+<p class="out" id="tr-out"></p>
+<script>
+(function(){
+  var W=document.getElementById('w-toolreward'),st={fmt:'one',n1:'drivers',k1:'season_id',v1:'2019',c2:'ok'};
+  var GT=[{name:'drivers',parameters:{season_id:2019}},{name:'get_supported_coins_handler',parameters:{cursor:'next_page'}}];
+  function ms(a,b){if(JSON.stringify(a)===JSON.stringify(b))return 1;if(!a.length||!b.length)return 0;var c1={},c2={},i=0,k;a.forEach(function(x){c1[x]=(c1[x]||0)+1});b.forEach(function(x){c2[x]=(c2[x]||0)+1});for(k in c1)if(c2[k])i+=Math.min(c1[k],c2[k]);var u=a.length+b.length-i;return u>0?i/u:0;}
+  function score(gt,pd){
+    if(JSON.stringify(gt)===JSON.stringify(pd))return{rc:3,name:1,parts:[[1,1],[1,1]],s:5};
+    var name=ms(gt.map(function(t){return t.name}),pd.map(function(t){return t.name})),s=name,mx=1,used={},parts=[];
+    gt.forEach(function(g){var gk=Object.keys(g.parameters);mx+=1+gk.length;var bi=-1,bs=0,bp=0,bv=0;
+      pd.forEach(function(p,ix){if(used[ix]||p.name!==g.name)return;var pk=Object.keys(p.parameters);var ps=ms(gk,pk),vs=0;
+        gk.forEach(function(k){if(k in p.parameters&&p.parameters[k]===g.parameters[k])vs+=1});if(ps+vs>bs){bi=ix;bs=ps+vs;bp=ps;bv=vs;}});
+      if(bi>=0){used[bi]=1;s+=bs;}parts.push([bp,bv]);});
+    return{rc:6*s/mx-3,name:name,parts:parts,s:s,mx:mx};}
+  function draw(){
+    var v1=st.v1==='s2019'?'2019':(st.v1==='2020'?2020:2019),c1={name:st.n1==='driver'?'driver':'drivers',parameters:{}};c1.parameters[st.k1]=v1;
+    var c2=null;if(st.c2==='ok')c2={name:'get_supported_coins_handler',parameters:{cursor:'next_page'}};else if(st.c2==='name')c2={name:'get_supported_coins',parameters:{cursor:'next_page'}};else if(st.c2==='val')c2={name:'get_supported_coins_handler',parameters:{cursor:'next'}};
+    var calls=c2?[c1,c2]:[c1],fmt=st.fmt;if(fmt==='two'&&!c2)fmt='one';
+    var J=function(c){return JSON.stringify(c).replace(/":/g,'": ').replace(/,"/g,', "')};
+    var code='';if(fmt==='extra')code+='好的，我来帮你调用工具。\n';code+='<think> ... </think>\n';
+    if(fmt==='two'){code+='<tool_call>\n'+J(c1)+'\n</tool_call>\n<tool_call>\n'+J(c2)+'\n</tool_call>';}
+    else if(fmt==='json'){code+='<tool_call>\n'+J(c1).slice(0,-1)+'\n'+(c2?J(c2)+'\n':'')+'</tool_call>';}
+    else{code+='<tool_call>\n'+calls.map(J).join('\n')+'\n</tool_call>';}
+    document.getElementById('tr-code').textContent=code;
+    var rf=(fmt==='one'||fmt==='json')?1:0,pd=fmt==='two'?[c1]:calls,R,em;
+    if(fmt==='json'){R={rc:-3,name:0,parts:[[0,0],[0,0]],s:0,mx:5};em=false;}else{R=score(GT,pd);em=JSON.stringify(GT)===JSON.stringify(pd);}
+    var tot=rf+R.rc,h='',X=function(v){return 70+(v+3)/7*600};
+    var items=[['工具名',R.name,1,'#8C6DC9'],['调用1 参数名',R.parts[0][0],1,'#3D84C6'],['调用1 参数值',R.parts[0][1],1,'#D9804A'],['调用2 参数名',R.parts[1][0],1,'#3D84C6'],['调用2 参数值',R.parts[1][1],1,'#D9804A']];
+    items.forEach(function(it,i){var x=12+i*142;h+='<text x="'+(x+64)+'" y="14" font-size="11" text-anchor="middle" fill="#5F584F">'+it[0]+'</text><rect x="'+x+'" y="22" width="128" height="26" rx="6" fill="#F4F1EC" stroke="#CDC4B6"/>';
+      if(it[1]>0)h+='<rect x="'+x+'" y="22" width="'+(128*it[1]).toFixed(1)+'" height="26" rx="6" fill="'+it[3]+'" opacity=".35"/>';
+      h+='<text x="'+(x+64)+'" y="40" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3B3833">'+(+it[1].toFixed(2))+' / 1</text>';});
+    h+='<line x1="70" y1="104" x2="670" y2="104" stroke="#CDC4B6" stroke-width="1.4"/>';
+    for(var v=-3;v<=4;v++)h+='<line x1="'+X(v)+'" y1="100" x2="'+X(v)+'" y2="108" stroke="#CDC4B6"/><text x="'+X(v)+'" y="124" font-size="10.5" text-anchor="middle" fill="#8C847A">'+(v<0?'−'+(-v):v)+'</text>';
+    h+='<text x="70" y="84" font-size="11" fill="#5F584F">总奖励 = 格式 '+rf+' + 正确性 '+(R.rc<0?'−':'+')+Math.abs(R.rc).toFixed(2)+' = '+(tot<0?'−':'')+Math.abs(tot).toFixed(2)+'</text>';
+    h+='<circle cx="'+X(tot).toFixed(1)+'" cy="104" r="7" fill="#3D84C6" stroke="#FFFDF9" stroke-width="2"/><text x="'+X(tot).toFixed(1)+'" y="143" font-size="11.5" font-weight="700" text-anchor="middle" fill="#3B3833">'+(tot<0?'−':'')+Math.abs(tot).toFixed(2)+'</text>';
+    document.getElementById('tr-svg').innerHTML=h;
+    var why=[];if(fmt==='two')why.push('拆块：格式 0 分，而且只解析第一个块，第 2 个调用的分也丢了');if(fmt==='extra')why.push('开头多一句：正则要求以 <think> 开头，格式 0 分');if(fmt==='json')why.push('JSON 解析失败：正确性直接 −3（格式正则不检查 JSON，所以格式仍有 1 分）');
+    if(st.v1==='s2019'&&fmt!=='json')why.push('"2019" 和 2019 类型不同，用 == 比较不相等');if(em)why.push('完全匹配：满分 3 + 格式 1 = 4');
+    document.getElementById('tr-out').textContent='满分 S_max = '+(R.mx||5)+'，得分 '+(+R.s.toFixed(2))+'。'+(why.length?' '+why.join('；')+'。':'');}
+  [].forEach.call(W.querySelectorAll('.row[data-g]'),function(row){var g=row.getAttribute('data-g');[].forEach.call(row.querySelectorAll('button'),function(b){b.onclick=function(){[].forEach.call(row.querySelectorAll('button'),function(x){x.className=''});b.className='on';st[g]=b.getAttribute('data-v');draw();};});});
+  draw();
+})();
+</script>
+</div>
+<div class="co key"><div class="ct">🔑 一句话记住<span class="sep">·</span>为什么要拆这么细？</div><div class="cb"><p>如果只给 0/1 奖励，“工具选对了、只错一个参数”和“完全乱写”拿的分一样，模型分不清自己差在哪。拆成三层以后，同一道题的 4 条采样之间能比出细微差别：谁的工具名对了、谁的参数名对了、谁连值都对了。<strong>信号越细，GRPO 的组内比较就越有东西可比。</strong></p>
+</div></div>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>论文和官方代码不完全一样，课程以代码为准</div><div class="cb"><div class="tbl"><table><thead>
+<tr>
+  <th>论文描述</th>
+  <th>官方代码的实际行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>预测和标准调用做“最优匹配”</td>
+  <td>按标准调用的顺序，在同名预测里<strong>贪心</strong>挑得分最高的</td>
+</tr>
+<tr>
+  <td>普通集合的 Jaccard</td>
+  <td><strong>多重集合</strong>（Counter）的 Jaccard</td>
+</tr>
+<tr>
+  <td>标准答案没有工具调用时没定义</td>
+  <td>正确性奖励固定为 0</td>
+</tr>
+<tr>
+  <td>没提</td>
+  <td>参数值用 <code>==</code> 比较，<code>&quot;5&quot;</code> 和 <code>5</code> 不相等</td>
+</tr>
+</tbody>
+</table></div>
+<p>另外，格式正则比论文的文字描述更严：以 <code>^</code> 和 <code>$</code> 锚定首尾，前后不能多写任何东西；<code>&lt;/think&gt;</code> 和下一个标签之间<strong>恰好一个换行</strong>；所有调用必须放在<strong>同一个</strong> <code>&lt;tool_call&gt;</code> 块里，拆成多块会同时丢掉格式分和后面调用的正确性分。</p>
+</div></div>
+<h2 id="s3">三、论文的四个发现</h2>
+<figure class="fig" id="fig-paper"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 258" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="258" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">论文的发现（BFCL V3 准确率 %，数字由课程 readme 转述）</text><text x="136.0" y="62.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">冷启动直接 GRPO 最好（3B）</text><path d="M110.0 85.8 H161.1 Q165.1 85.8 165.1 89.8 V106.2 Q165.1 110.2 161.1 110.2 H110.0 Z" fill="#8C847A"><title>不训练: 33.04</title></path><text x="100.0" y="102.1" font-size="11.3" fill="#5F584F" text-anchor="end">不训练</text><text x="173.1" y="102.1" font-size="11.3" fill="#5F584F" text-anchor="start">33.04</text><path d="M110.0 121.8 H183.4 Q187.4 121.8 187.4 125.8 V142.2 Q187.4 146.2 183.4 146.2 H110.0 Z" fill="#8C6DC9"><title>先 SFT 再 GRPO: 46.42</title></path><text x="100.0" y="138.1" font-size="11.3" fill="#5F584F" text-anchor="end">先 SFT 再 GRPO</text><text x="195.4" y="138.1" font-size="11.3" fill="#5F584F" text-anchor="start">46.42</text><path d="M110.0 157.8 H191.2 Q195.2 157.8 195.2 161.8 V178.2 Q195.2 182.2 191.2 182.2 H110.0 Z" fill="#D9804A"><title>PPO: 51.15</title></path><text x="100.0" y="174.1" font-size="11.3" fill="#5F584F" text-anchor="end">PPO</text><text x="203.2" y="174.1" font-size="11.3" fill="#5F584F" text-anchor="start">51.15</text><path d="M110.0 193.8 H194.3 Q198.3 193.8 198.3 197.8 V214.2 Q198.3 218.2 194.3 218.2 H110.0 Z" fill="#3D84C6"><title>GRPO: 52.98</title></path><text x="100.0" y="210.1" font-size="11.3" fill="#5F584F" text-anchor="end">GRPO</text><text x="206.3" y="210.1" font-size="11.3" fill="#5F584F" text-anchor="start">52.98</text><line x1="110" y1="80" x2="110" y2="224" stroke="#CDC4B6" stroke-width="1.2"/><text x="392.0" y="62.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">奖励越细越好（1.5B）</text><path d="M366.0 85.8 H423.2 Q427.2 85.8 427.2 89.8 V106.2 Q427.2 110.2 423.2 110.2 H366.0 Z" fill="#8C847A"><title>粗粒度: 36.72</title></path><text x="356.0" y="102.1" font-size="11.3" fill="#5F584F" text-anchor="end">粗粒度</text><text x="435.2" y="102.1" font-size="11.3" fill="#5F584F" text-anchor="start">36.72</text><path d="M366.0 121.8 H424.8 Q428.8 121.8 428.8 125.8 V142.2 Q428.8 146.2 424.8 146.2 H366.0 Z" fill="#8C6DC9"><title>中间粒度: 37.65</title></path><text x="356.0" y="138.1" font-size="11.3" fill="#5F584F" text-anchor="end">中间粒度</text><text x="436.8" y="138.1" font-size="11.3" fill="#5F584F" text-anchor="start">37.65</text><path d="M366.0 157.8 H429.9 Q433.9 157.8 433.9 161.8 V178.2 Q433.9 182.2 429.9 182.2 H366.0 Z" fill="#3D84C6"><title>细粒度: 40.71</title></path><text x="356.0" y="174.1" font-size="11.3" fill="#5F584F" text-anchor="end">细粒度</text><text x="441.9" y="174.1" font-size="11.3" fill="#5F584F" text-anchor="start">40.71</text><line x1="366" y1="80" x2="366" y2="188" stroke="#CDC4B6" stroke-width="1.2"/><text x="648.0" y="62.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700">鼓励长思考有害（1.5B）</text><path d="M622.0 85.8 H695.0 Q699.0 85.8 699.0 89.8 V106.2 Q699.0 110.2 695.0 110.2 H622.0 Z" fill="#3D84C6"><title>不加长度奖励: 46.20</title></path><text x="612.0" y="102.1" font-size="11.3" fill="#5F584F" text-anchor="end">不加长度奖励</text><text x="707.0" y="102.1" font-size="11.3" fill="#5F584F" text-anchor="start">46.20</text><path d="M622.0 121.8 H673.4 Q677.4 121.8 677.4 125.8 V142.2 Q677.4 146.2 673.4 146.2 H622.0 Z" fill="#D9804A"><title>加长度奖励: 33.23</title></path><text x="612.0" y="138.1" font-size="11.3" fill="#5F584F" text-anchor="end">加长度奖励</text><text x="685.4" y="138.1" font-size="11.3" fill="#5F584F" text-anchor="start">33.23</text><line x1="622" y1="80" x2="622" y2="152" stroke="#CDC4B6" stroke-width="1.2"/><text x="390.0" y="246.0" font-size="11.5" fill="#5F584F" text-anchor="middle">所以 ToolRL 的配方是：直接用 GRPO 冷启动、奖励拆细、不鼓励长思考；本章复现的是粒度最细的那版奖励</text></svg></div><figcaption><b>图 4</b>　论文消融实验的主要结论。</figcaption></figure>
+<ul>
+<li><strong>冷启动直接 GRPO 最好</strong>：3B 模型不训练 33.04，直接 GRPO 52.98，先 SFT 再 GRPO 反而只有 46.42；</li>
+<li><strong>奖励越细越好</strong>：细 &gt; 中 &gt; 粗（1.5B：40.71 / 37.65 / 36.72）；</li>
+<li><strong>鼓励长思考对小模型有害</strong>：加长度奖励让 1.5B 从 46.20 掉到 33.23；</li>
+<li><strong>PPO 不如 GRPO 稳定</strong>：同样的奖励，PPO 冷启动的 3B 只有 51.15。</li>
+</ul>
+<h2 id="s4">四、课程怎么复现的</h2>
+<div class="tbl"><table><thead>
+<tr>
+  <th></th>
+  <th>官方</th>
+  <th>课程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>训练框架</td>
+  <td>veRL，2 × A100 80GB</td>
+  <td>PyTRIO 远程训练</td>
+</tr>
+<tr>
+  <td>模型</td>
+  <td>Qwen2.5-1.5B/3B/7B-Instruct 等</td>
+  <td>Qwen3.5-4B</td>
+</tr>
+<tr>
+  <td>微调方式</td>
+  <td>全参数，lr 1e-6</td>
+  <td>LoRA rank 32，lr 4e-5</td>
+</tr>
+<tr>
+  <td>每步题数 / 组大小</td>
+  <td>512 / 4</td>
+  <td>32 / 4</td>
+</tr>
+<tr>
+  <td>KL</td>
+  <td>不加</td>
+  <td>不加</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>数据。</strong> 官方的 <code>rlla_4k</code> 由 ToolACE 2K、Hammer 1K、xLAM 1K 三部分组成。课程按官方脚本用固定种子打乱，留出 2% 做 test：train 3,920 条（88% 含工具调用），test 80 条（70 条含工具调用、10 条只该文字回复）。标准答案里 1 个调用的占 52%，2 个的占 32%，3 个及以上的占 16%。超过 2,048 token 的 prompt 过滤掉后，可用训练样本 3,899 条。</p>
+<p><strong>两个格式坑。</strong> 这是复现时最花心思的地方：</p>
+<figure class="fig" id="fig-think"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 318" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="318" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">两个容易踩的格式坑：空思考块和多一个换行</text><text x="100.0" y="58.0" font-size="11.5" fill="#8C847A" text-anchor="middle">做法</text><text x="300.0" y="58.0" font-size="11.5" fill="#8C847A" text-anchor="middle">prompt 结尾</text><text x="590.0" y="58.0" font-size="11.5" fill="#8C847A" text-anchor="middle">结果</text><rect x="16.0" y="70.0" width="170.0" height="48.0" rx="12" fill="#FAE9EB" stroke="#DFACB4" stroke-width="1.2"></rect><text x="101.0" y="98.5" font-size="12.5" fill="#75404A" text-anchor="middle" font-weight="700">关闭 thinking</text><rect x="200.0" y="80.0" width="200.0" height="28.0" rx="6" fill="#F7F4EF" stroke="#CDC4B6" stroke-width="1.2"/><text x="300.0" y="99.0" font-size="10.8" fill="#3B3833" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;think&gt;\n\n&lt;/think&gt;\n\n</text><text x="418.0" y="90.0" font-size="11.6" fill="#3B3833" text-anchor="start">模型以为“已经想完了”，直接写 &lt;tool_call&gt;</text><text x="418.0" y="110.0" font-size="11.6" fill="#75404A" text-anchor="start" font-weight="600">格式奖励永远是 0</text><rect x="16.0" y="128.0" width="170.0" height="48.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="101.0" y="156.5" font-size="12.5" fill="#3A5836" text-anchor="middle" font-weight="700">删掉空思考块（主实验）</text><rect x="200.0" y="138.0" width="200.0" height="28.0" rx="6" fill="#F7F4EF" stroke="#CDC4B6" stroke-width="1.2"/><text x="300.0" y="157.0" font-size="10.8" fill="#3B3833" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;|im_start|&gt;assistant\n</text><text x="418.0" y="148.0" font-size="11.6" fill="#3B3833" text-anchor="start">模型自己写出 &lt;think&gt;，和官方一致</text><text x="418.0" y="168.0" font-size="11.6" fill="#3A5836" text-anchor="start" font-weight="600">Base 的 1,320 条输出全部以 &lt;think&gt; 开头</text><rect x="16.0" y="186.0" width="170.0" height="48.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="101.0" y="214.5" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="700">开启 thinking（消融）</text><rect x="200.0" y="196.0" width="200.0" height="28.0" rx="6" fill="#F7F4EF" stroke="#CDC4B6" stroke-width="1.2"/><text x="300.0" y="215.0" font-size="10.8" fill="#3B3833" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">&lt;think&gt;\n</text><text x="418.0" y="206.0" font-size="11.6" fill="#3B3833" text-anchor="start">免掉了“写出 &lt;think&gt;”这项格式要求</text><text x="418.0" y="226.0" font-size="11.6" fill="#32506D" text-anchor="start" font-weight="600">工具调用准确率和主实验基本一样</text><rect x="16.0" y="252.0" width="748.0" height="54.0" rx="12" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="390.0" y="274.0" font-size="12.3" fill="#62521E" text-anchor="middle" font-weight="700">第二个坑：Qwen3.5 习惯在 &lt;/think&gt; 后写两个换行，官方正则只认一个</text><text x="390.0" y="295.0" font-size="11.8" fill="#3B3833" text-anchor="middle">不处理时 Base 的严格格式通过率只有 1.2%（80 条里 1 条）；打分前把双换行归一成一个，变成 30%</text></svg></div><figcaption><b>图 5</b>　Qwen3.5 的聊天模板和 ToolRL 格式正则之间的两个坑。</figcaption></figure>
+<p><strong>Advantage。</strong> 和 GRPO 那一章只减均值不同，ToolRL 还除以组内标准差。作者认为这有必要：奖励范围是 −3～4，只该文字回复的样本最高只有 1 分，带工具调用的最高 4 分，不同题目的组内方差差别很大。组内 reward 全部相同时 advantage 为 0，这些样本不上传训练；训练初期，只该文字回复的那 12% 样本几乎全是这种“退化组”。</p>
+<p><strong>只训练模型生成的部分。</strong> 单步样本只有 prompt 和 completion 两段，prompt 位置的 advantage 全部填 0。<code>input_tokens</code>、<code>target_tokens</code>、<code>logprobs</code>、<code>advantages</code> 要经过同一次右移，长度严格一致，否则直接报错。</p>
+<details class="co deep"><summary>🔍 想多懂一点：两个工程细节</summary><div class="cb"><ul>
+<li><strong>micro-batch 加权</strong>：一批样本被装进好几个 micro-batch，分别 <code>forward_backward</code> 后累积梯度。把第 k 个 micro-batch 的 advantage 乘以 n<sub>k</sub> ÷ N（它的样本数占全批的比例），累积的结果才等于对全部样本取平均；</li>
+<li><strong>旧 logprob 必须来自采样时</strong>：每一步先用当前 LoRA 权重导出 sampler 再采样，采样时返回的 logprob 直接存下来，不能在模型更新以后重新算。否则 PPO 的重要性比率就不对了。</li>
+</ul>
+</div></details>
+<h2 id="s5">五、结果：学会了按规矩写</h2>
+<p>训练曲线上，格式通过率在第 4 步左右就升到 90% 以上；完全匹配率噪声大，但整体在上升；生成长度从约 195 降到约 130 token；退化组比例逐步升到约 0.75，<strong>后期多数题目已经没有训练信号了</strong>。</p>
+<figure class="fig" id="fig-testres"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="300" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">80 条留出 test：格式和完全匹配都上来了</text><line x1="30" y1="248" x2="390" y2="248" stroke="#CDC4B6" stroke-width="1.2"/><path d="M58.7 248.0 V208.4 Q58.7 204.4 62.7 204.4 H93.3 Q97.3 204.4 97.3 208.4 V248.0 Z" fill="#3D84C6"><title>格式通过率 · Base: 30.0</title></path><text x="78.0" y="198.4" font-size="11" fill="#5F584F" text-anchor="middle">30.0</text><path d="M100.7 248.0 V122.8 Q100.7 118.8 104.7 118.8 H135.3 Q139.3 118.8 139.3 122.8 V248.0 Z" fill="#D9804A"><title>格式通过率 · Step 10: 88.8</title></path><text x="120.0" y="112.8" font-size="11" fill="#5F584F" text-anchor="middle">88.8</text><path d="M142.7 248.0 V121.1 Q142.7 117.1 146.7 117.1 H177.3 Q181.3 117.1 181.3 121.1 V248.0 Z" fill="#8C6DC9"><title>格式通过率 · Step 20: 90.0</title></path><text x="162.0" y="111.1" font-size="11" fill="#5F584F" text-anchor="middle">90.0</text><text x="120.0" y="266.0" font-size="12" fill="#5F584F" text-anchor="middle">格式通过率</text><path d="M238.7 248.0 V208.4 Q238.7 204.4 242.7 204.4 H273.3 Q277.3 204.4 277.3 208.4 V248.0 Z" fill="#3D84C6"><title>完全匹配率（70 条） · Base: 30.0</title></path><text x="258.0" y="198.4" font-size="11" fill="#5F584F" text-anchor="middle">30.0</text><path d="M280.7 248.0 V171.0 Q280.7 167.0 284.7 167.0 H315.3 Q319.3 167.0 319.3 171.0 V248.0 Z" fill="#D9804A"><title>完全匹配率（70 条） · Step 10: 55.7</title></path><text x="300.0" y="161.0" font-size="11" fill="#5F584F" text-anchor="middle">55.7</text><path d="M322.7 248.0 V164.7 Q322.7 160.7 326.7 160.7 H357.3 Q361.3 160.7 361.3 164.7 V248.0 Z" fill="#8C6DC9"><title>完全匹配率（70 条） · Step 20: 60.0</title></path><text x="342.0" y="154.7" font-size="11" fill="#5F584F" text-anchor="middle">60.0</text><text x="300.0" y="266.0" font-size="12" fill="#5F584F" text-anchor="middle">完全匹配率（70 条）</text><rect x="318.0" y="64" width="11" height="11" rx="2.5" fill="#8C6DC9"/><text x="334.0" y="73.5" font-size="12" fill="#5F584F" text-anchor="start">Step 20</text><rect x="238.1" y="64" width="11" height="11" rx="2.5" fill="#D9804A"/><text x="254.1" y="73.5" font-size="12" fill="#5F584F" text-anchor="start">Step 10</text><rect x="176.8" y="64" width="11" height="11" rx="2.5" fill="#3D84C6"/><text x="192.8" y="73.5" font-size="12" fill="#5F584F" text-anchor="start">Base</text><line x1="420.0" y1="48.0" x2="420.0" y2="280.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="5 4"/><text x="600.0" y="58.0" font-size="12.5" fill="#5F584F" text-anchor="middle" font-weight="700">输出里的坏习惯（Base → Step 20）</text><rect x="440.0" y="74.0" width="320.0" height="56.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="456.0" y="107.0" font-size="12.3" fill="#3B3833" text-anchor="start">多个 &lt;tool_call&gt; 块</text><text x="744.0" y="109.0" font-size="18" fill="#3B3833" text-anchor="end" font-weight="700">32 → 0</text><text x="744.0" y="124.0" font-size="10" fill="#8C847A" text-anchor="end">条</text><rect x="440.0" y="140.0" width="320.0" height="56.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="456.0" y="173.0" font-size="12.3" fill="#3B3833" text-anchor="start">调用后又编 &lt;response&gt;</text><text x="744.0" y="175.0" font-size="18" fill="#3B3833" text-anchor="end" font-weight="700">24 → 0</text><text x="744.0" y="190.0" font-size="10" fill="#8C847A" text-anchor="end">条</text><rect x="440.0" y="206.0" width="320.0" height="56.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="456.0" y="239.0" font-size="12.3" fill="#3B3833" text-anchor="start">平均生成长度</text><text x="744.0" y="241.0" font-size="18" fill="#3B3833" text-anchor="end" font-weight="700">272 → 142</text><text x="744.0" y="256.0" font-size="10" fill="#8C847A" text-anchor="end">token</text><text x="210.0" y="292.0" font-size="11.3" fill="#8C847A" text-anchor="middle">只该文字回复的 10 条：格式通过率只从 10% 升到 20%</text></svg></div><figcaption><b>图 6</b>　80 条留出 test 上的评测（贪心解码）。</figcaption></figure>
+<figure class="fig" id="fig-bfcl"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="330" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">BFCL v4 Non-Live（训练时没见过）：提升几乎全来自 parallel 两类</text><rect x="322.0" y="84.0" width="280.0" height="192.0" rx="10" fill="#FCEDE3" stroke="none" stroke-width="1.2" opacity="0.55"/><line x1="30" y1="262" x2="750" y2="262" stroke="#CDC4B6" stroke-width="1.2"/><path d="M50.1 262.0 V118.7 Q50.1 114.7 54.1 114.7 H78.8 Q82.8 114.7 82.8 118.7 V262.0 Z" fill="#3D84C6"><title>simple · Base: 91</title></path><text x="66.5" y="108.7" font-size="10.5" fill="#5F584F" text-anchor="middle">91</text><path d="M85.7 262.0 V118.7 Q85.7 114.7 89.7 114.7 H114.3 Q118.3 114.7 118.3 118.7 V262.0 Z" fill="#D9804A"><title>simple · Step 10: 91</title></path><text x="102.0" y="108.7" font-size="10.5" fill="#5F584F" text-anchor="middle">91</text><path d="M121.2 262.0 V120.0 Q121.2 116.0 125.2 116.0 H149.9 Q153.9 116.0 153.9 120.0 V262.0 Z" fill="#8C6DC9"><title>simple · Step 20: 90</title></path><text x="137.5" y="110.0" font-size="10.5" fill="#5F584F" text-anchor="middle">90</text><text x="102.0" y="280.0" font-size="12" fill="#5F584F" text-anchor="middle">simple</text><path d="M194.1 262.0 V117.0 Q194.1 113.0 198.1 113.0 H222.8 Q226.8 113.0 226.8 117.0 V262.0 Z" fill="#3D84C6"><title>multiple · Base: 92</title></path><text x="210.5" y="107.0" font-size="10.5" fill="#5F584F" text-anchor="middle">92</text><path d="M229.7 262.0 V114.6 Q229.7 110.6 233.7 110.6 H258.3 Q262.3 110.6 262.3 114.6 V262.0 Z" fill="#D9804A"><title>multiple · Step 10: 94</title></path><text x="246.0" y="104.6" font-size="10.5" fill="#5F584F" text-anchor="middle">94</text><path d="M265.2 262.0 V113.8 Q265.2 109.8 269.2 109.8 H293.9 Q297.9 109.8 297.9 113.8 V262.0 Z" fill="#8C6DC9"><title>multiple · Step 20: 94</title></path><text x="281.5" y="103.8" font-size="10.5" fill="#5F584F" text-anchor="middle">94</text><text x="246.0" y="280.0" font-size="12" fill="#5F584F" text-anchor="middle">multiple</text><path d="M338.1 262.0 V228.8 Q338.1 224.8 342.1 224.8 H366.8 Q370.8 224.8 370.8 228.8 V262.0 Z" fill="#3D84C6"><title>parallel · Base: 23</title></path><text x="354.5" y="218.8" font-size="10.5" fill="#5F584F" text-anchor="middle">23</text><path d="M373.7 262.0 V125.1 Q373.7 121.1 377.7 121.1 H402.3 Q406.3 121.1 406.3 125.1 V262.0 Z" fill="#D9804A"><title>parallel · Step 10: 87</title></path><text x="390.0" y="115.1" font-size="10.5" fill="#5F584F" text-anchor="middle">87</text><path d="M409.2 262.0 V121.1 Q409.2 117.1 413.2 117.1 H437.9 Q441.9 117.1 441.9 121.1 V262.0 Z" fill="#8C6DC9"><title>parallel · Step 20: 90</title></path><text x="425.5" y="111.1" font-size="10.5" fill="#5F584F" text-anchor="middle">90</text><text x="390.0" y="280.0" font-size="12" fill="#5F584F" text-anchor="middle">parallel</text><path d="M482.1 262.0 V245.0 Q482.1 241.0 486.1 241.0 H510.8 Q514.8 241.0 514.8 245.0 V262.0 Z" fill="#3D84C6"><title>parallel_multiple · Base: 13</title></path><text x="498.5" y="235.0" font-size="10.5" fill="#5F584F" text-anchor="middle">13</text><path d="M517.7 262.0 V129.2 Q517.7 125.2 521.7 125.2 H546.3 Q550.3 125.2 550.3 129.2 V262.0 Z" fill="#D9804A"><title>parallel_multiple · Step 10: 84</title></path><text x="534.0" y="119.2" font-size="10.5" fill="#5F584F" text-anchor="middle">84</text><path d="M553.2 262.0 V122.7 Q553.2 118.7 557.2 118.7 H581.9 Q585.9 118.7 585.9 122.7 V262.0 Z" fill="#8C6DC9"><title>parallel_multiple · Step 20: 88</title></path><text x="569.5" y="112.7" font-size="10.5" fill="#5F584F" text-anchor="middle">88</text><text x="534.0" y="280.0" font-size="12" fill="#5F584F" text-anchor="middle">parallel_multiple</text><path d="M626.1 262.0 V125.0 Q626.1 121.0 630.1 121.0 H654.8 Q658.8 121.0 658.8 125.0 V262.0 Z" fill="#3D84C6"><title>irrelevance · Base: 87</title></path><text x="642.5" y="115.0" font-size="10.5" fill="#5F584F" text-anchor="middle">87</text><path d="M661.7 262.0 V132.4 Q661.7 128.4 665.7 128.4 H690.3 Q694.3 128.4 694.3 132.4 V262.0 Z" fill="#D9804A"><title>irrelevance · Step 10: 82</title></path><text x="678.0" y="122.4" font-size="10.5" fill="#5F584F" text-anchor="middle">82</text><path d="M697.2 262.0 V132.4 Q697.2 128.4 701.2 128.4 H725.9 Q729.9 128.4 729.9 132.4 V262.0 Z" fill="#8C6DC9"><title>irrelevance · Step 20: 82</title></path><text x="713.5" y="122.4" font-size="10.5" fill="#5F584F" text-anchor="middle">82</text><text x="678.0" y="280.0" font-size="12" fill="#5F584F" text-anchor="middle">irrelevance</text><rect x="678.0" y="68" width="11" height="11" rx="2.5" fill="#8C6DC9"/><text x="694.0" y="77.5" font-size="12" fill="#5F584F" text-anchor="start">Step 20</text><rect x="598.1" y="68" width="11" height="11" rx="2.5" fill="#D9804A"/><text x="614.1" y="77.5" font-size="12" fill="#5F584F" text-anchor="start">Step 10</text><rect x="536.8" y="68" width="11" height="11" rx="2.5" fill="#3D84C6"/><text x="552.8" y="77.5" font-size="12" fill="#5F584F" text-anchor="start">Base</text><text x="102.0" y="292.0" font-size="11" fill="#8C847A" text-anchor="middle">400 题</text><text x="246.0" y="292.0" font-size="11" fill="#8C847A" text-anchor="middle">200 题</text><text x="390.0" y="292.0" font-size="11" fill="#8C847A" text-anchor="middle">200 题</text><text x="534.0" y="292.0" font-size="11" fill="#8C847A" text-anchor="middle">200 题</text><text x="678.0" y="292.0" font-size="11" fill="#8C847A" text-anchor="middle">240 题</text><text x="390.0" y="314.0" font-size="11.5" fill="#5F584F" text-anchor="middle">Base 有 349 条输出把多个调用拆成多个块，按官方规则只解析最后一块，于是 322 条被判“调用数量不对”</text></svg></div><figcaption><b>图 7</b>　BFCL v4 Non-Live 各类别准确率（自实现的 AST 检查，不能和官方排行榜直接比）。</figcaption></figure>
+<div class="tbl"><table><thead>
+<tr>
+  <th>BFCL 类别</th>
+  <th>题数</th>
+  <th>Base</th>
+  <th>Step 10</th>
+  <th>Step 20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>simple_python</td>
+  <td>400</td>
+  <td>91.0%</td>
+  <td>91.0%</td>
+  <td>90.2%</td>
+</tr>
+<tr>
+  <td>multiple</td>
+  <td>200</td>
+  <td>92.0%</td>
+  <td>93.5%</td>
+  <td>94.0%</td>
+</tr>
+<tr>
+  <td>parallel</td>
+  <td>200</td>
+  <td>23.0%</td>
+  <td>87.0%</td>
+  <td>89.5%</td>
+</tr>
+<tr>
+  <td>parallel_multiple</td>
+  <td>200</td>
+  <td>13.0%</td>
+  <td>84.5%</td>
+  <td>88.5%</td>
+</tr>
+<tr>
+  <td><strong>Non-Live AST 平均</strong></td>
+  <td></td>
+  <td><strong>54.8%</strong></td>
+  <td><strong>89.0%</strong></td>
+  <td><strong>90.6%</strong></td>
+</tr>
+<tr>
+  <td>irrelevance</td>
+  <td>240</td>
+  <td>87.1%</td>
+  <td>82.5%</td>
+  <td>82.5%</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>这 36 分不是“更会选工具”</div><div class="cb"><p>simple 和 multiple 本来就在 90% 以上，训练前后基本不变；涨分几乎全在 parallel 两类，原因是 Base 习惯把多个调用拆成多个块。也就是说，这 20 步主要纠正的是<strong>输出协议</strong>，而不是选函数、填参数的能力。同时模型变得<strong>更爱调用工具</strong>：irrelevance（不该调用工具的题）从 87.1% 降到 82.5%，“不该调用却调用了”的错误从 31 条增加到 42 条；test 里只该文字回复的 10 条，格式通过率也只从 10% 升到 20%。</p>
+</div></div>
+<p><strong>消融：要不要在 prompt 里预填 <code>&lt;think&gt;</code>？</strong> 两种做法其他参数完全相同，各训练 20 步。工具调用准确率基本一样（test 完全匹配 60.0% vs 61.4%，BFCL 平均 90.6% vs 90.5%）。预填版思考更长（BFCL 平均 218 vs 147 token），irrelevance 也更好（86.2% vs 82.5%），但两种设置各只训练了一次，差距也可能来自随机性。主实验仍和官方保持一致，不预填。</p>
+<div class="co real"><div class="ct">🔧 在真实项目里<span class="sep">·</span>花费</div><div class="cb"><div class="tbl"><table><thead>
+<tr>
+  <th>项目</th>
+  <th>耗时</th>
+  <th>花费</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>20 步训练 + Base 在 test 上的评测（主实验）</td>
+  <td>训练约 12 分钟</td>
+  <td>¥7.72</td>
+</tr>
+<tr>
+  <td>Step 10 / Step 20 的 test 评测 + 3 次 BFCL 评测</td>
+  <td>—</td>
+  <td>¥7.17</td>
+</tr>
+<tr>
+  <td>2 步冒烟测试</td>
+  <td>约 1 分钟</td>
+  <td>¥0.15</td>
+</tr>
+<tr>
+  <td>预填 <code>&lt;think&gt;</code> 的消融训练</td>
+  <td>约 26 分钟</td>
+  <td>¥7.90</td>
+</tr>
+</tbody>
+</table></div>
+<p>主实验的训练加全部评测合计 ¥14.89。一次 20 步训练约 ¥7.5～10，约合每步 ¥0.4～0.5；照这个价格，200 步约 ¥80～100。课程建议跑更长的训练时把组大小从 4 改成 8，减少没有信号的退化组，花费也会大约翻倍。</p>
+</div></div>
+<figure class="fig" id="fig-knobs"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 268" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="268" rx="16" fill="#FFFDF9"/><text x="390.0" y="34.0" font-size="15" fill="#5F584F" text-anchor="middle" font-weight="700">这一章动了哪个旋钮？</text><text x="390.0" y="84.0" font-size="27" text-anchor="middle" font-family="'Cambria Math',Cambria,'Times New Roman',serif"><tspan fill="#3B3833" font-weight="400">loss = − Σ  </tspan><tspan fill="#B9B1A6" font-weight="700">mask</tspan><tspan fill="#3B3833" font-weight="400">  ×  </tspan><tspan fill="#D08158" font-weight="700">A</tspan><tspan fill="#3B3833" font-weight="400">  ×  </tspan><tspan fill="#B9B1A6" font-weight="700">f(ratio)</tspan></text><rect x="30.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="145.0" y="143.1" font-size="15.5" fill="#524C45" text-anchor="middle" font-weight="700">① mask</text><text x="145.0" y="162.9" font-size="12.5" fill="#746D64" text-anchor="middle">哪些 token 参与学习</text><text x="145.0" y="204.0" font-size="12.5" fill="#8C847A" text-anchor="middle"><tspan x="145.0" dy="0.0">单步：只有 completion token，</tspan><tspan x="145.0" dy="18.1">prompt 位置全为 0</tspan></text><rect x="275.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="390.0" y="143.1" font-size="15.5" fill="#79482F" text-anchor="middle" font-weight="700">② A 信号</text><text x="390.0" y="162.9" font-size="12.5" fill="#94664D" text-anchor="middle">好坏从哪来、有多大</text><text x="390.0" y="204.0" font-size="12.5" fill="#79482F" text-anchor="middle"><tspan x="390.0" dy="0.0">格式 0/1 + 三级正确性 [−3, 3]</tspan><tspan x="390.0" dy="18.1">再按组内标准差标准化</tspan></text><rect x="358.0" y="106.0" width="64.0" height="20.0" rx="10.0" fill="#D08158" stroke="#D08158" stroke-width="1"/><text x="390.0" y="120.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">本章重点</text><rect x="520.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="635.0" y="143.1" font-size="15.5" fill="#524C45" text-anchor="middle" font-weight="700">③ f(ratio)</text><text x="635.0" y="162.9" font-size="12.5" fill="#746D64" text-anchor="middle">每步怎么更新、走多远</text><text x="635.0" y="204.0" font-size="12.5" fill="#8C847A" text-anchor="middle">内置 ppo，clip 0.2</text></svg></div><figcaption><b>图 8</b>　ToolRL 不改算法，只把 A 的来源设计得更细。</figcaption></figure>
+<div class="co quiz"><div class="ct">📝 考验一下</div><div class="cb"><ol class="quizlist"><li><div class="q"><p>ToolRL 训练时会真的执行工具吗？那奖励怎么算？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>不会。多步轨迹被拆成单步样本，历史来自数据集。奖励只比较模型“想调用什么”和标准答案“调用了什么”：格式 0/1，加上工具名、参数名、参数值三级的正确性。</p>
+</div></details></li><li><div class="q"><p>为什么说 ToolRL 的训练“有点像 SFT”？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>每次采样都基于数据集给定的标准历史，而不是模型自己采样出来的历史，类似 SFT 里的 teacher forcing。</p>
+</div></details></li><li><div class="q"><p>标准答案是两个调用、共 2 个参数，满分 S_max 是多少？如果正确性得分是满分的一半，R_correct 是多少？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>S_max = 1 + 2 + 2 = 5。得分 2.5 时，R_correct = 6 × 2.5 ÷ 5 − 3 = 0。</p>
+</div></details></li><li><div class="q"><p>模型把参数写成 &quot;2019&quot;，标准答案是 2019，参数值能得分吗？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>不能。官方代码用 == 比较，字符串和整数不相等，这一项记 0。</p>
+</div></details></li><li><div class="q"><p>关闭 Qwen3.5 的 thinking 之后，为什么格式奖励会永远是 0？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>模板会在 prompt 末尾自动插一个空的思考块，模型以为已经想完了，直接写 &lt;tool_call&gt;，而格式正则要求以 <think> 开头。解决办法是删掉这个空思考块，让模型自己写出 <think>。</p>
+</div></details></li><li><div class="q"><p>BFCL 平均分从 54.8% 升到 90.6%，主要是模型更会选工具了吗？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>不是。提升几乎全来自 parallel 两类：模型学会了把多个调用放进一个块。simple 和 multiple 基本不变，irrelevance 还下降了。</p>
+</div></details></li></ol></div></div>
+<div class="co now"><div class="ct">🌱 学之前 → 现在你能</div><div class="cb"><ul>
+<li>说清 ToolRL 的单步训练：历史来自数据集、不执行工具、每条样本工具列表不同</li>
+<li>按工具名、参数名、参数值三级手算正确性奖励，再加格式分</li>
+<li>说出空思考块和双换行两个坑</li>
+<li>指出 BFCL 的提升主要来自输出协议，以及模型变得更爱调用工具</li>
+<li>说出论文的四个结论</li>
+</ul>
+</div></div>
+<div class="co cheer"><div class="ct">💌 给你的话</div><div class="cb"><p>这一章的奖励函数，可能是整门课里最“好算”的一个：没有裁判，没有沙箱，全是确定的规则。但你也看到了，规则越严，越容易被模板里一个空块、一个多余的换行卡住。做 RL 的人每天都在和这些细节打交道，能把它们一个个找出来，本身就是很重要的能力。</p>
+<p>下一章 SWE-Gym，也是最后一章：把 Qwen3.5-4B 接进 Codex，给它一条真实的 GitHub issue 和一个能跑测试的代码仓库，让它自己动手修 bug，用补丁的测试成绩做 GRPO。</p>
+</div></div>
+
+<div class="done"><button id="donebtn" data-key="notes-read-rl-17">✓ 我读完这一章了</button></div>
+<nav class="pager"><a href="16-tournament-grpo.htm"><small>← 上一章</small>16 Tournament-GRPO · 让研究报告打一场淘汰赛</a><a class="nx" href="18-swegym.htm"><small>下一章 →</small>18 SWE-Gym · 1577 行代码，开启你的第一次 Harness RL 训练</a></nav>
+<div class="src">笔记依据：Datawhale · agentic-rl-lab · <code>experiments/toolrl/readme.md</code>（主要依据本地仓库 main@75fbe27（2026-11-17）；17 ToolRL、18 SWE-Gym 依据 GitHub main@6065110（2026-12-07））。图均为笔记自绘；数字以原文为准。</div>
+</main></div>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('aside.toc a[href^="#"]'));
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var hs=[].slice.call(document.querySelectorAll('main h2[id]'));
+function spy(){var cur=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<120)cur=hs[i].id;}
+links.forEach(function(a){a.classList.remove('on');});if(cur&&map[cur])map[cur].classList.add('on');}
+document.addEventListener('scroll',spy,{passive:true});spy();
+var b=document.getElementById('donebtn');if(b){var key=b.getAttribute('data-key');
+function paint(){var on=LS.get(key)==='1';b.classList.toggle('on',on);b.textContent=on?'✓ 已读完（再点一下取消）':'✓ 我读完这一章了';}
+b.onclick=function(){LS.set(key,LS.get(key)==='1'?'0':'1');paint();};paint();}
+})();
+</script>
+
+</body></html>

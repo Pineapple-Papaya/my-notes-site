@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 General OPD · Agentic RL 图文笔记</title>
+<script>
+window.LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+(function(){var k='notes-theme',r=document.documentElement,s=LS.get(k);if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=dark?'light':'dark';r.setAttribute('data-theme',n);LS.set(k,n);};})();
+</script>
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFDF9;--fg:#3A3732;--fg2:#5B544B;--mut:#7E766B;--line:#E6DFD3;--line2:#D6CCBD;--sage:#4F7A48;--sage-s:#A7C59F;--sage-bg:#EEF5EB;--sky:#436E9A;--sky-s:#A0BBD6;--sky-bg:#EAF1F8;--lilac:#6A5BA3;--lilac-s:#B7ABD8;--lilac-bg:#F2EFF9;--peach:#A85F38;--peach-s:#EAB999;--peach-bg:#FCF0E8;--butter:#86691F;--butter-s:#DEC98D;--butter-bg:#FAF4E1;--rose:#9E4F5F;--rose-s:#DFACB4;--rose-bg:#FAEDEF;--mint:#3A7D71;--mint-s:#97CABF;--mint-bg:#E8F5F2;--code:#F4F0E9;--hl:#FBEFC8;--shadow:0 1px 2px rgba(80,60,40,.05),0 12px 32px -14px rgba(80,60,40,.16);--figfilter:none}
+:root[data-theme=dark]{--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.86 'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sky) 30%,transparent)}
+a:hover{border-bottom-color:var(--sky)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;font-size:14px}
+.top a{border:0;color:var(--fg2)}.top a:hover{color:var(--fg)}
+.top .crumb{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.top .nav a{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);margin-left:6px;white-space:nowrap}
+.top button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--fg2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;padding:0 22px}
+aside.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:30px 4px 30px 0;font-size:13.5px;line-height:1.6}
+aside.toc .tt{font-weight:700;color:var(--mut);letter-spacing:.08em;font-size:12px;margin-bottom:10px}
+aside.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+aside.toc li{margin:2px 0}
+aside.toc a{display:block;border:0;color:var(--fg2);padding:5px 10px;border-radius:9px;border-left:3px solid transparent}
+aside.toc a:hover{background:var(--paper)}
+aside.toc a.on{background:var(--paper);color:var(--fg);border-left-color:var(--lilac-s);font-weight:600}
+aside.toc .side{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line2);color:var(--mut);font-size:12.5px}
+main{min-width:0;max-width:820px;padding:30px 0 90px}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}aside.toc{display:none}}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px 36px 30px;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;right:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-bg),transparent);opacity:.95}
+.hero .no{position:relative;font:800 15px/1 Consolas,monospace;color:var(--accent);letter-spacing:.12em}
+.hero h1{position:relative;font-size:34px;line-height:1.3;margin:12px 0 6px;font-weight:800;letter-spacing:.01em}
+.hero .sub{position:relative;font-size:18px;color:var(--fg2);margin:0 0 16px}
+.hero .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--fg2)}
+.hero .promise{position:relative;margin:0;padding:14px 16px;border-radius:14px;background:var(--accent-bg);color:var(--fg);font-size:15.5px}
+.hero .promise b{color:var(--accent)}
+h2{font-size:24px;line-height:1.4;margin:58px 0 16px;font-weight:800;display:flex;gap:12px;align-items:baseline}
+h2:before{content:"";flex:none;width:8px;height:22px;border-radius:4px;background:var(--accent-s);transform:translateY(3px)}
+h3{font-size:18.5px;margin:34px 0 10px;color:var(--fg)}
+h4{font-size:16.5px;margin:24px 0 6px;color:var(--fg2)}
+p{margin:12px 0}
+strong{color:var(--fg);font-weight:700}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px}
+ul,ol{padding-left:1.5em}li{margin:5px 0}li::marker{color:var(--mut)}
+hr{border:0;border-top:1px dashed var(--line2);margin:36px 0}
+code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.88em;background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:15px 18px;overflow:auto;font:13.6px/1.7 Consolas,'Cascadia Mono',monospace;margin:14px 0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}
+.hc{color:var(--sage)}.hs{color:var(--peach)}.hk{color:var(--lilac);font-weight:600}.hn{color:var(--sky)}
+.codecard{margin:20px 0}.codecard .cap{font-size:13px;color:var(--mut);margin:0 0 -6px 4px}
+.tbl{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--paper));text-align:left;font-weight:700;color:var(--fg2)}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.m{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:1.06em;white-space:nowrap;color:var(--fg)}
+.formula{margin:20px 0;padding:18px 20px;border-radius:16px;background:var(--paper);border:1px dashed var(--line2);text-align:center}
+.formula .fm{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:22px;line-height:1.7}
+.formula .fm.multi{font-size:18.5px;line-height:1.95}
+.formula .fm .nt{font-family:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif;font-size:13.5px;color:var(--mut);margin-left:6px}
+.formula .fcap{font-size:13.5px;color:var(--mut);margin-top:6px}
+.c1{color:var(--sky);font-weight:700}.c2{color:var(--peach);font-weight:700}.c3{color:var(--lilac);font-weight:700}.c4{color:var(--sage);font-weight:700}.c5{color:var(--rose);font-weight:700}.c6{color:var(--butter);font-weight:700}
+.fig{margin:24px 0;padding:0}
+.fig .svgbox{background:#FFFDF9;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);filter:var(--figfilter)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13.5px;color:var(--mut);margin:9px 6px 0;line-height:1.65}
+.fig figcaption b{color:var(--fg2)}
+.fig.photo img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig.photo.zoomed{position:fixed;inset:0;z-index:200;margin:0;background:rgba(30,28,25,.88);overflow:auto;padding:24px;cursor:zoom-out}
+.fig.photo.zoomed .svgbox{display:inline-block;min-width:100%;border:0;border-radius:6px;background:#fff}
+.fig.photo.zoomed img{width:auto;max-width:none;cursor:zoom-out}
+.fig.photo.zoomed figcaption{color:#EDE7DD;position:sticky;left:0}
+.fig.photo.zoomed figcaption b{color:#fff}
+.src-tag{display:inline-block;margin-left:8px;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.co{margin:22px 0;padding:15px 20px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--line2);background:var(--paper)}
+.co .ct{font-weight:800;font-size:15px;margin-bottom:4px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.co .ct .sep{color:var(--mut);font-weight:400}
+.co .cb>:first-child{margin-top:4px}.co .cb>:last-child{margin-bottom:2px}
+.co.hook{background:var(--peach-bg);border-color:color-mix(in srgb,var(--peach-s) 55%,transparent);border-left-color:var(--peach-s)}.co.hook .ct{color:var(--peach)}
+.co.levels{background:var(--butter-bg);border-color:color-mix(in srgb,var(--butter-s) 55%,transparent);border-left-color:var(--butter-s)}.co.levels .ct{color:var(--butter)}
+.co.key{background:var(--lilac-bg);border-color:color-mix(in srgb,var(--lilac-s) 55%,transparent);border-left-color:var(--lilac-s)}.co.key .ct{color:var(--lilac)}
+.co.key .cb{font-size:17px}
+.co.tip{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.tip .ct{color:var(--sage)}
+.co.warn{background:var(--rose-bg);border-color:color-mix(in srgb,var(--rose-s) 55%,transparent);border-left-color:var(--rose-s)}.co.warn .ct{color:var(--rose)}
+.co.real{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.real .ct{color:var(--sky)}
+.co.prereq{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint-s) 55%,transparent);border-left-color:var(--mint-s)}.co.prereq .ct{color:var(--mint)}
+.co.see{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.see .ct{color:var(--sky)}
+.co.note,.co.paper,.co.map{background:var(--paper)}.co.note .ct,.co.paper .ct,.co.map .ct{color:var(--fg2)}
+.co.quiz{background:var(--paper);border-left-color:var(--lilac-s)}.co.quiz .ct{color:var(--lilac);font-size:17px}
+.co.now{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.now .ct{color:var(--sage);font-size:17px}
+.co.now ul{list-style:none;padding-left:4px}.co.now li{padding-left:28px;position:relative}
+.co.now li:before{content:"✓";position:absolute;left:2px;top:0;color:var(--sage);font-weight:800}
+.co.cheer{background:linear-gradient(135deg,var(--peach-bg),var(--lilac-bg));border-color:color-mix(in srgb,var(--peach-s) 45%,transparent);border-left-color:var(--peach-s)}.co.cheer .ct{color:var(--peach);font-size:17px}
+.co.cheer .cb{font-size:16.5px}
+details.co.deep{background:var(--paper);border-left-color:var(--lilac-s)}
+details.co.deep summary{cursor:pointer;font-weight:800;color:var(--lilac);font-size:15px;list-style:none}
+details.co.deep summary::-webkit-details-marker{display:none}
+details.co.deep summary:after{content:" ▸ 点开";font-weight:400;color:var(--mut);font-size:13px}
+details.co.deep[open] summary:after{content:" ▾ 收起"}
+.quizlist{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+.quizlist>li{counter-increment:q;position:relative;padding:12px 16px 12px 52px;margin:12px 0;border-radius:14px;background:var(--lilac-bg);border:1px solid color-mix(in srgb,var(--lilac-s) 40%,transparent)}
+.quizlist>li:before{content:counter(q);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--lilac-s);color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:26px}
+.quizlist .q>:first-child{margin-top:0}.quizlist .q>:last-child{margin-bottom:4px}
+.quizlist summary{cursor:pointer;color:var(--lilac);font-size:14px;font-weight:600}
+.quizlist .a{margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px dashed var(--line2)}
+.quizlist .a>:first-child{margin-top:0}.quizlist .a>:last-child{margin-bottom:0}
+.lv{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap;font-weight:700}
+.lv i{font-style:normal;font-weight:600}
+.lv3{background:var(--peach-bg);color:var(--peach);border:1px solid var(--peach-s)}
+.lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
+table.levels td:first-child{width:118px}
+.widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
+.widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.widget .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.widget input[type=range]{accent-color:var(--lilac);width:220px}
+.widget button{font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);cursor:pointer}
+.widget button.on{background:var(--lilac-bg);border-color:var(--lilac-s);color:var(--lilac);font-weight:700}
+.widget .out{font-family:Consolas,monospace;font-size:14px;color:var(--fg2)}
+.widget svg{display:block;width:100%;height:auto;background:#FFFDF9;border-radius:12px;border:1px solid var(--line);filter:var(--figfilter)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.pager a{display:block;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 18px;color:var(--fg)}
+.pager a:hover{border-color:var(--accent-s)}
+.pager small{display:block;color:var(--mut);font-size:12.5px}
+.pager .nx{text-align:right}
+.done{margin:40px 0 0;text-align:center}
+.done button{font:inherit;font-size:15px;padding:9px 22px;border-radius:999px;border:1px solid var(--sage-s);background:var(--sage-bg);color:var(--sage);cursor:pointer;font-weight:700}
+.done button.on{background:var(--sage-s);color:#fff}
+.src{font-size:13px;color:var(--mut);margin-top:28px;padding-top:14px;border-top:1px dashed var(--line2)}
+@media print{.top,aside.toc,.pager,.done{display:none}.wrap{display:block}details{display:block}}
+
+:root{--accent:var(--lilac);--accent-s:var(--lilac-s);--accent-bg:var(--lilac-bg)}</style></head>
+<body>
+<header class="top"><div class="in"><a href="../">🏠 总目录</a><span class="crumb">Datawhale · agentic-rl-lab</span><span class="sp"></span><span class="nav"><a href="04-pytrio-jev.htm" title="04 PyTrio-Jev · 训练自己的分类决策模型">← 上一章</a><a href="06-medical-opd.htm" title="06 Medical OPD · 专业能力与通用能力的平衡">下一章 →</a></span><button onclick="toggleTheme()" title="切换深浅色">◐</button></div></header>
+<div class="wrap">
+<aside class="toc"><div class="tt">本章目录</div><ol><li><a href="#s1">一、OPD 从哪来？</a></li><li><a href="#s2">二、核心公式：一个减法</a></li><li><a href="#s3">三、代码走一遍</a></li><li><a href="#s4">四、怎么跑、看什么</a></li><li><a href="#s5">五、套到你自己的任务上</a></li></ol><div class="side">Agentic RL · 第 05 篇<br>先看图，再看字；★★★ 的地方多停一会儿。</div></aside>
+<main>
+<section class="hero"><div class="no">AGENTIC RL · 05</div><h1>General OPD</h1><p class="sub">让学生在自己的轨迹上学习</p><div class="chips"><span class="chip">蒸馏与自学习</span><span class="chip">难度 ★★☆</span><span class="chip">阅读约 12 分钟</span><span class="chip">6 张图</span><span class="chip"><a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/general-opd/" target="_blank" rel="noopener">原文 ↗</a></span></div><p class="promise">读完你能：说清 OPD 和 SFT、GRPO 的区别（数据来自谁、信号密不密）；写出 A = −β ×（学生 logp − 老师 logp）并解释正负号；知道 <code>compute_logprobs</code> 为什么是 OPD 的关键；会把 OPD 套到自己的任务上。</p></section>
+<div class="co hook"><div class="ct">✨ 眼前一亮<span class="sep">·</span>老师不出题，也不写标准答案，只批改你写的每一个字</div><div class="cb"><p>学车有两种方式：一种是坐在副驾驶看教练开（看得再多，自己一上手还是会慌）；另一种是<strong>你自己开，教练坐在旁边，每打一次方向盘都告诉你“好”或“不对”</strong>。</p>
+<p>On-policy Distillation（OPD，在线策略蒸馏）就是第二种。学生模型（Qwen3.5-4B）自己做题，老师模型（Qwen3.8-27B）不重新答题，只给学生写出的<strong>每一个 token</strong> 打分。</p>
+<p>神奇的是：这一章用的数学数据集 DeepMath，代码<strong>只读题目、不读答案</strong>，也不算正确率。训练信号完全来自老师对学生每个 token 的“偏好”。</p>
+</div></div>
+<div class="co levels"><div class="ct">🎯 本章重点与深度</div><div class="cb"><div class="tbl"><table class="levels"><thead><tr><th>深度</th><th>知识点</th><th>学到什么程度</th></tr></thead><tbody><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>OPD 的定位</td><td>用“数据来自谁 × 信号密不密”区分 SFT、RL、OPD</td></tr><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>reverse KL 优势</td><td>能写出 A = −β ×（学生 logp − 老师 logp），并说清正负号各意味着什么</td></tr><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>老师批改同一条轨迹</td><td>能解释 <code>compute_logprobs(prompt + 学生回答)</code> 为什么不能换成“老师自己生成一份”</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>训练循环代码</td><td>能在 <code>01-demo-sync.py</code> 里找到学生采样、老师打分、算优势、更新四处</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>tokenizer 兼容</td><td>知道师生必须共享兼容的词表，否则 logprob 没法逐 token 比较</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>forward 与 reverse KL</td><td>知道 reverse KL 偏向“学会一种好做法”（mode-seeking）</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>调参要点</td><td><code>kl_penalty_coef</code>、采样温度、<code>sampler_refresh_steps</code> 各管什么</td></tr></tbody></table></div></div></div>
+<h2 id="s1">一、OPD 从哪来？</h2>
+<p>传统蒸馏让学生学<strong>固定数据</strong>或<strong>老师预先写好的答案</strong>。问题是，学生真正推理时，会走进自己的生成分布里：</p>
+<figure class="fig" id="fig-drift"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f39m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#5F86B0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f39m1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#C06F7E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f39m2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8676BC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="330" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">为什么要“在自己的轨迹上学”：一步走偏，后面全是没见过的路</text><text x="200.0" y="60.0" font-size="13.5" fill="#75404A" text-anchor="middle" font-weight="700">离线蒸馏 / SFT：只学老师走过的路</text><path d="M40.0 250.0 L100.0 220.0 L160.0 196.0 L220.0 176.0 L280.0 160.0 L340.0 150.0" fill="none" stroke="#5F86B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f39m0)"/><path d="M160.0 196.0 L220.0 214.0 L280.0 238.0 L340.0 262.0" fill="none" stroke="#C06F7E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#f39m1)"/><circle cx="40" cy="250" r="4.5" fill="#5F86B0"/><circle cx="100" cy="220" r="4.5" fill="#5F86B0"/><circle cx="160" cy="196" r="4.5" fill="#5F86B0"/><circle cx="220" cy="176" r="4.5" fill="#5F86B0"/><circle cx="280" cy="160" r="4.5" fill="#5F86B0"/><circle cx="340" cy="150" r="4.5" fill="#5F86B0"/><circle cx="220" cy="214" r="4.5" fill="#C06F7E"/><circle cx="280" cy="238" r="4.5" fill="#C06F7E"/><circle cx="340" cy="262" r="4.5" fill="#C06F7E"/><text x="345.0" y="140.0" font-size="11.5" fill="#32506D" text-anchor="end">老师的轨迹（训练数据）</text><text x="345.0" y="284.0" font-size="11.5" fill="#75404A" text-anchor="end">学生推理时走偏了</text><text x="200.0" y="306.0" font-size="11.8" fill="#5F584F" text-anchor="middle">走偏之后的状态，训练时一次都没见过</text><text x="590.0" y="60.0" font-size="13.5" fill="#3A5836" text-anchor="middle" font-weight="700">OPD：在学生自己的路上，老师逐步批改</text><path d="M430.0 250.0 L490.0 222.0 L550.0 214.0 L610.0 226.0 L670.0 214.0 L730.0 196.0" fill="none" stroke="#8676BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f39m2)"/><circle cx="430" cy="250" r="4.5" fill="#8676BC"/><circle cx="490" cy="222" r="4.5" fill="#8676BC"/><rect x="483.7" y="190.8" width="12.6" height="18.4" rx="4" fill="#EAF3E7" opacity="0.94"/><text x="490.0" y="204.3" font-size="12" fill="#3A5836" text-anchor="middle">✓</text><circle cx="550" cy="214" r="4.5" fill="#8676BC"/><rect x="543.7" y="182.8" width="12.6" height="18.4" rx="4" fill="#FAE9EB" opacity="0.94"/><text x="550.0" y="196.3" font-size="12" fill="#75404A" text-anchor="middle">✗</text><circle cx="610" cy="226" r="4.5" fill="#8676BC"/><rect x="603.7" y="194.8" width="12.6" height="18.4" rx="4" fill="#FAE9EB" opacity="0.94"/><text x="610.0" y="208.3" font-size="12" fill="#75404A" text-anchor="middle">✗</text><circle cx="670" cy="214" r="4.5" fill="#8676BC"/><rect x="663.7" y="182.8" width="12.6" height="18.4" rx="4" fill="#EAF3E7" opacity="0.94"/><text x="670.0" y="196.3" font-size="12" fill="#3A5836" text-anchor="middle">✓</text><circle cx="730" cy="196" r="4.5" fill="#8676BC"/><rect x="723.7" y="164.8" width="12.6" height="18.4" rx="4" fill="#EAF3E7" opacity="0.94"/><text x="730.0" y="178.3" font-size="12" fill="#3A5836" text-anchor="middle">✓</text><text x="590.0" y="284.0" font-size="11.8" fill="#5F584F" text-anchor="middle">每一步都在学生真实会到达的状态上纠正</text><text x="590.0" y="306.0" font-size="11.5" fill="#8C847A" text-anchor="middle">学生的轨迹（紫）；✓ ✗ = 老师对每个 token 的评价</text><line x1="390.0" y1="70.0" x2="390.0" y2="300.0" stroke="#E6DFD3" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/></svg></div><figcaption><b>图 1</b>　分布偏移示意：离线学习只见过老师的路；OPD 在学生自己会走到的地方纠正。</figcaption></figure>
+<p>2023 年的 <strong>GKD</strong>（Generalized Knowledge Distillation，arXiv 2306.13649）提出让学生在<strong>自己生成的序列</strong>上接受老师反馈；同期的 <strong>MiniLLM</strong>（arXiv 2306.08543）研究了更适合生成模型的 <strong>reverse KL</strong>。今天说的 OPD，通常就是这两个想法的结合：<strong>轨迹由当前学生生成，老师只负责评价，用 reverse KL 把学生拉向老师</strong>。</p>
+<figure class="fig" id="fig-grid"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="300" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">用两个问题给训练方法分类</text><text x="340.0" y="60.0" font-size="12.5" fill="#5F584F" text-anchor="middle" font-weight="700">信号稀疏：整条回答一个分数</text><text x="608.0" y="60.0" font-size="12.5" fill="#5F584F" text-anchor="middle" font-weight="700">信号稠密：每个 token 都有评价</text><text x="196.0" y="120.0" font-size="12.5" fill="#5F584F" text-anchor="end" font-weight="700">数据来自别人</text><text x="196.0" y="138.0" font-size="11.5" fill="#8C847A" text-anchor="end">（off-policy）</text><text x="196.0" y="220.0" font-size="12.5" fill="#5F584F" text-anchor="end" font-weight="700">数据来自自己</text><text x="196.0" y="238.0" font-size="11.5" fill="#8C847A" text-anchor="end">（on-policy）</text><rect x="210.0" y="70.0" width="260.0" height="92.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="340.0" y="112.2" font-size="14.5" fill="#524C45" text-anchor="middle" font-weight="700">（很少这样用）</text><text x="340.0" y="131.0" font-size="11.8" fill="#746D64" text-anchor="middle">别人的数据 + 只给总分</text><rect x="478.0" y="70.0" width="260.0" height="92.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="608.0" y="112.2" font-size="14.5" fill="#32506D" text-anchor="middle" font-weight="700">SFT / 离线蒸馏</text><text x="608.0" y="131.0" font-size="11.8" fill="#56718C" text-anchor="middle">每个 token 都学，但学的是老师的路</text><rect x="210.0" y="170.0" width="260.0" height="92.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="340.0" y="212.2" font-size="14.5" fill="#79482F" text-anchor="middle" font-weight="700">RL（GRPO 等）</text><text x="340.0" y="231.0" font-size="11.8" fill="#94664D" text-anchor="middle">在自己的路上学，但只有一个总分</text><rect x="478.0" y="170.0" width="260.0" height="92.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="608.0" y="212.2" font-size="14.5" fill="#3A5836" text-anchor="middle" font-weight="700">OPD 在线策略蒸馏</text><text x="608.0" y="231.0" font-size="11.8" fill="#5A7755" text-anchor="middle">在自己的路上，每个 token 都被批改</text><text x="390.0" y="286.0" font-size="12.3" fill="#5F584F" text-anchor="middle">OPD 同时拿到两边的好处：没有分布偏移（on-policy），信号又密（dense）。代价是每一步都要请老师打分。</text></svg></div><figcaption><b>图 2</b>　按“数据来自谁”和“信号密不密”给训练方法分类。</figcaption></figure>
+<div class="co paper"><div class="ct">📄 出处与延伸</div><div class="cb"><ul>
+<li>GKD：On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes（arXiv 2306.13649）</li>
+<li>MiniLLM：Knowledge Distillation of Large Language Models（arXiv 2306.08543）</li>
+<li>Thinking Machines Lab 在 2025 年的博客 <em>On-Policy Distillation</em> 里也用“on/off-policy × 稀疏/稠密”这张表讲解 OPD，值得一读。</li>
+</ul>
+</div></div>
+<div class="tbl"><table><thead>
+<tr>
+  <th>对比项</th>
+  <th>传统离线蒸馏</th>
+  <th>On-policy Distillation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>训练用的回答从哪来</td>
+  <td>固定数据，或老师预先生成</td>
+  <td>当前学生实时采样</td>
+</tr>
+<tr>
+  <td>老师做什么</td>
+  <td>生成目标答案 / 提供固定的软标签</td>
+  <td>给学生的<strong>实际轨迹</strong>逐 token 打 logprob</td>
+</tr>
+<tr>
+  <td>学生学到什么</td>
+  <td>数据分布里老师的行为</td>
+  <td>自己<strong>会走到的状态</strong>里老师的偏好</td>
+</tr>
+<tr>
+  <td>主要优点</td>
+  <td>简单、稳定、可以提前准备数据</td>
+  <td>缓解训练与推理的分布偏移</td>
+</tr>
+<tr>
+  <td>主要成本</td>
+  <td>要准备蒸馏数据</td>
+  <td>每一步都要学生采样 + 老师打分</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">二、核心公式：一个减法</h2>
+<p>设 <span class="m">x</span> 是 prompt，<span class="m">y</span> 是学生采样出的回答，<span class="m">π<sub>θ</sub></span> 是正在训练的学生，<span class="m">π<sub>T</sub></span> 是冻结的老师。OPD 最小化学生到老师的 reverse KL。拆到第 t 个 token 上：</p>
+<div class="formula"><div class="fm">r<sub>t</sub> = log π<sub>θ</sub>(y<sub>t</sub> | x, y<sub>&lt;t</sub>) − log π<sub>T</sub>(y<sub>t</sub> | x, y<sub>&lt;t</sub>)</div><div class="fcap">逐 token 的 reverse KL</div></div>
+<div class="formula"><div class="fm">A<sub>t</sub> = −β · r<sub>t</sub></div><div class="fcap">把它变成 advantage</div></div>
+<p>代码只有两行：</p>
+<pre class="code" data-lang="python"><code>reverse_kl = np.asarray(student_lps) - np.asarray(teacher_lps)
+advantages = -args.kl_penalty_coef * reverse_kl
+</code></pre>
+<figure class="fig" id="fig-tokkl"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 344" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="344" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">逐 token 批改：学生写了“因为 两边 同时 除以 0”</text><text x="136.0" y="78.0" font-size="12" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">token</text><text x="136.0" y="108.0" font-size="12" fill="#4C4278" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">学生 logp</text><text x="136.0" y="134.0" font-size="12" fill="#3A5836" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">老师 logp</text><text x="136.0" y="160.0" font-size="12" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">reverse_kl</text><rect x="162.0" y="58.0" width="88.0" height="30.0" rx="7" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="206.0" y="77.9" font-size="13.5" fill="#524C45" text-anchor="middle" font-weight="700">因为</text><text x="206.0" y="112.0" font-size="12.5" fill="#4C4278" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-0.4</text><text x="206.0" y="138.0" font-size="12.5" fill="#3A5836" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-0.3</text><text x="206.0" y="164.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-0.1</text><rect x="274.0" y="58.0" width="88.0" height="30.0" rx="7" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="318.0" y="77.9" font-size="13.5" fill="#524C45" text-anchor="middle" font-weight="700">两边</text><text x="318.0" y="112.0" font-size="12.5" fill="#4C4278" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-0.9</text><text x="318.0" y="138.0" font-size="12.5" fill="#3A5836" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-0.6</text><text x="318.0" y="164.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-0.3</text><rect x="386.0" y="58.0" width="88.0" height="30.0" rx="7" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="430.0" y="77.9" font-size="13.5" fill="#524C45" text-anchor="middle" font-weight="700">同时</text><text x="430.0" y="112.0" font-size="12.5" fill="#4C4278" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-1.2</text><text x="430.0" y="138.0" font-size="12.5" fill="#3A5836" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-2.6</text><text x="430.0" y="164.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">+1.4</text><rect x="498.0" y="58.0" width="88.0" height="30.0" rx="7" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="542.0" y="77.9" font-size="13.5" fill="#524C45" text-anchor="middle" font-weight="700">除以</text><text x="542.0" y="112.0" font-size="12.5" fill="#4C4278" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-0.5</text><text x="542.0" y="138.0" font-size="12.5" fill="#3A5836" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-0.4</text><text x="542.0" y="164.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-0.1</text><rect x="610.0" y="58.0" width="88.0" height="30.0" rx="7" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="654.0" y="77.9" font-size="13.5" fill="#524C45" text-anchor="middle" font-weight="700">0</text><text x="654.0" y="112.0" font-size="12.5" fill="#4C4278" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-2.0</text><text x="654.0" y="138.0" font-size="12.5" fill="#3A5836" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">-6.0</text><text x="654.0" y="164.0" font-size="12.5" fill="#3B3833" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">+4.0</text><line x1="150.0" y1="222.0" x2="710.0" y2="222.0" stroke="#CDC4B6" stroke-width="1.2" stroke-linecap="round"/><text x="136.0" y="226.0" font-size="12" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">A = −kl</text><rect x="186.0" y="220.6" width="40" height="1.5" rx="3" fill="#3D84C6"><title>因为: A = +0.1</title></rect><text x="206.0" y="214.6" font-size="12" fill="#5F584F" text-anchor="middle">+0.1</text><rect x="298.0" y="217.8" width="40" height="4.2" rx="3" fill="#3D84C6"><title>两边: A = +0.3</title></rect><text x="318.0" y="211.8" font-size="12" fill="#5F584F" text-anchor="middle">+0.3</text><rect x="410.0" y="222.0" width="40" height="19.6" rx="3" fill="#D9804A"><title>同时: A = -1.4</title></rect><text x="430.0" y="255.6" font-size="12" fill="#5F584F" text-anchor="middle">-1.4</text><rect x="522.0" y="220.6" width="40" height="1.5" rx="3" fill="#3D84C6"><title>除以: A = +0.1</title></rect><text x="542.0" y="214.6" font-size="12" fill="#5F584F" text-anchor="middle">+0.1</text><rect x="634.0" y="222.0" width="40" height="56.0" rx="3" fill="#D9804A"><title>0: A = -4.0</title></rect><text x="654.0" y="292.0" font-size="12" fill="#5F584F" text-anchor="middle">-4.0</text><text x="390.0" y="330.0" font-size="11.8" fill="#5F584F" text-anchor="middle">蓝 = 老师比学生更喜欢 → 推高；橙 = 学生比老师更自信 → 压低。“除以 0” 被老师重重否定（示意数字，β = 1）。</text></svg></div><figcaption><b>图 3</b>　逐 token 的 reverse KL 和 advantage（示意数字）。</figcaption></figure>
+<ul>
+<li><strong>学生 logp &gt; 老师 logp</strong>：学生比老师更偏爱这个 token，A &lt; 0，压低它；</li>
+<li><strong>学生 logp &lt; 老师 logp</strong>：老师更偏爱这个 token，A &gt; 0，推高它；</li>
+<li><strong>β</strong>（<code>kl_penalty_coef</code>）控制学生向老师靠拢的力度。</li>
+</ul>
+<div class="widget" id="w-beta">
+<h5>🖐️ 调 β：学生向老师靠拢的力度</h5>
+<p class="hint">A = −β × (学生 logp − 老师 logp)。数字沿用上图的示意值。</p>
+<div class="row"><label>β = <b id="bt-v">1.0</b></label><input id="bt" type="range" min="0" max="3" step="0.1" value="1"></div>
+<svg id="bt-svg" viewBox="0 0 720 170" role="img"></svg>
+<p class="out" id="bt-out"></p>
+<script>
+(function(){
+  var T=[['因为',-0.4,-0.3],['两边',-0.9,-0.6],['同时',-1.2,-2.6],['除以',-0.5,-0.4],['0',-2.0,-6.0]];
+  var s=document.getElementById('bt'),svg=document.getElementById('bt-svg'),out=document.getElementById('bt-out');
+  function draw(){
+    var b=+s.value;document.getElementById('bt-v').textContent=b.toFixed(1);
+    var h='<line x1="40" y1="70" x2="700" y2="70" stroke="#CDC4B6"/>';var mx=0;
+    T.forEach(function(t,i){var a=-b*(t[1]-t[2]),cx=100+i*130,len=Math.min(Math.abs(a)*7,62),y=a>0?70-len:70;mx=Math.max(mx,Math.abs(a));
+      h+='<rect x="'+(cx-22)+'" y="'+y+'" width="44" height="'+Math.max(len,1.5)+'" rx="3" fill="'+(a>0?'#3D84C6':'#D9804A')+'"><title>'+t[0]+' A='+a.toFixed(2)+'</title></rect>';
+      h+='<text x="'+cx+'" y="'+(a>0?y-6:y+len+14)+'" font-size="12" text-anchor="middle" fill="#5F584F">'+(a>0?'+':'')+a.toFixed(2)+'</text>';
+      h+='<text x="'+cx+'" y="160" font-size="13" text-anchor="middle" fill="#3B3833">'+t[0]+'</text>';});
+    svg.innerHTML=h;
+    out.textContent=b==0?'β = 0：完全不向老师学。':(mx>6?'最大的 |A| = '+mx.toFixed(1)+'：个别 token 的信号过强，更新可能不稳。':'最大的 |A| = '+mx.toFixed(1)+'。课程建议先保持 β = 1.0，再看指标慢慢调。');
+  }
+  s.oninput=draw;draw();
+})();
+</script>
+</div>
+<div class="co note"><div class="ct">📌 小注</div><div class="cb"><p>单个 token 的 reverse KL <strong>可以是负数</strong>，只有对学生的完整分布取期望后，KL 才保证非负。所以日志里偶尔看到负的 token 级均值，不代表公式出错，要结合更多步数、序列长度和方差一起看。</p>
+</div></div>
+<details class="co deep"><summary>🔍 想多懂一点：为什么是 reverse KL，不是 forward KL？</summary><div class="cb"><p><figure class="fig" id="fig-klshape"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><clipPath id="f43c44"><rect x="58" y="58" width="304" height="154"/></clipPath><clipPath id="f43c45"><rect x="428" y="58" width="304" height="154"/></clipPath></defs><rect width="780" height="300" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">为什么用 reverse KL：宁可只学会一种好做法，也不要“两头都沾一点”</text><line x1="60" y1="210" x2="360" y2="210" stroke="#CDC4B6" stroke-width="1.2"/><line x1="60" y1="60" x2="60" y2="210" stroke="#CDC4B6" stroke-width="1.2"/><path d="M60.0 210.0 L61.3 210.0 L62.5 210.0 L63.8 210.0 L65.0 210.0 L66.2 210.0 L67.5 210.0 L68.8 210.0 L70.0 210.0 L71.2 210.0 L72.5 210.0 L73.7 210.0 L75.0 210.0 L76.2 210.0 L77.5 210.0 L78.8 210.0 L80.0 210.0 L81.2 210.0 L82.5 210.0 L83.8 210.0 L85.0 210.0 L86.2 210.0 L87.5 210.0 L88.7 210.0 L90.0 210.0 L91.3 209.9 L92.5 209.9 L93.8 209.9 L95.0 209.8 L96.2 209.8 L97.5 209.7 L98.8 209.6 L100.0 209.5 L101.2 209.4 L102.5 209.2 L103.8 208.9 L105.0 208.6 L106.2 208.2 L107.5 207.7 L108.8 207.2 L110.0 206.4 L111.2 205.6 L112.5 204.5 L113.8 203.3 L115.0 201.8 L116.2 200.1 L117.5 198.0 L118.8 195.7 L120.0 193.1 L121.2 190.1 L122.5 186.7 L123.8 183.0 L125.0 178.8 L126.2 174.3 L127.5 169.4 L128.8 164.2 L130.0 158.6 L131.2 152.8 L132.5 146.7 L133.8 140.5 L135.0 134.2 L136.2 127.9 L137.5 121.7 L138.8 115.6 L140.0 109.9 L141.2 104.6 L142.5 99.7 L143.8 95.4 L145.0 91.8 L146.2 88.8 L147.5 86.7 L148.8 85.4 L150.0 85.0 L151.2 85.4 L152.5 86.7 L153.8 88.8 L155.0 91.8 L156.2 95.4 L157.5 99.7 L158.8 104.6 L160.0 109.9 L161.2 115.6 L162.5 121.7 L163.8 127.9 L165.0 134.2 L166.2 140.5 L167.5 146.7 L168.8 152.8 L170.0 158.6 L171.2 164.2 L172.5 169.4 L173.8 174.3 L175.0 178.8 L176.2 183.0 L177.5 186.7 L178.8 190.1 L180.0 193.1 L181.2 195.7 L182.5 198.0 L183.8 200.1 L185.0 201.8 L186.2 203.3 L187.5 204.5 L188.8 205.6 L190.0 206.4 L191.2 207.2 L192.5 207.7 L193.8 208.2 L195.0 208.6 L196.3 208.9 L197.5 209.2 L198.8 209.4 L200.0 209.5 L201.2 209.6 L202.5 209.7 L203.8 209.8 L205.0 209.8 L206.2 209.9 L207.5 209.9 L208.8 209.9 L210.0 209.9 L211.2 209.9 L212.5 209.9 L213.8 209.9 L215.0 209.8 L216.2 209.8 L217.5 209.7 L218.8 209.6 L220.0 209.5 L221.2 209.4 L222.5 209.2 L223.7 208.9 L225.0 208.6 L226.2 208.2 L227.5 207.7 L228.8 207.2 L230.0 206.4 L231.2 205.6 L232.5 204.5 L233.8 203.3 L235.0 201.8 L236.2 200.1 L237.5 198.0 L238.8 195.7 L240.0 193.1 L241.3 190.1 L242.5 186.7 L243.8 183.0 L245.0 178.8 L246.2 174.3 L247.5 169.4 L248.8 164.2 L250.0 158.6 L251.2 152.8 L252.5 146.7 L253.7 140.5 L255.0 134.2 L256.2 127.9 L257.5 121.7 L258.8 115.6 L260.0 109.9 L261.2 104.6 L262.5 99.7 L263.8 95.4 L265.0 91.8 L266.2 88.8 L267.5 86.7 L268.8 85.4 L270.0 85.0 L271.2 85.4 L272.5 86.7 L273.8 88.8 L275.0 91.8 L276.2 95.4 L277.5 99.7 L278.8 104.6 L280.0 109.9 L281.2 115.6 L282.5 121.7 L283.8 127.9 L285.0 134.2 L286.2 140.5 L287.5 146.7 L288.8 152.8 L290.0 158.6 L291.2 164.2 L292.5 169.4 L293.8 174.3 L295.0 178.8 L296.2 183.0 L297.5 186.7 L298.8 190.1 L300.0 193.1 L301.2 195.7 L302.5 198.0 L303.8 200.1 L305.0 201.8 L306.2 203.3 L307.5 204.5 L308.8 205.6 L310.0 206.4 L311.2 207.2 L312.5 207.7 L313.8 208.2 L315.0 208.6 L316.2 208.9 L317.5 209.2 L318.8 209.4 L320.0 209.5 L321.2 209.6 L322.5 209.7 L323.8 209.8 L325.0 209.8 L326.2 209.9 L327.5 209.9 L328.8 209.9 L330.0 210.0 L331.2 210.0 L332.5 210.0 L333.8 210.0 L335.0 210.0 L336.2 210.0 L337.5 210.0 L338.8 210.0 L340.0 210.0 L341.2 210.0 L342.5 210.0 L343.8 210.0 L345.0 210.0 L346.2 210.0 L347.5 210.0 L348.8 210.0 L350.0 210.0 L351.3 210.0 L352.5 210.0 L353.8 210.0 L355.0 210.0 L356.2 210.0 L357.5 210.0 L358.8 210.0 L360.0 210.0" fill="none" stroke="#5F86B0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#f43c44)" opacity="1"/><text x="127.0" y="95.6" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="600">老师</text><path d="M60.0 209.2 L61.3 209.2 L62.5 209.1 L63.8 209.0 L65.0 209.0 L66.2 208.9 L67.5 208.8 L68.8 208.8 L70.0 208.7 L71.2 208.6 L72.5 208.5 L73.7 208.4 L75.0 208.3 L76.2 208.2 L77.5 208.1 L78.8 207.9 L80.0 207.8 L81.2 207.7 L82.5 207.5 L83.8 207.4 L85.0 207.2 L86.2 207.1 L87.5 206.9 L88.7 206.7 L90.0 206.5 L91.3 206.3 L92.5 206.1 L93.8 205.9 L95.0 205.7 L96.2 205.4 L97.5 205.2 L98.8 204.9 L100.0 204.7 L101.2 204.4 L102.5 204.1 L103.8 203.8 L105.0 203.5 L106.2 203.2 L107.5 202.9 L108.8 202.5 L110.0 202.2 L111.2 201.8 L112.5 201.4 L113.8 201.0 L115.0 200.6 L116.2 200.2 L117.5 199.7 L118.8 199.3 L120.0 198.8 L121.2 198.4 L122.5 197.9 L123.8 197.4 L125.0 196.9 L126.2 196.4 L127.5 195.8 L128.8 195.3 L130.0 194.7 L131.2 194.1 L132.5 193.6 L133.8 193.0 L135.0 192.4 L136.2 191.7 L137.5 191.1 L138.8 190.5 L140.0 189.8 L141.2 189.2 L142.5 188.5 L143.8 187.8 L145.0 187.1 L146.2 186.4 L147.5 185.7 L148.8 185.0 L150.0 184.3 L151.2 183.6 L152.5 182.9 L153.8 182.2 L155.0 181.4 L156.2 180.7 L157.5 180.0 L158.8 179.3 L160.0 178.5 L161.2 177.8 L162.5 177.1 L163.8 176.4 L165.0 175.6 L166.2 174.9 L167.5 174.2 L168.8 173.5 L170.0 172.8 L171.2 172.1 L172.5 171.5 L173.8 170.8 L175.0 170.1 L176.2 169.5 L177.5 168.9 L178.8 168.3 L180.0 167.7 L181.2 167.1 L182.5 166.5 L183.8 166.0 L185.0 165.5 L186.2 165.0 L187.5 164.5 L188.8 164.0 L190.0 163.6 L191.2 163.2 L192.5 162.8 L193.8 162.4 L195.0 162.0 L196.3 161.7 L197.5 161.4 L198.8 161.2 L200.0 160.9 L201.2 160.7 L202.5 160.5 L203.8 160.4 L205.0 160.2 L206.2 160.1 L207.5 160.1 L208.8 160.0 L210.0 160.0 L211.2 160.0 L212.5 160.1 L213.8 160.1 L215.0 160.2 L216.2 160.4 L217.5 160.5 L218.8 160.7 L220.0 160.9 L221.2 161.2 L222.5 161.4 L223.7 161.7 L225.0 162.0 L226.2 162.4 L227.5 162.8 L228.8 163.2 L230.0 163.6 L231.2 164.0 L232.5 164.5 L233.8 165.0 L235.0 165.5 L236.2 166.0 L237.5 166.5 L238.8 167.1 L240.0 167.7 L241.3 168.3 L242.5 168.9 L243.8 169.5 L245.0 170.1 L246.2 170.8 L247.5 171.5 L248.8 172.1 L250.0 172.8 L251.2 173.5 L252.5 174.2 L253.7 174.9 L255.0 175.6 L256.2 176.4 L257.5 177.1 L258.8 177.8 L260.0 178.5 L261.2 179.3 L262.5 180.0 L263.8 180.7 L265.0 181.4 L266.2 182.2 L267.5 182.9 L268.8 183.6 L270.0 184.3 L271.2 185.0 L272.5 185.7 L273.8 186.4 L275.0 187.1 L276.2 187.8 L277.5 188.5 L278.8 189.2 L280.0 189.8 L281.2 190.5 L282.5 191.1 L283.8 191.7 L285.0 192.4 L286.2 193.0 L287.5 193.6 L288.8 194.1 L290.0 194.7 L291.2 195.3 L292.5 195.8 L293.8 196.4 L295.0 196.9 L296.2 197.4 L297.5 197.9 L298.8 198.4 L300.0 198.8 L301.2 199.3 L302.5 199.7 L303.8 200.2 L305.0 200.6 L306.2 201.0 L307.5 201.4 L308.8 201.8 L310.0 202.2 L311.2 202.5 L312.5 202.9 L313.8 203.2 L315.0 203.5 L316.2 203.8 L317.5 204.1 L318.8 204.4 L320.0 204.7 L321.2 204.9 L322.5 205.2 L323.8 205.4 L325.0 205.7 L326.2 205.9 L327.5 206.1 L328.8 206.3 L330.0 206.5 L331.2 206.7 L332.5 206.9 L333.8 207.1 L335.0 207.2 L336.2 207.4 L337.5 207.5 L338.8 207.7 L340.0 207.8 L341.2 207.9 L342.5 208.1 L343.8 208.2 L345.0 208.3 L346.2 208.4 L347.5 208.5 L348.8 208.6 L350.0 208.7 L351.3 208.8 L352.5 208.8 L353.8 208.9 L355.0 209.0 L356.2 209.0 L357.5 209.1 L358.8 209.2 L360.0 209.2" fill="none" stroke="#D08158" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#f43c44)" stroke-dasharray="7 5" opacity="1"/><text x="216.0" y="126.0" font-size="12.5" fill="#3B3833" text-anchor="start" font-weight="600">学生</text><text x="210.0" y="238.0" font-size="13" fill="#79482F" text-anchor="middle" font-weight="700">forward KL（离线蒸馏常用）</text><text x="210.0" y="260.0" font-size="11.5" fill="#5F584F" text-anchor="middle"><tspan x="210.0" dy="0.0">学生把概率摊开，盖住两座山</tspan><tspan x="210.0" dy="17.2">连中间“哪种都不是”的区域也给了概率</tspan></text><line x1="430" y1="210" x2="730" y2="210" stroke="#CDC4B6" stroke-width="1.2"/><line x1="430" y1="60" x2="430" y2="210" stroke="#CDC4B6" stroke-width="1.2"/><path d="M430.0 210.0 L431.2 210.0 L432.5 210.0 L433.8 210.0 L435.0 210.0 L436.2 210.0 L437.5 210.0 L438.8 210.0 L440.0 210.0 L441.2 210.0 L442.5 210.0 L443.8 210.0 L445.0 210.0 L446.2 210.0 L447.5 210.0 L448.8 210.0 L450.0 210.0 L451.2 210.0 L452.5 210.0 L453.8 210.0 L455.0 210.0 L456.2 210.0 L457.5 210.0 L458.8 210.0 L460.0 210.0 L461.2 209.9 L462.5 209.9 L463.8 209.9 L465.0 209.8 L466.2 209.8 L467.5 209.7 L468.8 209.6 L470.0 209.5 L471.2 209.4 L472.5 209.2 L473.8 208.9 L475.0 208.6 L476.2 208.2 L477.5 207.7 L478.8 207.2 L480.0 206.4 L481.2 205.6 L482.5 204.5 L483.8 203.3 L485.0 201.8 L486.2 200.1 L487.5 198.0 L488.8 195.7 L490.0 193.1 L491.2 190.1 L492.5 186.7 L493.8 183.0 L495.0 178.8 L496.2 174.3 L497.5 169.4 L498.8 164.2 L500.0 158.6 L501.2 152.8 L502.5 146.7 L503.8 140.5 L505.0 134.2 L506.2 127.9 L507.5 121.7 L508.8 115.6 L510.0 109.9 L511.2 104.6 L512.5 99.7 L513.8 95.4 L515.0 91.8 L516.2 88.8 L517.5 86.7 L518.8 85.4 L520.0 85.0 L521.2 85.4 L522.5 86.7 L523.8 88.8 L525.0 91.8 L526.2 95.4 L527.5 99.7 L528.8 104.6 L530.0 109.9 L531.2 115.6 L532.5 121.7 L533.8 127.9 L535.0 134.2 L536.2 140.5 L537.5 146.7 L538.8 152.8 L540.0 158.6 L541.2 164.2 L542.5 169.4 L543.8 174.3 L545.0 178.8 L546.2 183.0 L547.5 186.7 L548.8 190.1 L550.0 193.1 L551.2 195.7 L552.5 198.0 L553.8 200.1 L555.0 201.8 L556.2 203.3 L557.5 204.5 L558.8 205.6 L560.0 206.4 L561.2 207.2 L562.5 207.7 L563.8 208.2 L565.0 208.6 L566.2 208.9 L567.5 209.2 L568.8 209.4 L570.0 209.5 L571.2 209.6 L572.5 209.7 L573.8 209.8 L575.0 209.8 L576.2 209.9 L577.5 209.9 L578.8 209.9 L580.0 209.9 L581.2 209.9 L582.5 209.9 L583.8 209.9 L585.0 209.8 L586.2 209.8 L587.5 209.7 L588.8 209.6 L590.0 209.5 L591.2 209.4 L592.5 209.2 L593.8 208.9 L595.0 208.6 L596.2 208.2 L597.5 207.7 L598.8 207.2 L600.0 206.4 L601.2 205.6 L602.5 204.5 L603.8 203.3 L605.0 201.8 L606.2 200.1 L607.5 198.0 L608.8 195.7 L610.0 193.1 L611.2 190.1 L612.5 186.7 L613.8 183.0 L615.0 178.8 L616.2 174.3 L617.5 169.4 L618.8 164.2 L620.0 158.6 L621.2 152.8 L622.5 146.7 L623.8 140.5 L625.0 134.2 L626.2 127.9 L627.5 121.7 L628.8 115.6 L630.0 109.9 L631.2 104.6 L632.5 99.7 L633.8 95.4 L635.0 91.8 L636.2 88.8 L637.5 86.7 L638.8 85.4 L640.0 85.0 L641.2 85.4 L642.5 86.7 L643.8 88.8 L645.0 91.8 L646.2 95.4 L647.5 99.7 L648.8 104.6 L650.0 109.9 L651.2 115.6 L652.5 121.7 L653.8 127.9 L655.0 134.2 L656.2 140.5 L657.5 146.7 L658.8 152.8 L660.0 158.6 L661.2 164.2 L662.5 169.4 L663.8 174.3 L665.0 178.8 L666.2 183.0 L667.5 186.7 L668.8 190.1 L670.0 193.1 L671.2 195.7 L672.5 198.0 L673.8 200.1 L675.0 201.8 L676.2 203.3 L677.5 204.5 L678.8 205.6 L680.0 206.4 L681.2 207.2 L682.5 207.7 L683.8 208.2 L685.0 208.6 L686.2 208.9 L687.5 209.2 L688.8 209.4 L690.0 209.5 L691.2 209.6 L692.5 209.7 L693.8 209.8 L695.0 209.8 L696.2 209.9 L697.5 209.9 L698.8 209.9 L700.0 210.0 L701.2 210.0 L702.5 210.0 L703.8 210.0 L705.0 210.0 L706.2 210.0 L707.5 210.0 L708.8 210.0 L710.0 210.0 L711.2 210.0 L712.5 210.0 L713.8 210.0 L715.0 210.0 L716.2 210.0 L717.5 210.0 L718.8 210.0 L720.0 210.0 L721.2 210.0 L722.5 210.0 L723.8 210.0 L725.0 210.0 L726.2 210.0 L727.5 210.0 L728.8 210.0 L730.0 210.0" fill="none" stroke="#5F86B0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#f43c45)" opacity="1"/><text x="497.0" y="95.6" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="600">老师</text><path d="M430.0 210.0 L431.2 210.0 L432.5 210.0 L433.8 210.0 L435.0 210.0 L436.2 210.0 L437.5 210.0 L438.8 210.0 L440.0 210.0 L441.2 210.0 L442.5 210.0 L443.8 210.0 L445.0 210.0 L446.2 210.0 L447.5 210.0 L448.8 210.0 L450.0 210.0 L451.2 210.0 L452.5 210.0 L453.8 210.0 L455.0 210.0 L456.2 210.0 L457.5 210.0 L458.8 210.0 L460.0 210.0 L461.2 210.0 L462.5 210.0 L463.8 210.0 L465.0 210.0 L466.2 210.0 L467.5 210.0 L468.8 210.0 L470.0 210.0 L471.2 210.0 L472.5 210.0 L473.8 210.0 L475.0 210.0 L476.2 210.0 L477.5 210.0 L478.8 210.0 L480.0 210.0 L481.2 210.0 L482.5 210.0 L483.8 210.0 L485.0 210.0 L486.2 210.0 L487.5 210.0 L488.8 210.0 L490.0 210.0 L491.2 210.0 L492.5 210.0 L493.8 210.0 L495.0 210.0 L496.2 210.0 L497.5 210.0 L498.8 210.0 L500.0 210.0 L501.2 210.0 L502.5 210.0 L503.8 210.0 L505.0 210.0 L506.2 210.0 L507.5 210.0 L508.8 210.0 L510.0 210.0 L511.2 210.0 L512.5 210.0 L513.8 210.0 L515.0 210.0 L516.2 210.0 L517.5 210.0 L518.8 210.0 L520.0 210.0 L521.2 210.0 L522.5 210.0 L523.8 210.0 L525.0 210.0 L526.2 210.0 L527.5 210.0 L528.8 210.0 L530.0 210.0 L531.2 210.0 L532.5 210.0 L533.8 210.0 L535.0 210.0 L536.2 210.0 L537.5 210.0 L538.8 210.0 L540.0 210.0 L541.2 210.0 L542.5 210.0 L543.8 210.0 L545.0 210.0 L546.2 210.0 L547.5 210.0 L548.8 210.0 L550.0 210.0 L551.2 210.0 L552.5 210.0 L553.8 210.0 L555.0 210.0 L556.2 210.0 L557.5 210.0 L558.8 210.0 L560.0 210.0 L561.2 210.0 L562.5 210.0 L563.8 210.0 L565.0 210.0 L566.2 210.0 L567.5 210.0 L568.8 210.0 L570.0 210.0 L571.2 210.0 L572.5 210.0 L573.8 210.0 L575.0 210.0 L576.2 210.0 L577.5 210.0 L578.8 209.9 L580.0 209.9 L581.2 209.9 L582.5 209.8 L583.8 209.8 L585.0 209.7 L586.2 209.6 L587.5 209.5 L588.8 209.4 L590.0 209.2 L591.2 208.9 L592.5 208.6 L593.8 208.3 L595.0 207.8 L596.2 207.3 L597.5 206.6 L598.8 205.8 L600.0 204.9 L601.2 203.8 L602.5 202.5 L603.8 200.9 L605.0 199.1 L606.2 197.1 L607.5 194.7 L608.8 192.0 L610.0 189.0 L611.2 185.7 L612.5 182.0 L613.8 177.9 L615.0 173.5 L616.2 168.7 L617.5 163.6 L618.8 158.1 L620.0 152.4 L621.2 146.5 L622.5 140.4 L623.8 134.2 L625.0 128.0 L626.2 121.8 L627.5 115.8 L628.8 110.0 L630.0 104.5 L631.2 99.3 L632.5 94.7 L633.8 90.6 L635.0 87.2 L636.2 84.5 L637.5 82.5 L638.8 81.2 L640.0 80.8 L641.2 81.2 L642.5 82.5 L643.8 84.5 L645.0 87.2 L646.2 90.6 L647.5 94.7 L648.8 99.3 L650.0 104.5 L651.2 110.0 L652.5 115.8 L653.8 121.8 L655.0 128.0 L656.2 134.2 L657.5 140.4 L658.8 146.5 L660.0 152.4 L661.2 158.1 L662.5 163.6 L663.8 168.7 L665.0 173.5 L666.2 177.9 L667.5 182.0 L668.8 185.7 L670.0 189.0 L671.2 192.0 L672.5 194.7 L673.8 197.1 L675.0 199.1 L676.2 200.9 L677.5 202.5 L678.8 203.8 L680.0 204.9 L681.2 205.8 L682.5 206.6 L683.8 207.3 L685.0 207.8 L686.2 208.3 L687.5 208.6 L688.8 208.9 L690.0 209.2 L691.2 209.4 L692.5 209.5 L693.8 209.6 L695.0 209.7 L696.2 209.8 L697.5 209.8 L698.8 209.9 L700.0 209.9 L701.2 209.9 L702.5 210.0 L703.8 210.0 L705.0 210.0 L706.2 210.0 L707.5 210.0 L708.8 210.0 L710.0 210.0 L711.2 210.0 L712.5 210.0 L713.8 210.0 L715.0 210.0 L716.2 210.0 L717.5 210.0 L718.8 210.0 L720.0 210.0 L721.2 210.0 L722.5 210.0 L723.8 210.0 L725.0 210.0 L726.2 210.0 L727.5 210.0 L728.8 210.0 L730.0 210.0" fill="none" stroke="#8676BC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#f43c45)" stroke-dasharray="7 5" opacity="1"/><text x="664.0" y="136.9" font-size="12.5" fill="#3B3833" text-anchor="start" font-weight="600">学生</text><text x="580.0" y="238.0" font-size="13" fill="#4C4278" text-anchor="middle" font-weight="700">reverse KL（OPD 用的）</text><text x="580.0" y="260.0" font-size="11.5" fill="#5F584F" text-anchor="middle"><tspan x="580.0" dy="0.0">学生专心学会其中一座山</tspan><tspan x="580.0" dy="17.2">不在老师认为不好的地方放概率</tspan></text></svg></div><figcaption><b>图 4</b>　forward KL 与 reverse KL 的直觉（示意）。蓝色实线是老师的分布，虚线是学生学到的样子。</figcaption></figure></p>
+<p>forward KL 要求“老师有概率的地方，学生都得有”，学生容量有限时只好把概率摊开，连两种做法中间“四不像”的区域也给了概率。reverse KL 要求“学生有概率的地方，老师也得认可”，学生会专心学好其中一种做法（mode-seeking）。对生成模型来说，<strong>宁可只会一种好写法，也别写出四不像</strong>，这就是 MiniLLM 主张 reverse KL 的直觉。另外，reverse KL 的期望是在学生分布下取的，正好可以用学生自己的采样来估计，这和 on-policy 天然契合。</p>
+</div></details>
+<h2 id="s3">三、代码走一遍</h2>
+<figure class="fig" id="fig-loop"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f41m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="300" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">OPD 一步训练：学生生成 → 老师批改同一条轨迹 → 学生更新</text><rect x="24.0" y="60.0" width="170.0" height="76.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="109.0" y="85.3" font-size="14" fill="#4C4278" text-anchor="middle" font-weight="700">① 学生采样</text><text x="109.0" y="103.7" font-size="11.5" fill="#6A6195" text-anchor="middle">student sampler</text><text x="109.0" y="121.5" font-size="11.5" fill="#6A6195" text-anchor="middle">存下旧 logprob</text><rect x="222.0" y="60.0" width="190.0" height="76.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="317.0" y="85.7" font-size="14" fill="#3A5836" text-anchor="middle" font-weight="700">② 老师打分</text><text x="317.0" y="103.8" font-size="11.2" fill="#5A7755" text-anchor="middle">compute_logprobs(</text><text x="317.0" y="121.2" font-size="11.2" fill="#5A7755" text-anchor="middle">prompt + 学生回答)</text><rect x="440.0" y="60.0" width="150.0" height="76.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="515.0" y="94.5" font-size="14" fill="#79482F" text-anchor="middle" font-weight="700">③ 算优势</text><text x="515.0" y="112.4" font-size="11" fill="#94664D" text-anchor="middle">A = −β ×（学生 − 老师）</text><rect x="618.0" y="60.0" width="140.0" height="76.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="688.0" y="86.0" font-size="14" fill="#4C4278" text-anchor="middle" font-weight="700">④ 更新学生</text><text x="688.0" y="103.9" font-size="11" fill="#6A6195" text-anchor="middle">importance_sampling</text><text x="688.0" y="121.0" font-size="11" fill="#6A6195" text-anchor="middle">+ optim_step</text><path d="M196.0 98.0 L220.0 98.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f41m0)"/><path d="M414.0 98.0 L438.0 98.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f41m0)"/><path d="M592.0 98.0 L616.0 98.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f41m0)"/><path d="M688.0 138.0 Q399.0 198.0 110.0 138.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f41m0)"/><rect x="324.6" y="184.6" width="148.8" height="18.7" rx="4" fill="#FFFDF9" opacity="0.94"/><text x="399.0" y="198.1" font-size="11.5" fill="#5F584F" text-anchor="middle">刷新 sampler，进入下一步</text><rect x="222.0" y="196.0" width="368.0" height="72.0" rx="12" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="406.0" y="219.4" font-size="13.5" fill="#62521E" text-anchor="middle" font-weight="700">老师不重新答题！</text><text x="406.0" y="237.5" font-size="11.3" fill="#7F6F3A" text-anchor="middle">只读学生已经写出的 token，给每个位置一个 logprob。</text><text x="406.0" y="254.9" font-size="11.3" fill="#7F6F3A" text-anchor="middle">如果老师自己另写一份，token 对不上，就不是 OPD 了。</text></svg></div><figcaption><b>图 5</b>　OPD 的训练闭环（对应 <code>01-demo-sync.py</code>）。</figcaption></figure>
+<p><strong>第 1 步：准备 prompt。</strong>从 ModelScope 下载 DeepMath-103K 的 parquet 分片（默认只取 1 个分片），固定 seed 打乱、截断。<code>build_prompt</code> 把题目渲染成 chat template，要求把答案写进 <code>\boxed{}</code>。<strong>只读 <code>question</code> 字段</strong>，不用答案。</p>
+<p><strong>第 2 步：创建学生和老师。</strong></p>
+<pre class="code" data-lang="python"><code>service_client = trio.ServiceClient()
+training_client = service_client.create_lora_training_client(base_model=args.base_model, rank=args.lora_rank, seed=args.seed)
+teacher_client = service_client.create_sampling_client(base_model=args.teacher_base_model <span class="hk">or</span> args.base_model,
+                                                       model_path=args.teacher_model_path)
+</code></pre>
+<p><code>training_client</code> 持有学生的 LoRA，负责前向、反向、优化、存权重；<code>teacher_client</code> 始终冻结，只计算 logprob。<code>teacher_model_path</code> 可以指向一个训练好的 LoRA（比如领域专家），下一章就会这么用。</p>
+<p><strong>第 3 步：导出学生 sampler。</strong>默认 <code>sampler_refresh_steps=1</code>，每次更新后都刷新，最符合严格的 on-policy。调大能省同步开销，但轨迹会慢慢变成“旧策略”产生的数据。</p>
+<p><strong>第 4 步：学生采样。</strong>每个 prompt 生成 <code>group_size</code> 条回答，保存 <code>tokens</code> 和 <code>logprobs</code>。注意：OPD 里的 <code>group_size</code> <strong>只是多采几条轨迹</strong>，不像 GRPO 那样做组内比较，每条回答独立接受老师的逐 token 监督。</p>
+<p><strong>第 5 步：老师给同一条轨迹打分（最关键）。</strong></p>
+<div class="codecard"><div class="cap">📄 experiments/general-opd/01-demo-sync.py · 老师打分</div><pre class="code" data-lang="python"><code>all_ids = prompt_ids + completion_ids
+all_logprobs = teacher_client.compute_logprobs(trio.ModelInput.from_ints(all_ids)).result()
+teacher_lps = all_logprobs[len(prompt_ids):]          <span class="hc"># 只要回答区间</span>
+
+<span class="hk">if</span> len(teacher_lps) != len(completion_ids) <span class="hk">or</span> any(v <span class="hk">is</span> <span class="hk">None</span> <span class="hk">for</span> v <span class="hk">in</span> teacher_lps):
+    <span class="hk">raise</span> ValueError(<span class="hs">&quot;Invalid teacher logprobs for completion tokens&quot;</span>)
+</code></pre>
+</div>
+<p><strong>第 6 步：构造 Datum。</strong>和 GRPO 完全一样的右移对齐，prompt 区间填 0，只是 <code>advantages</code> 换成了逐 token 的 −β × reverse KL。</p>
+<p><strong>第 7 步：更新学生。</strong><code>forward_backward(datums, loss_fn=&quot;importance_sampling&quot;)</code> + <code>optim_step</code>。<code>logprobs</code> 存的是采样时的旧概率，importance sampling 用新旧概率比修正更新。</p>
+<p><strong>第 8 步：记录指标、保存权重。</strong><code>save_weights_for_sampler</code> 返回的路径可以交给 sampling client 做推理或评测。</p>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>学生和老师必须共享兼容的 tokenizer</div><div class="cb"><p>OPD 的信号是<strong>同一个 token ID</strong> 上两个模型 logprob 的差。代码用学生的 tokenizer 编码，再把同一串 ID 交给老师。词表不兼容的话，同一个 ID 在两个模型里代表不同的字，比较就没有意义。本章选同一家族的 Qwen3.5-4B 和 Qwen3.8-27B，就是为了这一点。</p>
+</div></div>
+<h2 id="s4">四、怎么跑、看什么</h2>
+<p>先跑一个最小的冒烟测试（1 步、1 题、1 条回答、128 tokens、不记 SwanLab），确认认证、模型、数据和保存权重都正常，再加到 10 步、4 题 × 4 回答、512 tokens。异步版 <code>02-demo-async.py</code> 算法不变，只是并发提交学生采样和老师打分。两者都会<strong>消耗 PyTRIO 额度</strong>，并且每一步都要调用 27B 的老师。</p>
+<div class="tbl"><table><thead>
+<tr>
+  <th>指标</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>data/datums</code></td>
+  <td>这一步实际参与训练的回答数</td>
+</tr>
+<tr>
+  <td><code>data/completion_tokens_mean</code></td>
+  <td>平均回答长度</td>
+</tr>
+<tr>
+  <td><code>data/completion_tokens_per_second</code></td>
+  <td><strong>整步</strong>吞吐（含刷新、采样、老师打分、训练），不是纯生成速度</td>
+</tr>
+<tr>
+  <td><code>opd/reverse_kl_mean</code></td>
+  <td>学生与老师在采样 token 上的平均 logprob 差</td>
+</tr>
+<tr>
+  <td><code>opd/reverse_kl_std</code></td>
+  <td>token 级 reverse KL 的离散程度</td>
+</tr>
+<tr>
+  <td><code>trainer/*</code></td>
+  <td>PyTRIO 返回的 loss 等指标</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co key"><div class="ct">🔑 一句话记住</div><div class="cb"><p><strong>KL 下降只说明学生更像老师，不自动等于任务正确率提高。<strong>要同时看：reverse KL 是否在多步上趋稳、回答长度有没有突然坍缩、loss 有没有 NaN 或尖峰，以及</strong>训练前后独立评测</strong>有没有真的变好。</p>
+</div></div>
+<h2 id="s5">五、套到你自己的任务上</h2>
+<div class="tbl"><table><thead>
+<tr>
+  <th>要改的地方</th>
+  <th>怎么改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>数据</td>
+  <td>只要能构造 prompt 就行：数学题、代码题、对话 messages、Agent 的历史轨迹都可以；多轮对话直接传完整 messages</td>
+</tr>
+<tr>
+  <td>老师</td>
+  <td>在目标能力上比学生强即可：更大的通用模型、领域 SFT/RL 过的模型、同底座的专家 LoRA、加了更强 system prompt 的模型</td>
+</tr>
+<tr>
+  <td>tokenizer</td>
+  <td>必须兼容；不兼容就得重新设计文本级对齐，或换模型</td>
+</tr>
+<tr>
+  <td>采样</td>
+  <td>太保守：轨迹单一，老师能纠正的错误少；太随机：低质量 token 多，方差和成本都上去</td>
+</tr>
+<tr>
+  <td>β</td>
+  <td>先保持 <code>1.0</code>，观察 reverse KL、loss、长度和评测，再慢慢调</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig" id="fig-knobs"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 268" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="268" rx="16" fill="#FFFDF9"/><text x="390.0" y="34.0" font-size="15" fill="#5F584F" text-anchor="middle" font-weight="700">这一章动了哪个旋钮？</text><text x="390.0" y="84.0" font-size="27" text-anchor="middle" font-family="'Cambria Math',Cambria,'Times New Roman',serif"><tspan fill="#3B3833" font-weight="400">loss = − Σ  </tspan><tspan fill="#B9B1A6" font-weight="700">mask</tspan><tspan fill="#3B3833" font-weight="400">  ×  </tspan><tspan fill="#D08158" font-weight="700">A</tspan><tspan fill="#3B3833" font-weight="400">  ×  </tspan><tspan fill="#B9B1A6" font-weight="700">f(ratio)</tspan></text><rect x="30.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="145.0" y="143.1" font-size="15.5" fill="#524C45" text-anchor="middle" font-weight="700">① mask</text><text x="145.0" y="162.9" font-size="12.5" fill="#746D64" text-anchor="middle">哪些 token 参与学习</text><text x="145.0" y="204.0" font-size="12.5" fill="#8C847A" text-anchor="middle">同 GRPO：prompt 位置填 0</text><rect x="275.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="390.0" y="143.1" font-size="15.5" fill="#79482F" text-anchor="middle" font-weight="700">② A 信号</text><text x="390.0" y="162.9" font-size="12.5" fill="#94664D" text-anchor="middle">好坏从哪来、有多大</text><text x="390.0" y="204.0" font-size="12.5" fill="#79482F" text-anchor="middle"><tspan x="390.0" dy="0.0">A = −β ×（学生 logp − 老师 logp）</tspan><tspan x="390.0" dy="18.1">每个 token 一个值，不需要答案</tspan></text><rect x="358.0" y="106.0" width="64.0" height="20.0" rx="10.0" fill="#D08158" stroke="#D08158" stroke-width="1"/><text x="390.0" y="120.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">本章重点</text><rect x="520.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="635.0" y="143.1" font-size="15.5" fill="#524C45" text-anchor="middle" font-weight="700">③ f(ratio)</text><text x="635.0" y="162.9" font-size="12.5" fill="#746D64" text-anchor="middle">每步怎么更新、走多远</text><text x="635.0" y="204.0" font-size="12.5" fill="#8C847A" text-anchor="middle">importance_sampling</text></svg></div><figcaption><b>图 6</b>　OPD 只换了 ② A 的来源：从“组内比较 reward”换成“老师逐 token 的评价”。</figcaption></figure>
+<div class="co quiz"><div class="ct">📝 考验一下</div><div class="cb"><ol class="quizlist"><li><div class="q"><p>用“数据来自谁 × 信号密不密”这两个问题，给 SFT、GRPO、OPD 分类。</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>SFT：数据来自老师（off-policy），信号稠密（每个 token 都学）。GRPO：数据来自自己（on-policy），信号稀疏（整条回答一个 reward）。OPD：数据来自自己，信号也稠密（老师逐 token 评价）。</p>
+</div></details></li><li><div class="q"><p>某个 token 学生 logp = −1.0，老师 logp = −3.0，β = 1。A 是多少？训练会怎么处理这个 token？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>reverse_kl = −1.0 − (−3.0) = +2.0，A = −2.0。学生比老师更偏爱它，训练会<strong>压低</strong>这个 token 的概率。</p>
+</div></details></li><li><div class="q"><p>为什么老师必须用 <code>compute_logprobs</code> 给学生的回答打分，而不能自己生成一份答案来比较？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>OPD 的信号是<strong>同一个位置、同一个 token</strong> 上的 logprob 差。老师自己生成的回答 token 不同、走到的状态也不同，没法一一对齐，那就变回了“学老师的路”的离线蒸馏。</p>
+</div></details></li><li><div class="q"><p>DeepMath 有标准答案，这份 OPD 代码为什么不用它？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>OPD 的监督信号完全来自老师对学生 token 的偏好，不需要答案。这意味着 OPD 能用在<strong>没有可验证答案</strong>的任务上（对话、写作、Agent 轨迹），这是它相比 GRPO 的一大优势。</p>
+</div></details></li><li><div class="q"><p>训练中 <code>opd/reverse_kl_mean</code> 一路下降，能说明模型数学变好了吗？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>不能直接说明。KL 下降只代表学生更接近老师。还要看回答长度是否坍缩、loss 是否异常，最终要用独立的任务评测（如固定测试集的正确率）来确认。</p>
+</div></details></li><li><div class="q"><p>把 <code>sampler_refresh_steps</code> 从 1 改成 5，有什么好处和代价？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>好处：少做几次权重同步，更快更省。代价：后面几步用的是旧策略采的轨迹，不再是严格的 on-policy，旧 logprob 和当前策略差得越来越远，importance sampling 的修正负担变大。</p>
+</div></details></li></ol></div></div>
+<div class="co now"><div class="ct">🌱 学之前 → 现在你能</div><div class="cb"><ul>
+<li>说清 OPD = 学生自己生成 + 老师逐 token 批改 + reverse KL</li>
+<li>写出 A = −β ×（学生 logp − 老师 logp），并判断任意 token 会被推高还是压低</li>
+<li>解释为什么老师只能“批改同一条轨迹”，以及为什么 tokenizer 必须兼容</li>
+<li>知道 OPD 不需要标准答案，可以用在没有可验证 reward 的任务上</li>
+<li>读懂 OPD 的日志，知道 KL 下降 ≠ 能力提升</li>
+</ul>
+</div></div>
+<div class="co cheer"><div class="ct">💌 给你的话</div><div class="cb"><p>到这里，你已经掌握了两种完全不同的学习信号：GRPO 的“组内比较”和 OPD 的“老师逐字批改”。它们在代码里只差 advantage 那两行，但背后是两种学习哲学。</p>
+<p>下一章会把 OPD 用到医学这样的专业领域，看看一个真实的难题：学会专业知识的同时，怎样不把通用能力忘掉。你已经有了理解它的全部基础，放心往前走。</p>
+</div></div>
+
+<div class="done"><button id="donebtn" data-key="notes-read-rl-05">✓ 我读完这一章了</button></div>
+<nav class="pager"><a href="04-pytrio-jev.htm"><small>← 上一章</small>04 PyTrio-Jev · 训练自己的分类决策模型</a><a class="nx" href="06-medical-opd.htm"><small>下一章 →</small>06 Medical OPD · 专业能力与通用能力的平衡</a></nav>
+<div class="src">笔记依据：Datawhale · agentic-rl-lab · <code>experiments/general-opd/readme.md</code>（主要依据本地仓库 main@75fbe27（2026-11-17）；17 ToolRL、18 SWE-Gym 依据 GitHub main@6065110（2026-12-07））。图均为笔记自绘；数字以原文为准。</div>
+</main></div>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('aside.toc a[href^="#"]'));
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var hs=[].slice.call(document.querySelectorAll('main h2[id]'));
+function spy(){var cur=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<120)cur=hs[i].id;}
+links.forEach(function(a){a.classList.remove('on');});if(cur&&map[cur])map[cur].classList.add('on');}
+document.addEventListener('scroll',spy,{passive:true});spy();
+var b=document.getElementById('donebtn');if(b){var key=b.getAttribute('data-key');
+function paint(){var on=LS.get(key)==='1';b.classList.toggle('on',on);b.textContent=on?'✓ 已读完（再点一下取消）':'✓ 我读完这一章了';}
+b.onclick=function(){LS.set(key,LS.get(key)==='1'?'0':'1');paint();};paint();}
+})();
+</script>
+
+</body></html>

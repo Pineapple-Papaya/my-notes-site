@@ -1,5 +1,16 @@
 ---
 title: "How-Agentic"
+description: "从零开始设计智能体。边学边记的笔记。每学完一章写一份学习证明，记下读了什么、跑了哪些代码、结果怎样。"
 ---
 
-How-Agentic：从零开始设计智能体（Datawhale 开源教程）。从 [[00 How-Agentic 学习主页|课程总览]] 开始看，或浏览下面的全部笔记。
+<p class="nb-sub">从零开始设计智能体。Datawhale 开源教程，<a href="https://datawhalechina.github.io/how-agentic/zh/">在线阅读原文</a></p>
+
+<div class="nb-entry"><p class="nb-date">第 2 章</p><blockquote class="nb-quote"><p>给智能体加新本领不用改循环：把工具的说明、参数规则和函数登记在同一张表里，执行前核对请求，执行后如实汇报；外部服务用 MCP 接进来，做事的方法用 Skill 按需读进来。</p></blockquote><span class="nb-cite">摘自 <a href="how-agentic/学习笔记/第2章-·-工具与执行">第2章 · 工具与执行</a></span></div>
+
+<p class="nb-intro">我在跟着这门教程学写智能体。每学一节记一篇笔记；每学完一章写一份学习证明，记下读了什么、跑了哪些代码、结果怎样。学习方式和进度表在<a href="how-agentic/00-how-agentic-学习主页">学习主页</a>里。</p>
+
+<p class="nb-h">目录<span class="nb-count">1 / 10 章</span></p><ol class="nb-toc"><li class="done"><span class="ch">第 1 章</span><span class="t">认识智能体</span><span class="leader"></span><span class="meta"><a href="how-agentic/学习证明/第1章-学习证明">✓ 学习证明</a></span></li><li class=""><span class="ch">第 2 章</span><span class="t">工具与执行</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 3 章</span><span class="t">理解上下文</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 4 章</span><span class="t">知识与记忆</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 5 章</span><span class="t">智能体记忆</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 6 章</span><span class="t">多智能体协作</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 7 章</span><span class="t">自进化智能体</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 8 章</span><span class="t">Agentic RL</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 9 章</span><span class="t">具身智能体</span><span class="leader"></span><span class="meta"></span></li><li class=""><span class="ch">第 10 章</span><span class="t">Agent Infra</span><span class="leader"></span><span class="meta"></span></li></ol>
+
+<p class="nb-h">笔记</p><ul class="nb-log"><li><a href="how-agentic/01-运行环境准备">运行环境准备</a></li><li><a href="how-agentic/学习笔记/第1章-·-认识智能体">第1章 · 认识智能体</a></li><li><a href="how-agentic/学习笔记/第1章-补充-·-思考题详解">第1章 补充 · 思考题详解</a></li><li><a href="how-agentic/学习笔记/第1章-补充-·-小白读懂-1.3-核心代码">第1章 补充 · 小白读懂 1.3 核心代码</a></li><li><a href="how-agentic/学习笔记/第2章-·-工具与执行">第2章 · 工具与执行</a></li><li><a href="how-agentic/学习笔记/第2章-补充-·-小白读懂本章代码">第2章 补充 · 小白读懂本章代码</a></li><li><a href="how-agentic/学习证明/第1章-学习证明">第1章 学习证明</a></li></ul>
+
+<p class="nb-h">概念</p><p class="nb-concepts"><a href="how-agentic/概念/工具登记表（tool-registry）">工具登记表（Tool Registry）</a>、<a href="how-agentic/概念/工作流与智能体">工作流与智能体</a>、<a href="how-agentic/概念/函数调用（function-calling）">函数调用（Function Calling）</a>、<a href="how-agentic/概念/幂等（idempotency）">幂等（Idempotency）</a>、<a href="how-agentic/概念/模型上下文协议（mcp）">模型上下文协议（MCP）</a>、<a href="how-agentic/概念/上下文（context）">上下文（Context）</a>、<a href="how-agentic/概念/agent-loop">Agent Loop</a>、<a href="how-agentic/概念/版本检查与回读">版本检查与回读</a>、<a href="how-agentic/概念/参数规则（json-schema）">参数规则（JSON Schema）</a>、<a href="how-agentic/概念/agent-harness">Agent Harness</a>、<a href="how-agentic/概念/agent-skill">Agent Skill</a></p>

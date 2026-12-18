@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 参考资料与 hello-rocm Skill · AI Infra 图文笔记</title>
+<script>
+window.LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+(function(){var k='notes-theme',r=document.documentElement,s=LS.get(k);if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=dark?'light':'dark';r.setAttribute('data-theme',n);LS.set(k,n);};})();
+</script>
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFDF9;--fg:#3A3732;--fg2:#5B544B;--mut:#7E766B;--line:#E6DFD3;--line2:#D6CCBD;--sage:#4F7A48;--sage-s:#A7C59F;--sage-bg:#EEF5EB;--sky:#436E9A;--sky-s:#A0BBD6;--sky-bg:#EAF1F8;--lilac:#6A5BA3;--lilac-s:#B7ABD8;--lilac-bg:#F2EFF9;--peach:#A85F38;--peach-s:#EAB999;--peach-bg:#FCF0E8;--butter:#86691F;--butter-s:#DEC98D;--butter-bg:#FAF4E1;--rose:#9E4F5F;--rose-s:#DFACB4;--rose-bg:#FAEDEF;--mint:#3A7D71;--mint-s:#97CABF;--mint-bg:#E8F5F2;--code:#F4F0E9;--hl:#FBEFC8;--shadow:0 1px 2px rgba(80,60,40,.05),0 12px 32px -14px rgba(80,60,40,.16);--figfilter:none}
+:root[data-theme=dark]{--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.86 'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sky) 30%,transparent)}
+a:hover{border-bottom-color:var(--sky)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;font-size:14px}
+.top a{border:0;color:var(--fg2)}.top a:hover{color:var(--fg)}
+.top .crumb{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.top .nav a{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);margin-left:6px;white-space:nowrap}
+.top button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--fg2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;padding:0 22px}
+aside.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:30px 4px 30px 0;font-size:13.5px;line-height:1.6}
+aside.toc .tt{font-weight:700;color:var(--mut);letter-spacing:.08em;font-size:12px;margin-bottom:10px}
+aside.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+aside.toc li{margin:2px 0}
+aside.toc a{display:block;border:0;color:var(--fg2);padding:5px 10px;border-radius:9px;border-left:3px solid transparent}
+aside.toc a:hover{background:var(--paper)}
+aside.toc a.on{background:var(--paper);color:var(--fg);border-left-color:var(--lilac-s);font-weight:600}
+aside.toc .side{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line2);color:var(--mut);font-size:12.5px}
+main{min-width:0;max-width:820px;padding:30px 0 90px}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}aside.toc{display:none}}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px 36px 30px;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;right:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-bg),transparent);opacity:.95}
+.hero .no{position:relative;font:800 15px/1 Consolas,monospace;color:var(--accent);letter-spacing:.12em}
+.hero h1{position:relative;font-size:34px;line-height:1.3;margin:12px 0 6px;font-weight:800;letter-spacing:.01em}
+.hero .sub{position:relative;font-size:18px;color:var(--fg2);margin:0 0 16px}
+.hero .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--fg2)}
+.hero .promise{position:relative;margin:0;padding:14px 16px;border-radius:14px;background:var(--accent-bg);color:var(--fg);font-size:15.5px}
+.hero .promise b{color:var(--accent)}
+h2{font-size:24px;line-height:1.4;margin:58px 0 16px;font-weight:800;display:flex;gap:12px;align-items:baseline}
+h2:before{content:"";flex:none;width:8px;height:22px;border-radius:4px;background:var(--accent-s);transform:translateY(3px)}
+h3{font-size:18.5px;margin:34px 0 10px;color:var(--fg)}
+h4{font-size:16.5px;margin:24px 0 6px;color:var(--fg2)}
+p{margin:12px 0}
+strong{color:var(--fg);font-weight:700}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px}
+ul,ol{padding-left:1.5em}li{margin:5px 0}li::marker{color:var(--mut)}
+hr{border:0;border-top:1px dashed var(--line2);margin:36px 0}
+code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.88em;background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:15px 18px;overflow:auto;font:13.6px/1.7 Consolas,'Cascadia Mono',monospace;margin:14px 0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}
+.hc{color:var(--sage)}.hs{color:var(--peach)}.hk{color:var(--lilac);font-weight:600}.hn{color:var(--sky)}
+.codecard{margin:20px 0}.codecard .cap{font-size:13px;color:var(--mut);margin:0 0 -6px 4px}
+.tbl{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--paper));text-align:left;font-weight:700;color:var(--fg2)}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.m{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:1.06em;white-space:nowrap;color:var(--fg)}
+.formula{margin:20px 0;padding:18px 20px;border-radius:16px;background:var(--paper);border:1px dashed var(--line2);text-align:center}
+.formula .fm{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:22px;line-height:1.7}
+.formula .fm.multi{font-size:18.5px;line-height:1.95}
+.formula .fm .nt{font-family:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif;font-size:13.5px;color:var(--mut);margin-left:6px}
+.formula .fcap{font-size:13.5px;color:var(--mut);margin-top:6px}
+.c1{color:var(--sky);font-weight:700}.c2{color:var(--peach);font-weight:700}.c3{color:var(--lilac);font-weight:700}.c4{color:var(--sage);font-weight:700}.c5{color:var(--rose);font-weight:700}.c6{color:var(--butter);font-weight:700}
+.fig{margin:24px 0;padding:0}
+.fig .svgbox{background:#FFFDF9;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);filter:var(--figfilter)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13.5px;color:var(--mut);margin:9px 6px 0;line-height:1.65}
+.fig figcaption b{color:var(--fg2)}
+.fig.photo img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig.photo.zoomed{position:fixed;inset:0;z-index:200;margin:0;background:rgba(30,28,25,.88);overflow:auto;padding:24px;cursor:zoom-out}
+.fig.photo.zoomed .svgbox{display:inline-block;min-width:100%;border:0;border-radius:6px;background:#fff}
+.fig.photo.zoomed img{width:auto;max-width:none;cursor:zoom-out}
+.fig.photo.zoomed figcaption{color:#EDE7DD;position:sticky;left:0}
+.fig.photo.zoomed figcaption b{color:#fff}
+.src-tag{display:inline-block;margin-left:8px;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.co{margin:22px 0;padding:15px 20px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--line2);background:var(--paper)}
+.co .ct{font-weight:800;font-size:15px;margin-bottom:4px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.co .ct .sep{color:var(--mut);font-weight:400}
+.co .cb>:first-child{margin-top:4px}.co .cb>:last-child{margin-bottom:2px}
+.co.hook{background:var(--peach-bg);border-color:color-mix(in srgb,var(--peach-s) 55%,transparent);border-left-color:var(--peach-s)}.co.hook .ct{color:var(--peach)}
+.co.levels{background:var(--butter-bg);border-color:color-mix(in srgb,var(--butter-s) 55%,transparent);border-left-color:var(--butter-s)}.co.levels .ct{color:var(--butter)}
+.co.key{background:var(--lilac-bg);border-color:color-mix(in srgb,var(--lilac-s) 55%,transparent);border-left-color:var(--lilac-s)}.co.key .ct{color:var(--lilac)}
+.co.key .cb{font-size:17px}
+.co.tip{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.tip .ct{color:var(--sage)}
+.co.warn{background:var(--rose-bg);border-color:color-mix(in srgb,var(--rose-s) 55%,transparent);border-left-color:var(--rose-s)}.co.warn .ct{color:var(--rose)}
+.co.real{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.real .ct{color:var(--sky)}
+.co.prereq{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint-s) 55%,transparent);border-left-color:var(--mint-s)}.co.prereq .ct{color:var(--mint)}
+.co.see{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.see .ct{color:var(--sky)}
+.co.note,.co.paper,.co.map{background:var(--paper)}.co.note .ct,.co.paper .ct,.co.map .ct{color:var(--fg2)}
+.co.quiz{background:var(--paper);border-left-color:var(--lilac-s)}.co.quiz .ct{color:var(--lilac);font-size:17px}
+.co.now{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.now .ct{color:var(--sage);font-size:17px}
+.co.now ul{list-style:none;padding-left:4px}.co.now li{padding-left:28px;position:relative}
+.co.now li:before{content:"✓";position:absolute;left:2px;top:0;color:var(--sage);font-weight:800}
+.co.cheer{background:linear-gradient(135deg,var(--peach-bg),var(--lilac-bg));border-color:color-mix(in srgb,var(--peach-s) 45%,transparent);border-left-color:var(--peach-s)}.co.cheer .ct{color:var(--peach);font-size:17px}
+.co.cheer .cb{font-size:16.5px}
+details.co.deep{background:var(--paper);border-left-color:var(--lilac-s)}
+details.co.deep summary{cursor:pointer;font-weight:800;color:var(--lilac);font-size:15px;list-style:none}
+details.co.deep summary::-webkit-details-marker{display:none}
+details.co.deep summary:after{content:" ▸ 点开";font-weight:400;color:var(--mut);font-size:13px}
+details.co.deep[open] summary:after{content:" ▾ 收起"}
+.quizlist{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+.quizlist>li{counter-increment:q;position:relative;padding:12px 16px 12px 52px;margin:12px 0;border-radius:14px;background:var(--lilac-bg);border:1px solid color-mix(in srgb,var(--lilac-s) 40%,transparent)}
+.quizlist>li:before{content:counter(q);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--lilac-s);color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:26px}
+.quizlist .q>:first-child{margin-top:0}.quizlist .q>:last-child{margin-bottom:4px}
+.quizlist summary{cursor:pointer;color:var(--lilac);font-size:14px;font-weight:600}
+.quizlist .a{margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px dashed var(--line2)}
+.quizlist .a>:first-child{margin-top:0}.quizlist .a>:last-child{margin-bottom:0}
+.lv{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap;font-weight:700}
+.lv i{font-style:normal;font-weight:600}
+.lv3{background:var(--peach-bg);color:var(--peach);border:1px solid var(--peach-s)}
+.lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
+table.levels td:first-child{width:118px}
+.widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
+.widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.widget .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.widget input[type=range]{accent-color:var(--lilac);width:220px}
+.widget button{font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);cursor:pointer}
+.widget button.on{background:var(--lilac-bg);border-color:var(--lilac-s);color:var(--lilac);font-weight:700}
+.widget .out{font-family:Consolas,monospace;font-size:14px;color:var(--fg2)}
+.widget svg{display:block;width:100%;height:auto;background:#FFFDF9;border-radius:12px;border:1px solid var(--line);filter:var(--figfilter)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.pager a{display:block;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 18px;color:var(--fg)}
+.pager a:hover{border-color:var(--accent-s)}
+.pager small{display:block;color:var(--mut);font-size:12.5px}
+.pager .nx{text-align:right}
+.done{margin:40px 0 0;text-align:center}
+.done button{font:inherit;font-size:15px;padding:9px 22px;border-radius:999px;border:1px solid var(--sage-s);background:var(--sage-bg);color:var(--sage);cursor:pointer;font-weight:700}
+.done button.on{background:var(--sage-s);color:#fff}
+.src{font-size:13px;color:var(--mut);margin-top:28px;padding-top:14px;border-top:1px dashed var(--line2)}
+@media print{.top,aside.toc,.pager,.done{display:none}.wrap{display:block}details{display:block}}
+
+:root{--accent:var(--mint);--accent-s:var(--mint-s);--accent-bg:var(--mint-bg)}</style></head>
+<body>
+<header class="top"><div class="in"><a href="../">🏠 总目录</a><span class="crumb">Datawhale · hello-rocm</span><span class="sp"></span><span class="nav"><a href="11-custom-op.htm" title="11 把 HIP 算子接进 PyTorch · 手写一个融合的 Swish，前向反向都自己来">← 上一章</a><a href="13-amd-yes.htm" title="13 AMD YES 项目合集 · 11 个实战项目，挑一个开始动手">下一章 →</a></span><button onclick="toggleTheme()" title="切换深浅色">◐</button></div></header>
+<div class="wrap">
+<aside class="toc"><div class="tt">本章目录</div><ol><li><a href="#s1">一、hello-rocm Skill</a></li><li><a href="#s2">二、遇到问题，先查哪里</a></li><li><a href="#s3">三、从产品名找到 gfx 代号</a></li><li><a href="#s4">四、一年里的 ROCm</a></li><li><a href="#s5">五、常用开发工具</a></li><li><a href="#s6">六、资料也有“保质期”</a></li><li><a href="#s7">七、对照：NVIDIA 这边去哪查</a></li></ol><div class="side">AI Infra · 第 12 篇<br>先看图，再看字；★★★ 的地方多停一会儿。</div></aside>
+<main>
+<section class="hero"><div class="no">AI INFRA · 12</div><h1>参考资料与 hello-rocm Skill</h1><p class="sub">以后遇到问题，知道去哪里找答案</p><div class="chips"><span class="chip">04 参考</span><span class="chip">难度 ★☆☆</span><span class="chip">阅读约 7 分钟</span><span class="chip">4 张图</span><span class="chip"><a href="https://github.com/datawhalechina/hello-rocm/blob/master/docs/zh/04-references/index.md" target="_blank" rel="noopener">原文 ↗</a></span></div><p class="promise">读完你能：把 hello-rocm Skill 加载进自己的 AI 编程工具；按问题类型找到对应的官方入口；从产品名查到架构和 gfx 代号；说出 ROCm 从 7.10 到 10.0.0 的版本脉络；认出资料里已经过时的安装命令。</p></section>
+<div class="co hook"><div class="ct">✨ 眼前一亮<span class="sep">·</span>让你的 AI 助手也“学过”这门课</div><div class="cb"><p>你现在用的 Claude Code 支持 Skills。hello-rocm 仓库里自带一个 Skill，把整门课的学习路径、资料索引、GPU 架构表和排障清单打包好了。复制到 <code>.claude/skills</code> 里，新开一个会话，AI 助手就能按这门课的资料回答 ROCm 问题。</p>
+<p><figure class="fig" id="fig-skillmap"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 318" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f224m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="318" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">hello-rocm Skill：你问一句，它知道该翻哪一页</text><text x="198.0" y="54.0" font-size="12" fill="#8C847A" text-anchor="middle" font-weight="700">你想问</text><text x="597.0" y="54.0" font-size="12" fill="#8C847A" text-anchor="middle" font-weight="700">Skill 去查</text><rect x="16.0" y="66.0" width="364.0" height="32.0" rx="16" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="32.0" y="87.0" font-size="11.8" fill="#3B3833" text-anchor="start">我的 GPU 是什么架构、哪个 gfx？</text><path d="M384.0 82.0 L424.0 82.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f224m0)"/><rect x="430.0" y="66.0" width="334.0" height="32.0" rx="8" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="444.0" y="87.0" font-size="11.8" fill="#3A5836" text-anchor="start" font-weight="700">GPU 架构表</text><text x="752.0" y="87.0" font-size="10.3" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">rocm-gpu-architecture-table.md</text><rect x="16.0" y="106.0" width="364.0" height="32.0" rx="16" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="32.0" y="127.0" font-size="11.8" fill="#3B3833" text-anchor="start">想最快跑通第一个模型</text><path d="M384.0 122.0 L424.0 122.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f224m0)"/><rect x="430.0" y="106.0" width="334.0" height="32.0" rx="8" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="444.0" y="127.0" font-size="11.8" fill="#3A5836" text-anchor="start" font-weight="700">快速部署</text><text x="752.0" y="127.0" font-size="10.3" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">quick-deploy/SKILL.md</text><rect x="16.0" y="146.0" width="364.0" height="32.0" rx="16" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="32.0" y="167.0" font-size="11.8" fill="#3B3833" text-anchor="start">PyTorch、vLLM、Ollama 怎么装？</text><path d="M384.0 162.0 L424.0 162.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f224m0)"/><rect x="430.0" y="146.0" width="334.0" height="32.0" rx="8" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="444.0" y="167.0" font-size="11.8" fill="#3A5836" text-anchor="start" font-weight="700">参考资料页</text><text x="752.0" y="167.0" font-size="10.3" fill="#5F584F" text-anchor="end">“框架与推理服务”一节</text><rect x="16.0" y="186.0" width="364.0" height="32.0" rx="16" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="32.0" y="207.0" font-size="11.8" fill="#3B3833" text-anchor="start">FastFlowLM、Lemonade 怎么装？</text><path d="M384.0 202.0 L424.0 202.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f224m0)"/><rect x="430.0" y="186.0" width="334.0" height="32.0" rx="8" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="444.0" y="207.0" font-size="11.8" fill="#3A5836" text-anchor="start" font-weight="700">环境篇</text><text x="752.0" y="207.0" font-size="10.3" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">fastflowlm.md · lemonade.md</text><rect x="16.0" y="226.0" width="364.0" height="32.0" rx="16" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="32.0" y="247.0" font-size="11.8" fill="#3B3833" text-anchor="start">ROCm / PyTorch / HIP 报错了</text><path d="M384.0 242.0 L424.0 242.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f224m0)"/><rect x="430.0" y="226.0" width="334.0" height="32.0" rx="8" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="444.0" y="247.0" font-size="11.8" fill="#3A5836" text-anchor="start" font-weight="700">排障清单</text><text x="752.0" y="247.0" font-size="10.3" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">troubleshooting/SKILL.md</text><rect x="16.0" y="266.0" width="364.0" height="32.0" rx="16" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="32.0" y="287.0" font-size="11.8" fill="#3B3833" text-anchor="start">该从哪一章开始学？</text><path d="M384.0 282.0 L424.0 282.0" fill="none" stroke="#8C847A" stroke-width="1.3" stroke-linecap="round" marker-end="url(#f224m0)"/><rect x="430.0" y="266.0" width="334.0" height="32.0" rx="8" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="444.0" y="287.0" font-size="11.8" fill="#3A5836" text-anchor="start" font-weight="700">学习路径</text><text x="752.0" y="287.0" font-size="10.3" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">README 与各章 index.md</text><text x="390.0" y="314.0" font-size="10.6" fill="#8C847A" text-anchor="middle">依据原文的“你想问 / Skill 会索引”对照表重画；路径都在 hello-rocm 仓库里</text></svg></div><figcaption><b>图 1</b>　hello-rocm Skill 索引的内容。</figcaption></figure></p>
+</div></div>
+<div class="co levels"><div class="ct">🎯 本章重点与深度</div><div class="cb"><div class="tbl"><table class="levels"><thead><tr><th>深度</th><th>知识点</th><th>学到什么程度</th></tr></thead><tbody><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>遇到问题先查哪里</td><td>能按问题类型找到对应的官方入口：兼容性矩阵、硬件规格、安装文档、排障</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>gfx 速查</td><td>从产品名找到架构和 gfx 代号，知道 gfx9、gfx11、gfx12 开头分别是哪一类</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>hello-rocm Skill</td><td>知道它索引了什么，会把它加载进自己的 AI 编程工具</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>版本脉络</td><td>知道 7.10 → 7.14 → 10.0.0 这几步各改了什么</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>资料的“保质期”</td><td>能认出过时的安装命令</td></tr></tbody></table></div></div></div>
+<h2 id="s1">一、hello-rocm Skill</h2>
+<p>原文给了一句“一键提示”，复制给支持 Skills 的 AI 编程工具，它会自己判断怎么加载：</p>
+<div class="codecard"><div class="cap">📄 一键提示（原文）</div><pre class="code" data-lang="text"><code>请使用当前仓库的 src/hello-rocm-skill 作为 hello-rocm Skill；如果你的工具支持 Skills、Rules 或 Agent 配置，请把它安装或加载到合适位置（例如 .claude/skills、.cursor/skills 或 .agents/skills），然后根据该 Skill 帮我学习、部署和排查 AMD ROCm。
+</code></pre>
+</div>
+<p>也可以手动复制。以 Claude Code 为例，在 hello-rocm 仓库的根目录执行：</p>
+<div class="codecard"><div class="cap">📄 手动安装到 Claude Code（原文）</div><pre class="code" data-lang="bash"><code>mkdir -p .claude/skills
+cp -r src/hello-rocm-skill .claude/skills/hello-rocm
+</code></pre>
+</div>
+<p>装好后新开一个会话，试试：“请加载 hello-rocm skill，帮我判断我的 AMD GPU 应该从哪个 ROCm 教程开始。”</p>
+<div class="co note"><div class="ct">📌 小注</div><div class="cb"><p>这两种方式都需要先把 hello-rocm 仓库下载到本地。Cursor 对应的目录是 <code>.cursor/skills</code>，其他工具可以用 <code>.agents/skills</code>。第 01 篇讲过它和 AMD Skills 的分工：学这门课、排查问题问 hello-rocm Skill，要 AMD 官方的最佳实践问 AMD Skills。</p>
+</div></div>
+<h2 id="s2">二、遇到问题，先查哪里</h2>
+<p>原文的参考资料页收录了上百个链接。下面这个小工具收了其中最常用的入口，输入关键词就能筛选：</p>
+<div class="widget" id="w-refs">
+<h5>🔎 资料检索：输入关键词，找官方入口</h5>
+<p class="hint">收录了原文参考资料页里最常用的 34 个入口。可以搜产品名（如 8060s、gfx1151）、框架名（如 vllm）或问题（如“报错”“能不能用”）。</p>
+<div class="row"><input id="rf-q" type="text" placeholder="例如：vllm、gfx1151、报错" style="flex:1;min-width:180px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--fg)"></div>
+<div class="row" id="rf-cats"></div>
+<div id="rf-list" style="margin-top:8px"></div>
+<script>
+(function(){
+  var R=[["官方文档", "ROCm 文档总入口（10.0.0）", "当前稳定版的官方文档", "https://rocm.docs.amd.com/en/latest/", "文档 安装 入门"], ["官方文档", "ROCm Release Notes", "每个版本改了什么", "https://rocm.docs.amd.com/en/latest/about/release-notes.html", "版本 发布 更新"], ["官方文档", "ROCm 兼容性矩阵", "核对显卡、系统、驱动和 ROCm 版本能不能搭配", "https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html", "支持 兼容 能不能用 显卡 系统"], ["官方文档", "GPU 硬件规格", "查 CU 数、wavefront、缓存、gfx 代号", "https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html", "gfx 架构 规格 wavefront CU"], ["官方文档", "ROCm on Radeon and Ryzen", "消费级显卡和 Ryzen APU 的 ROCm + PyTorch 入口", "https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/index.html", "radeon ryzen apu 显卡 pytorch"], ["官方文档", "RDNA 3.5 系统优化", "gfx1150 / 1151 / 1152 这类 APU 的调优", "https://rocm.docs.amd.com/en/latest/how-to/system-optimization/rdna3-5.html", "gfx1151 apu 8060s 优化 ryzen ai max"], ["官方文档", "HIP 编程指南", "HIP 的 API 和编程指南", "https://rocm.docs.amd.com/projects/HIP/en/latest/", "hip 编程 kernel 内核 api"], ["官方文档", "LLVM AMDGPU 用户指南", "查 gfx 目标的命名和编译器细节", "https://llvm.org/docs/AMDGPUUsage.html", "gfx llvm 编译器 isa"], ["官方文档", "TheRock 迁移指南", "7.14.0 起的新目录和包名", "https://rocm.docs.amd.com/en/latest/about/transition-guide-TheRock.html", "therock 包名 迁移 amdrocm"], ["官方文档", "AMD Skills", "把 AMD 官方优化经验做成 AI 助手的 Skill", "https://github.com/amd/skills", "skill claude cursor ai 助手"], ["官方文档", "ROCm CLI", "装环境、检查、部署、管理", "https://github.com/ROCm/rocm-cli", "cli 安装 部署 命令行"], ["官方文档", "Hyperloom", "开源的自动优化引擎", "https://rocm.docs.amd.com/projects/hyperloom/en/latest/", "优化 性能 hyperloom"], ["框架与推理", "PyTorch for ROCm", "PyTorch 官方安装说明", "https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/3rd-party/pytorch-install.html", "pytorch torch 安装"], ["框架与推理", "TensorFlow for ROCm", "TensorFlow 安装说明", "https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/3rd-party/tensorflow-install.html", "tensorflow 安装"], ["框架与推理", "JAX for ROCm", "JAX 安装说明", "https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/3rd-party/jax-install.html", "jax 安装"], ["框架与推理", "vLLM（AMD ROCm）", "vLLM 在 ROCm 上的安装", "https://docs.vllm.ai/en/latest/getting_started/installation/gpu.html#amd-rocm", "vllm 推理 部署 服务"], ["框架与推理", "Ollama GPU 文档", "Ollama 的 GPU 支持说明", "https://github.com/ollama/ollama/blob/main/docs/gpu.md", "ollama 推理 部署"], ["框架与推理", "llama.cpp 编译文档", "用 HIP 编译 llama.cpp", "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md", "llama.cpp gguf 编译 hip"], ["框架与推理", "LM Studio GPU 文档", "LM Studio 的 GPU 设置", "https://lmstudio.ai/docs/app/advanced/gpu", "lm studio 推理 桌面"], ["框架与推理", "FastFlowLM（Linux）", "NPU 运行时的安装", "https://fastflowlm.com/docs/install_lin/", "npu fastflowlm xdna"], ["框架与推理", "Lemonade（Ubuntu）", "Lemonade 的安装", "https://lemonade-server.ai/docs/guide/install/ubuntu/", "lemonade npu 推理 服务"], ["框架与推理", "ONNX Runtime for ROCm", "ONNX Runtime 安装说明", "https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/3rd-party/onnxruntime-install.html", "onnx 推理"], ["库", "rocBLAS", "基础线性代数（矩阵乘）", "https://rocm.docs.amd.com/projects/rocBLAS/en/latest/", "blas 矩阵 gemm"], ["库", "MIOpen", "深度学习算子（卷积、融合）", "https://rocm.docs.amd.com/projects/MIOpen/en/latest/", "miopen 卷积 cudnn 融合"], ["库", "RCCL", "多卡集合通信", "https://rocm.docs.amd.com/projects/rccl/en/latest/", "rccl nccl 多卡 通信 分布式"], ["库", "rocFFT", "快速傅里叶变换", "https://rocm.docs.amd.com/projects/rocFFT/en/latest/", "fft"], ["库", "rocSPARSE", "稀疏矩阵", "https://rocm.docs.amd.com/projects/rocSPARSE/en/latest/", "稀疏 sparse"], ["端侧 AI", "Ryzen AI Max 本地大模型推理", "ROCm Blog：统一内存 APU 上跑大模型", "https://rocm.blogs.amd.com/artificial-intelligence/ryzen-uma-llm/README.html", "apu 8060s 395 统一内存 llm"], ["端侧 AI", "Ryzen AI Software", "Ryzen AI 的 NPU / iGPU 开发", "https://www.amd.com/en/developer/resources/ryzen-ai-software.html", "npu ryzen ai"], ["端侧 AI", "AMD XDNA 架构", "端侧 NPU 的架构背景", "https://www.amd.com/en/technologies/xdna.html", "npu xdna"], ["社区", "AMD ROCm Blog", "AMD 官方技术博客，实践案例多", "https://rocm.blogs.amd.com/", "博客 案例 性能"], ["社区", "ROCm GitHub Discussions", "向 ROCm 团队和社区提问", "https://github.com/ROCm/ROCm/discussions", "提问 报错 社区 问题"], ["社区", "AMD Community", "AMD 官方论坛", "https://community.amd.com/", "论坛 社区"], ["社区", "hello-rocm 仓库", "这门课的原文和代码", "https://github.com/datawhalechina/hello-rocm", "教程 课程 代码 datawhale"]];
+  var cats=['全部'];R.forEach(function(r){if(cats.indexOf(r[0])<0)cats.push(r[0]);});
+  var cur='全部',Q=document.getElementById('rf-q'),box=document.getElementById('rf-cats'),list=document.getElementById('rf-list');
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;b.onclick=function(){cur=c;run();};box.appendChild(b);});
+  function run(){
+    [].forEach.call(box.children,function(b){b.classList.toggle('on',b.textContent===cur);});
+    var q=Q.value.trim().toLowerCase(),h='',n=0;
+    R.forEach(function(r){
+      if(cur!=='全部'&&r[0]!==cur)return;
+      var hay=(r[1]+' '+r[2]+' '+r[4]+' '+r[0]).toLowerCase();
+      if(q&&q.split(/\s+/).some(function(w){return hay.indexOf(w)<0;}))return;
+      n++;
+      h+='<div style="padding:7px 0;border-bottom:1px dashed var(--line)"><span style="font-size:12px;color:var(--mut);margin-right:8px">'+esc(r[0])+'</span><a href="'+esc(r[3])+'" target="_blank" rel="noopener">'+esc(r[1])+'</a><div style="font-size:13.5px;color:var(--fg2)">'+esc(r[2])+'</div></div>';
+    });
+    list.innerHTML=n?h:'<p class="out">没有找到。换个关键词试试，或者去问 hello-rocm Skill。</p>';
+  }
+  Q.oninput=run;run();
+})();
+</script>
+</div>
+<div class="co key"><div class="ct">🔑 一句话记住</div><div class="cb"><p>“能不能用”查兼容性矩阵，“是什么规格”查 GPU 硬件规格，“怎么装”查框架的官方安装页，“怎么写”查 HIP 编程指南和库文档，“为什么报错”先问 hello-rocm Skill 的排障清单，再去 GitHub Discussions 提问。</p>
+</div></div>
+<h2 id="s3">三、从产品名找到 gfx 代号</h2>
+<p>安装 PyTorch、编译 llama.cpp 时都要用到 gfx 代号（第 00 篇）。原文建议的查法是：<strong>先用产品名定位架构，再用 gfx 代号选安装源</strong>。</p>
+<figure class="fig" id="fig-family"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="430" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">从产品名找到 gfx 代号：两条产品线</text><text x="198.0" y="56.0" font-size="13" fill="#79482F" text-anchor="middle" font-weight="700">CDNA：数据中心 Instinct</text><text x="582.0" y="56.0" font-size="13" fill="#32506D" text-anchor="middle" font-weight="700">RDNA：Radeon 显卡与 Ryzen APU</text><rect x="16.0" y="70.0" width="364.0" height="30.0" rx="8" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="28.0" y="90.0" font-size="11.3" fill="#79482F" text-anchor="start" font-weight="700">CDNA 4</text><text x="92.0" y="90.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx950</text><text x="368.0" y="90.0" font-size="11" fill="#5F584F" text-anchor="end">MI350 系列（MI355X、MI350X）</text><rect x="16.0" y="106.0" width="364.0" height="30.0" rx="8" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="28.0" y="126.0" font-size="11.3" fill="#79482F" text-anchor="start" font-weight="700">CDNA 3</text><text x="92.0" y="126.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx942</text><text x="368.0" y="126.0" font-size="11" fill="#5F584F" text-anchor="end">MI300 系列（MI325X、MI300X）</text><rect x="16.0" y="142.0" width="364.0" height="30.0" rx="8" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="28.0" y="162.0" font-size="11.3" fill="#79482F" text-anchor="start" font-weight="700">CDNA 2</text><text x="92.0" y="162.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx90a</text><text x="368.0" y="162.0" font-size="11" fill="#5F584F" text-anchor="end">MI200 系列（MI250X、MI210）</text><rect x="16.0" y="178.0" width="364.0" height="30.0" rx="8" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"/><text x="28.0" y="198.0" font-size="11.3" fill="#79482F" text-anchor="start" font-weight="700">CDNA</text><text x="92.0" y="198.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx908</text><text x="368.0" y="198.0" font-size="11" fill="#5F584F" text-anchor="end">MI100</text><rect x="400.0" y="70.0" width="364.0" height="30.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="412.0" y="90.0" font-size="11.3" fill="#32506D" text-anchor="start" font-weight="700">RDNA 4</text><text x="476.0" y="90.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx1201</text><text x="752.0" y="90.0" font-size="11" fill="#5F584F" text-anchor="end">RX 9070 系列、AI PRO R9700</text><rect x="400.0" y="106.0" width="364.0" height="30.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="412.0" y="126.0" font-size="11.3" fill="#32506D" text-anchor="start" font-weight="700">RDNA 4</text><text x="476.0" y="126.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx1200</text><text x="752.0" y="126.0" font-size="11" fill="#5F584F" text-anchor="end">RX 9060 系列、RX 9050</text><rect x="400.0" y="142.0" width="364.0" height="30.0" rx="8" fill="#F9F2DB" stroke="#DEC98D" stroke-width="2"/><text x="412.0" y="162.0" font-size="11.3" fill="#62521E" text-anchor="start" font-weight="700">RDNA 3.5</text><text x="476.0" y="162.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx1151</text><text x="752.0" y="162.0" font-size="11" fill="#5F584F" text-anchor="end">Ryzen AI Max（8060S / 8050S）</text><rect x="400.0" y="178.0" width="364.0" height="30.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="412.0" y="198.0" font-size="11.3" fill="#32506D" text-anchor="start" font-weight="700">RDNA 3.5</text><text x="476.0" y="198.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx1150</text><text x="752.0" y="198.0" font-size="11" fill="#5F584F" text-anchor="end">Radeon 890M / 880M</text><rect x="400.0" y="214.0" width="364.0" height="30.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="412.0" y="234.0" font-size="11.3" fill="#32506D" text-anchor="start" font-weight="700">RDNA 3.5</text><text x="476.0" y="234.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx1152</text><text x="752.0" y="234.0" font-size="11" fill="#5F584F" text-anchor="end">Radeon 860M 等</text><rect x="400.0" y="250.0" width="364.0" height="30.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="412.0" y="270.0" font-size="11.3" fill="#32506D" text-anchor="start" font-weight="700">RDNA 3</text><text x="476.0" y="270.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx1100</text><text x="752.0" y="270.0" font-size="11" fill="#5F584F" text-anchor="end">RX 7900、PRO W7900 / W7800</text><rect x="400.0" y="286.0" width="364.0" height="30.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="412.0" y="306.0" font-size="11.3" fill="#32506D" text-anchor="start" font-weight="700">RDNA 3</text><text x="476.0" y="306.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx1101</text><text x="752.0" y="306.0" font-size="11" fill="#5F584F" text-anchor="end">RX 7800 / 7700、PRO W7700</text><rect x="400.0" y="322.0" width="364.0" height="30.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="412.0" y="342.0" font-size="11.3" fill="#32506D" text-anchor="start" font-weight="700">RDNA 3</text><text x="476.0" y="342.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx1102</text><text x="752.0" y="342.0" font-size="11" fill="#5F584F" text-anchor="end">RX 7600</text><rect x="400.0" y="358.0" width="364.0" height="30.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="412.0" y="378.0" font-size="11.3" fill="#32506D" text-anchor="start" font-weight="700">RDNA 3</text><text x="476.0" y="378.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">gfx1103</text><text x="752.0" y="378.0" font-size="11" fill="#5F584F" text-anchor="end">Ryzen 200（780M / 760M）</text><rect x="16.0" y="230.0" width="364.0" height="168.0" rx="10" fill="#FFFDF9" stroke="#CDC4B6" stroke-width="1.2"/><text x="32.0" y="256.0" font-size="11.5" fill="#3B3833" text-anchor="start" font-weight="700">读代号的小窍门（笔者补充）</text><text x="32.0" y="280.0" font-size="11.2" fill="#5F584F" text-anchor="start" font-weight="None">gfx9 开头：CDNA 这一脉</text><text x="32.0" y="304.0" font-size="11.2" fill="#5F584F" text-anchor="start" font-weight="None">gfx11 开头：RDNA 3 和 RDNA 3.5</text><text x="32.0" y="328.0" font-size="11.2" fill="#5F584F" text-anchor="start" font-weight="None">gfx12 开头：RDNA 4</text><text x="32.0" y="352.0" font-size="11.2" fill="#5F584F" text-anchor="start" font-weight="None">“gfx3.5”是不准确的叫法，</text><text x="32.0" y="376.0" font-size="11.2" fill="#5F584F" text-anchor="start" font-weight="None">应写 gfx1150 / gfx1151 / gfx1152（原文）</text><text x="582.0" y="410.0" font-size="10.6" fill="#8C847A" text-anchor="middle">黄色一行是原文实验用的 Radeon 8060S</text><text x="198.0" y="418.0" font-size="10.6" fill="#8C847A" text-anchor="middle">完整列表以 ROCm 10.0.0 兼容性矩阵为准</text></svg></div><figcaption><b>图 2</b>　架构、产品与 gfx 代号速查（依据原文的速查表整理）。</figcaption></figure>
+<div class="co note"><div class="ct">📌 小注<span class="sep">·</span>代号对上了，再查一次兼容性矩阵</div><div class="cb"><p>同一个 gfx 代号下的产品，ROCm 支持程度也可能不同。原文提醒，完整的支持列表以 ROCm 10.0.0 的兼容性矩阵为准。</p>
+</div></div>
+<h2 id="s4">四、一年里的 ROCm</h2>
+<p>原文的“相关新闻”记录了 ROCm 这一年的变化。把它们排成一条线，第 00、01 篇讲的很多事情就串起来了：</p>
+<figure class="fig" id="fig-timeline"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="260" rx="16" fill="#FFFDF9"/><text x="390.0" y="26.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">一年里的 ROCm：从 7.10 到 10.0.0</text><line x1="60.0" y1="78.0" x2="720.0" y2="78.0" stroke="#CDC4B6" stroke-width="2" stroke-linecap="round"/><circle cx="90" cy="78" r="7" fill="#A0BBD6"/><text x="90.0" y="60.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">7.10.0</text><text x="90.0" y="100.0" font-size="10.5" fill="#8C847A" text-anchor="middle">2025.12.11</text><rect x="20.0" y="112.0" width="140.0" height="86.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="90.0" y="134.0" font-size="10.8" fill="#3B3833" text-anchor="middle">支持 Windows</text><text x="90.0" y="156.0" font-size="10.8" fill="#3B3833" text-anchor="middle">pip 装进虚拟环境</text><text x="90.0" y="178.0" font-size="10.8" fill="#3B3833" text-anchor="middle">TheRock 重构底层</text><circle cx="240" cy="78" r="7" fill="#A0BBD6"/><text x="240.0" y="60.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">7.12.0 预览</text><text x="240.0" y="100.0" font-size="10.5" fill="#8C847A" text-anchor="middle">2026.03.11</text><rect x="170.0" y="112.0" width="140.0" height="86.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="240.0" y="134.0" font-size="10.8" fill="#3B3833" text-anchor="middle">pip 索引</text><text x="240.0" y="156.0" font-size="10.8" fill="#3B3833" text-anchor="middle">按 GPU 架构拆分</text><circle cx="390" cy="78" r="7" fill="#A0BBD6"/><text x="390.0" y="60.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">7.13.0 预览</text><text x="390.0" y="100.0" font-size="10.5" fill="#8C847A" text-anchor="middle">2026.05.15</text><rect x="320.0" y="112.0" width="140.0" height="86.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="390.0" y="134.0" font-size="10.8" fill="#3B3833" text-anchor="middle">新增 MI350P、</text><text x="390.0" y="156.0" font-size="10.8" fill="#3B3833" text-anchor="middle">RX 9060 XT LP 等</text><text x="390.0" y="178.0" font-size="10.8" fill="#3B3833" text-anchor="middle">支持 Ubuntu 26.04</text><circle cx="540" cy="78" r="7" fill="#A0BBD6"/><text x="540.0" y="60.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">7.14.0</text><text x="540.0" y="100.0" font-size="10.5" fill="#8C847A" text-anchor="middle">2026.07.15</text><rect x="470.0" y="112.0" width="140.0" height="86.0" rx="8" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"/><text x="540.0" y="134.0" font-size="10.8" fill="#3B3833" text-anchor="middle">正式转向 TheRock</text><text x="540.0" y="156.0" font-size="10.8" fill="#3B3833" text-anchor="middle">目录 /opt/rocm/core</text><text x="540.0" y="178.0" font-size="10.8" fill="#3B3833" text-anchor="middle">包名统一 amdrocm-*</text><circle cx="690" cy="78" r="7" fill="#DEC98D"/><text x="690.0" y="60.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">10.0.0</text><text x="690.0" y="100.0" font-size="10.5" fill="#8C847A" text-anchor="middle">2026.08.26</text><rect x="620.0" y="112.0" width="140.0" height="86.0" rx="8" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"/><text x="690.0" y="134.0" font-size="10.8" fill="#3B3833" text-anchor="middle">推出 ROCm.AI</text><text x="690.0" y="156.0" font-size="10.8" fill="#3B3833" text-anchor="middle">PyTorch 2.13.0</text><text x="690.0" y="178.0" font-size="10.8" fill="#3B3833" text-anchor="middle">Windows HIP SDK 退役</text><text x="390.0" y="230.0" font-size="10.8" fill="#8C847A" text-anchor="middle">本课程以 ROCm 10.0.0 为准（第 00、01 篇）。事件取自原文“相关新闻”，间隔不按比例</text></svg></div><figcaption><b>图 3</b>　ROCm 的版本脉络。</figcaption></figure>
+<h2 id="s5">五、常用开发工具</h2>
+<div class="tbl"><table><thead>
+<tr>
+  <th>AMD 工具</th>
+  <th>干什么</th>
+  <th>NVIDIA 对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>hipcc</td>
+  <td>HIP 编译器（第 10 篇）</td>
+  <td>nvcc</td>
+</tr>
+<tr>
+  <td>rocprof</td>
+  <td>性能分析（第 09 篇）</td>
+  <td>Nsight Systems / Nsight Compute</td>
+</tr>
+<tr>
+  <td>rocgdb</td>
+  <td>GPU 调试器</td>
+  <td>cuda-gdb</td>
+</tr>
+<tr>
+  <td>hipify-clang</td>
+  <td>把 CUDA 代码转成 HIP</td>
+  <td>无</td>
+</tr>
+<tr>
+  <td>amd-smi</td>
+  <td>查看 GPU 状态（7.14.0 起取代 ROCm SMI）</td>
+  <td>nvidia-smi</td>
+</tr>
+</tbody>
+</table></div>
+<p>前四个来自原文的工具表；amd-smi 取自原文新闻里 7.14.0 的说明，NVIDIA 一列为笔者补充。</p>
+<h2 id="s6">六、资料也有“保质期”</h2>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>原文页面里有两处旧写法</div><div class="cb"><ul>
+<li><strong>PyTorch 的安装命令</strong>：工具表里写的是 <code>pip install torch --index-url https://download.pytorch.org/whl/rocm6.2</code>，这是 ROCm 6.2 时代的源。同一页的新闻写明，ROCm 10.0.0 的 pip 索引已经改为 <code>https://stable.repo.amd.com/rocm/whl-next/</code>，以第 00 篇的安装方式为准；</li>
+<li><strong>apt 包名</strong>：工具表里的 <code>hip-dev</code>、<code>rocprofiler</code> 是旧包名。同一页的新闻写明，7.14.0 起包名统一改成 <code>amdrocm-*</code> 前缀，旧名字可能装不上。具体包名以官方安装文档为准。</li>
+</ul>
+<p>看到一份教程，先看它对应哪个 ROCm 版本，再决定照不照做。</p>
+</div></div>
+<h2 id="s7">七、对照：NVIDIA 这边去哪查</h2>
+<div class="tbl"><table><thead>
+<tr>
+  <th>想知道什么</th>
+  <th>AMD / ROCm</th>
+  <th>NVIDIA / CUDA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>我的卡支不支持</td>
+  <td>ROCm 兼容性矩阵</td>
+  <td>CUDA 的 GPU 支持列表</td>
+</tr>
+<tr>
+  <td>卡的代号</td>
+  <td>gfx 代号（如 gfx1151）</td>
+  <td>计算能力（你的 4060 是 8.9，即 sm_89）</td>
+</tr>
+<tr>
+  <td>怎么写 GPU 代码</td>
+  <td>HIP 编程指南</td>
+  <td>CUDA C++ Programming Guide</td>
+</tr>
+<tr>
+  <td>性能分析</td>
+  <td>rocprof</td>
+  <td>Nsight Systems / Nsight Compute</td>
+</tr>
+<tr>
+  <td>去哪提问</td>
+  <td>ROCm GitHub Discussions</td>
+  <td>NVIDIA Developer Forums</td>
+</tr>
+</tbody>
+</table></div>
+<p>NVIDIA 一列为笔者补充。</p>
+<figure class="fig" id="fig-where"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f227m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#D08158" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f227m1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#B8983E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f227m2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#6E9A66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f227m3" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#4F9C8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f227m4" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#5F86B0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f227m5" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8676BC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="370" rx="16" fill="#FFFDF9"/><text x="390.0" y="32.0" font-size="15" fill="#5F584F" text-anchor="middle" font-weight="700">这一章在 AI 软件栈的哪一层？</text><rect x="40.0" y="52.0" width="488.0" height="40.0" rx="10" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="58.0" y="77.0" font-size="14.5" fill="#79482F" text-anchor="start" font-weight="700">应用与 Agent</text><text x="190.0" y="77.0" font-size="11.5" fill="#94664D" text-anchor="start">聊天机器人 · RAG · 智能体 · 你的项目</text><path d="M534.0 72.0 L562.0 72.0" fill="none" stroke="#D08158" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f227m0)"/><text x="569.0" y="77.0" font-size="12.5" fill="#79482F" text-anchor="start" font-weight="600">部署与应用文档</text><rect x="40.0" y="102.0" width="488.0" height="40.0" rx="10" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="58.0" y="127.0" font-size="14.5" fill="#62521E" text-anchor="start" font-weight="700">推理 / 训练框架</text><text x="190.0" y="127.0" font-size="11.5" fill="#7F6F3A" text-anchor="start">vLLM · llama.cpp · Ollama · LM Studio · PyTorch</text><path d="M534.0 122.0 L562.0 122.0" fill="none" stroke="#B8983E" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f227m1)"/><text x="569.0" y="127.0" font-size="12.5" fill="#62521E" text-anchor="start" font-weight="600">框架安装入口</text><rect x="40.0" y="152.0" width="488.0" height="40.0" rx="10" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="58.0" y="177.0" font-size="14.5" fill="#3A5836" text-anchor="start" font-weight="700">加速计算库</text><text x="190.0" y="177.0" font-size="11.5" fill="#5A7755" text-anchor="start">rocBLAS · MIOpen · RCCL（≈ cuBLAS · cuDNN · NCCL）</text><path d="M534.0 172.0 L562.0 172.0" fill="none" stroke="#6E9A66" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f227m2)"/><text x="569.0" y="177.0" font-size="12.5" fill="#3A5836" text-anchor="start" font-weight="600">库文档</text><rect x="40.0" y="202.0" width="488.0" height="40.0" rx="10" fill="#E4F4F0" stroke="#97CABF" stroke-width="1.2"></rect><text x="58.0" y="227.0" font-size="14.5" fill="#2E5D55" text-anchor="start" font-weight="700">编程模型与编译器</text><text x="190.0" y="227.0" font-size="11.5" fill="#4F7971" text-anchor="start">HIP · hipcc（≈ CUDA · nvcc）</text><path d="M534.0 222.0 L562.0 222.0" fill="none" stroke="#4F9C8E" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f227m3)"/><text x="569.0" y="227.0" font-size="12.5" fill="#2E5D55" text-anchor="start" font-weight="600">HIP 编程指南</text><rect x="40.0" y="252.0" width="488.0" height="40.0" rx="10" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="58.0" y="277.0" font-size="14.5" fill="#32506D" text-anchor="start" font-weight="700">驱动与运行时</text><text x="190.0" y="277.0" font-size="11.5" fill="#56718C" text-anchor="start">ROCm 运行时 · amdgpu 内核驱动（≈ CUDA Driver）</text><path d="M534.0 272.0 L562.0 272.0" fill="none" stroke="#5F86B0" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f227m4)"/><text x="569.0" y="277.0" font-size="12.5" fill="#32506D" text-anchor="start" font-weight="600">兼容性矩阵</text><rect x="40.0" y="302.0" width="488.0" height="40.0" rx="10" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="58.0" y="327.0" font-size="14.5" fill="#4C4278" text-anchor="start" font-weight="700">硬件</text><text x="190.0" y="327.0" font-size="11.5" fill="#6A6195" text-anchor="start">Radeon / Instinct GPU · Ryzen AI NPU（≈ NVIDIA GPU）</text><path d="M534.0 322.0 L562.0 322.0" fill="none" stroke="#8676BC" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f227m5)"/><text x="569.0" y="327.0" font-size="12.5" fill="#4C4278" text-anchor="start" font-weight="600">架构白皮书、规格</text></svg></div><figcaption><b>图 4</b>　参考资料覆盖了软件栈的每一层。</figcaption></figure>
+<div class="co quiz"><div class="ct">📝 考验一下</div><div class="cb"><ol class="quizlist"><li><div class="q"><p>想知道自己的显卡在 ROCm 10.0.0 下支不支持，该查哪份资料？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>ROCm 兼容性矩阵（Compatibility Matrix）。</p>
+</div></details></li><li><div class="q"><p>Radeon 890M 的 gfx 代号是什么？属于哪个架构？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>gfx1150，RDNA 3.5。</p>
+</div></details></li><li><div class="q"><p>有人说“我的核显是 gfx3.5”，该怎么纠正？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>RDNA 3.5 对应的 gfx 代号是 gfx1150、gfx1151、gfx1152 这类，不存在“gfx3.5”。</p>
+</div></details></li><li><div class="q"><p>教程里写 pip install torch --index-url https://download.pytorch.org/whl/rocm6.2，能直接照做吗？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>不能。那是 ROCm 6.2 时代的源；ROCm 10.0.0 的 pip 索引是 stable.repo.amd.com/rocm/whl-next/，按第 00 篇安装。</p>
+</div></details></li><li><div class="q"><p>hello-rocm Skill 要放到 Claude Code 的哪个目录？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>项目里的 .claude/skills/ 目录下，比如 .claude/skills/hello-rocm。</p>
+</div></details></li></ol></div></div>
+<div class="co now"><div class="ct">🌱 学之前 → 现在你能</div><div class="cb"><ul>
+<li>把 hello-rocm Skill 加载进自己的 AI 编程工具</li>
+<li>按问题类型找到对应的官方入口</li>
+<li>从产品名查到架构和 gfx 代号</li>
+<li>说出 ROCm 从 7.10 到 10.0.0 的主要变化</li>
+<li>认出过时的安装命令</li>
+</ul>
+</div></div>
+<div class="co cheer"><div class="ct">💌 给你的话</div><div class="cb"><p>会找资料，是自学能走多远的关键。这一篇没有新的公式和代码，可它给你的是一张地图：以后不管遇到新显卡、新版本还是新报错，你都知道先去哪里看。</p>
+<p>最后一篇是 AMD YES 项目合集：看看大家用 AMD 显卡做出了哪些有意思的东西，也给你下一步的实践找个方向。</p>
+</div></div>
+
+<div class="done"><button id="donebtn" data-key="notes-read-infra-12">✓ 我读完这一章了</button></div>
+<nav class="pager"><a href="11-custom-op.htm"><small>← 上一章</small>11 把 HIP 算子接进 PyTorch · 手写一个融合的 Swish，前向反向都自己来</a><a class="nx" href="13-amd-yes.htm"><small>下一章 →</small>13 AMD YES 项目合集 · 11 个实战项目，挑一个开始动手</a></nav>
+<div class="src">笔记依据：Datawhale · hello-rocm · <code>docs/zh/04-references/index.md</code>（依据 GitHub master@c7ff1f2，2026-12-08 的版本）。图均为笔记自绘；数字以原文为准。</div>
+</main></div>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('aside.toc a[href^="#"]'));
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var hs=[].slice.call(document.querySelectorAll('main h2[id]'));
+function spy(){var cur=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<120)cur=hs[i].id;}
+links.forEach(function(a){a.classList.remove('on');});if(cur&&map[cur])map[cur].classList.add('on');}
+document.addEventListener('scroll',spy,{passive:true});spy();
+var b=document.getElementById('donebtn');if(b){var key=b.getAttribute('data-key');
+function paint(){var on=LS.get(key)==='1';b.classList.toggle('on',on);b.textContent=on?'✓ 已读完（再点一下取消）':'✓ 我读完这一章了';}
+b.onclick=function(){LS.set(key,LS.get(key)==='1'?'0':'1');paint();};paint();}
+})();
+</script>
+
+</body></html>

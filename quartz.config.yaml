@@ -215,6 +215,8 @@ plugins:
       group: toolbar
   - source: "@quartz-community/breadcrumbs"
     enabled: true
+    options:
+      rootName: 首页 # 面包屑最左边那一格，指向总首页
     layout:
       position: beforeBody
       priority: 5
@@ -232,6 +234,8 @@ plugins:
     options:
       links:
         How-Agentic 教程: https://datawhalechina.github.io/how-agentic/zh/
+        agentic-rl-lab 教程: https://datawhalechina.github.io/agentic-rl-lab/
+        hello-rocm 教程: https://github.com/datawhalechina/hello-rocm
         Quartz: https://quartz.jzhao.xyz
     layout:
       position: footer

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 Search-R1 · Agentic RL 图文笔记</title>
+<script>
+window.LS={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+(function(){var k='notes-theme',r=document.documentElement,s=LS.get(k);if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=dark?'light':'dark';r.setAttribute('data-theme',n);LS.set(k,n);};})();
+</script>
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFDF9;--fg:#3A3732;--fg2:#5B544B;--mut:#7E766B;--line:#E6DFD3;--line2:#D6CCBD;--sage:#4F7A48;--sage-s:#A7C59F;--sage-bg:#EEF5EB;--sky:#436E9A;--sky-s:#A0BBD6;--sky-bg:#EAF1F8;--lilac:#6A5BA3;--lilac-s:#B7ABD8;--lilac-bg:#F2EFF9;--peach:#A85F38;--peach-s:#EAB999;--peach-bg:#FCF0E8;--butter:#86691F;--butter-s:#DEC98D;--butter-bg:#FAF4E1;--rose:#9E4F5F;--rose-s:#DFACB4;--rose-bg:#FAEDEF;--mint:#3A7D71;--mint-s:#97CABF;--mint-bg:#E8F5F2;--code:#F4F0E9;--hl:#FBEFC8;--shadow:0 1px 2px rgba(80,60,40,.05),0 12px 32px -14px rgba(80,60,40,.16);--figfilter:none}
+:root[data-theme=dark]{--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1D1C1A;--paper:#252321;--fg:#E8E2D8;--fg2:#CBC3B6;--mut:#A0988C;--line:#36332F;--line2:#47433D;--sage:#9CC594;--sage-s:#5C7A56;--sage-bg:#232E25;--sky:#9BBBDD;--sky-s:#56708C;--sky-bg:#212A34;--lilac:#B8ABE3;--lilac-s:#6A6095;--lilac-bg:#2A2636;--peach:#E8AE8A;--peach-s:#8C6048;--peach-bg:#33271F;--butter:#DCC57E;--butter-s:#7E6E3A;--butter-bg:#302B1D;--rose:#E3A6B2;--rose-s:#8A5862;--rose-bg:#33242A;--mint:#8FCDBF;--mint-s:#4C7D74;--mint-bg:#1F2F2C;--code:#2A2825;--hl:#4A4126;--shadow:none;--figfilter:brightness(.9) contrast(1.03)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.86 'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sky) 30%,transparent)}
+a:hover{border-bottom-color:var(--sky)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 22px;font-size:14px}
+.top a{border:0;color:var(--fg2)}.top a:hover{color:var(--fg)}
+.top .crumb{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.top .nav a{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);margin-left:6px;white-space:nowrap}
+.top button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--fg2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;padding:0 22px}
+aside.toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:30px 4px 30px 0;font-size:13.5px;line-height:1.6}
+aside.toc .tt{font-weight:700;color:var(--mut);letter-spacing:.08em;font-size:12px;margin-bottom:10px}
+aside.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+aside.toc li{margin:2px 0}
+aside.toc a{display:block;border:0;color:var(--fg2);padding:5px 10px;border-radius:9px;border-left:3px solid transparent}
+aside.toc a:hover{background:var(--paper)}
+aside.toc a.on{background:var(--paper);color:var(--fg);border-left-color:var(--lilac-s);font-weight:600}
+aside.toc .side{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line2);color:var(--mut);font-size:12.5px}
+main{min-width:0;max-width:820px;padding:30px 0 90px}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}aside.toc{display:none}}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px 36px 30px;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;right:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-bg),transparent);opacity:.95}
+.hero .no{position:relative;font:800 15px/1 Consolas,monospace;color:var(--accent);letter-spacing:.12em}
+.hero h1{position:relative;font-size:34px;line-height:1.3;margin:12px 0 6px;font-weight:800;letter-spacing:.01em}
+.hero .sub{position:relative;font-size:18px;color:var(--fg2);margin:0 0 16px}
+.hero .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--fg2)}
+.hero .promise{position:relative;margin:0;padding:14px 16px;border-radius:14px;background:var(--accent-bg);color:var(--fg);font-size:15.5px}
+.hero .promise b{color:var(--accent)}
+h2{font-size:24px;line-height:1.4;margin:58px 0 16px;font-weight:800;display:flex;gap:12px;align-items:baseline}
+h2:before{content:"";flex:none;width:8px;height:22px;border-radius:4px;background:var(--accent-s);transform:translateY(3px)}
+h3{font-size:18.5px;margin:34px 0 10px;color:var(--fg)}
+h4{font-size:16.5px;margin:24px 0 6px;color:var(--fg2)}
+p{margin:12px 0}
+strong{color:var(--fg);font-weight:700}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px}
+ul,ol{padding-left:1.5em}li{margin:5px 0}li::marker{color:var(--mut)}
+hr{border:0;border-top:1px dashed var(--line2);margin:36px 0}
+code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.88em;background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:15px 18px;overflow:auto;font:13.6px/1.7 Consolas,'Cascadia Mono',monospace;margin:14px 0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}
+.hc{color:var(--sage)}.hs{color:var(--peach)}.hk{color:var(--lilac);font-weight:600}.hn{color:var(--sky)}
+.codecard{margin:20px 0}.codecard .cap{font-size:13px;color:var(--mut);margin:0 0 -6px 4px}
+.tbl{overflow:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:color-mix(in srgb,var(--bg) 70%,var(--paper));text-align:left;font-weight:700;color:var(--fg2)}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.m{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:1.06em;white-space:nowrap;color:var(--fg)}
+.formula{margin:20px 0;padding:18px 20px;border-radius:16px;background:var(--paper);border:1px dashed var(--line2);text-align:center}
+.formula .fm{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-size:22px;line-height:1.7}
+.formula .fm.multi{font-size:18.5px;line-height:1.95}
+.formula .fm .nt{font-family:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif;font-size:13.5px;color:var(--mut);margin-left:6px}
+.formula .fcap{font-size:13.5px;color:var(--mut);margin-top:6px}
+.c1{color:var(--sky);font-weight:700}.c2{color:var(--peach);font-weight:700}.c3{color:var(--lilac);font-weight:700}.c4{color:var(--sage);font-weight:700}.c5{color:var(--rose);font-weight:700}.c6{color:var(--butter);font-weight:700}
+.fig{margin:24px 0;padding:0}
+.fig .svgbox{background:#FFFDF9;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);filter:var(--figfilter)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13.5px;color:var(--mut);margin:9px 6px 0;line-height:1.65}
+.fig figcaption b{color:var(--fg2)}
+.fig.photo img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig.photo.zoomed{position:fixed;inset:0;z-index:200;margin:0;background:rgba(30,28,25,.88);overflow:auto;padding:24px;cursor:zoom-out}
+.fig.photo.zoomed .svgbox{display:inline-block;min-width:100%;border:0;border-radius:6px;background:#fff}
+.fig.photo.zoomed img{width:auto;max-width:none;cursor:zoom-out}
+.fig.photo.zoomed figcaption{color:#EDE7DD;position:sticky;left:0}
+.fig.photo.zoomed figcaption b{color:#fff}
+.src-tag{display:inline-block;margin-left:8px;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.co{margin:22px 0;padding:15px 20px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--line2);background:var(--paper)}
+.co .ct{font-weight:800;font-size:15px;margin-bottom:4px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.co .ct .sep{color:var(--mut);font-weight:400}
+.co .cb>:first-child{margin-top:4px}.co .cb>:last-child{margin-bottom:2px}
+.co.hook{background:var(--peach-bg);border-color:color-mix(in srgb,var(--peach-s) 55%,transparent);border-left-color:var(--peach-s)}.co.hook .ct{color:var(--peach)}
+.co.levels{background:var(--butter-bg);border-color:color-mix(in srgb,var(--butter-s) 55%,transparent);border-left-color:var(--butter-s)}.co.levels .ct{color:var(--butter)}
+.co.key{background:var(--lilac-bg);border-color:color-mix(in srgb,var(--lilac-s) 55%,transparent);border-left-color:var(--lilac-s)}.co.key .ct{color:var(--lilac)}
+.co.key .cb{font-size:17px}
+.co.tip{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.tip .ct{color:var(--sage)}
+.co.warn{background:var(--rose-bg);border-color:color-mix(in srgb,var(--rose-s) 55%,transparent);border-left-color:var(--rose-s)}.co.warn .ct{color:var(--rose)}
+.co.real{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.real .ct{color:var(--sky)}
+.co.prereq{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint-s) 55%,transparent);border-left-color:var(--mint-s)}.co.prereq .ct{color:var(--mint)}
+.co.see{background:var(--sky-bg);border-color:color-mix(in srgb,var(--sky-s) 55%,transparent);border-left-color:var(--sky-s)}.co.see .ct{color:var(--sky)}
+.co.note,.co.paper,.co.map{background:var(--paper)}.co.note .ct,.co.paper .ct,.co.map .ct{color:var(--fg2)}
+.co.quiz{background:var(--paper);border-left-color:var(--lilac-s)}.co.quiz .ct{color:var(--lilac);font-size:17px}
+.co.now{background:var(--sage-bg);border-color:color-mix(in srgb,var(--sage-s) 55%,transparent);border-left-color:var(--sage-s)}.co.now .ct{color:var(--sage);font-size:17px}
+.co.now ul{list-style:none;padding-left:4px}.co.now li{padding-left:28px;position:relative}
+.co.now li:before{content:"✓";position:absolute;left:2px;top:0;color:var(--sage);font-weight:800}
+.co.cheer{background:linear-gradient(135deg,var(--peach-bg),var(--lilac-bg));border-color:color-mix(in srgb,var(--peach-s) 45%,transparent);border-left-color:var(--peach-s)}.co.cheer .ct{color:var(--peach);font-size:17px}
+.co.cheer .cb{font-size:16.5px}
+details.co.deep{background:var(--paper);border-left-color:var(--lilac-s)}
+details.co.deep summary{cursor:pointer;font-weight:800;color:var(--lilac);font-size:15px;list-style:none}
+details.co.deep summary::-webkit-details-marker{display:none}
+details.co.deep summary:after{content:" ▸ 点开";font-weight:400;color:var(--mut);font-size:13px}
+details.co.deep[open] summary:after{content:" ▾ 收起"}
+.quizlist{list-style:none;counter-reset:q;padding:0;margin:8px 0 0}
+.quizlist>li{counter-increment:q;position:relative;padding:12px 16px 12px 52px;margin:12px 0;border-radius:14px;background:var(--lilac-bg);border:1px solid color-mix(in srgb,var(--lilac-s) 40%,transparent)}
+.quizlist>li:before{content:counter(q);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--lilac-s);color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:26px}
+.quizlist .q>:first-child{margin-top:0}.quizlist .q>:last-child{margin-bottom:4px}
+.quizlist summary{cursor:pointer;color:var(--lilac);font-size:14px;font-weight:600}
+.quizlist .a{margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px dashed var(--line2)}
+.quizlist .a>:first-child{margin-top:0}.quizlist .a>:last-child{margin-bottom:0}
+.lv{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap;font-weight:700}
+.lv i{font-style:normal;font-weight:600}
+.lv3{background:var(--peach-bg);color:var(--peach);border:1px solid var(--peach-s)}
+.lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
+.lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
+table.levels td:first-child{width:118px}
+.widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
+.widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.widget .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.widget input[type=range]{accent-color:var(--lilac);width:220px}
+.widget button{font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);cursor:pointer}
+.widget button.on{background:var(--lilac-bg);border-color:var(--lilac-s);color:var(--lilac);font-weight:700}
+.widget .out{font-family:Consolas,monospace;font-size:14px;color:var(--fg2)}
+.widget svg{display:block;width:100%;height:auto;background:#FFFDF9;border-radius:12px;border:1px solid var(--line);filter:var(--figfilter)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.pager a{display:block;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 18px;color:var(--fg)}
+.pager a:hover{border-color:var(--accent-s)}
+.pager small{display:block;color:var(--mut);font-size:12.5px}
+.pager .nx{text-align:right}
+.done{margin:40px 0 0;text-align:center}
+.done button{font:inherit;font-size:15px;padding:9px 22px;border-radius:999px;border:1px solid var(--sage-s);background:var(--sage-bg);color:var(--sage);cursor:pointer;font-weight:700}
+.done button.on{background:var(--sage-s);color:#fff}
+.src{font-size:13px;color:var(--mut);margin-top:28px;padding-top:14px;border-top:1px dashed var(--line2)}
+@media print{.top,aside.toc,.pager,.done{display:none}.wrap{display:block}details{display:block}}
+
+:root{--accent:var(--lilac);--accent-s:var(--lilac-s);--accent-bg:var(--lilac-bg)}</style></head>
+<body>
+<header class="top"><div class="in"><a href="../">🏠 总目录</a><span class="crumb">Datawhale · agentic-rl-lab</span><span class="sp"></span><span class="nav"><a href="10-agentopsd.htm" title="10 AgentOPSD · 把信用分配到每一轮交互">← 上一章</a><a href="12-retool.htm" title="12 ReTool · 把 Python 变成推理工具">下一章 →</a></span><button onclick="toggleTheme()" title="切换深浅色">◐</button></div></header>
+<div class="wrap">
+<aside class="toc"><div class="tt">本章目录</div><ol><li><a href="#s1">一、从 RAG 到 Search-R1</a></li><li><a href="#s2">二、课程怎么复现的</a></li><li><a href="#s3">三、一次训练 step，拆开看</a></li><li><a href="#s4">四、结果</a></li><li><a href="#s5">五、训练时最该看哪些指标</a></li></ol><div class="side">Agentic RL · 第 11 篇<br>先看图，再看字；★★★ 的地方多停一会儿。</div></aside>
+<main>
+<section class="hero"><div class="no">AGENTIC RL · 11</div><h1>Search-R1</h1><p class="sub">学会在思考中搜索</p><div class="chips"><span class="chip">工具与环境</span><span class="chip">难度 ★★☆</span><span class="chip">阅读约 12 分钟</span><span class="chip">7 张图</span><span class="chip"><a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/search-r1/" target="_blank" rel="noopener">原文 ↗</a></span></div><p class="promise">读完你能：对比传统 RAG 和 Search-R1，说出模型要学会的四个决策；画出多轮搜索轨迹里哪些 token 进 loss；手算三档 reward 的组内 advantage；解释第一次搜索后轨迹为什么要单独采样；读懂“每个数据集只有 10 题”的评测，并知道先查环境、再解释策略。</p></section>
+<div class="co hook"><div class="ct">✨ 眼前一亮<span class="sep">·</span>训练 200 步的模型搜得更少、更快，却答错了</div><div class="cb"><p>同一道多跳题：Base 搜了 4 次，最后一轮还在搜，没写出答案；训练 50 步后，模型 3 次搜索就顺着证据链答对；训练到 200 步，它只搜 2 次就作答，却在中途<strong>把人换错了</strong>。</p>
+<p><figure class="fig" id="fig-traj"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f81m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="400" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">同一道多跳题，三个 checkpoint 的真实表现（MuSiQue dev_2223）</text><rect x="20.0" y="44.0" width="740.0" height="62.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="36.0" y="68.0" font-size="12.3" fill="#3B3833" text-anchor="start">问题：Francisco Vázquez 的出生地在某个大陆上。一位为英格兰航行的意大利航海家探索过这个大陆的东海岸。</text><text x="36.0" y="92.0" font-size="12.3" fill="#3B3833" text-anchor="start">这位航海家的孩子叫什么？</text><text x="744.0" y="92.0" font-size="12.3" fill="#3A5836" text-anchor="end" font-weight="700">标准答案：Sebastian Cabot</text><text x="24.0" y="134.0" font-size="13.5" fill="#3B3833" text-anchor="start" font-weight="700">Base · Qwen3.5-4B</text><text x="24.0" y="154.0" font-size="11.5" fill="#8C847A" text-anchor="start">4 次搜索 · 5 轮</text><rect x="20.0" y="166.0" width="234.0" height="62.0" rx="12" fill="#FAE9EB" stroke="#DFACB4" stroke-width="1.2"></rect><text x="137.0" y="191.0" font-size="12.8" fill="#75404A" text-anchor="middle" font-weight="700">最后一轮还在调用搜索</text><text x="137.0" y="213.0" font-size="11.5" fill="#5F584F" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">query: “John Cabot son name”</text><path d="M137.0 230.0 L137.0 250.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f81m0)"/><rect x="20.0" y="252.0" width="234.0" height="62.0" rx="12" fill="#FAE9EB" stroke="#DFACB4" stroke-width="1.2"></rect><text x="137.0" y="277.0" font-size="12.8" fill="#75404A" text-anchor="middle" font-weight="700">没有写出 Answer</text><text x="137.0" y="299.0" font-size="11.5" fill="#5F584F" text-anchor="middle">格式不合法 · reward = −0.1</text><text x="137.0" y="340.0" font-size="12.5" fill="#75404A" text-anchor="middle" font-weight="700">搜得最多，却一直没作答</text><text x="277.0" y="134.0" font-size="13.5" fill="#3B3833" text-anchor="start" font-weight="700">RL Step 50</text><text x="277.0" y="154.0" font-size="11.5" fill="#8C847A" text-anchor="start">3 次搜索 · 4 轮</text><rect x="273.0" y="166.0" width="234.0" height="62.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="390.0" y="191.0" font-size="12.8" fill="#3A5836" text-anchor="middle" font-weight="700">多跳证据链完整</text><text x="390.0" y="213.0" font-size="11.5" fill="#5F584F" text-anchor="middle">John Cabot → 他的孩子</text><path d="M390.0 230.0 L390.0 250.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f81m0)"/><rect x="273.0" y="252.0" width="234.0" height="62.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="390.0" y="277.0" font-size="12.8" fill="#3A5836" text-anchor="middle" font-weight="700">Answer: Sebastian Cabot</text><text x="390.0" y="299.0" font-size="11.5" fill="#5F584F" text-anchor="middle">格式正确 · EM ✓ · reward = 1.0</text><text x="390.0" y="340.0" font-size="12.5" fill="#3A5836" text-anchor="middle" font-weight="700">这道题表现最好</text><text x="530.0" y="134.0" font-size="13.5" fill="#3B3833" text-anchor="start" font-weight="700">RL Step 200</text><text x="530.0" y="154.0" font-size="11.5" fill="#8C847A" text-anchor="start">2 次搜索 · 3 轮</text><rect x="526.0" y="166.0" width="234.0" height="62.0" rx="12" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="643.0" y="191.0" font-size="12.8" fill="#62521E" text-anchor="middle" font-weight="700">搜索链更短</text><text x="643.0" y="213.0" font-size="11.5" fill="#5F584F" text-anchor="middle">中途换成了 Verrazzano</text><path d="M643.0 230.0 L643.0 250.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f81m0)"/><rect x="526.0" y="252.0" width="234.0" height="62.0" rx="12" fill="#FAE9EB" stroke="#DFACB4" stroke-width="1.2"></rect><text x="643.0" y="277.0" font-size="12.8" fill="#75404A" text-anchor="middle" font-weight="700">Answer: Giovanni da Verrazzano</text><text x="643.0" y="299.0" font-size="11.5" fill="#5F584F" text-anchor="middle">格式正确 · EM ✗ · reward = 0.0</text><text x="643.0" y="340.0" font-size="12.5" fill="#62521E" text-anchor="middle" font-weight="700">更短 ≠ 更好</text><text x="390.0" y="382.0" font-size="11.3" fill="#8C847A" text-anchor="middle">来自课程早期一次训练保存的单条评测记录（课程原图重绘）。只是一个案例，整体成绩要看汇总评测。</text></svg></div><figcaption><b>图 1</b>　课程保存的一条真实评测轨迹（重绘为中文）。</figcaption></figure></p>
+<p>这就是 Agentic RL 的样子：模型不只是在“答题”，而是在学一连串<strong>决策</strong>：要不要搜、搜什么、看到结果后信谁、什么时候停。这一章是整门课第一次让模型在训练中真正<strong>调用工具</strong>。</p>
+</div></div>
+<div class="co levels"><div class="ct">🎯 本章重点与深度</div><div class="cb"><div class="tbl"><table class="levels"><thead><tr><th>深度</th><th>知识点</th><th>学到什么程度</th></tr></thead><tbody><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>推理与搜索交替</td><td>能对比传统 RAG 和 Search-R1，说出模型要学会的四个决策</td></tr><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>搜索结果不训练</td><td>能画出多轮轨迹的 token 分类，说清哪些 token 进 loss</td></tr><tr><td><span class="lv lv3">★★★<i>掌握</i></span></td><td>组内 advantage</td><td>能手算三档 reward 下的 A = r − 组均值</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>轨迹分叉</td><td>知道第一次搜索后为什么要改成每条轨迹单独采样</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>环境是实验变量</td><td>知道先看 search/success_rate、error_rate，再解读 reward</td></tr><tr><td><span class="lv lv2">★★<i>理解</i></span></td><td>读评测</td><td>知道 EM、Macro EM 的含义，以及“一格 = 1 题”</td></tr><tr><td><span class="lv lv1">★<i>知道</i></span></td><td>成本与基建</td><td>知道原论文要约 160 GB 索引和约 180 GB 内存，本章换成在线搜索</td></tr></tbody></table></div></div></div>
+<h2 id="s1">一、从 RAG 到 Search-R1</h2>
+<figure class="fig" id="fig-rag"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f82m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="300" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="14.5" fill="#3B3833" text-anchor="middle" font-weight="700">传统 RAG 只在回答前检索一次；Search-R1 让模型在推理中自己决定搜几次、搜什么</text><text x="20.0" y="66.0" font-size="13" fill="#3B3833" text-anchor="start" font-weight="700">传统 RAG</text><rect x="20.0" y="78.0" width="70.0" height="36.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="55.0" y="100.5" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">问题</text><path d="M92.0 96.0 L112.0 96.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f82m0)"/><rect x="114.0" y="78.0" width="110.0" height="36.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="169.0" y="100.5" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="700">检索一次</text><path d="M226.0 96.0 L246.0 96.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f82m0)"/><rect x="248.0" y="78.0" width="150.0" height="36.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="323.0" y="100.5" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">结果塞进 prompt</text><path d="M400.0 96.0 L420.0 96.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f82m0)"/><rect x="422.0" y="78.0" width="80.0" height="36.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="462.0" y="100.5" font-size="12.5" fill="#4C4278" text-anchor="middle" font-weight="700">回答</text><text x="530.0" y="101.0" font-size="12" fill="#75404A" text-anchor="start">多跳问题一次搜不全</text><text x="20.0" y="152.0" font-size="13" fill="#3B3833" text-anchor="start" font-weight="700">Search-R1</text><text x="120.0" y="152.0" font-size="12" fill="#5F584F" text-anchor="start">例：《小王子》的作者出生在哪个国家？</text><rect x="20.0" y="164.0" width="52.0" height="50.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="46.0" y="193.5" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">问题</text><path d="M74.0 189.0 L92.0 189.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f82m0)"/><rect x="94.0" y="164.0" width="142.0" height="50.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="165.0" y="185.1" font-size="12.5" fill="#4C4278" text-anchor="middle" font-weight="700">搜索 ①</text><text x="165.0" y="202.4" font-size="10.8" fill="#6A6195" text-anchor="middle">Little Prince author</text><path d="M238.0 189.0 L256.0 189.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f82m0)"/><rect x="258.0" y="164.0" width="106.0" height="50.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="311.0" y="185.1" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">结果</text><text x="311.0" y="202.4" font-size="10.8" fill="#746D64" text-anchor="middle">Saint-Exupéry</text><path d="M366.0 189.0 L384.0 189.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f82m0)"/><rect x="386.0" y="164.0" width="160.0" height="50.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="466.0" y="185.1" font-size="12.5" fill="#4C4278" text-anchor="middle" font-weight="700">搜索 ②</text><text x="466.0" y="202.4" font-size="10.8" fill="#6A6195" text-anchor="middle">Saint-Exupéry birthplace</text><path d="M548.0 189.0 L566.0 189.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f82m0)"/><rect x="568.0" y="164.0" width="78.0" height="50.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="607.0" y="185.1" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">结果</text><text x="607.0" y="202.4" font-size="10.8" fill="#746D64" text-anchor="middle">France</text><path d="M648.0 189.0 L666.0 189.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f82m0)"/><rect x="668.0" y="164.0" width="98.0" height="50.0" rx="12" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"></rect><text x="717.0" y="185.1" font-size="12.5" fill="#3A5836" text-anchor="middle" font-weight="700">Answer:</text><text x="717.0" y="202.4" font-size="10.8" fill="#5A7755" text-anchor="middle">France</text><text x="20.0" y="258.0" font-size="12.5" fill="#3B3833" text-anchor="start" font-weight="700">模型要学会的 4 个决策：</text><rect x="205.5" y="241.0" width="89.0" height="24.0" rx="12.0" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1"/><text x="250.0" y="257.1" font-size="11.5" fill="#4C4278" text-anchor="middle" font-weight="600">信息够不够？</text><rect x="320.3" y="241.0" width="139.5" height="24.0" rx="12.0" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1"/><text x="390.0" y="257.1" font-size="11.5" fill="#4C4278" text-anchor="middle" font-weight="600">下一条 query 写什么？</text><rect x="468.2" y="241.0" width="123.5" height="24.0" rx="12.0" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1"/><text x="530.0" y="257.1" font-size="11.5" fill="#4C4278" text-anchor="middle" font-weight="600">哪个实体是下一跳？</text><rect x="608.2" y="241.0" width="123.5" height="24.0" rx="12.0" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1"/><text x="670.0" y="257.1" font-size="11.5" fill="#4C4278" text-anchor="middle" font-weight="600">继续搜，还是作答？</text><text x="390.0" y="290.0" font-size="11.3" fill="#8C847A" text-anchor="middle">虚线框是工具返回的搜索结果（环境），实线紫框是模型自己生成的动作</text></svg></div><figcaption><b>图 2</b>　从“先检索再回答”到“边推理边搜索”。</figcaption></figure>
+<p>Search-R1 由 Bowen Jin 等人在 2025 年提出（arXiv 2503.09516）。传统 RAG 在回答前检索一次，对简单事实题很好用；但多跳问题要先找到中间实体，再拿它去搜下一跳。把这些步骤写在 prompt 里，模型只是“照着说明书临时操作”；Search-R1 用强化学习把<strong>推理与搜索交替进行</strong>学进参数里。</p>
+<div class="co key"><div class="ct">🔑 一句话记住<span class="sep">·</span>训练的是谁？</div><div class="cb"><p>训练对象只有大模型的 <strong>LoRA 权重</strong>。搜索引擎和 embedding 模型都是<strong>固定的环境</strong>。模型学的是：什么时候调用工具、怎样写 query、怎样使用返回的证据、什么时候停止搜索并作答。</p>
+</div></div>
+<div class="co prereq"><div class="ct">🧱 前置补给<span class="sep">·</span>什么是“多跳问题”？</div><div class="cb"><p>一跳就是一次查找。“《小王子》的作者出生在哪个国家？”需要两跳：先查作者是谁（Saint-Exupéry），再查他的出生国（France）。中间那个实体叫<strong>桥接实体</strong>，抓错了，后面全错。开头 Step 200 的失败，就是桥接实体从 John Cabot 换成了 Verrazzano。</p>
+</div></div>
+<h2 id="s2">二、课程怎么复现的</h2>
+<p>原版 Search-R1 基于 veRL，默认要下载 Wikipedia 语料和 E5 索引，再单独启动本地检索服务。作者实际下载解压后<strong>约 160 GB</strong>，训练时检索服务还需要<strong>约 180 GB 内存</strong>。课程把它换成了在线搜索，因为算法只要求一个接口：</p>
+<pre class="code" data-lang="text"><code>search(query) → observations
+</code></pre>
+<div class="tbl"><table><thead>
+<tr>
+  <th>搜索后端</th>
+  <th>返回内容</th>
+  <th>默认并发 / 超时</th>
+  <th>成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>DeepSeek 官方 Search API（默认）</td>
+  <td>Top 3 网页短摘要、标题、来源、URL</td>
+  <td>16 / 60 秒</td>
+  <td>每千次有效请求 5 元</td>
+</tr>
+<tr>
+  <td>Wikipedia Action API</td>
+  <td>Top 3 英文词条正文片段、URL</td>
+  <td>3 / 15 秒</td>
+  <td>免费，证据只限 Wikipedia</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table><thead>
+<tr>
+  <th>项目</th>
+  <th>本章实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>模型</td>
+  <td><code>Qwen/Qwen3.5-4B</code>，LoRA rank 32</td>
+</tr>
+<tr>
+  <td>训练数据</td>
+  <td>NQ 79,168 题 + HotpotQA 90,447 题 = 169,615 题</td>
+</tr>
+<tr>
+  <td>每步</td>
+  <td>8 道题 × 8 条轨迹 = 64 条</td>
+</tr>
+<tr>
+  <td>轨迹上限</td>
+  <td>最多搜索 4 次、6 个 assistant 轮次、8,192 tokens</td>
+</tr>
+<tr>
+  <td>Reward / Advantage / Loss</td>
+  <td>EM + Format / <code>reward − 组均值</code> / <code>importance_sampling</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>为什么作者觉得 PyTRIO 适合 Agentic RL？看计费方式：</p>
+<figure class="fig" id="fig-bill"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="270" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">按时间租卡 vs 按 token 计费：Agent 轨迹里有大量“等待”</text><text x="150.0" y="78.0" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="600">一步训练的时间线</text><rect x="160.0" y="58.0" width="54.0" height="32.0" rx="6" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="187.0" y="78.1" font-size="11.3" fill="#32506D" text-anchor="middle" font-weight="700">生成</text><rect x="217.0" y="58.0" width="66.0" height="32.0" rx="6" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="250.0" y="78.1" font-size="11.3" fill="#524C45" text-anchor="middle" font-weight="700">等搜索</text><rect x="286.0" y="58.0" width="46.0" height="32.0" rx="6" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="309.0" y="78.1" font-size="11.3" fill="#32506D" text-anchor="middle" font-weight="700">生成</text><rect x="335.0" y="58.0" width="70.0" height="32.0" rx="6" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="370.0" y="78.1" font-size="11.3" fill="#524C45" text-anchor="middle" font-weight="700">等搜索</text><rect x="408.0" y="58.0" width="40.0" height="32.0" rx="6" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="428.0" y="78.1" font-size="11.3" fill="#32506D" text-anchor="middle" font-weight="700">生成</text><rect x="451.0" y="58.0" width="104.0" height="32.0" rx="6" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="503.0" y="78.1" font-size="11.3" fill="#524C45" text-anchor="middle" font-weight="700">等最慢的轨迹</text><rect x="558.0" y="58.0" width="54.0" height="32.0" rx="6" fill="#FCEDE3" stroke="#EAB999" stroke-width="1.2"></rect><text x="585.0" y="78.1" font-size="11.3" fill="#79482F" text-anchor="middle" font-weight="700">训练</text><text x="150.0" y="136.0" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="600">租 GPU：按占用时间</text><rect x="160.0" y="116.0" width="452.0" height="32.0" rx="6" fill="#FAE9EB" stroke="#DFACB4" stroke-width="1.2"/><text x="386.0" y="137.0" font-size="12" fill="#75404A" text-anchor="middle" font-weight="600">从头到尾都计费：等待时 GPU 空转也要付钱</text><text x="150.0" y="194.0" font-size="12.5" fill="#3B3833" text-anchor="end" font-weight="600">PyTRIO：按 token</text><rect x="160.0" y="174.0" width="54.0" height="32.0" rx="6" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><rect x="217.0" y="174.0" width="66.0" height="32.0" rx="6" fill="none" stroke="#CDC4B6" stroke-width="1.2" stroke-dasharray="5 4"/><rect x="286.0" y="174.0" width="46.0" height="32.0" rx="6" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><rect x="335.0" y="174.0" width="70.0" height="32.0" rx="6" fill="none" stroke="#CDC4B6" stroke-width="1.2" stroke-dasharray="5 4"/><rect x="408.0" y="174.0" width="40.0" height="32.0" rx="6" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><rect x="451.0" y="174.0" width="104.0" height="32.0" rx="6" fill="none" stroke="#CDC4B6" stroke-width="1.2" stroke-dasharray="5 4"/><rect x="558.0" y="174.0" width="54.0" height="32.0" rx="6" fill="#EAF3E7" stroke="#A7C59F" stroke-width="1.2"/><text x="620.0" y="195.0" font-size="11.5" fill="#3A5836" text-anchor="start">等待不产生训练 token</text><text x="390.0" y="246.0" font-size="11.5" fill="#8C847A" text-anchor="middle">示意图，时长不按比例。算力本身仍有成本，只是不用为搜索和调度造成的空转买单。</text></svg></div><figcaption><b>图 3</b>　课程解释为什么按 token 计费更适合 Agentic RL（示意图）。</figcaption></figure>
+<div class="co real"><div class="ct">🔧 在真实项目里<span class="sep">·</span>一杯喜茶的由来</div><div class="cb"><p>课程早期实验的两笔 PyTRIO 会话：评测 ¥0.44、训练 ¥13.30，封面上“一杯喜茶”的说法就来自这组账单。之后换过搜索后端，旧 <code>deepseek-search</code> Evidence 接入的 20 步实验当日约消费 ¥14.06（含搜索模型的 token），不能当作官方 Search API 的成本记录。</p>
+</div></div>
+<h2 id="s3">三、一次训练 step，拆开看</h2>
+<p><strong>① 数据只有问题和答案。</strong> 没有人工写的 query，也没有示范轨迹。这不是 SFT 模仿某条固定搜索路径，而是让最终 reward 引导模型自己探索。</p>
+<p><strong>② 搜索被声明成工具。</strong> 用 Qwen3.5 自己的 chat template 注入 <code>search</code> 工具，模型生成结构化的 <code>&lt;tool_call&gt;</code>，代码解析出 query、执行真实搜索，再以 <code>role=&quot;tool&quot;</code> 把结果写回对话。query 超长或为空，会返回一条“看得见的工具错误”，让模型下一轮自己调整。</p>
+<p><strong>③ 一组轨迹会分叉。</strong> 这是多轮实现里最容易忽略的细节：</p>
+<figure class="fig" id="fig-fork"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f83m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#8C847A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="330" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">第一次搜索之后，8 条轨迹就分叉了：只能各自单独采样</text><rect x="20.0" y="52.0" width="150.0" height="44.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="95.0" y="70.0" font-size="12.5" fill="#524C45" text-anchor="middle" font-weight="700">共享 prompt P₀</text><text x="95.0" y="87.5" font-size="11" fill="#746D64" text-anchor="middle">同一道题</text><path d="M172.0 74.0 L202.0 74.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f83m0)"/><rect x="204.0" y="52.0" width="200.0" height="44.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="304.0" y="70.0" font-size="12.5" fill="#4C4278" text-anchor="middle" font-weight="700">sample_async</text><text x="304.0" y="87.5" font-size="11" fill="#6A6195" text-anchor="middle">num_samples = 8：一次请求</text><path d="M406.0 74.0 L436.0 74.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f83m0)"/><rect x="438.0" y="52.0" width="322.0" height="44.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="599.0" y="70.0" font-size="12.5" fill="#32506D" text-anchor="middle" font-weight="700">8 个第一轮回答</text><text x="599.0" y="87.5" font-size="11" fill="#56718C" text-anchor="middle">各自写出不同的 query，拿到不同的搜索结果</text><line x1="20.0" y1="118.0" x2="760.0" y2="118.0" stroke="#CDC4B6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="5 4"/><text x="390.0" y="138.0" font-size="12" fill="#5F584F" text-anchor="middle" font-weight="600">下一轮起：prompt 各不相同，不能再共用 num_samples = 8</text><text x="44.0" y="173.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">τ₀</text><text x="70.0" y="173.0" font-size="11.8" fill="#5F584F" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">P₀ + 回答0 + search(query0) + 结果0</text><path d="M412.0 168.0 L452.0 168.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f83m0)"/><rect x="454.0" y="153.0" width="196.0" height="30.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="552.0" y="172.1" font-size="11.3" fill="#4C4278" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">sample_async(num_samples = 1)</text><text x="44.0" y="209.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">τ₁</text><text x="70.0" y="209.0" font-size="11.8" fill="#5F584F" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">P₀ + 回答1 + search(query1) + 结果1</text><path d="M412.0 204.0 L452.0 204.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f83m0)"/><rect x="454.0" y="189.0" width="196.0" height="30.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="552.0" y="208.1" font-size="11.3" fill="#4C4278" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">sample_async(num_samples = 1)</text><text x="44.0" y="269.0" font-size="13" fill="#3B3833" text-anchor="middle" font-weight="700">τ₇</text><text x="70.0" y="269.0" font-size="11.8" fill="#5F584F" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">P₀ + 回答7 + search(query7) + 结果7</text><path d="M412.0 264.0 L452.0 264.0" fill="none" stroke="#8C847A" stroke-width="1.6" stroke-linecap="round" marker-end="url(#f83m0)"/><rect x="454.0" y="249.0" width="196.0" height="30.0" rx="12" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="552.0" y="268.1" font-size="11.3" fill="#4C4278" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">sample_async(num_samples = 1)</text><text x="44.0" y="239.0" font-size="14" fill="#8C847A" text-anchor="middle">⋮</text><text x="552.0" y="239.0" font-size="14" fill="#8C847A" text-anchor="middle">⋮</text><path d="M664,153 h10 V279 h-10" fill="none" stroke="#8C847A" stroke-width="1.5"/><text x="684.0" y="202.0" font-size="12" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">asyncio</text><text x="684.0" y="220.0" font-size="12" fill="#3B3833" text-anchor="start" font-family="Consolas,'Cascadia Mono','Courier New',monospace">.gather</text><text x="684.0" y="240.0" font-size="12" fill="#5F584F" text-anchor="start">一起并发</text><text x="390.0" y="314.0" font-size="12" fill="#3A5836" text-anchor="middle" font-weight="600">同一条轨迹内部严格串行（生成 → 搜索 → 再生成）；不同轨迹之间才并发</text></svg></div><figcaption><b>图 4</b>　分组采样在多轮工具调用下的写法（对应课程 rollout.py）。</figcaption></figure>
+<p><strong>④ 只看最终答案给 reward。</strong> 模型最后必须留下且只留下一个 <code>Answer: &lt;short answer&gt;</code>：</p>
+<div class="tbl"><table><thead>
+<tr>
+  <th>最终结果</th>
+  <th style="text-align:right">Reward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>格式合法且答案正确</td>
+  <td style="text-align:right">1.0</td>
+</tr>
+<tr>
+  <td>格式合法但答案错误</td>
+  <td style="text-align:right">0.0</td>
+</tr>
+<tr>
+  <td>格式不合法，或没有最终答案</td>
+  <td style="text-align:right">−0.1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>为什么不奖励“搜索次数”或“query 写得好”？</div><div class="cb"><p>中间奖励很容易被钻空子（reward hacking）：奖励搜索次数，模型会学会不停地搜；奖励关键词命中，模型会只优化 query 的表面形式。课程保持最简单的结果奖励：最后答对就行，中间怎么搜，让策略自己探索。</p>
+</div></div>
+<div class="co prereq"><div class="ct">🧱 前置补给<span class="sep">·</span>EM 和 Macro EM</div><div class="cb"><p><strong>EM（Exact Match，精确匹配）</strong>：从 <code>Answer:</code> 里取出答案，转小写、去标点和英文冠词、合并空格，和任意一个参考答案完全一致记 1，否则记 0，没有部分分。<strong>Macro EM</strong>：先分别算 7 个数据集的 EM，再等权平均，防止题多的数据集主导总分。本章每个数据集正好 10 题，所以 Macro EM 也等于 70 题的总正确率。</p>
+</div></div>
+<p><strong>⑤ 同一道题内部比较。</strong> A = r − 组内平均，不除以标准差：</p>
+<div class="widget" id="w-adv">
+<h5>🖐️ 点一点：8 条轨迹的 reward 变了，advantage 怎么变？</h5>
+<p class="hint">点击每条轨迹，在 1.0（答对）→ 0.0（答错）→ −0.1（格式不合法）之间切换。本章的 advantage = reward − 组内平均（不除以标准差）。</p>
+<svg id="adv-svg" viewBox="0 0 720 236" role="img" style="cursor:pointer"></svg>
+<p class="out" id="adv-out"></p>
+<script>
+(function(){
+  var R=[1,0,0,-0.1,1,0,0,-0.1],svg=document.getElementById('adv-svg'),out=document.getElementById('adv-out');
+  var name=function(r){return r===1?'答对':(r===0?'答错':'格式错')};
+  function draw(){
+    var m=R.reduce(function(a,b){return a+b},0)/8,h='',base=150,u=62;
+    h+='<line x1="40" y1="'+base+'" x2="700" y2="'+base+'" stroke="#CDC4B6"/><text x="34" y="'+(base+4)+'" font-size="11" text-anchor="end" fill="#8C847A">0</text>';
+    R.forEach(function(r,i){var cx=82+i*80,a=r-m,fill=r===1?'#E3EFE5':(r===0?'#EEE9E1':'#F6E1E1');
+      h+='<g data-i="'+i+'"><rect x="'+(cx-34)+'" y="8" width="68" height="44" rx="9" fill="'+fill+'" stroke="#CDC4B6"/><text x="'+cx+'" y="27" font-size="12" text-anchor="middle" fill="#3B3833">τ'+i+' · '+name(r)+'</text><text x="'+cx+'" y="44" font-size="12" font-weight="700" text-anchor="middle" fill="#3B3833">r = '+r+'</text></g>';
+      var hh=Math.abs(a)*u,y=a>=0?base-hh:base;
+      if(hh>0.3)h+='<rect x="'+(cx-16)+'" y="'+y.toFixed(1)+'" width="32" height="'+hh.toFixed(1)+'" rx="4" fill="'+(a>=0?'#3D84C6':'#D9804A')+'"><title>τ'+i+'：A = '+a.toFixed(3)+'</title></rect>';
+      h+='<text x="'+cx+'" y="'+(a>=0?(base-hh-6):(base+hh+15)).toFixed(1)+'" font-size="11.5" text-anchor="middle" fill="#5F584F">'+(a>0?'+':'')+a.toFixed(3)+'</text>';});
+    h+='<text x="700" y="228" font-size="11.5" text-anchor="end" fill="#8C847A">组内平均 = '+m.toFixed(3)+'</text>';
+    svg.innerHTML=h;
+    var same=R.every(function(r){return r===R[0]});
+    out.textContent=same?'8 条 reward 完全一样 → advantage 全是 0，这道题这一步不提供梯度。如果是搜索 API 出错让整组一起失败，这一轮 rollout 就白跑了。'
+      :'组内平均 '+m.toFixed(3)+'：比平均好的轨迹被推高（蓝），比平均差的被压低（橙）。同样是答错，组里答对的越多，它被压得越狠。';
+  }
+  svg.addEventListener('click',function(e){var g=e.target.closest('[data-i]');if(!g)return;var i=+g.getAttribute('data-i');R[i]=R[i]===1?0:(R[i]===0?-0.1:1);draw();});
+  draw();
+})();
+</script>
+</div>
+<p><strong>⑥ 搜索结果留在上下文，但不参与 loss。</strong> 这是 Search-R1 和单轮 GRPO 最值得讲清的地方：</p>
+<figure class="fig" id="fig-mask"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 240" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="240" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">多轮轨迹里，只有模型自己写的 token 参与训练</text><text x="100.0" y="82.0" font-size="12" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">token</text><text x="100.0" y="130.0" font-size="12" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">advantage</text><text x="100.0" y="160.0" font-size="12" fill="#5F584F" text-anchor="end" font-family="Consolas,'Cascadia Mono','Courier New',monospace">old logprob</text><rect x="112.0" y="58.0" width="100.0" height="40.0" rx="8" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2"></rect><text x="162.0" y="82.2" font-size="11.8" fill="#524C45" text-anchor="middle" font-weight="700">system + 问题</text><text x="162.0" y="130.0" font-size="12.5" fill="#8C847A" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">0</text><text x="162.0" y="160.0" font-size="11.5" fill="#8C847A" text-anchor="middle">0</text><rect x="216.0" y="58.0" width="92.0" height="40.0" rx="8" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="262.0" y="82.2" font-size="11.8" fill="#4C4278" text-anchor="middle" font-weight="700">调用 search</text><text x="262.0" y="130.0" font-size="13" fill="#4C4278" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">A</text><text x="262.0" y="160.0" font-size="11.5" fill="#5F584F" text-anchor="middle">采样时的值</text><rect x="312.0" y="58.0" width="150.0" height="40.0" rx="8" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="387.0" y="82.2" font-size="11.8" fill="#524C45" text-anchor="middle" font-weight="700">搜索结果（工具返回）</text><text x="387.0" y="130.0" font-size="12.5" fill="#8C847A" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">0</text><text x="387.0" y="160.0" font-size="11.5" fill="#8C847A" text-anchor="middle">0</text><rect x="466.0" y="58.0" width="92.0" height="40.0" rx="8" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="512.0" y="82.2" font-size="11.8" fill="#4C4278" text-anchor="middle" font-weight="700">调用 search</text><text x="512.0" y="130.0" font-size="13" fill="#4C4278" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">A</text><text x="512.0" y="160.0" font-size="11.5" fill="#5F584F" text-anchor="middle">采样时的值</text><rect x="562.0" y="58.0" width="104.0" height="40.0" rx="8" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="614.0" y="82.2" font-size="11.8" fill="#524C45" text-anchor="middle" font-weight="700">搜索结果</text><text x="614.0" y="130.0" font-size="12.5" fill="#8C847A" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">0</text><text x="614.0" y="160.0" font-size="11.5" fill="#8C847A" text-anchor="middle">0</text><rect x="670.0" y="58.0" width="92.0" height="40.0" rx="8" fill="#EFEBF8" stroke="#B7ABD8" stroke-width="1.2"></rect><text x="716.0" y="82.2" font-size="11.8" fill="#4C4278" text-anchor="middle" font-weight="700">Answer: …</text><text x="716.0" y="130.0" font-size="13" fill="#4C4278" text-anchor="middle" font-weight="700" font-family="Consolas,'Cascadia Mono','Courier New',monospace">A</text><text x="716.0" y="160.0" font-size="11.5" fill="#5F584F" text-anchor="middle">采样时的值</text><text x="390.0" y="198.0" font-size="11.8" fill="#5F584F" text-anchor="middle">搜索结果是环境写的，不是模型的动作：它留在上下文里影响后面的决策，但 advantage 和 old logprob 都填 0</text><text x="390.0" y="222.0" font-size="12" fill="#3A5836" text-anchor="middle" font-weight="600">不需要额外的 mask 字段：填 0 就等于把它 mask 掉</text></svg></div><figcaption><b>图 5</b>　一条多轮搜索轨迹的 token 分类（对应课程 train.py 的 build_datum）。</figcaption></figure>
+<pre class="code" data-lang="python"><code>full_tokens += delta_observation + turn.completion_tokens
+old_logprobs_by_token += [<span class="hn">0.0</span>] * len(delta_observation) + turn.logprobs
+advantages_by_token += [<span class="hn">0.0</span>] * len(delta_observation) + [trajectory.advantage] * len(turn.completion_tokens)
+</code></pre>
+<p><code>input_tokens</code>、<code>target_tokens</code>、<code>logprobs</code>、<code>advantages</code> 必须经过同一次右移、严格等长；old logprob 必须是 rollout 当时 sampler 的值，不能在模型更新后重算。</p>
+<p><strong>⑦ 整批更新一次。</strong> 64 条轨迹构造成 Datum，一次 <code>forward_backward</code> + 一次 <code>optim_step</code>。A = 0 的轨迹也留在 batch 里，好让归一化的分母是完整的 rollout 数（和第 08 章 GSPO 的分母处理一个道理）；整批都没有信号时跳过更新。</p>
+<h2 id="s4">四、结果</h2>
+<figure class="fig" id="fig-results"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="350" rx="16" fill="#FFFDF9"/><text x="390.0" y="28.0" font-size="15" fill="#3B3833" text-anchor="middle" font-weight="700">DeepSeek 官方搜索 · 固定 70 题：每个数据集只有 10 题，一格 = 1 题</text><line x1="40" y1="274" x2="740" y2="274" stroke="#CDC4B6" stroke-width="1.2"/><path d="M56.4 274.0 V183.0 Q56.4 179.0 60.4 179.0 H84.6 Q88.6 179.0 88.6 183.0 V274.0 Z" fill="#3D84C6"><title>2Wiki · Base: 50%</title></path><text x="72.5" y="173.0" font-size="10.5" fill="#5F584F" text-anchor="middle">50%</text><path d="M91.4 274.0 V202.0 Q91.4 198.0 95.4 198.0 H119.6 Q123.6 198.0 123.6 202.0 V274.0 Z" fill="#D9804A"><title>2Wiki · RL Step 30: 40%</title></path><text x="107.5" y="192.0" font-size="10.5" fill="#5F584F" text-anchor="middle">40%</text><text x="90.0" y="292.0" font-size="11.5" fill="#5F584F" text-anchor="middle">2Wiki</text><path d="M156.4 274.0 V145.0 Q156.4 141.0 160.4 141.0 H184.6 Q188.6 141.0 188.6 145.0 V274.0 Z" fill="#3D84C6"><title>Bamboogle · Base: 70%</title></path><text x="172.5" y="135.0" font-size="10.5" fill="#5F584F" text-anchor="middle">70%</text><path d="M191.4 274.0 V164.0 Q191.4 160.0 195.4 160.0 H219.6 Q223.6 160.0 223.6 164.0 V274.0 Z" fill="#D9804A"><title>Bamboogle · RL Step 30: 60%</title></path><text x="207.5" y="154.0" font-size="10.5" fill="#5F584F" text-anchor="middle">60%</text><text x="190.0" y="292.0" font-size="11.5" fill="#5F584F" text-anchor="middle">Bamboogle</text><path d="M256.4 274.0 V145.0 Q256.4 141.0 260.4 141.0 H284.6 Q288.6 141.0 288.6 145.0 V274.0 Z" fill="#3D84C6"><title>HotpotQA · Base: 70%</title></path><text x="272.5" y="135.0" font-size="10.5" fill="#5F584F" text-anchor="middle">70%</text><path d="M291.4 274.0 V145.0 Q291.4 141.0 295.4 141.0 H319.6 Q323.6 141.0 323.6 145.0 V274.0 Z" fill="#D9804A"><title>HotpotQA · RL Step 30: 70%</title></path><text x="307.5" y="135.0" font-size="10.5" fill="#5F584F" text-anchor="middle">70%</text><text x="290.0" y="292.0" font-size="11.5" fill="#5F584F" text-anchor="middle">HotpotQA</text><path d="M356.4 274.0 V259.0 Q356.4 255.0 360.4 255.0 H384.6 Q388.6 255.0 388.6 259.0 V274.0 Z" fill="#3D84C6"><title>MuSiQue · Base: 10%</title></path><text x="372.5" y="249.0" font-size="10.5" fill="#5F584F" text-anchor="middle">10%</text><path d="M391.4 274.0 V259.0 Q391.4 255.0 395.4 255.0 H419.6 Q423.6 255.0 423.6 259.0 V274.0 Z" fill="#D9804A"><title>MuSiQue · RL Step 30: 10%</title></path><text x="407.5" y="249.0" font-size="10.5" fill="#5F584F" text-anchor="middle">10%</text><text x="390.0" y="292.0" font-size="11.5" fill="#5F584F" text-anchor="middle">MuSiQue</text><path d="M456.4 274.0 V240.0 Q456.4 236.0 460.4 236.0 H484.6 Q488.6 236.0 488.6 240.0 V274.0 Z" fill="#3D84C6"><title>NQ · Base: 20%</title></path><text x="472.5" y="230.0" font-size="10.5" fill="#5F584F" text-anchor="middle">20%</text><path d="M491.4 274.0 V221.0 Q491.4 217.0 495.4 217.0 H519.6 Q523.6 217.0 523.6 221.0 V274.0 Z" fill="#D9804A"><title>NQ · RL Step 30: 30%</title></path><text x="507.5" y="211.0" font-size="10.5" fill="#5F584F" text-anchor="middle">30%</text><text x="490.0" y="292.0" font-size="11.5" fill="#5F584F" text-anchor="middle">NQ</text><path d="M556.4 274.0 V259.0 Q556.4 255.0 560.4 255.0 H584.6 Q588.6 255.0 588.6 259.0 V274.0 Z" fill="#3D84C6"><title>PopQA · Base: 10%</title></path><text x="572.5" y="249.0" font-size="10.5" fill="#5F584F" text-anchor="middle">10%</text><path d="M591.4 274.0 V221.0 Q591.4 217.0 595.4 217.0 H619.6 Q623.6 217.0 623.6 221.0 V274.0 Z" fill="#D9804A"><title>PopQA · RL Step 30: 30%</title></path><text x="607.5" y="211.0" font-size="10.5" fill="#5F584F" text-anchor="middle">30%</text><text x="590.0" y="292.0" font-size="11.5" fill="#5F584F" text-anchor="middle">PopQA</text><path d="M656.4 274.0 V183.0 Q656.4 179.0 660.4 179.0 H684.6 Q688.6 179.0 688.6 183.0 V274.0 Z" fill="#3D84C6"><title>TriviaQA · Base: 50%</title></path><text x="672.5" y="173.0" font-size="10.5" fill="#5F584F" text-anchor="middle">50%</text><path d="M691.4 274.0 V164.0 Q691.4 160.0 695.4 160.0 H719.6 Q723.6 160.0 723.6 164.0 V274.0 Z" fill="#D9804A"><title>TriviaQA · RL Step 30: 60%</title></path><text x="707.5" y="154.0" font-size="10.5" fill="#5F584F" text-anchor="middle">60%</text><text x="690.0" y="292.0" font-size="11.5" fill="#5F584F" text-anchor="middle">TriviaQA</text><rect x="649.3" y="60" width="11" height="11" rx="2.5" fill="#D9804A"/><text x="665.3" y="69.5" font-size="12" fill="#5F584F" text-anchor="start">RL Step 30</text><rect x="588.1" y="60" width="11" height="11" rx="2.5" fill="#3D84C6"/><text x="604.1" y="69.5" font-size="12" fill="#5F584F" text-anchor="start">Base</text><text x="390.0" y="318.0" font-size="12" fill="#5F584F" text-anchor="middle">Macro EM 40.00% → 42.86%（答对 28 → 30 题）；Format 82.86% → 91.43%（58 → 64 题）</text><text x="390.0" y="338.0" font-size="12" fill="#5F584F" text-anchor="middle">平均每题搜索 1.76 → 2.77 次；两次评测的搜索成功率都是 100%</text></svg></div><figcaption><b>图 6</b>　课程 readme：DeepSeek 官方 Search API，Base 与训练 30 步后的固定 70 题评测。</figcaption></figure>
+<div class="tbl"><table><thead>
+<tr>
+  <th>实验</th>
+  <th>Base Macro EM → 训练后</th>
+  <th>Base Format → 训练后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>DeepSeek 官方 Search API，30 步</td>
+  <td>40.00% → 42.86%（+2.86 pp）</td>
+  <td>82.86% → 91.43%（+8.57 pp）</td>
+</tr>
+<tr>
+  <td>旧 DeepSeek Evidence 后端，20 步（历史）</td>
+  <td>44.29% → 50.00%（+5.71 pp）</td>
+  <td>88.57% → 97.14%（+8.57 pp）</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co see"><div class="ct">🧪 亲眼看见<span class="sep">·</span>怎么读这两组结果</div><div class="cb"><ul>
+<li>两组实验的搜索环境不同，<strong>只能各自在同一环境内比较</strong>，不能混比；</li>
+<li>Format 在两组里都提高了 8.57 个百分点，最稳定；EM 有小幅提升；</li>
+<li>官方 API 这组里，2Wiki 和 Bamboogle 反而各少答对 1 题，NQ、PopQA、TriviaQA 多答对。每个数据集只有 10 题，单个数据集的涨跌基本就是一两道题的事；</li>
+<li>平均搜索次数从 1.76 涨到 2.77：训练确实改变了搜索行为。只有一次训练、70 道题，稳定性还需要更多实验确认。</li>
+</ul>
+</div></div>
+<h2 id="s5">五、训练时最该看哪些指标</h2>
+<div class="tbl"><table><thead>
+<tr>
+  <th>指标</th>
+  <th>它回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>reward/correct</code>、<code>reward/format</code></td>
+  <td>答对率变了吗？学会按格式结束了吗？</td>
+</tr>
+<tr>
+  <td><code>rollout/search_calls</code>、<code>rollout/turns</code></td>
+  <td>每条轨迹搜几次？变长还是变短？</td>
+</tr>
+<tr>
+  <td><code>rollout/degenerate_group_rate</code></td>
+  <td>多少道题整组 reward 相同、没有训练信号？</td>
+</tr>
+<tr>
+  <td><code>search/success_rate</code>、<code>search/error_rate</code></td>
+  <td>工具环境靠不靠得住？reward 有没有被外部错误污染？</td>
+</tr>
+<tr>
+  <td><code>search/latency</code></td>
+  <td>搜索是不是 rollout 的瓶颈？</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co warn"><div class="ct">⚠️ 容易踩坑<span class="sep">·</span>先查环境，再解释策略</div><div class="cb"><p>数学题的验证器是确定的，但搜索环境会超时、限流（429）、返回空结果，甚至随时间变化。如果 <code>reward/correct</code> 下跌、同时 <code>search/error_rate</code> 上升，<strong>不能马上说模型退化了</strong>。环境质量本身就是一个实验变量。</p>
+</div></div>
+<figure class="fig" id="fig-knobs"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 268" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><rect width="780" height="268" rx="16" fill="#FFFDF9"/><text x="390.0" y="34.0" font-size="15" fill="#5F584F" text-anchor="middle" font-weight="700">这一章动了哪个旋钮？</text><text x="390.0" y="84.0" font-size="27" text-anchor="middle" font-family="'Cambria Math',Cambria,'Times New Roman',serif"><tspan fill="#3B3833" font-weight="400">loss = − Σ  </tspan><tspan fill="#5F86B0" font-weight="700">mask</tspan><tspan fill="#3B3833" font-weight="400">  ×  </tspan><tspan fill="#B9B1A6" font-weight="700">A</tspan><tspan fill="#3B3833" font-weight="400">  ×  </tspan><tspan fill="#B9B1A6" font-weight="700">f(ratio)</tspan></text><rect x="30.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#E6EFF8" stroke="#A0BBD6" stroke-width="1.2"></rect><text x="145.0" y="143.1" font-size="15.5" fill="#32506D" text-anchor="middle" font-weight="700">① mask</text><text x="145.0" y="162.9" font-size="12.5" fill="#56718C" text-anchor="middle">哪些 token 参与学习</text><text x="145.0" y="204.0" font-size="12.5" fill="#32506D" text-anchor="middle"><tspan x="145.0" dy="0.0">搜索结果 token 填 0</tspan><tspan x="145.0" dy="18.1">只训练模型写的 query 和答案</tspan></text><rect x="113.0" y="106.0" width="64.0" height="20.0" rx="10.0" fill="#5F86B0" stroke="#5F86B0" stroke-width="1"/><text x="145.0" y="120.0" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="600">本章重点</text><rect x="275.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="390.0" y="143.1" font-size="15.5" fill="#524C45" text-anchor="middle" font-weight="700">② A 信号</text><text x="390.0" y="162.9" font-size="12.5" fill="#746D64" text-anchor="middle">好坏从哪来、有多大</text><text x="390.0" y="204.0" font-size="12.5" fill="#8C847A" text-anchor="middle">A = r − 组均值（不除以 std）</text><rect x="520.0" y="116.0" width="230.0" height="62.0" rx="12" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="635.0" y="143.1" font-size="15.5" fill="#524C45" text-anchor="middle" font-weight="700">③ f(ratio)</text><text x="635.0" y="162.9" font-size="12.5" fill="#746D64" text-anchor="middle">每步怎么更新、走多远</text><text x="635.0" y="204.0" font-size="12.5" fill="#8C847A" text-anchor="middle">importance_sampling</text></svg></div><figcaption><b>图 7</b>　Search-R1 的关键在 mask：环境返回的内容留在上下文里，但不进 loss。</figcaption></figure>
+<div class="co quiz"><div class="ct">📝 考验一下</div><div class="cb"><ol class="quizlist"><li><div class="q"><p>传统 RAG 和 Search-R1 最大的区别是什么？模型在 Search-R1 里要学会哪些决策？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>RAG 在回答前固定检索一次；Search-R1 把搜索变成推理过程中可以反复选择的动作。模型要学会：当前信息够不够、下一条 query 写什么、结果里哪个实体是下一跳、继续搜还是作答。</p>
+</div></details></li><li><div class="q"><p>一组 8 条轨迹的 reward 是 [1, 1, 0, 0, 0, 0, −0.1, −0.1]，各类轨迹的 advantage 是多少？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>组内平均 = (2 − 0.2) ÷ 8 = 0.225。答对：+0.775；答错：−0.225；格式错：−0.325。</p>
+</div></details></li><li><div class="q"><p>搜索结果 token 为什么要留在上下文里，又为什么不能参与训练？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>留着，是因为后面的决策要依赖它（模型得“看到”搜索结果）；不训练，是因为它是环境写的，不是模型的动作。拿它算梯度，等于逼模型去“背”搜索引擎返回的文字。</p>
+</div></details></li><li><div class="q"><p>第一轮可以用 <code>num_samples = 8</code> 一次采 8 条，为什么后面不行了？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>第一轮 8 条轨迹的 prompt 完全一样。之后每条轨迹写了不同的 query、拿到了不同的结果，prompt 各不相同，只能每条单独 <code>num_samples = 1</code>，再用 <code>asyncio.gather</code> 并发。</p>
+</div></details></li><li><div class="q"><p>训练中 <code>reward/correct</code> 突然下降，你第一步应该检查什么？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>先查环境指标：<code>search/success_rate</code>、<code>search/error_rate</code>、429 和超时率。如果是搜索出错让整组轨迹一起失败，问题出在环境，不在策略。</p>
+</div></details></li><li><div class="q"><p>为什么不直接奖励“搜索次数多”？</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>会导致 reward hacking：模型学会不停地搜，而不是更好地答题。只用最终答案给奖励，搜索策略交给模型自己探索。</p>
+</div></details></li></ol></div></div>
+<div class="co now"><div class="ct">🌱 学之前 → 现在你能</div><div class="cb"><ul>
+<li>说清 Search-R1 和传统 RAG 的区别，以及模型要学的四个决策</li>
+<li>画出多轮搜索轨迹的 token 分类，知道搜索结果填 0 不训练</li>
+<li>手算三档 reward 的组内 advantage</li>
+<li>解释轨迹分叉后为什么要单独采样、再并发</li>
+<li>用“先查环境、再解释策略”的顺序读训练曲线</li>
+</ul>
+</div></div>
+<div class="co cheer"><div class="ct">💌 给你的话</div><div class="cb"><p>从这一章开始，你的模型第一次“走出”了自己的脑袋，去和真实世界打交道。你会发现，Agentic RL 的大部分难点并不在公式里，而在环境、对齐和账单里。能注意到这些，说明你已经在用工程师的眼光看算法了。</p>
+<p>下一章 ReTool，工具从搜索引擎换成 Python 解释器：模型要学会在数学推理中途写代码、跑代码、再根据结果继续推理。</p>
+</div></div>
+
+<div class="done"><button id="donebtn" data-key="notes-read-rl-11">✓ 我读完这一章了</button></div>
+<nav class="pager"><a href="10-agentopsd.htm"><small>← 上一章</small>10 AgentOPSD · 把信用分配到每一轮交互</a><a class="nx" href="12-retool.htm"><small>下一章 →</small>12 ReTool · 把 Python 变成推理工具</a></nav>
+<div class="src">笔记依据：Datawhale · agentic-rl-lab · <code>experiments/search-r1/readme.md</code>（主要依据本地仓库 main@75fbe27（2026-11-17）；17 ToolRL、18 SWE-Gym 依据 GitHub main@6065110（2026-12-07））。图均为笔记自绘；数字以原文为准。</div>
+</main></div>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('aside.toc a[href^="#"]'));
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var hs=[].slice.call(document.querySelectorAll('main h2[id]'));
+function spy(){var cur=null;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<120)cur=hs[i].id;}
+links.forEach(function(a){a.classList.remove('on');});if(cur&&map[cur])map[cur].classList.add('on');}
+document.addEventListener('scroll',spy,{passive:true});spy();
+var b=document.getElementById('donebtn');if(b){var key=b.getAttribute('data-key');
+function paint(){var on=LS.get(key)==='1';b.classList.toggle('on',on);b.textContent=on?'✓ 已读完（再点一下取消）':'✓ 我读完这一章了';}
+b.onclick=function(){LS.set(key,LS.get(key)==='1'?'0':'1');paint();};paint();}
+})();
+</script>
+
+</body></html>
