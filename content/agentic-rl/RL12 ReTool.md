@@ -39,7 +39,7 @@ updated: 2026-12-17
 长推理（long CoT）让模型的数学能力上了一个台阶，但纯文本推理有个绕不开的弱点：**复杂计算只能靠“心算”**。开根号、解高次方程、大规模枚举……草稿打得越长，越容易在中间某一步算错，而且自己不知道。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/12-retool.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/12-retool.htm#w-mental" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 ReTool 来自字节跳动 Seed 团队（Jiazhan Feng 等，2025 年 4 月，arXiv 2504.11536），两个关键设定：
 

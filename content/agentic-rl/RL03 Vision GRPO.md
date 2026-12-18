@@ -160,7 +160,7 @@ uv run python experiments/vision-grpo/train.py \
 *图：评测结果（课程 readme）。条件准确率由表中数字计算。*
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/03-vision-grpo.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/03-vision-grpo.htm#w-decomp" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!warning] 容易踩坑 · 训练后还剩 9 道题没写出答案
 > 这 9 条回答**全部生成到 1,024 token 上限被截断**，推理没写完。其余 91 条格式正确的回答平均只有 278.8 tokens。继续训练时要同时盯住 reward、format rate 和回答长度：如果模型发现“想得越长越容易对”，它可能越写越长，最后撞上长度上限反而交不了卷。第 07 章 DAPO 的“超长惩罚”就是为这种情况准备的。

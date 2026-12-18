@@ -55,10 +55,10 @@ GRPO 的办法很朴素：**让同一道题的几个回答互相比**。
 课程的 demo 为了逻辑清楚，只用了 `reward - mean_reward`。对 GSM8K 这种 0/1 reward，这已经足够跑出 GRPO 的核心效果。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/02-grpo.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/02-grpo.htm#w-stdnorm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!abstract]- 想多懂一点 · 除以标准差是好事还是坏事？
-> 从上面的小实验能看出：**一组里只答对一个时，除以标准差会把这个回答的 A 放大到 2 以上**。好处是难题上偶尔的成功会被重点学习；坏处是“题目难度”悄悄影响了每道题的权重。2025 年的 Dr. GRPO 论文专门讨论了这类偏差（它还指出按回答长度归一化会带来长度偏差），主张去掉这些归一化。第 07 章 DAPO 和第 08 章 GSPO 也会碰到“怎么归一化”的问题。
+> 从网页版的标准差实验能看出：**每组 8 个回答，只答对一个时，除以标准差会把这个回答的 A 放大到 2 以上**。好处是难题上偶尔的成功会被重点学习；坏处是“题目难度”悄悄影响了每道题的权重。2025 年的 Dr. GRPO 论文专门讨论了这类偏差（它还指出按回答长度归一化会带来长度偏差），主张去掉这些归一化。第 07 章 DAPO 和第 08 章 GSPO 也会碰到“怎么归一化”的问题。
 
 ## 二、五个动作，一张图
 

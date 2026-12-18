@@ -95,7 +95,7 @@ Rondo 把 240 道题打乱一次，每个训练步按顺序取接下来的 4 道
 一次 session 里，模型生成的所有回复 token 共享这个 A，哪怕中间拆成了两条链。它是对**整份补丁**的反馈，没法据此判断“第 5 次读文件”单独值几分。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/18-swegym.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/18-swegym.htm#w-signal" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 训练记录里，240 道训练题中有 **157 道**在 16 次尝试里既有修对的、也有没修对的，它们提供了更新信号；剩下的题 16 次全对或全错，A 全是 0，整组跳过。还有两种特殊情况：session 撞到 **50 次模型调用上限**时，工作目录里已有的补丁照常评分；整个 harness 跑满 **40 分钟**超时，直接记 0 分。
 

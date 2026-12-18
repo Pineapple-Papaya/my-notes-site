@@ -198,7 +198,9 @@ def fused_swish(x):
 > 前向值也有最多约 0.003 的偏差，而 float32 的误差应该在百万分之一左右。另外，这段输出的标题和所附代码的 print 语句也不一致，很可能不是这份代码的真实运行结果。这正好说明：**自定义算子一定要自己验证梯度。**
 
 > [!info] 在真实项目里 · 自己验证：gradcheck
-> PyTorch 提供 `torch.autograd.gradcheck`，用数值差分检查你写的 backward。它要求双精度，而原文的模板恰好实例化了 double 版本：
+> PyTorch 提供 `torch.autograd.gradcheck`，用数值差分检查你写的 backward。[默认差分步长与容差](https://docs.pytorch.org/docs/2.16/generated/torch.autograd.gradcheck.gradcheck.html)适合双精度。注意上面的内核把输入转成了 `float`，还调用了单精度的 `expf`。即使传入 `float64`，很小的输入变化也可能在中间计算中被舍入，导致检查误报。
+>
+> 先让双精度分支的前向和反向都用 `double` 计算，指数函数也用双精度重载，再运行下面的检查。若直接套用原内核，检查失败时应同时排查计算精度和导数公式。
 >
 > ```python
 > x = torch.randn(8, device='cuda', dtype=torch.float64, requires_grad=True)
@@ -216,7 +218,7 @@ def fused_swish(x):
 原生写法在前向就要启动两个内核：先算 sigmoid，把巨大的中间结果 temp 写回显存；再把 x 和 temp 读出来做乘法。反向时还要再读写好几趟。融合算子把 x 读进寄存器，算完 sigmoid、乘法，只写回一次。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="ai-infra/web/11-custom-op.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="ai-infra/web/11-custom-op.htm#w-traffic" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!important] 一句话记住
 > 像 Swish、LayerNorm、RMSNorm 这种计算量不大、读写却很多的算子，瓶颈在显存带宽（内存墙）。减少显存访问次数是提速的关键，算子融合就是最直接的办法（原文的结论）。
@@ -228,7 +230,7 @@ def fused_swish(x):
 
 这个工程几乎可以原样搬到 NVIDIA 上：把 `.hip` 改名为 `.cu`，`hipBlockIdx_x` 这类变量换成 `blockIdx.x`，启动改用 `<<< >>>`。setup.py 不用改，`CUDAExtension` 这回真的会调用 nvcc。在 Windows 上编译 CUDA 扩展需要装好 Visual Studio 的 C++ 工具链和 CUDA Toolkit，在 WSL2 里会省事一些（笔者补充）。
 
-在上面的估算器里选“RTX 4060”，就能看到同样的融合在 4060 上能省多少时间。
+在网页版的带宽估算器中选择“RTX 4060”，可以比较两种实现的理想前向耗时。两种耗时下限之差不能保证实际节省的时间，实际加速要在同一设备上测量。
 
 ![[IF11-where.svg]]
 *图：这一篇把 HIP 内核接进了 PyTorch。*

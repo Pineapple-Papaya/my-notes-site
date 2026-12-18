@@ -155,7 +155,7 @@ GRPO 对同一道题采 `group_size` 个回答，然后让它们**组内比较**
 比平均好的被鼓励，比平均差的被压低。不需要再训练一个“评委模型”（critic），这是 GRPO 相对 PPO 最大的简化。如果整组 reward 完全一样，全对或全错，advantage 就全是 0，这组等于白采，日志里叫 **degenerate group**。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/00-getting-started.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/00-getting-started.htm#w-group" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 ### 5. logprob 与重要性比率
 

@@ -54,7 +54,7 @@ AMD 的每一代 GPU 有一个 LLVM target 代号，安装时要写进 extras。
 *图：节选自 hello-rocm 的 GPU 架构对照表（ROCm 10.0.0）。*
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="ai-infra/web/00-environment.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="ai-infra/web/00-environment.htm#w-gfxpick" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!tip] 为什么要分架构？
 > GPU 程序最终要编译成这块芯片能直接执行的机器码，不同架构的指令集不一样。NVIDIA 的 wheel 通常把几种常见架构的机器码打包在一起；ROCm 这边按架构拆成不同的 extras，包更小，也可以选 `device-all` 一次装全。

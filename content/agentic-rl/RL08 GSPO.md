@@ -107,7 +107,7 @@ GSPO 不是 PyTRIO 的内置 loss，课程在 `loss.py` 里用 `forward_backward
 为什么 Pass@12 这么抖？因为它只有 **30 道题**，一道题从“12 次全错”变成“蒙对 1 次”，就是 3.3 个百分点。亲手试试：
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/08-gspo.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/08-gspo.htm#w-noise" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!example] 亲眼看见 · 这张表最扎实的三个结论
 > 1. Step 20 的 Average@12（41.11%）落在两次 Base 的波动范围内，答对数和 Base 第 1 次一样，都是 148/360；

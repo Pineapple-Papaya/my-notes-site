@@ -52,7 +52,7 @@ updated: 2026-12-17
 | Happy-LLM | 从零实现并训练 LLaMA2，再用 DeepSpeed 多卡训练 | 第 06 篇（预训练 → SFT） |
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="ai-infra/web/13-amd-yes.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="ai-infra/web/13-amd-yes.htm#w-pick" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 ## 二、Minesweeper Agent：Agent 是怎么“动手”的
 

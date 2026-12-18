@@ -66,7 +66,7 @@ HIP 是 AMD 推出的 GPU 编程语言，基于 C++，语法和 NVIDIA 的 CUDA 
 *图：一维与二维的线程寻址。*
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="ai-infra/web/10-handwrite.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="ai-infra/web/10-handwrite.htm#w-idx" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!warning] 容易踩坑 · 线程数几乎总会多出来
 > Block 数是向上取整算出来的，最后一个 Block 往往有一部分线程没有数据可处理。内核里的 `if (id < n)` 就是为它们准备的：越界的线程什么也不做。少了这一行，它们会读写不属于这个数组的内存。

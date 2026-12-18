@@ -76,7 +76,7 @@ ToolRL 是 UIUC 的 Cheng Qian 等人在 2025 年提出的。它的每条样本�
 *图：按官方代码的规则手算：多重集合 Jaccard、同名贪心配对、值用 == 严格比较。*
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/17-toolrl.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/17-toolrl.htm#w-toolreward" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!important] 一句话记住 · 为什么要拆这么细？
 > 如果只给 0/1 奖励，“工具选对了、只错一个参数”和“完全乱写”拿的分一样，模型分不清自己差在哪。拆成三层以后，同一道题的 4 条采样之间能比出细微差别：谁的工具名对了、谁的参数名对了、谁连值都对了。**信号越细，GRPO 的组内比较就越有东西可比。**

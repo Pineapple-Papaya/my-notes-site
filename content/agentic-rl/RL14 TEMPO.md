@@ -70,7 +70,7 @@ TEMPO（Test-Time-Scaled Value Estimation with Macro-Step Policy Optimization）
 <p align="center"><big>① 分支回报　R<sub>n</sub> = r<sub>n</sub>（段内环境奖励）+ V̂（终点）　← 没走完的部分让 critic 补上<br>② TD 目标　G = mean( R<sub>1</sub> … R<sub>N</sub> )　← “这个起点值多少”<br>③ actor 优势　A<sub>n</sub> = R<sub>n</sub> − mean(R)　← 标准 GRPO 组内减均值<br>④ critic 奖励　r<sub>k</sub> = −| V̂<sub>k</sub> − G | ÷ R<sub>max</sub>　← 同一起点估 K 次，谁准谁得分</big><br><small>TEMPO 的四个信号（同一起点采 N 条分支，每条走 H 轮）</small></p>
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/14-tempo.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/14-tempo.htm#w-critic" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!warning] 容易踩坑 · 为什么要先热身（warm-up）？
 > 训练刚开始时，critic 自己都在瞎估。拿它的输出当 bootstrap 目标，误差会沿着一段段 macro-step 一路传回更早的状态。所以 TEMPO 先做 **value warm-up**：离线跑一批**完整**轨迹，用真实结局（MC 回报）当 G，先只训练 critic，让它“至少会看局面”，再进入 TD 阶段，actor 和 critic 一起更新。

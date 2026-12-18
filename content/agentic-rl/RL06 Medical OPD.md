@@ -144,7 +144,7 @@ teacher_client = medical_teacher if task == "medical" else base_teacher
 当有两个目标时，如果 A 在两项上都不比 B 差、且至少一项更好，就说 A **支配** B。没有被任何点支配的那些点，连起来就是**帕累托前沿**。在这次实验里，SAR-OPD 最终（84.33, 84.67）和 IDT 第 200 步（76.50, 86.00）都在前沿上：前者医疗高得多，后者通用略高。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/06-medical-opd.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/06-medical-opd.htm#w-pick" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 | 对比项 | SAR-OPD | IDT-OPD |
 | --- | --- | --- |

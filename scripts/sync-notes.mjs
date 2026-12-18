@@ -80,9 +80,9 @@ const SOURCES = [
       folderTitle: "AI Infra",
       subtitle: "在 AMD 平台上部署、微调与写算子",
       meta: "Datawhale hello-rocm 开源教程的图文讲解",
-      blurb: "整门课的图文讲解，从 ROCm 环境、模型部署和微调讲到手写 HIP 算子。每篇都有网页版，里面的小实验可以直接动手操作。",
+      blurb: "整门课的图文讲解，从 ROCm 环境、模型部署和微调讲到手写 HIP 算子。共 {{count}} 篇图文笔记，其中 {{labs}} 篇可以动手做实验。",
       intro:
-        "hello-rocm 整门课 {{count}} 篇的图文讲解。先看图，再看字，★★★ 的地方多停一会儿；从导读的学习地图开始读最顺。每篇开头有「打开网页版」，网页版里的交互小实验可以直接动手操作。",
+        "hello-rocm 整门课 {{count}} 篇图文笔记，建议先读导读里的学习地图。每篇都可以打开网页版，其中 {{labs}} 篇提供交互实验。",
       repo: "hello-rocm",
       license: "MIT",
       prefix: "IF",
@@ -255,7 +255,17 @@ for (const source of SOURCES) {
       }
       const from = path.join(src, rel)
       if (rel.endsWith(".md")) {
-        const text = fs.readFileSync(from, "utf8")
+        let text = fs.readFileSync(from, "utf8")
+        // 个人工作区和发布说明只保留在本地笔记中，归档记录正文保持原样。
+        if (c?.kind === "study" && rel === c.home) {
+          // 课程首页已经占用同名路径，公开版不再为学习主页生成这个重定向。
+          text = text.replace(/^  - How-Agentic\r?\n/m, "")
+          text = text.replace(/^> 仓库在 .+02 网站发布指南.+$/m, "> 运行环境和依赖配置见 [[01 运行环境准备]]。")
+        }
+        if (c?.kind === "study" && rel.endsWith("/answer.md") && !text.startsWith("---")) {
+          const label = path.basename(path.dirname(rel))
+          text = `---\ntitle: ${JSON.stringify(label)}\n---\n\n${text}`
+        }
         write(rel, rewriteMarkdown(text, dest))
         notes.push({ source, rel, fm: frontmatter(text), text })
       } else {
@@ -313,6 +323,9 @@ const stats = []
 for (const source of SOURCES.filter((s) => s.course)) {
   const c = source.course
   const mine = notes.filter((n) => n.source === source)
+  const describe = (text) =>
+    text.replace("{{count}}", String(mine.length))
+      .replace("{{labs}}", String(mine.filter((n) => n.text.includes(".htm#w-")).length))
   const original = `<a href="${esc(c.original)}">在线阅读原文</a>`
   const body = [] // 课程首页的内容，从上到下
   let count = "" // 课名后面写的进度或篇数
@@ -337,7 +350,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
     count = `${rows.length} 篇`
     body.push(
       excerpt(source, mine),
-      `<p class="nb-intro">${esc(c.intro.replace("{{count}}", rows.length))}</p>`,
+      `<p class="nb-intro">${esc(describe(c.intro))}</p>`,
       `<p class="nb-h">目录<span class="nb-count">${count}</span></p><ol class="nb-toc">${items}</ol>`,
       `<p class="nb-foot">原教程 <a href="${esc(c.original)}">${esc(c.repo)}</a> 以 ${esc(c.license)} 协议开源；这里的讲解、配图和网页版是 Claude 帮我整理的。</p>`,
     )
@@ -355,11 +368,14 @@ for (const source of SOURCES.filter((s) => s.course)) {
     const done = chapters.filter((ch) => ch.done).length
     const rows = chapters
       .map((ch) => {
+        const chapterNote = mine.find(
+          (n) => isNote(n) && chNum(n.fm.chapter) === ch.num && !title(n).includes("补充"),
+        )
         const proof = proofs.find((p) => chNum(p.fm.chapter) === ch.num)
         const meta = ch.done ? (proof ? `<a href="${href(source.dest, proof.rel)}">✓ 学习证明</a>` : "✓") : ""
         return (
           `<li class="${ch.done ? "done" : ""}"><span class="ch">第 ${ch.num} 章</span>` +
-          `<span class="t">${esc(ch.name)}</span><span class="leader"></span>` +
+          `<span class="t">${chapterNote ? link(chapterNote, ch.name) : esc(ch.name)}</span><span class="leader"></span>` +
           `<span class="meta">${meta}</span></li>`
         )
       })
@@ -372,7 +388,9 @@ for (const source of SOURCES.filter((s) => s.course)) {
     const concepts = mine
       .filter((n) => inFolder(n, c.conceptFolder))
       .sort((a, b) => (b.fm.depth ?? "").length - (a.fm.depth ?? "").length || title(a).localeCompare(title(b), "zh"))
-    count = `${done} / ${chapters.length} 章`
+    const latest = daily.filter((n) => !title(n).includes("补充")).at(-1)
+    const latestNum = chNum(latest?.fm.chapter)
+    count = `已完成 ${done} / ${chapters.length} 章` + (latestNum ? `，笔记更新至第 ${latestNum} 章` : "")
     body.push(
       excerpt(source, mine),
       `<p class="nb-intro">${esc(c.intro).replace("{{home}}", home ? link(home, "学习主页") : "学习主页")}</p>`,
@@ -380,7 +398,6 @@ for (const source of SOURCES.filter((s) => s.course)) {
       listed.length ? `<p class="nb-h">笔记</p><ul class="nb-log">${listed.map((n) => `<li>${link(n)}</li>`).join("")}</ul>` : "",
       concepts.length ? `<p class="nb-h">概念</p><p class="nb-concepts">${concepts.map((n) => link(n)).join("、")}</p>` : "",
     )
-    const latest = daily.filter((n) => !title(n).includes("补充")).at(-1)
     if (latest) go = `最近一篇：${link(latest)}`
     stats.push(`${c.folderTitle} 完成 ${done}/${chapters.length} 章、笔记 ${daily.length} 篇、概念 ${concepts.length} 个`)
   }
@@ -389,7 +406,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
   const aliases = c.toc ? `aliases:\n  - ${JSON.stringify(c.toc.replace(/\.md$/, ""))}\n` : ""
   writers.get(source.dest)(
     "index.md",
-    `---\ntitle: ${JSON.stringify(c.folderTitle)}\ndescription: ${JSON.stringify(`${c.subtitle}。${c.blurb}`)}\n${aliases}---\n\n` +
+    `---\ntitle: ${JSON.stringify(c.folderTitle)}\ndescription: ${JSON.stringify(`${c.subtitle}。${describe(c.blurb)}`)}\n${aliases}---\n\n` +
       `<p class="nb-sub">${esc(c.subtitle)}。${esc(c.meta)}，${original}</p>\n\n` +
       body.filter(Boolean).join("\n\n") +
       "\n",
@@ -399,7 +416,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
   homeCards.push(
     `<p class="nb-h nb-course"><a href="${href(source.dest, "index.md")}">${esc(c.folderTitle)}：${esc(c.subtitle)}</a><span class="nb-count">${count}</span></p>` +
       `<p class="nb-sub">${esc(c.meta)}，${original}</p>` +
-      `<p class="nb-desc">${esc(c.blurb)}</p>` +
+      `<p class="nb-desc">${esc(describe(c.blurb))}</p>` +
       (go ? `<p class="nb-go">${go}</p>` : ""),
   )
 }

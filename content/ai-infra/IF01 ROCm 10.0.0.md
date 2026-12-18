@@ -9,7 +9,7 @@ updated: 2026-12-17
 ---
 # IF01 ROCm 10.0.0 · 平台开始给 AI 编程助手写说明书
 
-> [!info] 图文网页版（含交互小实验）
+> [!info] 图文网页版
 > <a href="ai-infra/web/01-rocm10.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
 > 读完你能：说出 ROCm 10.0.0 相对 7.14.0 的主要变化；说清 TheRock 和 ROCm.AI 分别在哪一层；分清 AMD Skills、Hyperloom、ROCm CLI 各自解决什么问题；知道它们和 hello-rocm Skill 的分工。
 

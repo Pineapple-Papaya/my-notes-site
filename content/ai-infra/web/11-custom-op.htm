@@ -118,6 +118,10 @@ details.co.deep[open] summary:after{content:" ▾ 收起"}
 .lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
 .lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
 table.levels td:first-child{width:118px}
+p,li,:not(pre)>code,a{overflow-wrap:anywhere}
+.widget{scroll-margin-top:72px}
+.widget select{max-width:100%}
+@media(max-width:600px){table.levels{display:block;max-width:100%;overflow-x:auto}.widget .row label{min-width:0;max-width:100%}}
 .widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
 .widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
 .widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
@@ -300,7 +304,8 @@ x=0 处的导数 (理论值 0.5): 0.5
 </table></div>
 <p>前向值也有最多约 0.003 的偏差，而 float32 的误差应该在百万分之一左右。另外，这段输出的标题和所附代码的 print 语句也不一致，很可能不是这份代码的真实运行结果。这正好说明：<strong>自定义算子一定要自己验证梯度。</strong></p>
 </div></div>
-<div class="co real"><div class="ct">🔧 在真实项目里<span class="sep">·</span>自己验证：gradcheck</div><div class="cb"><p>PyTorch 提供 <code>torch.autograd.gradcheck</code>，用数值差分检查你写的 backward。它要求双精度，而原文的模板恰好实例化了 double 版本：</p>
+<div class="co real"><div class="ct">🔧 在真实项目里<span class="sep">·</span>自己验证：gradcheck</div><div class="cb"><p>PyTorch 提供 <code>torch.autograd.gradcheck</code>，用数值差分检查你写的 backward。<a href="https://docs.pytorch.org/docs/2.16/generated/torch.autograd.gradcheck.gradcheck.html" target="_blank" rel="noopener">默认差分步长与容差</a>适合双精度。注意上面的内核把输入转成了 <code>float</code>，还调用了单精度的 <code>expf</code>。即使传入 <code>float64</code>，很小的输入变化也可能在中间计算中被舍入，导致检查误报。</p>
+<p>先让双精度分支的前向和反向都用 <code>double</code> 计算，指数函数也用双精度重载，再运行下面的检查。若直接套用原内核，检查失败时应同时排查计算精度和导数公式。</p>
 <pre class="code" data-lang="python"><code>x = torch.randn(<span class="hn">8</span>, device=<span class="hs">&#x27;cuda&#x27;</span>, dtype=torch.float64, requires_grad=<span class="hk">True</span>)
 print(torch.autograd.gradcheck(fused_swish, (x,)))           <span class="hc"># 通过则打印 True</span>
 print(torch.allclose(fused_swish(x), x * torch.sigmoid(x)))  <span class="hc"># 再和原生写法比一比前向</span>
@@ -332,7 +337,7 @@ print(torch.allclose(fused_swish(x), x * torch.sigmoid(x)))  <span class="hc"># 
       h+='<rect x="160" y="'+y+'" width="'+w.toFixed(1)+'" height="28" rx="4" fill="#3D84C6"><title>'+rows[i][0]+'：'+(rows[i][1]/1e9).toFixed(2)+' GB，约 '+rows[i][2].toFixed(2)+' ms</title></rect>';
       h+='<text x="'+(166+w).toFixed(1)+'" y="'+(y+19)+'" font-size="12" fill="var(--fg)">'+(rows[i][1]/1e9).toFixed(2)+' GB · 约 '+rows[i][2].toFixed(2)+' ms</text>';}
     document.getElementById('tf-svg').innerHTML=h;
-    document.getElementById('tf-out').textContent='前向至少省下 '+(tn-tf).toFixed(2)+' ms（流量降到 2/5）。原文实测前向 + 反向一起快了 2.11 倍。';
+    document.getElementById('tf-out').textContent='按两种实现都达到所选带宽估算，前向耗时相差约 '+(tn-tf).toFixed(2)+' ms（流量降到 2/5）。实际差值需实测。原文的 2.11 倍是前向和反向合计的实测加速比。';
   }
   N.oninput=run;D.onchange=B.onchange=run;run();
 })();
@@ -344,7 +349,7 @@ print(torch.allclose(fused_swish(x), x * torch.sigmoid(x)))  <span class="hc"># 
 </div></div>
 <h2 id="s7">七、对照：在你的 RTX 4060 上</h2>
 <p>这个工程几乎可以原样搬到 NVIDIA 上：把 <code>.hip</code> 改名为 <code>.cu</code>，<code>hipBlockIdx_x</code> 这类变量换成 <code>blockIdx.x</code>，启动改用 <code>&lt;&lt;&lt; &gt;&gt;&gt;</code>。setup.py 不用改，<code>CUDAExtension</code> 这回真的会调用 nvcc。在 Windows 上编译 CUDA 扩展需要装好 Visual Studio 的 C++ 工具链和 CUDA Toolkit，在 WSL2 里会省事一些（笔者补充）。</p>
-<p>在上面的估算器里选“RTX 4060”，就能看到同样的融合在 4060 上能省多少时间。</p>
+<p>在网页版的带宽估算器中选择“RTX 4060”，可以比较两种实现的理想前向耗时。两种耗时下限之差不能保证实际节省的时间，实际加速要在同一设备上测量。</p>
 <figure class="fig" id="fig-where"><div class="svgbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif" role="img"><defs><marker id="f223m0" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#B8983E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="f223m1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.6 1.4L8.6 5L1.6 8.6" fill="none" stroke="#4F9C8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="780" height="370" rx="16" fill="#FFFDF9"/><text x="390.0" y="32.0" font-size="15" fill="#5F584F" text-anchor="middle" font-weight="700">这一章在 AI 软件栈的哪一层？</text><rect x="40.0" y="52.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="77.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">应用与 Agent</text><text x="190.0" y="77.0" font-size="11.5" fill="#A39B90" text-anchor="start">聊天机器人 · RAG · 智能体 · 你的项目</text><rect x="40.0" y="102.0" width="488.0" height="40.0" rx="10" fill="#F9F2DB" stroke="#DEC98D" stroke-width="1.2"></rect><text x="58.0" y="127.0" font-size="14.5" fill="#62521E" text-anchor="start" font-weight="700">推理 / 训练框架</text><text x="190.0" y="127.0" font-size="11.5" fill="#7F6F3A" text-anchor="start">vLLM · llama.cpp · Ollama · LM Studio · PyTorch</text><path d="M534.0 122.0 L562.0 122.0" fill="none" stroke="#B8983E" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f223m0)"/><text x="569.0" y="127.0" font-size="12.5" fill="#62521E" text-anchor="start" font-weight="600">C++ 扩展 + autograd</text><rect x="40.0" y="152.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="177.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">加速计算库</text><text x="190.0" y="177.0" font-size="11.5" fill="#A39B90" text-anchor="start">rocBLAS · MIOpen · RCCL（≈ cuBLAS · cuDNN · NCCL）</text><rect x="40.0" y="202.0" width="488.0" height="40.0" rx="10" fill="#E4F4F0" stroke="#97CABF" stroke-width="1.2"></rect><text x="58.0" y="227.0" font-size="14.5" fill="#2E5D55" text-anchor="start" font-weight="700">编程模型与编译器</text><text x="190.0" y="227.0" font-size="11.5" fill="#4F7971" text-anchor="start">HIP · hipcc（≈ CUDA · nvcc）</text><path d="M534.0 222.0 L562.0 222.0" fill="none" stroke="#4F9C8E" stroke-width="1.5" stroke-linecap="round" marker-end="url(#f223m1)"/><text x="569.0" y="227.0" font-size="12.5" fill="#2E5D55" text-anchor="start" font-weight="600">手写融合内核</text><rect x="40.0" y="252.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="277.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">驱动与运行时</text><text x="190.0" y="277.0" font-size="11.5" fill="#A39B90" text-anchor="start">ROCm 运行时 · amdgpu 内核驱动（≈ CUDA Driver）</text><rect x="40.0" y="302.0" width="488.0" height="40.0" rx="10" fill="#F3F0EB" stroke="#C8C0B4" stroke-width="1.2" stroke-dasharray="5 4"></rect><text x="58.0" y="327.0" font-size="14.5" fill="#8C847A" text-anchor="start" font-weight="700">硬件</text><text x="190.0" y="327.0" font-size="11.5" fill="#A39B90" text-anchor="start">Radeon / Instinct GPU · Ryzen AI NPU（≈ NVIDIA GPU）</text></svg></div><figcaption><b>图 9</b>　这一篇把 HIP 内核接进了 PyTorch。</figcaption></figure>
 <div class="co quiz"><div class="ct">📝 考验一下</div><div class="cb"><ol class="quizlist"><li><div class="q"><p>为什么 x * torch.sigmoid(x) 比融合算子慢？</p>
 </div><details><summary>看答案与解析</summary><div class="a"><p>前向要启动两个内核，中间结果 temp 要写回显存再读出来：每个元素进出显存 5 次，融合只要 2 次。反向也一样，原生要读写好几趟。</p>

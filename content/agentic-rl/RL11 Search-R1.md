@@ -102,7 +102,7 @@ search(query) → observations
 **⑤ 同一道题内部比较。** A = r − 组内平均，不除以标准差：
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/11-search-r1.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/11-search-r1.htm#w-adv" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 **⑥ 搜索结果留在上下文，但不参与 loss。** 这是 Search-R1 和单轮 GRPO 最值得讲清的地方：
 

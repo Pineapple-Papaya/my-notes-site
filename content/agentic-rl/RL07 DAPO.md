@@ -102,7 +102,7 @@ GRPO 里，一组 8 个回答全对或全错，组内方差为 0，没有相对�
 对目标 B 组、候选倍率 M，**最坏要经历 1 + (M − 1) × B 波**。B = 4、M = 2 时是 5 波；M 改成 3 就是 9 波。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/07-dapo.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/07-dapo.htm#w-dsim" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!important] 一句话记住
 > 被丢弃的回答**不是“没用所以没成本”**：它已经做完了 prefill、逐 token 生成、答案解析和判分，只是最后没进 loss。异步 RL 想让 rollout 像流水一样不停，严格的动态采样却要求“先凑满再更新”，两者在结构上是冲突的。

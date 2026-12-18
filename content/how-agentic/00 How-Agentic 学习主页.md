@@ -3,7 +3,6 @@ title: How-Agentic 学习主页
 tags:
   - how-agentic
 aliases:
-  - How-Agentic
   - 从零开始设计智能体
 ---
 
@@ -20,7 +19,7 @@ aliases:
 > 4. 学完一章，写一份 **学习证明**（放在 `学习证明/`，记录学了什么内容、经过了哪些过程、得到了什么结果），在下面「章节进度」里打勾。
 
 > [!tip] 代码与环境
-> 仓库在 `D:\ai-coding-projects\how-agentic`，练习代码在 `D:\ai-coding-projects\how-agentic-练习`，环境配置见 [[01 运行环境准备]]。笔记同步发布在 <https://pineapple-papaya.github.io/my-notes-site/>（发布方法见本库的「02 网站发布指南」）。
+> 运行环境和依赖配置见 [[01 运行环境准备]]。
 
 > [!example]- 目录说明
 > | 位置 | 放什么 |

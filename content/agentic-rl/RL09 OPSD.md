@@ -58,7 +58,7 @@ OPSD 把两者的优点合在一起：
 关键在 prompt。学生只看题目和输出要求；老师多看一份数据集里的参考解答，并被要求“理解推理，但不要直接复制”。参考解答**不是**让老师写一份新答案，而是改变它对“下一个 token”的判断。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/09-opsd.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/09-opsd.htm#w-peek" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!warning] 容易踩坑 · 老师只 forward，不生成
 > 老师调用的是 `compute_logprobs_async()`，不是 `sample_async()`。它把 `老师 prompt + 学生回答` 整段读一遍（teacher forcing），截取回答区间的 logprob。**整条轨迹只由学生生成一次**，这样才是严格的 on-policy。学生回答的 token、学生的旧 logprob、老师的 logprob，三者必须严格等长，代码发现不一致会直接报错，不会悄悄截断。

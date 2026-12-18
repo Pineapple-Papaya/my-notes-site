@@ -118,6 +118,10 @@ details.co.deep[open] summary:after{content:" ▾ 收起"}
 .lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
 .lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
 table.levels td:first-child{width:118px}
+p,li,:not(pre)>code,a{overflow-wrap:anywhere}
+.widget{scroll-margin-top:72px}
+.widget select{max-width:100%}
+@media(max-width:600px){table.levels{display:block;max-width:100%;overflow-x:auto}.widget .row label{min-width:0;max-width:100%}}
 .widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
 .widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
 .widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
@@ -291,7 +295,7 @@ cp -r src/hello-rocm-skill .claude/skills/hello-rocm
 </div><details><summary>看答案与解析</summary><div class="a"><p>gfx1150，RDNA 3.5。</p>
 </div></details></li><li><div class="q"><p>有人说“我的核显是 gfx3.5”，该怎么纠正？</p>
 </div><details><summary>看答案与解析</summary><div class="a"><p>RDNA 3.5 对应的 gfx 代号是 gfx1150、gfx1151、gfx1152 这类，不存在“gfx3.5”。</p>
-</div></details></li><li><div class="q"><p>教程里写 pip install torch --index-url https://download.pytorch.org/whl/rocm6.2，能直接照做吗？</p>
+</div></details></li><li><div class="q"><p>教程里写 <code>pip install torch --index-url https://download.pytorch.org/whl/rocm6.2</code>，能直接照做吗？</p>
 </div><details><summary>看答案与解析</summary><div class="a"><p>不能。那是 ROCm 6.2 时代的源；ROCm 10.0.0 的 pip 索引是 stable.repo.amd.com/rocm/whl-next/，按第 00 篇安装。</p>
 </div></details></li><li><div class="q"><p>hello-rocm Skill 要放到 Claude Code 的哪个目录？</p>
 </div><details><summary>看答案与解析</summary><div class="a"><p>项目里的 .claude/skills/ 目录下，比如 .claude/skills/hello-rocm。</p>

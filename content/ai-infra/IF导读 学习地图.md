@@ -9,7 +9,7 @@ updated: 2026-12-17
 ---
 # IF导读 学习地图 · 从“能跑起来”到“懂它为什么快”
 
-> [!info] 图文网页版（含交互小实验）
+> [!info] 图文网页版
 > <a href="ai-infra/web/intro.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
 > 读完你能：说清 AI Infra 指的是哪几层；画出 CUDA 和 ROCm 的逐层对照，知道为什么上层代码几乎不用改；说出 hello-rocm 六个模块各讲什么、按什么顺序读；知道 ROCm 最近一年的几次关键变化。
 

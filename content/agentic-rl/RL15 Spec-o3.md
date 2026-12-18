@@ -74,7 +74,7 @@ ax.plot(wavelength[selected], flux[selected])           # ④ 重新画成 PNG
 重新画图时，坐标轴和纵轴范围会跟着窗口变，所以原来被压扁的细节能显出来。窗口里数据点不够时，工具会返回一段文字说明，模型在下一轮接着判断。光谱数值来自公开 Parquet，预先整理成 `.npz`（波长、通量、红移）。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/15-spec-o3.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/15-spec-o3.htm#w-zoom" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!important] 一句话记住 · 和前几章的工具调用有什么不同？
 > 第 11 章 Search-R1 的工具返回文字，第 12 章 ReTool 返回代码运行结果，这一章工具返回的是**一张新图片**。模型不只是“看图答题”（第 03 章 Vision GRPO），而是根据自己当下的判断去**主动要下一张图**。这也是它比单纯的视觉问答更像真实科研流程的地方。

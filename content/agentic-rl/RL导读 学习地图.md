@@ -67,7 +67,7 @@ Datawhale 的 agentic-rl-lab 用**复现实验**来教：每章选一篇论文�
 *图：按“环境”和“奖励来源”给 17 个实验章节归类（00 和 01 不涉及具体任务）。*
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/intro.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/intro.htm#w-finder" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!important] 一句话记住 · 读任何一篇新论文，都可以先问这三个问题
 > 1. 它改的是哪些 token 参与学习（mask），还是信号从哪来（A），还是怎么更新（f）？

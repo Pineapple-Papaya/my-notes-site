@@ -14,7 +14,7 @@ updated: 2026-12-17
 > 读完你能：说出三个案例在数据、框架、LoRA 参数上的区别；用训练日志反推步数并核对配置；说清 Qwen3.5 混合注意力是什么、为什么需要专门的加速算子；分清手写 -100 掩码和 TRL 的 completion_only_loss；知道分类任务怎么评估；会读 loss 曲线；记住 ROCm 上微调的几个默认选择。
 
 > [!example] 眼前一亮 · 训练日志里的每个数字，都能和配置对上
-> Qwen3-0.6B 的训练结束时打印了一行：`global_step=699，epoch=2.99，train_runtime=879.97`。为什么是 699 步？为什么不是整 3 轮？把 batch、梯度累积、轮数代进去，这些数字一个不差地对上了。会对数，说明你真的看懂了配置。
+> Qwen3-0.6B 的训练结束时打印了一行：`global_step=699，epoch=2.99，train_runtime=879.97`。为什么是 699 步？为什么不是整 3 轮？关键是看每轮末尾剩下的小批次怎样计入总步数。下面用两种版本的算法对照这份日志，不能仅凭步数确定当时安装的版本。
 >
 > ![[IF07-steps.svg]]
 > *图：用训练日志核对配置：数字能对上，说明你真的读懂了参数。*
@@ -40,8 +40,10 @@ updated: 2026-12-17
 
 配置和上一篇的通用教程几乎一样，只是把 batch 调小了：每卡 4 条、累积 4 步，等效 batch 16。
 
+单卡训练，假设有 3,730 条样本，每批 4 条，保留最后不足一批的样本，每轮就有 933 个小批次。每累积 4 个小批次更新一次，最后会剩下 1 个。估算总步数时，[Transformers 4.48.3](https://github.com/huggingface/transformers/blob/v4.48.3/src/transformers/trainer.py#L2212-L2218) 按整数部分计 233 次，[4.57.1](https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/trainer.py#L5680-L5691) 会把余数再计一次，得 234 次。3 轮的计划步数分别是 699 和 702。原日志的 699 步照实保留。
+
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="ai-infra/web/07-lora.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="ai-infra/web/07-lora.htm#w-stepcalc" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 训练用 `SwanLabCallback` 记录，结束后在 SwanLab 网页上就能看到 loss 曲线。然后用 `PeftModel` 挂上 LoRA，问“你是谁？”，看它会不会用甄嬛的口吻回答。
 
@@ -71,7 +73,7 @@ updated: 2026-12-17
 > - **优化器用 `adamw_torch`**：避开 ROCm 下 8 位优化器的兼容问题；
 > - **单卡训练**：每卡 batch 1、梯度累积 16，等效 batch 16，LoRA 用 r=16、α=32；
 > - **全程走魔搭**：不需要 `HF_TOKEN`；数据集整仓下载后直接读 Parquet，绕开 `MsDataset` 和 `datasets` 的版本不兼容；
-> - **显存不够时**：先降数据上限、batch 或 `max_length`，再考虑 FP16；
+> - **显存不够时**：先减小每卡 batch 或 `max_length`，必要时开启梯度检查点。BF16 和 FP16 都占 2 字节，单纯互换通常不会节省权重显存。按批加载时，减少样本总数主要缩短训练时间。
 > - 下载 Gemma 前要先在魔搭网页上接受许可。
 
 ## 五、读懂训练曲线
@@ -84,7 +86,7 @@ updated: 2026-12-17
 
 ## 六、对照：在你的 RTX 4060 上
 
-三份代码都可以原样在 NVIDIA 上跑。Qwen3-0.6B 最适合 8 GB 显存先练手；Qwen3.5-4B 用 BF16 加载，权重本身就约 8 GB（42 亿 × 2 字节），8 GB 卡会很吃力；Gemma 4 E4B 含嵌入共 8B 参数，BF16 下约 16 GB，同样装不下。所以在 4060 上，先从 0.6B 开始；想练大一点的模型，再考虑 4 位量化（QLoRA）。（本节为笔者按参数量估算，未实测。）
+在 NVIDIA 上复现实验，先核对 PyTorch、驱动和依赖版本。Qwen3-0.6B 最适合 8 GB 显存先练手；Qwen3.5-4B 用 BF16 加载，权重本身就约 8.4 GB（约 42 亿 × 2 字节，折合 7.82 GiB），8 GB 卡很难再容纳训练所需的其他张量；Gemma 4 E4B 含嵌入共 8B 参数，BF16 下约 16 GB，同样装不下。所以在 4060 上，先从 0.6B 开始；想练大一点的模型，再考虑 4 位量化（QLoRA）。（本节为笔者按参数量估算，未实测。）
 
 ![[IF07-where.svg]]
 *图：实战里最常碰到的是框架层的版本问题和运行时的显存。*
@@ -92,10 +94,10 @@ updated: 2026-12-17
 ### 考验一下
 
 > [!question] 第 1 题
-> 样本 3,730 条、每卡 batch 4、梯度累积 4、训练 3 轮，Trainer 算出的总步数上限是多少？
+> 样本 3,730 条、每卡 batch 4、梯度累积 4、训练 3 轮。按上面与日志吻合的单卡向下取整算法，计划总步数是多少？
 >
 > > [!success]- 看答案与解析
-> > ⌈3730 ÷ 4⌉ = 933 个小批次；933 ÷ 4 取整 = 233 次/轮；× 3 = 699 步。
+> > ⌈3730 ÷ 4⌉ = 933 个小批次；933 ÷ 4 向下取整得 233 次/轮，233 × 3 = 699 步。若余数计一次更新，则是 234 × 3 = 702 步。
 
 > [!question] 第 2 题
 > Qwen3.5-4B 没装 flash-linear-attention 会怎样？

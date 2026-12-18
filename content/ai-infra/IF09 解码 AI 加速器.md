@@ -76,7 +76,7 @@ GPU 能同时“挂着”的线程远多于它的物理计算单元，诀窍是*
 能同时挂多少个 wave，用 **occupancy（占用率）**衡量：实际并发的 wave 数 ÷ 理论最多的 wave 数。它受三样东西限制：每个线程用的寄存器（VGPR）、每个 workgroup 用的 LDS、workgroup 的大小。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="ai-infra/web/09-accelerator.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="ai-infra/web/09-accelerator.htm#w-occ" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!info] 在真实项目里 · 原文的 rocprof 实验
 > 原文写了一轻一重两个内核，用 `rocprof` 测得：轻的每线程用 8 个 VGPR、没有溢出，约 0.8 ms；重的用 72 个 VGPR，还有 144 字节的 scratch 溢出（寄存器不够，被迫把变量放到慢速内存里），约 34.5 ms。两者计算量也不同，慢了几十倍不能全算在寄存器头上，但寄存器溢出是其中最致命的一项。

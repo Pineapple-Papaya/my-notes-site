@@ -118,6 +118,10 @@ details.co.deep[open] summary:after{content:" ▾ 收起"}
 .lv2{background:var(--sky-bg);color:var(--sky);border:1px solid var(--sky-s)}
 .lv1{background:var(--bg);color:var(--mut);border:1px solid var(--line2)}
 table.levels td:first-child{width:118px}
+p,li,:not(pre)>code,a{overflow-wrap:anywhere}
+.widget{scroll-margin-top:72px}
+.widget select{max-width:100%}
+@media(max-width:600px){table.levels{display:block;max-width:100%;overflow-x:auto}.widget .row label{min-width:0;max-width:100%}}
 .widget{margin:24px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
 .widget h5{margin:0 0 4px;font-size:15.5px;color:var(--fg)}
 .widget .hint{font-size:13.5px;color:var(--mut);margin:0 0 10px}
@@ -231,7 +235,7 @@ table.levels td:first-child{width:118px}
 </div></details></li><li><div class="q"><p>从 Hugging Face 下载了一个 GGUF 文件，能直接给 vLLM 用吗？</p>
 </div><details><summary>看答案与解析</summary><div class="a"><p>一般不行。vLLM 要的是 Hugging Face 格式的模型目录；GGUF 给 llama.cpp、Ollama、LM Studio 用。</p>
 </div></details></li><li><div class="q"><p>本地起了一个 llama-server，Python 里用 OpenAI SDK 调用它，要改什么？</p>
-</div><details><summary>看答案与解析</summary><div class="a"><p>把 base_url 改成 http://127.0.0.1:8080/v1（llama-server 默认端口 8080），模型名按服务端的设置填。</p>
+</div><details><summary>看答案与解析</summary><div class="a"><p>把 base_url 改成 <code>http://127.0.0.1:8080/v1</code>（llama-server 默认端口 8080），模型名按服务端的设置填。</p>
 </div></details></li><li><div class="q"><p>vLLM 启动时显存不够，最先调哪两个参数？</p>
 </div><details><summary>看答案与解析</summary><div class="a"><p>降低 --max-model-len（比如从 4096 降到 2048），或调整 --gpu-memory-utilization。</p>
 </div></details></li><li><div class="q"><p>llama-server 的 -ngl 99 是什么意思？</p>

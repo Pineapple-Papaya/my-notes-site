@@ -105,7 +105,7 @@ ALFWorld 没有“同一道题的 8 个答案”，于是分组单位换成了**
 这次 PyTRIO 账单是 **¥1613.71**，token 构成是：prefill **843.51M**、train **62.24M**、sample **14.28M**。prefill 远远多于其他两项，原因藏在 Agent 循环里：
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/13-alfworld.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/13-alfworld.htm#w-prefill" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!info] 在真实项目里 · 训练曲线怎么看
 > 在线 rollout 每次抽到的任务类型和难度都不一样，所以训练时的成功率和 reward 波动明显；trainer 侧的 loss 和 token 数则保持在可控范围。和第 10 章一样：**能力变化要看固定游戏、固定温度的独立评测**，不能看在线曲线。

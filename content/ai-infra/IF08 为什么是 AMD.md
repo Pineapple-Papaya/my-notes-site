@@ -9,7 +9,7 @@ updated: 2026-12-17
 ---
 # IF08 为什么是 AMD · 从 AI PC 到数据中心，一套 ROCm 打通
 
-> [!info] 图文网页版（含交互小实验）
+> [!info] 图文网页版
 > <a href="ai-infra/web/08-amd-ai.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
 > 读完你能：说出 AMD AI 硬件的三档各适合做什么；说清 ROCm 为什么是一整套平台，并逐层对上 CUDA 生态；按需求选 PyTorch 的安装方式；指出一个训练循环里哪些步骤在 GPU 上；分清 vLLM 服务和原生 Transformers 推理各自的用途。
 

@@ -57,7 +57,7 @@ cp -r src/hello-rocm-skill .claude/skills/hello-rocm
 原文的参考资料页收录了上百个链接。下面这个小工具收了其中最常用的入口，输入关键词就能筛选：
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="ai-infra/web/12-references.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="ai-infra/web/12-references.htm#w-refs" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!important] 一句话记住
 > “能不能用”查兼容性矩阵，“是什么规格”查 GPU 硬件规格，“怎么装”查框架的官方安装页，“怎么写”查 HIP 编程指南和库文档，“为什么报错”先问 hello-rocm Skill 的排障清单，再去 GitHub Discussions 提问。
@@ -135,7 +135,7 @@ NVIDIA 一列为笔者补充。
 > > RDNA 3.5 对应的 gfx 代号是 gfx1150、gfx1151、gfx1152 这类，不存在“gfx3.5”。
 
 > [!question] 第 4 题
-> 教程里写 pip install torch --index-url https://download.pytorch.org/whl/rocm6.2，能直接照做吗？
+> 教程里写 `pip install torch --index-url https://download.pytorch.org/whl/rocm6.2`，能直接照做吗？
 >
 > > [!success]- 看答案与解析
 > > 不能。那是 ROCm 6.2 时代的源；ROCm 10.0.0 的 pip 索引是 stable.repo.amd.com/rocm/whl-next/，按第 00 篇安装。

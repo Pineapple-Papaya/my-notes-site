@@ -80,7 +80,7 @@ updated: 2026-12-17
 亲手算一遍：
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/10-agentopsd.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/10-agentopsd.htm#w-turncredit" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!tip] 失败轨迹也会被“细分”
 > 切到失败轨迹：A 是负的，`sign(A)` 会把方向翻过来。老师认可的那几步（拿起苹果、冷却）**少罚一点**，老师不认可的绕路和最后放错的地方**多罚一点**。但不管怎么调，失败轨迹的每一轮仍然是惩罚，**局部判断永远不会推翻环境的最终结果**。

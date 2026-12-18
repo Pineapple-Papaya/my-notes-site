@@ -74,7 +74,7 @@ hello-rocm 在 GMKtec EVO-X2 上用 `flm bench` 从 1k 测到 32k 上下文，�
 - 服务模式下短问的生成速度约 12.5 token/s，比 bench@1k 略快，因为短问的 KV 缓存几乎是空的。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="ai-infra/web/02-npu.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="ai-infra/web/02-npu.htm#w-npucalc" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!important] 一句话记住 · 比速度时，要说清比的是哪一段
 > “这个模型每秒多少 token”至少有两个意思：读输入有多快（prefill），写输出有多快（decode）。长文档问答主要等 prefill，长篇写作主要等 decode。hello-rocm 特意提醒：**不要用短对话的首 token 时间去反推 prefill 速度**，那几十个 token 上测到的主要是固定开销。

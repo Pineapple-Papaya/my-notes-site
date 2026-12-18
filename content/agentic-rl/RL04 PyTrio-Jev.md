@@ -121,7 +121,7 @@ assistant 那一侧不是答案，而是一个**带占位符的 JSON 骨架**。
 做法是**温度缩放**：在校准划分（120 案例 / 600 题）上搜索让 NLL 最小的温度，得到 **T = 1.13**，NLL 从 0.4990 降到 0.4959。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/04-pytrio-jev.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/04-pytrio-jev.htm#w-temp" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 ![[RL04-calib.jpg]]
 *图：温度校准前后（step 270，T = 1.13）：ECE 和 Brier 都是越低越好。变化最大的是 Jevbench Hard 的 ECE：0.231 → 0.188。（课程原图）*

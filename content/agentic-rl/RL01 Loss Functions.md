@@ -112,7 +112,7 @@ IS 有个隐患：ratio 一旦很大，比如 1.8，说明新模型已经比采�
 反过来，好 token 的 ratio 掉到 0.8 以下，说明它被误压低了，方向是错的。这时 PPO **不裁剪**，允许把它拉回来。PPO 只限制“往正确方向冲过头”，不限制“纠错”。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/01-loss-functions.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/01-loss-functions.htm#w-slider" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!tip] 打个比方
 > IS 是“按功劳发奖金”，功劳越大发得越多。PPO 是“奖金有预算上限”：这个月已经多发了 20%，再立功也先不加了，下个月再说。

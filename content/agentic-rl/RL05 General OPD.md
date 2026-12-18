@@ -79,7 +79,7 @@ advantages = -args.kl_penalty_coef * reverse_kl
 - **β**（`kl_penalty_coef`）控制学生向老师靠拢的力度。
 
 > [!tip] 交互小实验
-> 这里在网页版有一个可以动手操作的小实验：<a href="agentic-rl/web/05-general-opd.htm" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">打开网页版</a>
+> <a href="agentic-rl/web/05-general-opd.htm#w-beta" target="_blank" rel="noopener" data-router-ignore data-no-popover="true">直接打开实验</a>
 
 > [!note] 小注
 > 单个 token 的 reverse KL **可以是负数**，只有对学生的完整分布取期望后，KL 才保证非负。所以日志里偶尔看到负的 token 级均值，不代表公式出错，要结合更多步数、序列长度和方差一起看。
