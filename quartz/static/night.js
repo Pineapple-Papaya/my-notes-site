@@ -83,7 +83,7 @@ function animate() {
   cancelAnimationFrame(raf)
   let c = $(".n-hero canvas"),
     ctx = c.getContext("2d"),
-    b = $(".n-hero .n-control")
+    b = $('.n-hero .n-control[data-do="motion"]')
   b.innerHTML = ic(paused ? "play" : "pause")
   b.title = paused ? "播放波形" : "暂停波形"
   b.setAttribute("aria-label", b.title)
@@ -118,7 +118,14 @@ function animate() {
   function draw(now) {
     if (!paused) {
       raf = requestAnimationFrame(draw)
-      if (now - prev < 32 || c.getBoundingClientRect().bottom < 0 || $("dialog[open]")) return
+      // rest while off screen, under a dialog, or under the welcome intro
+      if (
+        now - prev < 32 ||
+        c.getBoundingClientRect().bottom < 0 ||
+        $("dialog[open]") ||
+        document.documentElement.classList.contains("ni-lock")
+      )
+        return
     }
     t += Math.min((now - prev) / 1000, 0.06)
     prev = now
@@ -329,7 +336,7 @@ function home(article) {
  <section class="n-hero nt-frame"><div class="n-intro">${badge}
  <h1 class="nt-words"><span style="--i:0">我的</span> <span style="--i:1"><strong>AI</strong></span> <span style="--i:2">学习笔记</span></h1><p>跟着 Datawhale 学原理，写代码，做实验；再把六本 AI 书一章一章读透。</p>
  <a class="n-go nt-shiny" href="${safe(target)}" title="${safe(resume ? previous.title : "试试 GRPO 实验")}" ${resume ? 'data-resume="true"' : 'data-router-ignore data-no-popover="true"'}>${ic(resume ? "book" : "lab")}${resume ? "继续阅读" : "试试 GRPO 实验"}${ic("arrow")}</a></div>
- <canvas aria-label="移动指针改变波峰，点击产生涟漪"></canvas>${button("motion", "暂停波形", "pause")}</section>
+ <canvas aria-label="移动指针改变波峰，点击产生涟漪"></canvas>${button("motion", "暂停波形", "pause")}${button("intro", "重播开场动画", "reset")}</section>
  ${extras.after}${beamStrip(colors, `${cards.length} 门课 → 一套笔记`)}
  <div class="n-head"><h2>全部课程</h2><span>${cards.length} 门课程　${labs} 个交互实验</span></div>${rows}</div>`,
   )
@@ -438,6 +445,21 @@ function setupArticle(slug) {
   events.signal.addEventListener("abort", () => clearTimeout(timer))
   read()
 }
+// The welcome intro (night-intro.js): hacker rain that parts, the welcome lines, then the section
+// cards. It opens the home page once per browser session (Head.tsx marks the page html.ni-pending
+// before it paints); "重播开场" in the hero plays it again. start runs when the home page shows.
+function welcome(start) {
+  try {
+    sessionStorage.setItem(key + "intro", "1")
+  } catch {}
+  import("./night-intro.js")
+    .then(({ intro }) => intro({ page: $("#quartz-root"), onReveal: start }))
+    .catch((err) => {
+      console.error("[night-intro]", err)
+      document.documentElement.classList.remove("ni-pending")
+      start?.()
+    })
+}
 function motion() {
   reviewMotion?.()
   techMotion(paused)
@@ -480,9 +502,16 @@ function mount() {
     paused: () => paused,
     signal: events.signal,
   })
-  tech({ slug, article, paused: () => paused, signal: events.signal, colors })
   refresh()
-  motion()
+  // Under the welcome intro the home page waits: its entrance effects start once it shows.
+  const signal = events.signal
+  const start = () => {
+    if (signal.aborted) return
+    tech({ slug, article, paused: () => paused, signal, colors })
+    motion()
+  }
+  if (slug === "index" && document.documentElement.classList.contains("ni-pending")) welcome(start)
+  else start()
 }
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button,a,dialog")
@@ -529,6 +558,9 @@ document.addEventListener("click", (e) => {
       store("paused", paused)
       motion()
       break
+    case "intro":
+      if (!$(".ni")) welcome()
+      break
     case "expand":
     case "collapse":
       all(".n-chapter").forEach((d) => (d.open = t.dataset.do === "expand"))
@@ -552,7 +584,8 @@ document.addEventListener("keydown", (e) => {
     e.metaKey ||
     e.ctrlKey ||
     e.target.closest("input,textarea,select,[contenteditable=true]") ||
-    $("dialog[open]")
+    $("dialog[open]") ||
+    $(".ni")
   )
     return
   const btn = $(".search-button, .search button")

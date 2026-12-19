@@ -56,6 +56,15 @@ export default (() => {
       (r) => r.loadTime === "beforeDOMReady" && r.contentType === "external",
     )
 
+    // The welcome intro (static/night-intro.js, started by night.js) opens the home page once
+    // per browser session. The page is marked before it paints, so the notes never flash first.
+    // `?intro` forces it; `?nointro`, the site's motion switch and the system's reduce-motion
+    // setting skip it. The keys match night.js: "night:" + the site root's path.
+    const isHome = fileData.slug === "index"
+    const introGate =
+      'try{var d=document.documentElement,q=new URLSearchParams(location.search),k="night:"+new URL(".",location.href).pathname;' +
+      'if(q.has("intro")||!q.has("nointro")&&!sessionStorage.getItem(k+"intro")&&localStorage.getItem(k+"paused")!=="true"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("ni-pending")}catch(e){}'
+
     return (
       <head>
         <title>{title}</title>
@@ -122,6 +131,14 @@ export default (() => {
           'try{if (!localStorage.getItem("theme")) document.documentElement.setAttribute("saved-theme","dark")}catch{}',
         }} />
         <script type="module" src={joinSegments(baseDir, "static/night.js")} data-persist="true"></script>
+        {isHome && (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: introGate }} />
+            <link rel="modulepreload" href={joinSegments(baseDir, "static/night-intro.js")} />
+            {/* the intro's display fonts come from jsDelivr (see night-intro.js) */}
+            <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+          </>
+        )}
         {additionalHead.map((resource) => {
           if (typeof resource === "function") {
             return resource(fileData)

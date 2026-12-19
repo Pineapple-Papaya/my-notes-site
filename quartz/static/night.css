@@ -1,5 +1,6 @@
 @import url("./night-review.css");
 @import url("./night-tech.css");
+@import url("./night-intro.css");
 /* Nightfall uses Quartz's theme switch and leaves the original components in place. */
 :root:root:root {
   --bodyFont: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -358,6 +359,10 @@ body:has(.n-dialog[open]) {
   background: #10222ae0;
   border: 1px solid #3b565b;
   color: #bfe9dc;
+}
+/* plays the welcome intro (night-intro.js) again, beside the wave's pause button */
+#quartz-root .n-hero button.n-control[data-do="intro"] {
+  right: 60px;
 }
 #quartz-root .n-home .n-head {
   margin: 30px 0 0;
@@ -1146,10 +1151,16 @@ body:has(.n-dialog[open]) {
     width: 40px;
     height: 40px;
   }
+  #quartz-root .n-hero button.n-control[data-do="intro"] {
+    right: 64px;
+  }
 }
 @media (max-width: 680px) {
   #quartz-root .n-hero .n-intro {
     max-width: 100%;
+  }
+  #quartz-root .n-hero button.n-control[data-do="intro"] {
+    right: 58px;
   }
   .n-outline .n-start > .n-row {
     min-width: 100%;
