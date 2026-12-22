@@ -139,7 +139,7 @@ function navigation(slug) {
   }
   const nav = `<nav class="n-nav" aria-label="学习导航"><small>导航</small>
  <a data-home href="${root.href}" ${slug === "index" ? 'aria-current="page"' : ""}>${ic("home")}首页</a>
- ${areas.map((a) => `<a class="n-area" data-area="${a.id}" href="${slug === "index" ? "#" + a.id : a.hub ? url(a.hub) : root.href + "#" + a.id}" ${slug === "index" ? "data-router-ignore" : ""} ${slug === a.id + "/index" ? 'aria-current="page"' : ""}>${ic({ book: "book", pen: "pen", board: "board" }[a.shape] ?? "star")}${a.title}</a>`).join("")}
+ ${areas.map((a) => `<a class="n-area" data-area="${a.id}" href="${slug === "index" ? "#" + a.id : a.hub ? url(a.hub) : root.href + "#" + a.id}" ${slug === "index" ? "data-router-ignore" : ""} ${slug === a.id + "/index" ? 'aria-current="page"' : ""}>${ic({ study: "book", kaoyan: "pen", hobbies: "board" }[a.id] ?? "star")}${a.title}</a>`).join("")}
  <button type="button" data-do="saved">${ic("save")}我的收藏<i class="n-badge"></i></button>${areas.map(sub).join("")}
  <button type="button" data-do="motion" class="n-motion"></button></nav>`
   $(".flex-component", left).insertAdjacentHTML("afterend", nav)

@@ -18,12 +18,13 @@ import { drawing, setSeed } from "../quartz/static/night-sketch-art.js"
 import { fig, groupArt, plainArt, topicArt } from "../quartz/static/night-sketch-topics.js"
 import { render as weiqi } from "../quartz/static/night-weiqi.js"
 
+// shape 是首页上的星座：ursa 大熊座、orion 猎户座、cygnus 天鹅座，还有 leo 狮子座、cassiopeia 仙后座留给以后的主题（night-sky.js）
 export const AREAS = [
-  { id: "study", title: "学习", shape: "book", blurb: "跟着课程和书，一章一章学 AI" }, // 里面的课在 sync-notes.mjs 的 SOURCES
+  { id: "study", title: "学习", shape: "ursa", blurb: "跟着课程和书，一章一章学 AI" }, // 里面的课在 sync-notes.mjs 的 SOURCES
   {
     id: "kaoyan",
     title: "考研",
-    shape: "pen",
+    shape: "orion",
     folder: "考研",
     blurb: "四科分开放",
     intro: "四科分开放，每科一个目录。先读考研全景，弄清考什么、哪天考，再进各科。",
@@ -37,7 +38,7 @@ export const AREAS = [
   {
     id: "hobbies",
     title: "兴趣",
-    shape: "board",
+    shape: "cygnus",
     folder: "兴趣",
     blurb: "不为考试，学着玩",
     intro: "不为考试，学着玩。棋盘和小实验都能直接动手。",

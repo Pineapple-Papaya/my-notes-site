@@ -1,10 +1,9 @@
-// 总首页：星图。每个主题是一个星座，里面的项目是星；内容来自 night-areas.js（同步笔记时生成）。
+// 总首页：星图。夜空分成几大块，一个主题一块，每块是一个真实的星座；内容来自 night-areas.js（同步笔记时生成）。
 //
-// 项目再多也排得下：
-//   总图  每个星座最多标 6 颗有名字的星，其余画成小星。点星座那一片，镜头推进去
-//   放大  整片天空只放这一个主题；星按行蛇形排开，有多少排多少，超过 12 个就有查找框
+//   总图  只有星座和主题的名字，不写里面有什么。点一块，镜头推进去
+//   放大  这个主题里的项目，一个项目一小块，有多少排多少，超过 12 个就有查找框
 //   清单  首页下方，一个主题一列；每列是一个能折叠的窗口，露出 4 个，其余在窗口里上下滑
-// 开场动画就是这张图自己：星空从远处冲过来停住，星座一笔一笔连上，标题升起。样式在 night-sky.css。
+// 开场动画就是这张图自己：星空从远处冲过来停住，星座一颗一颗亮起、连上，标题升起。样式在 night-sky.css。
 import { areas } from "./night-areas.js"
 import { drawing, setSeed, thumbFor } from "./night-sketch-art.js"
 import { plainArt, topicArt } from "./night-sketch-topics.js"
@@ -17,76 +16,63 @@ const n1 = (n) => Math.round(n * 10) / 10
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
 // 固定种子的随机数：同一张图每次打开都一样
 const random = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
-const seedOf = (s) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 2147483629, 7) + 1
 
-const LABELS = 6 // 总图上一个星座最多标几颗星
-const FIND = 12 // 超过这么多就给查找框
+const FIND = 12 // 放大以后，项目超过这么多就给查找框
 const OPENING = 6400 // 开场多长（毫秒），画完自动进入首页
 
-// ---------- 星座的样子（440 × 330） ----------
-// stars: [x, y, 名字往右偏, 名字往下偏, 对齐]；前几颗给项目用，多出来的位置只画小星
+// ---------- 星座（420 × 360） ----------
+// 照真实的赤经赤纬投影出来的位置。stars: [x, y, 星等（越小越亮）, 颜色：b 蓝白 o 橙 n 星云]；links 是连线
 const shapes = {
-  book: {
-    figure: "M220 104Q140 56 72 84V262Q140 236 220 296Q300 236 368 262V84Q300 56 220 104Z",
-    stars: [[72, 84, 0, -20], [368, 84, 0, -20], [72, 262, 0, 36], [368, 262, 0, 36], [220, 104, 0, -20], [220, 296, 0, 32]],
-    links: [[0, 4], [4, 1], [0, 2], [2, 5], [5, 3], [3, 1], [4, 5]],
+  ursa: {
+    stars: [[232, 79, 1.8, "o"], [233, 120, 2.4, "b"], [174, 134, 2.4, "b"], [158, 104, 3.3, "b"], [116, 98, 1.8, "b"], [83, 90, 2.2, "b"], [35, 113, 1.9, "b"], [311, 58, 3.6, ""], [302, 92, 3.8, ""], [370, 51, 3.4, "o"], [336, 142, 3.2, ""], [385, 154, 3.1, ""], [382, 163, 3.6, ""], [176, 180, 3.7, "o"], [221, 210, 3.0, "o"], [294, 219, 3.4, ""], [288, 231, 3.0, "o"], [203, 297, 3.5, "o"], [203, 309, 3.8, ""]],
+    links: [[6, 5], [5, 4], [4, 3], [3, 2], [2, 1], [1, 0], [0, 3], [0, 7], [7, 9], [9, 8], [8, 1], [8, 10], [10, 11], [10, 12], [2, 13], [13, 14], [14, 15], [14, 16], [13, 17], [17, 18]],
   },
-  pen: {
-    figure: "M282 46L322 84L143 262L84 290L104 230Z",
-    stars: [[84, 290, 0, 32], [143, 250, 24, 16, "l"], [236, 160, 24, 16, "l"], [322, 84, 20, 8, "l"], [282, 46, 0, -20], [104, 230, -20, 0, "r"]],
-    links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [5, 1]],
+  orion: {
+    stars: [[147, 158, 0.5, "o"], [251, 320, 0.13, "b"], [224, 170, 1.64, "b"], [206, 238, 2.2, "b"], [195, 247, 1.7, "b"], [184, 255, 1.8, "b"], [166, 335, 2.1, "b"], [198, 133, 3.4, "b"], [129, 135, 4.1, ""], [117, 82, 4.3, ""], [106, 87, 4.4, ""], [152, 25, 4.3, ""], [128, 26, 4.5, ""], [300, 130, 4.5, ""], [312, 142, 4.3, ""], [314, 162, 3.2, ""], [311, 177, 3.7, "b"], [303, 209, 3.7, "b"], [292, 217, 4.4, "o"], [198, 290, 3.0, "n"], [197, 296, 2.9, "b"]],
+    links: [[0, 7], [7, 2], [2, 3], [3, 4], [4, 5], [5, 0], [5, 6], [6, 1], [1, 3], [0, 2], [0, 8], [8, 10], [10, 12], [8, 9], [9, 11], [2, 15], [13, 14], [14, 15], [15, 16], [16, 17], [17, 18]],
   },
-  board: {
-    figure: "M95 103L316 68L345 249L124 284Z",
-    stars: [[124, 284, 0, 34], [345, 249, 0, 36], [220, 176, 0, 38], [95, 103, 0, -20], [316, 68, 0, -20], [206, 85, 0, -20], [109, 194], [331, 158], [234, 267]],
-    links: [[3, 5], [3, 6], [5, 4], [6, 0], [6, 2], [5, 2], [2, 7], [2, 8], [0, 8], [4, 7], [8, 1], [7, 1]],
+  cygnus: {
+    stars: [[175, 126, 1.25, "b"], [213, 190, 2.2, ""], [150, 261, 2.5, "o"], [294, 131, 2.9, "b"], [345, 335, 3.0, "o"], [274, 253, 3.9, "o"], [75, 297, 3.2, "o"], [318, 48, 3.8, ""], [338, 25, 3.8, "o"]],
+    links: [[0, 1], [1, 5], [5, 4], [6, 2], [2, 1], [1, 3], [3, 7], [7, 8]],
   },
-  // 以后再加主题，先用这个形状
-  free: {
-    figure: "M80 130L170 70L272 112L356 190L250 270L126 240Z",
-    stars: [[80, 130, 0, 36], [170, 70, 0, -20], [272, 112, 0, -20], [356, 190, 0, 36], [250, 270, 0, 36], [126, 240, 0, 36]],
-    links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]],
+  leo: {
+    stars: [[328, 265, 1.4, "b"], [329, 208, 3.5, ""], [293, 172, 2.1, "o"], [301, 129, 3.4, ""], [364, 95, 3.9, "o"], [385, 121, 3.0, "o"], [35, 224, 2.1, "b"], [141, 160, 2.6, "b"], [137, 221, 3.3, ""]],
+    links: [[5, 4], [4, 3], [3, 2], [2, 1], [1, 0], [0, 8], [8, 6], [6, 7], [7, 2], [7, 8]],
+  },
+  cassiopeia: {
+    stars: [[385, 198, 2.3, ""], [279, 287, 2.2, "o"], [215, 173, 2.2, "b"], [114, 182, 2.7, "b"], [35, 73, 3.4, "b"]],
+    links: [[0, 1], [1, 2], [2, 3], [3, 4]],
   },
 }
-const spark = (x, y, r) => {
-  const k = r * 0.14
-  return `M${n1(x)} ${n1(y - r)}Q${n1(x + k)} ${n1(y - k)} ${n1(x + r)} ${n1(y)}Q${n1(x + k)} ${n1(y + k)} ${n1(x)} ${n1(y + r)}Q${n1(x - k)} ${n1(y + k)} ${n1(x - r)} ${n1(y)}Q${n1(x - k)} ${n1(y - k)} ${n1(x)} ${n1(y - r)}Z`
+// 一颗星：光晕、星芯，够亮的再加四道细长的光芒
+const spike = (x, y, r) => {
+  const k = r * 0.035
+  return `M${n1(x)} ${n1(y - r)}L${n1(x + k)} ${n1(y - k)}L${n1(x + r)} ${n1(y)}L${n1(x + k)} ${n1(y + k)}L${n1(x)} ${n1(y + r)}L${n1(x - k)} ${n1(y + k)}L${n1(x - r)} ${n1(y)}L${n1(x - k)} ${n1(y - k)}Z`
 }
-// 名字太长就截短，完整的名字留在提示里
-const wide = (c) => (c.charCodeAt(0) > 255 ? 1 : 0.55)
-const short = (s, max) => {
-  let w = 0
-  const chars = [...s]
-  const cut = chars.findIndex((c) => (w += wide(c)) > max)
-  return cut < 0 ? s : chars.slice(0, cut - 1).join("") + "…"
-}
-
-function sign(area, i) {
-  const { figure, stars, links } = shapes[area.shape] ?? shapes.free
-  const T = 1500 + i * 850 // 开场里这个星座从第几毫秒开始画
-  const named = area.items.slice(0, LABELS), more = area.items.length - named.length
+function constellation(name, id, T) {
+  const { stars, links } = shapes[name] ?? shapes.cassiopeia
   const at = (ms) => `style="--t:${Math.round(ms)}ms"`
-  const out = [`<path class="sky-figure" ${at(T)} d="${figure}"/>`]
-  links.forEach(([a, b], k) => out.push(`<path class="sky-line" pathLength="1" ${at(T + 80 + (k * 800) / links.length)} d="M${stars[a][0]} ${stars[a][1]}L${stars[b][0]} ${stars[b][1]}"/>`))
-  stars.slice(named.length).forEach(([x, y]) => out.push(`<path class="sky-dot" ${at(T)} d="${spark(x, y, 6)}"/>`))
-  // 没标名字的项目：散在星座周围的小星，避开已有的星和名字
-  const rnd = random(seedOf(area.id))
-  const busy = stars.flatMap(([x, y, dx, dy], k) => (k < named.length ? [[x, y], [x + dx, y + dy], [x + dx + 40, y + dy], [x + dx - 40, y + dy]] : [[x, y]]))
-  for (let k = 0, tries = 0; k < Math.min(more, 30) && tries < 900; tries++) {
-    const x = 16 + rnd() * 408, y = 24 + rnd() * 284
-    if (busy.some(([a, b]) => Math.hypot(a - x, (b - y) * 1.3) < 27)) continue
-    busy.push([x, y])
-    out.push(`<path class="sky-dot more" ${at(T + 700 + k * 30)} d="${spark(x, y, 5 + rnd() * 3)}"/>`)
-    k++
-  }
-  named.forEach((it, k) => {
-    const [x, y, dx, dy, side = ""] = stars[k]
-    out.push(
-      `<a class="sky-star ${k % 2 ? "b" : ""}" href="${esc(it.url)}" ${at(T + 260 + k * 110)}><title>${esc(it.name)}：${esc(it.sub || it.meta)}</title><circle cx="${x}" cy="${y}" r="27"/><path d="${spark(x, y, 17)}"/><text class="${side}" x="${x + dx}" y="${y + dy}">${esc(short(it.name, side ? 6 : 8))}</text></a>`,
-    )
+  const size = (m) => Math.max(1.5, 5 - m * 0.85)
+  const lines = links.map(([i, j], k) => {
+    const [x, y, m] = stars[i], [u, v, n] = stars[j], d = Math.hypot(u - x, v - y), p = (size(m) + 5) / d, q = (size(n) + 5) / d
+    if (p + q > 0.8) return ""
+    return `<path class="sky-line" pathLength="1" ${at(T + 700 + (k * 800) / links.length)} d="M${n1(x + (u - x) * p)} ${n1(y + (v - y) * p)}L${n1(u - (u - x) * q)} ${n1(v - (v - y) * q)}"/>`
   })
-  return `<section class="sky-sign" data-id="${area.id}"><h2 ${at(T + 500)}><a href="#${area.id}" data-router-ignore data-no-popover="true" aria-label="放大${area.title}">${area.title}</a></h2>
-<svg viewBox="0 0 440 330" role="group" aria-label="${area.title}">${out.join("")}</svg></section>`
+  // 亮的先出现
+  const order = [...stars.keys()].sort((i, j) => stars[i][2] - stars[j][2])
+  const dots = stars.map(([x, y, m, c], i) => {
+    const r = size(m), t = T + order.indexOf(i) * (700 / stars.length)
+    return `<g class="sky-star" ${at(t)}><circle class="halo" style="--w:${(2.6 + ((i * 7) % 5) * 0.6).toFixed(1)}s" fill="url(#${id}-${c || "w"})" cx="${x}" cy="${y}" r="${n1(r * (c === "n" ? 9 : 5.6))}"/>${m < 2.5 ? `<path class="ray tint-${c || "w"}" d="${spike(x, y, r * 7)}"/>` : ""}<circle class="core" cx="${x}" cy="${y}" r="${n1(r)}"/></g>`
+  })
+  const defs = ["w", "b", "o", "n"].map((c) => `<radialGradient id="${id}-${c}" class="tint-${c}"><stop offset="0" stop-opacity=".95"/><stop offset=".22" stop-opacity=".42"/><stop offset=".55" stop-opacity=".1"/><stop offset="1" stop-opacity="0"/></radialGradient>`)
+  return `<svg viewBox="0 0 420 360" aria-hidden="true"><defs>${defs.join("")}</defs>${lines.join("")}${dots.join("")}</svg>`
+}
+// 每一块天空自己的星云颜色
+const hues = ["#6d95ff", "#ff9d5c", "#46c9ae", "#b782ff", "#ff7d9c", "#d9c25a"]
+const hue = (area) => hues[areas.indexOf(area) % hues.length]
+function sign(area, i) {
+  const T = 1500 + i * 700 // 开场里这个星座从第几毫秒开始亮
+  return `<a class="sky-sign" data-id="${area.id}" href="#${area.id}" data-router-ignore data-no-popover="true" style="--neb:${hue(area)};--t:${T}ms">${constellation(area.shape, "s-" + area.id, T)}<h2 style="--t:${T + 1300}ms">${area.title}</h2></a>`
 }
 
 // ---------- 下方清单 ----------
@@ -100,7 +86,7 @@ const column = (area, folded) => `<details class="sky-col" data-id="${area.id}"$
 <div class="sky-win"><ul>${area.items
   .map((it, i) => `<li><a href="${esc(it.url)}" data-no-popover="true"><i>${picture(area, i)}</i><b>${esc(it.name)}</b><span title="${esc(it.sub)}">${esc(it.sub)}</span><em>${esc(it.meta)}</em></a></li>`)
   .join("")}</ul></div></details>`
-function columns(box, { still, store, signal }) {
+function columns(box, { store, signal }) {
   for (const col of all(".sky-col", box)) {
     const win = $(".sky-win", col)
     // 上面、下面还有内容时，那一边的边缘淡出
@@ -119,7 +105,9 @@ function columns(box, { still, store, signal }) {
       if (box.isConnected) store("folded", all(".sky-col:not([open])", box).map((c) => c.dataset.id))
     }, { signal })
   }
-  // 指到哪个，就把那张小图重新画一遍
+}
+// 指到哪个，就把那张小图重新画一遍
+function redrawOnHover(box, { still, signal }) {
   box.addEventListener("pointerover", (e) => {
     const li = e.target.closest("li"), svg = li && $(".sk", li)
     if (!svg || li.contains(e.relatedTarget) || e.pointerType !== "mouse" || still()) return
@@ -130,64 +118,62 @@ function columns(box, { still, store, signal }) {
 }
 
 // ---------- 放大一个主题 ----------
-function zoomed(box, area, { url, signal }) {
+function zoomed(box, area, url) {
   const groups = [...new Set(area.items.map((i) => i.group ?? ""))]
-  const star = (it) =>
-    `<li data-find="${esc((it.name + " " + it.sub).toLowerCase())}"><a href="${esc(it.url)}" data-no-popover="true"><svg class="sky-ico" viewBox="0 0 40 40" aria-hidden="true"><path d="${spark(20, 20, 18)}"/></svg><b>${esc(it.name)}</b>${it.sub ? `<span>${esc(it.sub)}</span>` : ""}<em>${esc(it.meta)}</em></a></li>`
-  box.innerHTML = `<header><a class="sky-back" href="#" data-sky="back" aria-label="回到整片星空"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4l7-7m-7 7 7 7"/></svg></a><h2 tabindex="-1">${area.title}</h2>
+  const block = (it) =>
+    `<li data-find="${esc((it.name + " " + it.sub).toLowerCase())}"><a href="${esc(it.url)}" data-no-popover="true">${picture(area, area.items.indexOf(it))}<b>${esc(it.name)}</b><span>${esc(it.sub)}</span><em>${esc(it.meta)}</em></a></li>`
+  box.style.setProperty("--neb", hue(area))
+  box.innerHTML = `<div class="sky-far">${constellation(area.shape, "z-" + area.id, 0)}</div>
+<header><a class="sky-back" href="#" data-sky="back" aria-label="回到整片星空"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4l7-7m-7 7 7 7"/></svg></a><h2 tabindex="-1">${area.title}</h2>
 ${area.items.length > FIND ? `<input class="sky-find" type="search" autocomplete="off" placeholder="找一找" aria-label="在${area.title}里找">` : ""}${area.hub ? `<a class="sky-hub" href="${url(area.hub)}">目录</a>` : ""}</header>
-<div class="sky-paths"><svg class="sky-lines" aria-hidden="true"></svg>${groups.map((g) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul>${area.items.filter((i) => (i.group ?? "") === g).map(star).join("")}</ul>`).join("")}</div>
+${groups.map((g) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul class="sky-blocks">${area.items.filter((i) => (i.group ?? "") === g).map(block).join("")}</ul>`).join("")}
 <p class="sky-none" role="status" hidden>没有叫这个名字的，换个词试试</p>`
-  const paths = $(".sky-paths", box), lines = $(".sky-lines", box), input = $("input", box)
-  const lay = () => {
-    const width = paths.clientWidth
-    if (!width) return
-    const found = all("li:not([hidden])", paths).length
-    const cols = Math.max(2, Math.min(5, Math.floor(width / 236), Math.max(2, found)))
-    const o = paths.getBoundingClientRect()
-    let d = ""
-    for (const ul of all("ul", paths)) {
-      const list = all("li:not([hidden])", ul)
-      ul.style.setProperty("--cols", cols)
-      list.forEach((li, i) => {
-        // 一行从左到右，下一行从右到左，连线就不会来回穿
-        const row = Math.floor(i / cols), c = i % cols
-        li.style.gridArea = `${row + 1} / ${row % 2 ? cols - c : c + 1}`
-        li.style.setProperty("--dy", `${Math.round((random(seedOf(li.dataset.find))() - 0.5) * (width < 700 ? 18 : 44))}px`)
-      })
-      const mid = list.map((li) => {
-        const r = $(".sky-ico", li).getBoundingClientRect()
-        return [r.left + r.width / 2 - o.left, r.top + r.height / 2 - o.top]
-      })
-      for (let i = 1; i < mid.length; i++) {
-        const [a, b] = [mid[i - 1], mid[i]], k = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, gap = Math.min(26, k / 3)
-        const ux = ((b[0] - a[0]) / k) * gap, uy = ((b[1] - a[1]) / k) * gap
-        d += `M${n1(a[0] + ux)} ${n1(a[1] + uy)}L${n1(b[0] - ux)} ${n1(b[1] - uy)}`
-      }
-    }
-    lines.setAttribute("viewBox", `0 0 ${n1(o.width)} ${n1(o.height)}`)
-    lines.innerHTML = `<path class="sky-line" d="${d}"/>`
-  }
+  const input = $("input", box)
   input?.addEventListener("input", () => {
     const q = input.value.trim().toLowerCase()
-    for (const li of all("li", paths)) li.hidden = !li.dataset.find.includes(q)
-    for (const ul of all("ul", paths)) {
-      const empty = !$("li:not([hidden])", ul)
-      ul.hidden = empty
-      if (ul.previousElementSibling?.matches("h3")) ul.previousElementSibling.hidden = empty
+    for (const li of all("li", box)) li.hidden = !li.dataset.find.includes(q)
+    for (const ul of all("ul", box)) {
+      ul.hidden = !$("li:not([hidden])", ul)
+      if (ul.previousElementSibling?.matches("h3")) ul.previousElementSibling.hidden = ul.hidden
     }
-    $(".sky-none", box).hidden = Boolean($("li:not([hidden])", paths))
-    lay()
+    $(".sky-none", box).hidden = Boolean($("li:not([hidden])", box))
   })
-  const ro = new ResizeObserver(lay)
-  ro.observe(paths)
-  document.fonts?.ready.then(() => !signal.aborted && paths.isConnected && lay())
-  signal.addEventListener("abort", () => ro.disconnect())
-  lay()
-  return () => ro.disconnect()
 }
 
 // ---------- 背景的星空 ----------
+// 一条斜着的银河：柔光一层层叠出颜色，中间几道暗带，沿着它撒很多细小的星
+export function galaxy(c, w, h, rnd, dark, ink) {
+  const bell = () => rnd() + rnd() + rnd() - 1.5 // 越靠中间越多
+  const unit = Math.max(w, h * 1.4)
+  const spot = (u, v) => [w * u, h * (0.92 - u * 0.78) + v * h] // u 沿着银河，v 离开银河
+  const blob = (x, y, r, color, a) => {
+    const g = c.createRadialGradient(x, y, 0, x, y, r)
+    const hex = (k) => color + Math.round(255 * a * k).toString(16).padStart(2, "0")
+    g.addColorStop(0, hex(1))
+    g.addColorStop(0.45, hex(0.42))
+    g.addColorStop(1, hex(0))
+    c.fillStyle = g
+    c.fillRect(x - r, y - r, 2 * r, 2 * r)
+  }
+  c.clearRect(0, 0, w, h)
+  if (dark) {
+    c.globalCompositeOperation = "lighter"
+    const tones = ["#3b4fb8", "#5a3fa8", "#2f6fae", "#8a4a9c", "#b0694a", "#3d8f9a"]
+    for (let i = 0; i < 54; i++) blob(...spot(rnd() * 1.1 - 0.05, bell() * 0.17), unit * (0.05 + rnd() * 0.13), tones[Math.floor(rnd() * tones.length)], 0.05 + rnd() * 0.07)
+    for (let i = 0; i < 16; i++) blob(...spot(0.1 + i * 0.055, bell() * 0.05), unit * (0.03 + rnd() * 0.05), "#ffe2c0", 0.035 + rnd() * 0.035)
+    c.globalCompositeOperation = "source-over"
+    for (let i = 0; i < 26; i++) blob(...spot(rnd(), bell() * 0.07), unit * (0.015 + rnd() * 0.04), "#0d0f20", 0.2 + rnd() * 0.22)
+  }
+  const n = Math.round((w * h) / (dark ? 420 : 1500))
+  for (let i = 0; i < n; i++) {
+    const inside = rnd() < 0.72, [x, y] = inside ? spot(rnd() * 1.1 - 0.05, bell() * 0.2) : [rnd() * w, rnd() * h]
+    c.globalAlpha = (dark ? 0.75 : 0.4) * Math.pow(rnd(), 2.2)
+    c.fillStyle = dark ? ["#ffffff", "#cfe0ff", "#ffe6c4"][Math.floor(rnd() * 3)] : ink
+    const r = (0.35 + rnd() * rnd() * 1.1) * (w > 1600 ? 1.3 : 1)
+    c.fillRect(x, y, r, r)
+  }
+  c.globalAlpha = 1
+}
 // 每颗星有自己最后停的位置；开场时让它沿着从中心出发的线往外飞，越飞越慢，正好停在那里
 function field(canvas, paused, signal) {
   const ctx = canvas.getContext?.("2d")
@@ -197,10 +183,19 @@ function field(canvas, paused, signal) {
   let lens = 1, aim = 1, fx = 0, fy = 0
   let w = 0, h = 0, raf = 0, last = 0, t = 0, start = -1, seen = true, ink = "#fff", glow = "#ffcf7d", mx = 0, my = 0, px = 0, py = 0
   let meteor = { at: 6, x: 0.7, y: 0.1 }
+  // 银河和星云：只画一次，存成一张底图。light 时是纸上的星图，只留淡淡的星点
+  const far = document.createElement("canvas")
+  const milky = () => {
+    const d = Math.min(1.5, devicePixelRatio || 1), c = far.getContext("2d"), r = random(77)
+    far.width = Math.max(1, w * d)
+    far.height = Math.max(1, h * d)
+    galaxy(c, far.width, far.height, r, root.getAttribute("saved-theme") === "dark", ink)
+  }
   const color = () => {
     const s = getComputedStyle(canvas)
     ink = s.getPropertyValue("--sky-ink").trim() || ink
     glow = s.getPropertyValue("--sky-a").trim() || glow
+    milky()
   }
   const shoot = (age) => {
     if (age < 0 || age > 1) return
@@ -225,6 +220,10 @@ function field(canvas, paused, signal) {
     py += (my - py) * 0.05
     lens += (aim - lens) * 0.11
     if (Math.abs(aim - lens) < 0.002) lens = aim
+    // 开场冲刺快结束时，银河才慢慢显出来
+    ctx.globalAlpha = Math.max(0, age * 2 - 1)
+    const z = 1 + (lens - 1) * 0.3
+    ctx.drawImage(far, fx - fx * z + px * 6, fy - fy * z + py * 6, w * z, h * z)
     ctx.lineCap = "round"
     for (const s of stars) {
       const tx = (s.x * w) / 2, ty = (s.y * h) / 2 + h / 2 - cy
@@ -338,15 +337,14 @@ export function sky({ article, url, last, resume, paused, signal, icons, load, s
   const home = $(".sky", article), map = $(".sky-map", home), zoom = $(".sky-zoom", home), top = $(".sky-top", home)
   const night = field($("canvas", home), paused, signal)
   const still = () => paused() || reduced.matches
-  columns($(".sky-cols", article), { still, store, signal })
-  let stop, from, turn = 0
+  columns($(".sky-cols", article), { store, signal })
+  redrawOnHover($(".sky-home", article), { still, signal })
+  let from, turn = 0
   const set = (area) => {
-    stop?.()
-    stop = null
     map.hidden = top.hidden = Boolean(area)
     zoom.hidden = !area
     zoom.replaceChildren()
-    if (area) stop = zoomed(zoom, area, { url, signal })
+    if (area) zoomed(zoom, area, url)
   }
   // 镜头：以星座的中心为准，一边放大一边换场；星空跟着往前走一点
   const camera = async (id, into) => {
@@ -395,11 +393,10 @@ export function sky({ article, url, last, resume, paused, signal, icons, load, s
     if (area) {
       from = area.id
       $("h2", zoom).focus({ preventScroll: true })
-    } else if (from) $(`.sky-sign h2 a[href="#${from}"]`, map)?.focus({ preventScroll: true })
+    } else if (from) $(`.sky-sign[data-id="${from}"]`, map)?.focus({ preventScroll: true })
   }
   addEventListener("hashchange", () => view(true), { signal })
   addEventListener("popstate", () => view(true), { signal })
-  // 点星座那一片就放大；点到有名字的星，直接去那一篇
   home.addEventListener("click", (e) => {
     if (e.target.closest('[data-sky="back"]')) {
       e.preventDefault()
@@ -407,16 +404,8 @@ export function sky({ article, url, last, resume, paused, signal, icons, load, s
       leave("pushState")
       return view(true)
     }
-    // SVG 里的链接 Quartz 接不住，会整页重新加载；这里替它换页
-    const star = e.target.closest(".sky-star")
-    if (star && window.spaNavigate && !e.defaultPrevented && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) {
-      e.preventDefault()
-      return window.spaNavigate(new URL(star.getAttribute("href"), location.href))
-    }
-    if (e.target.closest("a, button, input")) return
-    const box = e.target.closest(".sky-sign")
-    if (box) $("h2 a", box).click()
-    else if (!zoom.hidden && !getSelection()?.toString()) $('[data-sky="back"]', zoom).click() // 放大以后，点空白的天空就退回来
+    // 放大以后，点空白的天空就退回来
+    if (!zoom.hidden && !e.target.closest("a, button, input, li") && !getSelection()?.toString()) $('[data-sky="back"]', zoom).click()
   }, { signal })
   home.addEventListener("keydown", (e) => e.key === "Escape" && !zoom.hidden && $('[data-sky="back"]', zoom).click(), { signal })
   view(false)

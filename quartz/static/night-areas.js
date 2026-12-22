@@ -3,7 +3,7 @@ export const areas = [
  {
   "id": "study",
   "title": "学习",
-  "shape": "book",
+  "shape": "ursa",
   "blurb": "跟着课程和书，一章一章学 AI",
   "hub": "",
   "items": [
@@ -40,7 +40,7 @@ export const areas = [
  {
   "id": "kaoyan",
   "title": "考研",
-  "shape": "pen",
+  "shape": "orion",
   "blurb": "四科分开放",
   "hub": "kaoyan/",
   "items": [
@@ -77,7 +77,7 @@ export const areas = [
  {
   "id": "hobbies",
   "title": "兴趣",
-  "shape": "board",
+  "shape": "cygnus",
   "blurb": "不为考试，学着玩",
   "hub": "hobbies/",
   "items": [
