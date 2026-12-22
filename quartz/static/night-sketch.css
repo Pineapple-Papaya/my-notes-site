@@ -680,6 +680,23 @@ body[data-slug^="how-agentic/"] #quartz-root .sk-back:hover {
   color: var(--secondary);
 }
 
+body[data-slug^="how-agentic/"] #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external) {
+  text-decoration: none;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external):not(.m-cn) {
+  background: linear-gradient(var(--sk-teal), var(--sk-teal)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.28s ease;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external):not(.m-cn):hover {
+  background-size: 100% 2px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external).m-cn {
+  background: var(--n-card);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external).m-cn:hover {
+  background: var(--n-tint);
+}
+
 body[data-slug^="how-agentic/"] .n-map {
   container-type: inline-size;
   margin: 0 0 40px;

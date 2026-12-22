@@ -406,7 +406,27 @@ function mindMap(nav, { signal, last }) {
     ro.disconnect()
     once.disconnect()
   })
-  if (location.hash === "#map") requestAnimationFrame(() => $("#map")?.scrollIntoView())
+}
+
+// 带 #小节 的链接：图片和流程图是后来才撑开的，会把目标小节挤走。
+// 打开后的几秒里，页面一变高就重新对准；读的人一动手就不再管。
+function holdAnchor(article, signal) {
+  let id = location.hash.slice(1)
+  try {
+    id = decodeURIComponent(id)
+  } catch {}
+  const target = id && document.getElementById(id)
+  if (!target) return
+  const ro = new ResizeObserver(() => target.scrollIntoView({ behavior: "instant" }))
+  const stop = () => {
+    ro.disconnect()
+    clearTimeout(timer)
+  }
+  const timer = setTimeout(stop, 6000)
+  for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
+    addEventListener(type, stop, { signal, passive: true, once: true })
+  signal.addEventListener("abort", stop)
+  ro.observe(article)
 }
 
 export const isSketch = (slug) => slug.startsWith("how-agentic/")
@@ -432,6 +452,7 @@ export function sketch({ slug, article, paused, signal, url, last }) {
     redraw($(".sk-under", title))
   }
 
+  if (article) holdAnchor(article, signal)
   const list = article && $(".n-outline", article)
   // 每篇笔记的标题下面，放一个回到思维导图的入口
   if (!list) {
