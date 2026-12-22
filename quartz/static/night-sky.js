@@ -341,7 +341,7 @@ export function sky({ article, url, last, resume, paused, signal, icons }) {
   // 镜头：以星座的中心为准，一边放大一边换场；星空跟着往前走一点
   const camera = async (id, into) => {
     const at = $(`.sky-sign[data-id="${id}"]`, map)
-    const move = (el, frames, ms, easing) => el.animate?.(frames, { duration: ms, easing, fill: "both" })?.finished
+    const move = (el, frames, ms, easing) => el.animate?.(frames, { duration: ms, easing, fill: "both" })?.finished?.catch(() => {})
     const spot = () => {
       const m = map.getBoundingClientRect(), r = at.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2
       map.style.transformOrigin = `${n1(x - m.left)}px ${n1(y - m.top)}px`
