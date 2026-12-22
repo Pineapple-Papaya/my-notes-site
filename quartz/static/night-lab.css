@@ -154,7 +154,7 @@ body main h2::before {
 body .hero h1::after {
   position: static;
   width: 200px;
-  height: 11px;
+  height: 13.5px;
   margin-top: 6px;
 }
 body main h3 {
