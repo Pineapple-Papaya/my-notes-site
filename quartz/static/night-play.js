@@ -1,4 +1,4 @@
-// 起步笔记里能动手的小实验：接着下棋、拖动电压电阻、算 LED 电阻、PLC 起保停、斯特鲁普实验。
+// 起步笔记里能动手的小实验：接着下棋、拖动电压电阻、算 LED 电阻、PLC 起保停、斯特鲁普实验；考研英语的在 night-play-english.js。
 // 页面上先有静态内容或一句说明；脚本加载后换成能操作的版本。由 night-sketch.js 按需加载。
 import { draw, parse, play as move, position } from "./night-weiqi.js"
 
@@ -169,9 +169,14 @@ const games = {
 
 export function setup(root) {
   for (const box of all("[data-play]", root)) {
+    if (box.dataset.ready) continue
     const run = games[box.dataset.play]
-    if (!run || box.dataset.ready) continue
-    box.dataset.ready = "1"
-    run(box)
+    if (run) {
+      box.dataset.ready = "1"
+      run(box)
+    } else if (box.dataset.play.startsWith("en-")) {
+      box.dataset.ready = "1"
+      import("./night-play-english.js").then((m) => m.run(box)).catch((err) => console.error("[night-play-english]", err))
+    }
   }
 }

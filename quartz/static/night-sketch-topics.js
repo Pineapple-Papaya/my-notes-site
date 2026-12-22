@@ -1,6 +1,7 @@
 // 考研和兴趣两个板块的插图：每个栏目的小图、栏目里每一组的小图（88 × 64），还有起步笔记里的配图。
 // 画法和 night-sketch-art.js 一样。配图在同步笔记时就写进页面（scripts/topics.mjs），没有脚本也看得到。
 import { line, poly, rect, oval, curve, arrow, block, disc, drawing, setSeed } from "./night-sketch-art.js"
+import { englishFigures, englishGroups } from "./night-sketch-english.js"
 export const topicArt = {
   kaoyan: [
     // 英语：一页短文，圈出一个词
@@ -69,12 +70,15 @@ export const groupArt = {
   "kaoyan/english": [
     // 单词：一叠单词卡
     (p) => { p.wash(block(26, 22, 46, 30), "b"); p.ink(line(20, 12, 62, 12) + line(22, 17, 66, 17)); p.ink(rect(22, 22, 48, 32)); p.text(46, 44, "word"); p.ink(line(30, 49, 62, 49), "sk-a") },
+    englishGroups.sentence,
     // 阅读：放大镜看一段话
     (p) => { p.ink(line(10, 12, 60, 12) + line(10, 22, 34, 22) + line(10, 32, 30, 32) + line(10, 42, 34, 42) + line(10, 52, 52, 52)); p.wash(disc(54, 30, 15), "b"); p.ink(oval(54, 30, 16)); p.ink(line(66, 42, 78, 55), "sk-bold"); p.ink(line(45, 27, 63, 27) + line(47, 34, 60, 34), "sk-a") },
+    englishGroups.order,
     // 翻译和完形：A 换成 文
     (p) => { p.wash(block(9, 10, 28, 28), "a"); p.ink(rect(8, 8, 28, 28)); p.text(22, 28, "A"); p.ink(rect(52, 28, 28, 28)); p.text(66, 48, "文"); p.ink(arrow([42, 14], [60, 12], [66, 22]) + arrow([46, 50], [26, 54], [22, 42]), "sk-b") },
     // 写作：一支笔写出一行
     (p) => { p.wash(block(12, 34, 58, 20), "a"); p.ink(line(12, 54, 70, 54) + line(12, 44, 44, 44)); p.ink(poly([46, 46], [50, 34], [72, 8], [80, 14], [58, 41], [46, 46])); p.ink(line(50, 34, 58, 41)); p.ink(curve([14, 34], [22, 28], [28, 36], [36, 29]), "sk-a") },
+    englishGroups.shelf,
   ],
   "kaoyan/math": [
     // 高等数学：曲线下的面积
@@ -143,6 +147,7 @@ export const groupArt = {
 // ---------- 起步笔记里的配图。fig(name) 返回一张画好的图 ----------
 const T = (p, list, c = "") => list.forEach(([x, y, s, k = c]) => p.text(x, y, s, k))
 const figures = {
+  ...englishFigures, // 考研英语的配图在 night-sketch-english.js
   // 考研：四门课 500 分
   "exam-score": [640, 250, (p) => {
     p.text(320, 28, "初试一共 500 分，两门业务课占 300", "sk-strong")

@@ -10,7 +10,8 @@
 // 项目多了，写上 group: 运动 这样的分组，放大的星图和栏目页就会按组排开。
 //
 // 笔记里可以用：```weiqi 棋谱代码块（写法见 quartz/static/night-weiqi.js）、
-// {{fig:图名}}（图在 quartz/static/night-sketch-topics.js）、{{play:ohm|led|plc|stroop}} 小实验。
+// {{fig:图名}}（图在 quartz/static/night-sketch-topics.js）、{{play:ohm|led|plc|stroop}} 小实验，
+// {{play:en-…}} 考研英语的练习（种类见 quartz/static/night-play-english.js）。
 import fs from "node:fs"
 import path from "node:path"
 import { row } from "./chapters.mjs"
@@ -29,7 +30,7 @@ export const AREAS = [
     blurb: "四科分开放",
     intro: "四科分开放，每科一个目录。先读考研全景，弄清考什么、哪天考，再进各科。",
     topics: [
-      { id: "english", folder: "英语", title: "考研英语", sub: "单词、阅读、翻译、写作", tag: "100 分", groups: ["单词", "阅读", "翻译和完形", "写作"] },
+      { id: "english", folder: "英语", title: "考研英语", sub: "单词、阅读、翻译、写作", tag: "100 分", groups: ["单词", "长难句", "阅读", "新题型", "翻译和完形", "写作", "真题和资料"], intro: "{{fig:en-route}}" },
       { id: "math", folder: "数学", title: "考研数学", sub: "高数、线代、概率", tag: "150 分", groups: ["高等数学", "线性代数", "概率论与数理统计", "真题与错题"] },
       { id: "politics", folder: "政治", title: "考研政治", sub: "马原、史纲、思修、时政", tag: "100 分", groups: ["马原", "毛中特和新思想", "史纲", "思修法治", "形势与政策"] },
       { id: "major", folder: "专业课", title: "专业课", sub: "按报考的学校和专业来定", tag: "150 分", groups: ["选校和考试科目", "参考书", "历年真题", "错题"] },
@@ -213,7 +214,7 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
       const card = line.trim().match(/^\{\{(fig|play):([\w-]+)\}\}$/)
       if (card) {
         try {
-          out.push("", card[1] === "fig" ? `<figure class="tp-fig">${fig(card[2])}</figure>` : `<div class="np np-${card[2]}" data-play="${card[2]}"><p>这里有一个能动手的小实验，打开网页脚本后就会出现。</p></div>`, "")
+          out.push("", card[1] === "fig" ? `<figure class="tp-fig">${fig(card[2])}</figure>` : `<div class="np np-${card[2]}" data-play="${card[2]}"><p>这里有一个能动手的${card[2].startsWith("en-") ? "练习" : "小实验"}，打开网页脚本后就会出现。</p></div>`, "")
         } catch (err) {
           warn(err.message)
         }
@@ -258,11 +259,12 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
       const groups = names.map((g) => [g, t.notes.filter((p) => p.group === g)])
       if (loose.length) groups.push([names.length ? "还没分组" : "全部笔记", loose])
       const arts = groupArt[t.dest] ?? []
+      const many = t.notes.length > 8 // 篇数多的科目只展开「先读」，其余点开再看
       const outline = [
         first.length ? block("先读", "从这里开始", first, "", true) : "",
         // 还没有笔记的分组排在后面
         ...groups
-          .map(([g, notes], i) => [notes.length, block(String(i + 1).padStart(2, "0"), g, notes, thumb(ti * 131 + i * 17 + 7, arts[i] ?? plainArt), true)])
+          .map(([g, notes], i) => [notes.length, block(String(i + 1).padStart(2, "0"), g, notes, thumb(ti * 131 + i * 17 + 7, arts[i] ?? plainArt), !many)])
           .sort((a, b) => Math.sign(b[0]) - Math.sign(a[0]))
           .map((x) => x[1]),
       ]

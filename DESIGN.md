@@ -33,7 +33,10 @@
 - `node scripts/make-folders.mjs` 会按目录建好这些文件夹，已有的不动。
 - 笔记的分组：先看属性 `group`，没有就用所在的子文件夹名。目录里预先列好的分组没有笔记时显示「等第一篇」。
 - 双链只会连到公开的笔记；连不到的只留文字，并在同步时提示。图片找不到也会提示。
-- 特殊写法：```` ```weiqi ```` 棋谱（写法见 `night-weiqi.js` 开头），`{{fig:图名}}` 配图，`{{play:ohm|led|plc|stroop}}` 小实验（`night-play.js`）。棋谱写了「落子: 黑」就能在网页上接着下，会提子，也会拦住禁入点和打劫。
+- 特殊写法：```` ```weiqi ```` 棋谱（写法见 `night-weiqi.js` 开头），`{{fig:图名}}` 配图，`{{play:ohm|led|plc|stroop}}` 小实验（`night-play.js`）。考研英语的练习写 `{{play:en-种类-哪一组}}`（见下一条）。棋谱写了「落子: 黑」就能在网页上接着下，会提子，也会拦住禁入点和打劫。
+
+- 一科超过 8 篇时，目录只展开「先读」，其余分组点开再看。
+- **考研英语**：内容按“六级刚过线，目标 80 分”来写。练习的逻辑在 `night-play-english.js`，卡片在 `night-english-cards.js`，文章和题目在 `night-english-tasks.js`，配图在 `night-sketch-english.js`。文章、例句和题目都是原创的练习，不放真题原文。改动后跑 `node scripts/check-english.mjs`，它会核对题数、答案、引文和范文字数。做题进度只存在访客自己的浏览器里（`en:` 开头）。
 
 ## 总首页：星图（`night-sky.js`、`night-sky.css`）
 
