@@ -204,6 +204,23 @@ body[data-slug="index"] #quartz-root .nb-foot {
 .sky-sign {
   display: grid;
   justify-items: center;
+  padding: 6px 0 16px;
+  border-radius: 50%;
+  cursor: zoom-in;
+  transition: opacity 0.35s;
+}
+/* 指到哪一片，那个星座亮起来，别的暗下去 */
+@media (hover: hover) {
+  .sky-map:has(.sky-sign:hover) .sky-sign:not(:hover) {
+    opacity: 0.42;
+  }
+  .sky-sign:hover .sky-line {
+    opacity: 1;
+    stroke-width: 2.2;
+  }
+}
+.sky-dive .sky-sign:not(.here) {
+  opacity: 0;
 }
 /* 星座高低错开，不排成一行 */
 @media (min-width: 1010px) {
@@ -228,17 +245,12 @@ body[data-slug="index"] #quartz-root .nb-foot {
   padding: 6px 12px;
   color: var(--sky-a);
 }
-.sky-sign h2 small {
-  font: 17px var(--sk-hand);
-  color: var(--gray);
-}
 .sky-sign svg {
   display: block;
   width: 100%;
   max-width: 480px;
   height: auto;
   overflow: visible;
-  cursor: zoom-in;
 }
 .sky-figure {
   fill: var(--sky-b);
@@ -301,27 +313,17 @@ body[data-slug="index"] #quartz-root .nb-foot {
 .sky-star:is(:hover, :focus-visible) text {
   fill: var(--sky-a);
 }
-#quartz-root .sky-more {
-  padding: 6px 14px;
-  font: 17px var(--sk-hand);
-  color: var(--gray);
-}
-#quartz-root :is(.sky-more, .sky-back, .sky-hub, .sky-all):hover {
+#quartz-root :is(.sky-back, .sky-hub):hover {
   color: var(--sky-a);
 }
 .sky-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 4px 20px;
   font: 16px var(--sk-hand);
   color: var(--gray);
-}
-.sky-foot span {
-  margin-right: auto;
-  padding: 7px 20px;
-  border: 1.5px dashed var(--lightgray);
-  border-radius: 50%;
 }
 #quartz-root .sky-foot button {
   display: inline-flex;
@@ -348,6 +350,9 @@ body[data-slug="index"] #quartz-root .nb-foot {
 }
 
 /* ---------- 放大一个主题 ---------- */
+.sky[data-view]:not([data-view=""]) {
+  cursor: zoom-out;
+}
 .sky-zoom {
   flex: 1;
   width: 100%;
@@ -359,52 +364,47 @@ body[data-slug="index"] #quartz-root .nb-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 26px;
+  gap: 8px 20px;
+  cursor: auto;
 }
 #quartz-root .sky-zoom h2 {
-  flex: 1 0 100%;
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin: 0;
+  margin: 0 auto 0 0;
   font: 900 clamp(34px, 4.4vw, 60px) / 1.2 var(--sk-serif);
   color: var(--dark);
   outline: none;
 }
-.sky-zoom h2 small {
-  font: clamp(17px, 1.5vw, 21px) var(--sk-hand);
-  color: var(--gray);
+#quartz-root .sky-back {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--sky-b);
 }
-#quartz-root :is(.sky-back, .sky-hub) {
+.sky-back svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#quartz-root .sky-hub {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
+  padding: 0 6px;
   font: 18px var(--sk-hand);
   color: var(--sky-b);
 }
-#quartz-root .sky-back {
-  order: -1;
-  flex: 1 0 100%;
-}
-.sky-back::before {
-  content: "←";
-  margin-right: 8px;
-}
 .sky-find {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font: 18px var(--sk-hand);
-  color: var(--gray);
-}
-.sky-find input {
-  width: 220px;
-  min-height: 40px;
-  padding: 6px 14px;
+  width: 200px;
+  min-height: 44px;
+  padding: 6px 16px;
   border: 1.5px solid var(--lightgray);
   border-radius: var(--sk-wobble);
   background: var(--n-card);
-  font: 16px var(--bodyFont);
+  font: 17px var(--sk-hand);
   color: var(--dark);
 }
 .sky-paths {
@@ -475,6 +475,7 @@ body[data-slug="index"] #quartz-root .nb-foot {
   overflow-wrap: anywhere;
 }
 .sky-paths li span {
+  font-weight: 400;
   max-width: 15em;
   font-size: 14px;
   line-height: 1.6;
@@ -522,78 +523,113 @@ body[data-slug="index"] #quartz-root .nb-foot {
 .sky-resume:hover b {
   color: var(--sky-a);
 }
-.sky-cols {
+/* 星表：左边所有名字排开，右边画出正指着的那一个 */
+.sky-names {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 56px clamp(28px, 4vw, 64px);
-  margin-top: 60px;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 27vw, 380px);
+  gap: 20px clamp(36px, 6vw, 100px);
+  align-items: start;
+  margin-top: 72px;
+  --name: 34px;
 }
-#quartz-root .sky-col h2 {
+.sky-names[data-size="l"] {
+  --name: 27px;
+}
+.sky-names[data-size="m"] {
+  --name: 22px;
+}
+.sky-names[data-size="s"] {
+  --name: 18px;
+}
+.sky-names section {
+  display: grid;
+  grid-template-columns: 4.6em minmax(0, 1fr);
+  align-items: baseline;
+  padding: 26px 0;
+  border-top: 1px solid var(--lightgray);
+}
+.sky-names section:last-child {
+  border-bottom: 1px solid var(--lightgray);
+}
+#quartz-root .sky-names h2 {
+  margin: 0;
+  font: 21px/1.4 var(--sk-hand);
+  color: var(--sky-a);
+}
+.sky-names ul {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 14px;
-  margin: 0;
-  padding: 0 0 12px;
-  border-bottom: 2px solid var(--dark);
-  font: 900 29px/1.35 var(--sk-serif);
-  color: var(--dark);
-}
-.sky-col h2 span {
-  font: 16px var(--sk-hand);
-  color: var(--gray);
-}
-.sky-col ul {
+  gap: calc(var(--name) * 0.3) calc(var(--name) * 0.95);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-#quartz-root .sky-col li {
+#quartz-root .sky-names li {
   margin: 0;
   padding: 0;
 }
-#quartz-root .sky-col li::before {
+#quartz-root .sky-names li::before {
   content: none;
 }
-#quartz-root .sky-col li a {
-  display: grid;
-  grid-template-columns: 66px minmax(0, 1fr);
-  gap: 1px 16px;
-  align-items: center;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--lightgray);
+#quartz-root .sky-names li a {
+  position: relative;
+  display: inline-block;
+  font: 900 var(--name) / 1.45 var(--sk-serif);
+  color: var(--dark);
+  transition: color 0.2s;
 }
-.sky-col li i {
-  grid-row: 1 / span 3;
+/* 名字前面的四角星，指到时亮起 */
+.sky-names li a::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: calc(var(--name) * 0.56);
+  height: calc(var(--name) * 0.56);
+  margin: calc(var(--name) * -0.28) calc(var(--name) * 0.14) 0 0;
+  background: var(--sky-a);
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+  transform: scale(0) rotate(-90deg);
+  transition: transform 0.3s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
-.sky-col li b {
-  font: 900 19px/1.4 var(--sk-serif);
-}
-.sky-col li :is(b, span, em) {
-  grid-column: 2;
-}
-.sky-col li span {
-  font-size: 14.5px;
-  color: var(--gray);
-}
-.sky-col li em {
-  font: normal 15.5px var(--sk-hand);
-  color: var(--sky-b);
-}
-.sky-col li a:hover b,
-.sky-col h2 a:hover {
+#quartz-root .sky-names li a:is(.on, :hover) {
   color: var(--sky-a);
 }
-#quartz-root .sky-all {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  font: 18px var(--sk-hand);
-  color: var(--sky-b);
+.sky-names li a:is(.on, :hover)::before {
+  transform: none;
 }
-.sky-all::after {
-  content: "→";
-  margin-left: 8px;
+#quartz-root .sky-card {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 4px;
+  min-height: 380px;
+  align-content: start;
+  text-align: center;
+}
+.sky-card .sk {
+  width: 86%;
+  margin: 0 auto 14px;
+}
+/* 小图放大四倍，线要细回来 */
+.sky-card .sk-ink {
+  stroke-width: 0.72;
+}
+.sky-card .sk-stone {
+  stroke-width: 0.5;
+}
+.sky-card b {
+  font: 900 25px/1.4 var(--sk-serif);
+}
+.sky-card span {
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--gray);
+}
+.sky-card em {
+  font: normal 17px var(--sk-hand);
+  color: var(--sky-b);
 }
 
 /* ---------- 开场 ---------- */
@@ -646,13 +682,7 @@ body[data-slug="index"] :is(.sidebar.left, .sky-foot, .sky-below, .nb-foot, foot
     transform: translateY(18px);
   }
 }
-@keyframes sky-near {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-}
-.sky-play :is(.sky-figure, .sky-dot, .sky-star text, .sky-sign h2, .sky-more) {
+.sky-play :is(.sky-figure, .sky-dot, .sky-star text, .sky-sign h2) {
   animation: sky-in 0.6s var(--t, 0ms) both;
 }
 .sky-play .sky-star text {
@@ -670,9 +700,6 @@ body[data-slug="index"] :is(.sidebar.left, .sky-foot, .sky-below, .nb-foot, foot
 }
 .sky-play .sky-top p {
   animation: sky-in 0.8s 5.1s both;
-}
-.sky-turn :is(.sky-map, .sky-top, .sky-zoom) {
-  animation: sky-near 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
   .sky *,
@@ -710,8 +737,42 @@ html.n-still :is(.sky, .sky *) {
   .sky-paths li b {
     font-size: 18px;
   }
-  .sky-find input {
-    width: 170px;
+  .sky-find {
+    width: 140px;
+  }
+  /* 手机上没有指向，名字直接点；图和介绍在放大以后的那一页 */
+  .sky-names {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 46px;
+    --name: 25px;
+  }
+  .sky-names[data-size="m"],
+  .sky-names[data-size="s"] {
+    --name: 20px;
+  }
+  .sky-names section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 18px 0;
+  }
+  #quartz-root .sky-names h2 a {
+    display: inline-block;
+    padding: 6px 0;
+  }
+  .sky-names ul {
+    row-gap: 6px;
+  }
+  #quartz-root .sky-names li a {
+    padding: 4px 0;
+  }
+  .sky-names li a::before {
+    content: none;
+  }
+  #quartz-root .sky-names li a.on {
+    color: var(--dark);
+  }
+  #quartz-root .sky-card {
+    display: none;
   }
   .sky-below {
     padding-top: 30px;

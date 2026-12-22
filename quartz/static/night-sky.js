@@ -1,9 +1,9 @@
 // 总首页：星图。每个主题是一个星座，里面的项目是星；内容来自 night-areas.js（同步笔记时生成）。
 //
-// 项目再多也排得下，靠三层：
-//   总图    每个星座最多标 6 颗有名字的星，其余画成小星，写明「还有几个」
-//   放大    点星座的名字，整片天空只放这一个主题；星按行蛇形排开，有多少排多少，超过 12 个就有查找框
-//   下方清单  每个主题最多露出 4 个，其余收进「全部 N 个」，点开就是放大的那一页
+// 项目再多也排得下：
+//   总图  每个星座最多标 6 颗有名字的星，其余画成小星。点星座那一片，镜头推进去
+//   放大  整片天空只放这一个主题；星按行蛇形排开，有多少排多少，超过 12 个就有查找框
+//   星表  首页下方，所有项目的名字像一段文字那样排开，全部看得到；指到哪个，旁边就画出它的图和介绍
 // 开场动画就是这张图自己：星空从远处冲过来停住，星座一笔一笔连上，标题升起。样式在 night-sky.css。
 import { areas } from "./night-areas.js"
 import { drawing, setSeed, thumbFor } from "./night-sketch-art.js"
@@ -20,7 +20,6 @@ const random = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147
 const seedOf = (s) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 2147483629, 7) + 1
 
 const LABELS = 6 // 总图上一个星座最多标几颗星
-const TOP = 4 // 下方清单里一个主题最多露出几个
 const FIND = 12 // 超过这么多就给查找框
 const OPENING = 6400 // 开场多长（毫秒），画完自动进入首页
 
@@ -86,25 +85,39 @@ function sign(area, i) {
       `<a class="sky-star ${k % 2 ? "b" : ""}" href="${esc(it.url)}" ${at(T + 260 + k * 110)}><title>${esc(it.name)}：${esc(it.sub || it.meta)}</title><circle cx="${x}" cy="${y}" r="27"/><path d="${spark(x, y, 17)}"/><text class="${side}" x="${x + dx}" y="${y + dy}">${esc(short(it.name, side ? 6 : 8))}</text></a>`,
     )
   })
-  return `<section class="sky-sign"><h2 ${at(T + 500)}><a href="#${area.id}" data-router-ignore data-no-popover="true" aria-label="放大${area.title}">${area.title}<small>${area.figure ?? ""}</small></a></h2>
-<svg viewBox="0 0 440 330" role="group" aria-label="${area.title}">${out.join("")}</svg>
-<a class="sky-more" ${at(T + 900)} href="#${area.id}" data-router-ignore data-no-popover="true">${more > 0 ? `还有 ${more} 个，放大看` : "放大看"}</a></section>`
+  return `<section class="sky-sign" data-id="${area.id}"><h2 ${at(T + 500)}><a href="#${area.id}" data-router-ignore data-no-popover="true" aria-label="放大${area.title}">${area.title}</a></h2>
+<svg viewBox="0 0 440 330" role="group" aria-label="${area.title}">${out.join("")}</svg></section>`
 }
 
-// ---------- 下方清单 ----------
-const thumb = (area, i) => {
+// ---------- 星表 ----------
+// 总数越多，字越小一档，几十个项目也只占几行
+const size = (n) => (n <= 14 ? "xl" : n <= 34 ? "l" : n <= 70 ? "m" : "s")
+const names = (area) =>
+  `<section><h2><a href="#${area.id}" data-router-ignore data-no-popover="true">${area.title}</a></h2><ul>${area.items
+    .map((it, i) => `<li><a href="${esc(it.url)}" data-no-popover="true" data-at="${area.id}/${i}">${esc(it.name)}</a></li>`)
+    .join("")}</ul></section>`
+const picture = (area, i) => {
   const it = area.items[i]
   setSeed((i + 1) * 977 + 11)
   return drawing(88, 64, (area.hub ? topicArt[area.id]?.[i] : thumbFor(it.id, it.id === "ai-infra" ? 1 : 0)) ?? plainArt)
 }
-function column(area) {
-  const show = area.items.length > TOP ? area.top.slice(0, TOP) : area.items.map((_, i) => i)
-  return `<section class="sky-col"><h2><a href="#${area.id}" data-router-ignore data-no-popover="true">${area.title}</a><span>${esc(area.blurb)}</span></h2><ul>${show
-    .map((i) => {
-      const it = area.items[i]
-      return `<li><a href="${esc(it.url)}" data-no-popover="true"><i>${thumb(area, i)}</i><b>${esc(it.name)}</b>${it.sub ? `<span>${esc(it.sub)}</span>` : ""}<em>${esc(it.meta)}</em></a></li>`
-    })
-    .join("")}</ul>${area.items.length > show.length ? `<a class="sky-all" href="#${area.id}" data-router-ignore data-no-popover="true">全部 ${area.items.length} 个</a>` : ""}</section>`
+function catalogue(box, { still, signal }) {
+  const card = $(".sky-card", box)
+  let now
+  const show = (a) => {
+    if (!a || a === now) return
+    now?.classList.remove("on")
+    now = a
+    a.classList.add("on")
+    const [id, i] = a.dataset.at.split("/"), area = areas.find((x) => x.id === id), it = area.items[i]
+    card.href = it.url
+    card.innerHTML = `${picture(area, +i)}<b>${esc(it.name)}</b><span>${esc(it.sub)}</span><em>${esc(it.meta)}</em>`
+    if (!still()) $(".sk", card).classList.add("sk-draw") // 指到哪个，就把那张小图一笔一笔画出来
+  }
+  const hit = (e) => show(e.target.closest("a[data-at]"))
+  box.addEventListener("pointerover", (e) => e.pointerType === "mouse" && hit(e), { signal })
+  box.addEventListener("focusin", hit, { signal })
+  show($("a[data-at]", box))
 }
 
 // ---------- 放大一个主题 ----------
@@ -112,8 +125,8 @@ function zoomed(box, area, { url, signal }) {
   const groups = [...new Set(area.items.map((i) => i.group ?? ""))]
   const star = (it) =>
     `<li data-find="${esc((it.name + " " + it.sub).toLowerCase())}"><a href="${esc(it.url)}" data-no-popover="true"><svg class="sky-ico" viewBox="0 0 40 40" aria-hidden="true"><path d="${spark(20, 20, 18)}"/></svg><b>${esc(it.name)}</b>${it.sub ? `<span>${esc(it.sub)}</span>` : ""}<em>${esc(it.meta)}</em></a></li>`
-  box.innerHTML = `<header><a class="sky-back" href="#" data-sky="back">回到整片星空</a><h2 tabindex="-1">${area.title}<small>${area.items.length} 个${area.id === "kaoyan" ? "科目" : area.id === "study" ? "课程" : "项目"}</small></h2>
-${area.items.length > FIND ? `<label class="sky-find"><span>找一找</span><input type="search" autocomplete="off" placeholder="输入名字"></label>` : ""}${area.hub ? `<a class="sky-hub" href="${url(area.hub)}">打开${area.title}目录</a>` : ""}</header>
+  box.innerHTML = `<header><a class="sky-back" href="#" data-sky="back" aria-label="回到整片星空"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4l7-7m-7 7 7 7"/></svg></a><h2 tabindex="-1">${area.title}</h2>
+${area.items.length > FIND ? `<input class="sky-find" type="search" autocomplete="off" placeholder="找一找" aria-label="在${area.title}里找">` : ""}${area.hub ? `<a class="sky-hub" href="${url(area.hub)}">目录</a>` : ""}</header>
 <div class="sky-paths"><svg class="sky-lines" aria-hidden="true"></svg>${groups.map((g) => `${g ? `<h3>${esc(g)}</h3>` : ""}<ul>${area.items.filter((i) => (i.group ?? "") === g).map(star).join("")}</ul>`).join("")}</div>
 <p class="sky-none" role="status" hidden>没有叫这个名字的，换个词试试</p>`
   const paths = $(".sky-paths", box), lines = $(".sky-lines", box), input = $("input", box)
@@ -169,9 +182,10 @@ ${area.items.length > FIND ? `<label class="sky-find"><span>找一找</span><inp
 // 每颗星有自己最后停的位置；开场时让它沿着从中心出发的线往外飞，越飞越慢，正好停在那里
 function field(canvas, paused, signal) {
   const ctx = canvas.getContext?.("2d")
-  if (!ctx) return { warp() {}, sync() {} }
+  if (!ctx) return { warp() {}, sync() {}, zoom() {} }
   const rnd = random(20261222)
   const stars = Array.from({ length: 420 }, () => ({ x: rnd() * 2 - 1, y: rnd() * 2 - 1, r: 0.5 + rnd() * rnd() * 1.7, p: rnd() * 6.28, v: 0.5 + rnd() * 1.6, hot: rnd() < 0.12 }))
+  let lens = 1, aim = 1, fx = 0, fy = 0
   let w = 0, h = 0, raf = 0, last = 0, t = 0, start = -1, seen = true, ink = "#fff", glow = "#ffcf7d", mx = 0, my = 0, px = 0, py = 0
   let meteor = { at: 6, x: 0.7, y: 0.1 }
   const color = () => {
@@ -200,6 +214,8 @@ function field(canvas, paused, signal) {
     const cx = w / 2, cy = Math.min(h, innerHeight) * 0.46
     px += (mx - px) * 0.05
     py += (my - py) * 0.05
+    lens += (aim - lens) * 0.11
+    if (Math.abs(aim - lens) < 0.002) lens = aim
     ctx.lineCap = "round"
     for (const s of stars) {
       const tx = (s.x * w) / 2, ty = (s.y * h) / 2 + h / 2 - cy
@@ -214,8 +230,10 @@ function field(canvas, paused, signal) {
         ctx.stroke()
       } else {
         ctx.globalAlpha = 0.3 + 0.42 * (0.5 + 0.5 * Math.sin(s.p + t * s.v))
+        // 镜头推进：近处（大）的星走得快，远处的走得慢
+        const k = 1 + (lens - 1) * (0.35 + s.r * 0.6), x = cx + tx, y = cy + ty
         ctx.beginPath()
-        ctx.arc(cx + tx + px * s.r * 5, cy + ty + py * s.r * 5, s.r, 0, 6.29)
+        ctx.arc(fx + (x - fx) * k + px * s.r * 5, fy + (y - fy) * k + py * s.r * 5, s.r * Math.sqrt(k), 0, 6.29)
         ctx.fill()
       }
     }
@@ -225,7 +243,7 @@ function field(canvas, paused, signal) {
   }
   const loop = (now) => {
     raf = requestAnimationFrame(loop)
-    if (start < 0 && now - last < 40) return // 停住以后每秒 25 帧就够
+    if (start < 0 && lens === aim && now - last < 40) return // 停住以后每秒 25 帧就够
     t += Math.min(0.1, (now - last) / 1000)
     last = now
     if (start >= 0 && performance.now() - start > 1900) start = -1
@@ -236,6 +254,7 @@ function field(canvas, paused, signal) {
     if (signal.aborted || !w) return
     if (paused() || reduced.matches || !seen || document.hidden || $("dialog[open]")) {
       start = -1
+      lens = aim
       meteor.at = Math.max(meteor.at, t + 3)
       return paint()
     }
@@ -269,6 +288,13 @@ function field(canvas, paused, signal) {
       meteor = { at: t + 1.5, x: 0.95, y: 0.06 }
       sync()
     },
+    zoom(to, x, y, now) {
+      aim = to
+      fx = x
+      fy = y
+      if (now) lens = to
+      sync()
+    },
     sync,
   }
 }
@@ -294,30 +320,68 @@ export function sky({ article, url, last, resume, paused, signal, icons }) {
 <div class="sky-top"><h1>Welcome to my homepage!</h1><p>My name is pineapple-papaya.</p></div>
 <div class="sky-map" style="--n:${areas.length}">${areas.map(sign).join("")}</div>
 <div class="sky-zoom" hidden></div>
-<div class="sky-foot"><span>随记，还没命名</span><button type="button" data-do="intro">${icons.reset}重播开场</button><button type="button" data-do="motion" class="n-motion"></button></div></section>
+<div class="sky-foot"><button type="button" data-do="intro">${icons.reset}重播开场</button><button type="button" data-do="motion" class="n-motion"></button></div></section>
 <div class="sky-below"><section class="sky-now"><a class="sky-resume" href="${esc(go.href)}"${resume ? ' data-resume="true"' : ""} data-no-popover="true"><small>${go.tag}</small><b>${esc(go.title)}</b><span>${esc(go.note)}</span></a><i class="sky-review" hidden></i></section>
-<div class="sky-cols">${areas.map(column).join("")}</div></div></div>`,
+<section class="sky-names" data-size="${size(areas.reduce((n, a) => n + a.items.length, 0))}" aria-label="全部项目"><div>${areas.map(names).join("")}</div><a class="sky-card" tabindex="-1" aria-hidden="true" data-no-popover="true"></a></section></div></div>`,
   )
   old.forEach((el) => el.remove())
   const home = $(".sky", article), map = $(".sky-map", home), zoom = $(".sky-zoom", home), top = $(".sky-top", home)
   const night = field($("canvas", home), paused, signal)
-  let stop, from
-  const view = (moved) => {
-    const area = areas.find((a) => "#" + a.id === decodeURIComponent(location.hash))
-    if ((area?.id ?? "") === (home.dataset.view ?? "") && moved) return
+  const still = () => paused() || reduced.matches
+  catalogue($(".sky-names", article), { still, signal })
+  let stop, from, turn = 0
+  const set = (area) => {
     stop?.()
     stop = null
-    home.dataset.view = area?.id ?? ""
     map.hidden = top.hidden = Boolean(area)
     zoom.hidden = !area
     zoom.replaceChildren()
-    for (const a of all(".n-nav .n-area")) a.toggleAttribute("aria-current", a.dataset.area === area?.id)
     if (area) stop = zoomed(zoom, area, { url, signal })
+  }
+  // 镜头：以星座的中心为准，一边放大一边换场；星空跟着往前走一点
+  const camera = async (id, into) => {
+    const at = $(`.sky-sign[data-id="${id}"]`, map)
+    const move = (el, frames, ms, easing) => el.animate?.(frames, { duration: ms, easing, fill: "both" })?.finished
+    const spot = () => {
+      const m = map.getBoundingClientRect(), r = at.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2
+      map.style.transformOrigin = `${n1(x - m.left)}px ${n1(y - m.top)}px`
+      const c = home.getBoundingClientRect()
+      night.zoom(into ? 1.7 : 1, x - c.left, y - c.top)
+    }
+    if (into) {
+      spot()
+      map.classList.add("sky-dive")
+      at.classList.add("here")
+      top.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" })
+      await move(map, [{ transform: "none", opacity: 1 }, { transform: "scale(1.9)", opacity: 1, offset: 0.7 }, { transform: "scale(2.5)", opacity: 0 }], 620, "cubic-bezier(.55,.05,.7,.6)")
+    } else await move(zoom, [{ transform: "none", opacity: 1 }, { transform: "scale(.7)", opacity: 0 }], 300, "ease-in")
+    return () => {
+      for (const el of [map, top, zoom]) el.getAnimations?.().forEach((x) => x.cancel())
+      map.classList.remove("sky-dive")
+      at.classList.remove("here")
+      if (into) return move(zoom, [{ transform: "scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], 420, "cubic-bezier(.2,.7,.2,1)")
+      spot()
+      top.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 500 })
+      move(map, [{ transform: "scale(2.2)", opacity: 0 }, { transform: "none", opacity: 1 }], 560, "cubic-bezier(.2,.7,.2,1)")
+    }
+  }
+  const view = async (moved) => {
+    const area = areas.find((a) => "#" + a.id === decodeURIComponent(location.hash)), id = area?.id ?? "", old = home.dataset.view ?? ""
+    if (id === old && moved) return
+    const mine = ++turn
+    home.dataset.view = id
+    for (const a of all(".n-nav .n-area")) a.toggleAttribute("aria-current", a.dataset.area === id)
+    let arrive
+    if (moved) {
+      // 从星表或导航点进来时，先把天空移回眼前
+      scrollTo({ top: 0, behavior: still() ? "instant" : "smooth" })
+      if (!still() && !(id && old)) arrive = await camera(id || old, Boolean(id))
+      if (mine !== turn || signal.aborted) return arrive?.()
+    }
+    set(area)
+    arrive?.()
+    if (still() || !moved) night.zoom(id ? 1.7 : 1, innerWidth / 2, innerHeight / 2, true)
     if (!moved) return
-    home.classList.remove("sky-turn")
-    void home.offsetWidth
-    home.classList.add("sky-turn")
-    scrollTo({ top: 0, behavior: "instant" })
     if (area) {
       from = area.id
       $("h2", zoom).focus({ preventScroll: true })
@@ -325,7 +389,7 @@ export function sky({ article, url, last, resume, paused, signal, icons }) {
   }
   addEventListener("hashchange", () => view(true), { signal })
   addEventListener("popstate", () => view(true), { signal })
-  // 点到标题、名字旁边的空白也能放大；点到星就去那一篇
+  // 点星座那一片就放大；点到有名字的星，直接去那一篇
   home.addEventListener("click", (e) => {
     if (e.target.closest('[data-sky="back"]')) {
       e.preventDefault()
@@ -339,8 +403,10 @@ export function sky({ article, url, last, resume, paused, signal, icons }) {
       e.preventDefault()
       return window.spaNavigate(new URL(star.getAttribute("href"), location.href))
     }
-    const box = e.target.closest(".sky-sign svg")
-    if (box && !e.target.closest("a")) $("h2 a", box.parentNode).click()
+    if (e.target.closest("a, button, input")) return
+    const box = e.target.closest(".sky-sign")
+    if (box) $("h2 a", box).click()
+    else if (!zoom.hidden && !getSelection()?.toString()) $('[data-sky="back"]', zoom).click() // 放大以后，点空白的天空就退回来
   }, { signal })
   home.addEventListener("keydown", (e) => e.key === "Escape" && !zoom.hidden && $('[data-sky="back"]', zoom).click(), { signal })
   view(false)
@@ -359,7 +425,7 @@ export function opening() {
   }
   if (!$(".sky-zoom", c.home).hidden) {
     leave("replaceState")
-    c.view(true)
+    c.view(false)
   }
   $(".sky-skip")?.remove()
   scrollTo({ top: 0, behavior: "instant" })
@@ -370,7 +436,7 @@ export function opening() {
   skip.className = "sky-skip"
   skip.textContent = "跳过"
   document.body.append(skip)
-  c.home.classList.remove("sky-play", "sky-turn")
+  c.home.classList.remove("sky-play")
   void c.home.offsetWidth
   c.home.classList.add("sky-play")
   root.classList.add("sky-open")

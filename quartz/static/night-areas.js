@@ -3,7 +3,6 @@ export const areas = [
  {
   "id": "study",
   "title": "学习",
-  "figure": "书座",
   "shape": "book",
   "blurb": "跟着课程和书，一章一章学 AI",
   "hub": "",
@@ -36,18 +35,11 @@ export const areas = [
     "href": "ai-books/",
     "meta": "6 本书，81 篇精读"
    }
-  ],
-  "top": [
-   0,
-   1,
-   2,
-   3
   ]
  },
  {
   "id": "kaoyan",
   "title": "考研",
-  "figure": "笔座",
   "shape": "pen",
   "blurb": "英语、数学、政治、专业课，四科分开放",
   "hub": "kaoyan/",
@@ -80,18 +72,11 @@ export const areas = [
     "meta": "150 分，1 篇笔记",
     "href": "kaoyan/major/"
    }
-  ],
-  "top": [
-   0,
-   1,
-   2,
-   3
   ]
  },
  {
   "id": "hobbies",
   "title": "兴趣",
-  "figure": "棋座",
   "shape": "board",
   "blurb": "不为考试，学着玩",
   "hub": "hobbies/",
@@ -117,11 +102,6 @@ export const areas = [
     "meta": "5 篇笔记",
     "href": "hobbies/psychology/"
    }
-  ],
-  "top": [
-   0,
-   1,
-   2
   ]
  }
 ]

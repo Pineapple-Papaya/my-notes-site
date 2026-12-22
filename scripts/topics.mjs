@@ -19,11 +19,10 @@ import { fig, groupArt, plainArt, topicArt } from "../quartz/static/night-sketch
 import { render as weiqi } from "../quartz/static/night-weiqi.js"
 
 export const AREAS = [
-  { id: "study", title: "学习", figure: "书座", shape: "book", blurb: "跟着课程和书，一章一章学 AI" }, // 里面的课在 sync-notes.mjs 的 SOURCES
+  { id: "study", title: "学习", shape: "book", blurb: "跟着课程和书，一章一章学 AI" }, // 里面的课在 sync-notes.mjs 的 SOURCES
   {
     id: "kaoyan",
     title: "考研",
-    figure: "笔座",
     shape: "pen",
     folder: "考研",
     blurb: "英语、数学、政治、专业课，四科分开放",
@@ -38,7 +37,6 @@ export const AREAS = [
   {
     id: "hobbies",
     title: "兴趣",
-    figure: "棋座",
     shape: "board",
     folder: "兴趣",
     blurb: "不为考试，学着玩",
@@ -116,7 +114,7 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
         }
         const h1 = body.match(/^\s*# (.+)$/m)
         const title = fm.title || (h1 && !body.slice(0, h1.index).trim() ? h1[1].trim() : path.posix.basename(name, ".md"))
-        const page = { area, topic, starter, from, rel: starter && old >= 0 ? pages[old].rel : rel, fm, head, title, at: starter ? 0 : fs.statSync(from).mtimeMs }
+        const page = { area, topic, starter, from, rel: starter && old >= 0 ? pages[old].rel : rel, fm, head, title }
         page.body = h1 && h1[1].trim() === title && !body.slice(0, h1.index).trim() ? body.replace(h1[0], "").replace(/^\s+/, "") : body
         page.group = fm.group || fm["分组"] || (rel.includes("/") ? rel.split("/")[0] : "")
         if (old >= 0) pages[old] = { ...page, group: page.group || pages[old].group, fm: { order: pages[old].fm.order, ...fm } }
@@ -280,7 +278,6 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
         group: t.group,
         meta: [t.tag, `${t.notes.length} 篇笔记`].filter(Boolean).join("，"),
         href: url(`${t.dest}/index`),
-        at: Math.max(0, ...t.notes.map((p) => p.at)),
         art: svg(ti * 977 + 11, topicArt[area.id]?.[ti] ?? plainArt),
       })
     }
@@ -310,10 +307,8 @@ export const homeAreas = (areas) =>
 export const areasModule = (areas) =>
   `// 由 scripts/sync-notes.mjs 生成，不要手改\nexport const areas = ${JSON.stringify(
     areas.map((a) => ({
-      id: a.id, title: a.title, figure: a.figure, shape: a.shape, blurb: a.blurb, hub: a.folder ? `${a.id}/` : "",
-      items: a.items.map(({ art, at, ...i }) => ({ ...i, href: i.href.replace(/(^|\/)index$/, "$1") })),
-      // 首页最多露出 4 个：最近写过的排前面，其余按原来的顺序
-      top: a.items.map((i, n) => [n, i.at ?? 0]).sort((x, y) => y[1] - x[1] || x[0] - y[0]).slice(0, 4).map((x) => x[0]).sort((x, y) => x - y),
+      id: a.id, title: a.title, shape: a.shape, blurb: a.blurb, hub: a.folder ? `${a.id}/` : "",
+      items: a.items.map(({ art, ...i }) => ({ ...i, href: i.href.replace(/(^|\/)index$/, "$1") })),
     })),
     null,
     1,
