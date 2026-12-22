@@ -3,11 +3,15 @@
 // 笔记库原文件只读不改；content/<dest> 每次会被清空后重新生成。
 //
 // 网站结构：几门课完全分开，不混放。
-//   /             总首页（content/index.md，模板 scripts/home.template.md）：只放每门课的入口
+//   /             总首页（content/index.md，模板 scripts/home.template.md）：学习、考研、兴趣三个主题的入口
+//   /kaoyan/      考研：英语、数学、政治、专业课（scripts/topics.mjs）
+//   /hobbies/     兴趣：围棋、硬件学习、心理学入门，以后自己加的也在这里（scripts/topics.mjs）
 //   /<dest>/      课程首页（content/<dest>/index.md，本脚本生成）：只有这门课的摘录、目录、笔记、概念
 //   /<dest>/...   这门课的笔记、附件、网页版
 import { labOutline, runLabel, studyMap, studyOutline } from "./chapters.mjs"
 import { copyBooks, bookPages } from "./books.mjs"
+import { areasModule, buildTopics, homeAreas } from "./topics.mjs"
+import { NOTES_ROOT, PUBLIC_NOTES } from "./paths.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -352,7 +356,7 @@ const entryHtml = (label, text, from) =>
   `<span class="nb-cite">摘自 ${link(from)}</span>` +
   `</div>`
 
-const homeCards = []
+const studyItems = [] // 首页「学习」下面的每门课
 const stats = []
 for (const source of SOURCES.filter((s) => s.course)) {
   const c = source.course
@@ -363,17 +367,14 @@ for (const source of SOURCES.filter((s) => s.course)) {
   const original = c.original ? `<a href="${esc(c.original)}">在线阅读原文</a>` : ""
   const body = [] // 课程首页的内容，从上到下
   let count = "" // 课名后面写的进度或篇数
-  let go = "" // 总首页入口里「从哪篇开始」
-  let quick = { metric: "", href: "", label: "", icon: "" } // 总首页卡片右侧的小标签和快捷入口
+  let metric = "" // 总首页上课名下面的一句：学到哪、有多少篇
 
   if (c.kind === "books") {
     const r = bookPages(source, source.data, { esc, href, link, entryHtml, write: writers.get(source.dest) })
     body.push(...r.body)
     count = r.count
-    go = r.go
-    quick = { metric: r.metric, href: r.quick, label: r.quickLabel, icon: "books" }
+    metric = r.count
     stats.push(r.stat)
-    source.data.totals = r.stats
   } else if (c.kind === "notes") {
     // 目录顺序取自「课程笔记目录」的表格：| 篇 | [[笔记]] | 分组 | 一句话 |
     const tocText = fs.readFileSync(path.join(source.src, source.notesFolder, c.toc), "utf8")
@@ -389,9 +390,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
       excerpt(source, mine),
       `<p class="nb-foot">原教程 <a href="${esc(c.original)}">${esc(c.repo)}</a> 以 ${esc(c.license)} 协议开源；这里的讲解、配图和网页版是 Claude 帮我整理的。</p>`,
     )
-    const start = mine.find((n) => n.rel === c.start)
-    if (start) go = `从这里开始：${link(start)}`
-    quick = { metric: `${rows.length} 篇笔记`, href: `${href(source.dest, "index.md")}#labs`, label: `${describe("{{labs}}")} 个实验`, icon: "lab" }
+    metric = `${rows.length} 篇笔记，${describe("{{labs}}")} 个实验`
     stats.push(`${c.folderTitle} ${rows.length} 篇`)
   } else {
     const home = mine.find((n) => n.rel === c.home)
@@ -414,8 +413,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
       studyOutline(chapters, mine, latestNum, { link, esc, chNum, title, isNote, isProof }),
       excerpt(source, mine),
     )
-    if (latest) go = `最近一篇：${link(latest)}`
-    quick = { metric: count.split("，")[0], href: latest ? href(source.dest, latest.rel) : "", label: latestNum ? `读第${latestNum}章` : "最新笔记", icon: "book" }
+    metric = count
     stats.push(`${c.folderTitle} 完成 ${done}/${chapters.length} 章、笔记 ${daily.length} 篇、概念 ${concepts.length} 个`)
   }
 
@@ -429,34 +427,40 @@ for (const source of SOURCES.filter((s) => s.course)) {
       "\n",
   )
 
-  // 总首页上这门课的入口：课名、篇数或进度、一句介绍、从哪篇开始
-  homeCards.push(
-    `<p class="nb-h nb-course" data-course="${esc(source.dest)}" data-experiments="${c.kind === "notes" ? describe("{{labs}}") : 0}" data-metric="${esc(quick.metric)}" data-quick="${esc(quick.href)}" data-quick-label="${esc(quick.label)}" data-quick-icon="${esc(quick.icon)}"><a href="${href(source.dest, "index.md")}">${esc(c.folderTitle)}：${esc(c.subtitle)}</a><span class="nb-count">${count}</span></p>` +
-      `<p class="nb-sub">${esc(c.meta)}${original ? "，" + original : ""}</p>` +
-      `<p class="nb-desc">${esc(describe(c.blurb))}</p>` +
-      (go ? `<p class="nb-go">${go}</p>` : ""),
-  )
+  // 总首页上这门课的入口
+  studyItems.push({
+    id: source.dest,
+    name: c.folderTitle,
+    sub: c.subtitle,
+    meta: metric,
+    href: href(source.dest, "index.md"),
+  })
 }
 
-// 总首页的数字条：几门课、多少篇笔记、多少个交互实验、多少篇逐节精读（纯文字，脚本再做成数字滚动）
-function homeStats() {
-  const courses = SOURCES.filter((s) => s.course)
-  const labs = notes.filter((n) => n.source.course?.kind === "notes" && n.text.includes(".htm#w-")).length
-  const books = courses.find((s) => s.course.kind === "books")?.data?.totals
-  const cells = [
-    ["courses", courses.length, "门课程"],
-    ["notes", notes.length, "篇笔记"],
-    ["labs", labs, "个交互实验"],
-    ...(books ? [["hard", books.hard, "个难点框"]] : []),
-  ]
-  return `<p class="nb-stats">${cells.map(([k, v, u]) => `<span data-k="${k}" data-v="${v}">${v} ${u}</span>`).join("")}</p>`
-}
+// 考研和兴趣（scripts/topics.mjs）。学习那几门课的笔记名字给它，双链才能连过去
+const slug = (p) => slugifyFilePath(p.endsWith(".md") ? p : `${p}.md`)
+const topics = buildTopics({
+  content: path.join(SITE, "content"),
+  starters: path.join(SITE, "scripts", "starters"),
+  mine: PUBLIC_NOTES,
+  attachRoot: NOTES_ROOT,
+  slugify: slug,
+  known: new Set(notes.map((n) => slug(path.basename(n.rel)))),
+})
+topics.areas.find((a) => a.id === "study").items = studyItems
+console.log(`✓ 考研和兴趣：笔记 ${topics.notes} 篇（自己写的 ${topics.mine} 篇），图片 ${topics.images} 张`)
 
+// 总首页：三个主题的清单，加一行数字。脚本再画成星图，数据是同一份
+const labs = notes.filter((n) => n.source.course?.kind === "notes" && n.text.includes(".htm#w-")).length
+const numbers = { notes: notes.length + topics.notes, labs }
 const template = fs.readFileSync(path.join(SITE, "scripts", "home.template.md"), "utf8")
 const homePage = template
   .replace(/<!--[\s\S]*?-->\n*/g, "") // 模板里的说明注释不放进网站
-  .replace("{{courses}}", homeCards.join("\n\n") + "\n\n" + homeStats())
+  .replace("{{areas}}", homeAreas(topics.areas))
+  .replace("{{notes}}", numbers.notes)
+  .replace("{{labs}}", numbers.labs)
 fs.writeFileSync(path.join(SITE, "content", "index.md"), homePage, "utf8")
+fs.writeFileSync(path.join(SITE, "quartz", "static", "night-areas.js"), areasModule(topics.areas), "utf8")
 
 console.log(`✓ 总首页和课程首页已生成：${stats.join("；")}`)
-console.log(`同步完成，共 ${total} 个文件。`)
+console.log(`同步完成，共 ${total + topics.notes} 个文件。`)

@@ -1,7 +1,6 @@
 /* Night review: each face participates in layout so long answers fit at any zoom. */
 .nr,
-.nr *,
-.nr-jump {
+.nr * {
   box-sizing: border-box;
 }
 .nr {
@@ -31,16 +30,14 @@
   --wash: #4a3620;
   --edge: #6a5131;
 }
-.nr svg,
-.nr-jump svg {
+.nr svg {
   display: block;
   color: inherit;
   flex: none;
   margin: 0;
 }
 .nr button,
-.nr a.nr-source,
-.nr-jump {
+.nr a.nr-source {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -62,8 +59,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .nr button:focus-visible,
-.nr a:focus-visible,
-.nr-jump:focus-visible {
+.nr a:focus-visible {
   outline: 2px solid var(--secondary, #96f6c5);
   outline-offset: 3px;
 }
@@ -293,27 +289,6 @@
 :root[saved-theme="light"] .nr-steps .current {
   background: var(--tertiary);
 }
-button.nr-jump {
-  pointer-events: auto;
-  position: relative;
-  display: inline-flex;
-  z-index: 2;
-  color: var(--dark, #eff6fb);
-  font-size: 14px;
-  font-weight: 550;
-  margin-left: 14px;
-  min-height: 42px;
-  vertical-align: middle;
-  padding-inline: 5px;
-  gap: 7px;
-}
-button.nr-jump:hover {
-  color: var(--secondary, #96f6c5);
-}
-:is(.n-hero, .hero):has(.nr-jump) .n-go,
-.hero:has(.nr-jump) .go {
-  vertical-align: middle;
-}
 .nr-changing .nr-turn,
 .n-still .nr-turn,
 .paused .nr-turn {
@@ -397,54 +372,17 @@ button.nr-jump:hover {
   }
 }
 @media (max-width: 800px) {
-  button.nr-jump {
-    margin-left: 8px;
-    font-size: 13px;
-    padding: 0 2px;
-    gap: 5px;
-  }
   .nr {
     margin: 16px 0 22px;
-  }
-}
-@media (max-width: 365px) {
-  button.nr-jump {
-    margin-left: 6px;
-    font-size: 12px;
-  }
-  button.nr-jump svg {
-    display: none;
   }
 }
 .nr .nr-flip {
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
-.hero .intro:has(.nr-jump) .go {
-  display: inline-flex;
-}
-.hero .intro button.nr-jump {
-  margin-top: 26px;
-}
-@media (max-width: 800px) {
-  .hero .intro button.nr-jump {
-    margin-top: 17px;
-  }
-}
 @media (max-width: 385px) {
-  .hero .intro:has(.nr-jump) .go,
-  #quartz-root .n-hero:has(.nr-jump) .n-go {
-    gap: 6px;
-    padding-inline: 10px;
-  }
-  .hero .intro .go svg:last-child,
-  #quartz-root .n-hero .n-go svg:last-child {
+  .hero .intro .go svg:last-child {
     display: none;
-  }
-  .hero .intro button.nr-jump,
-  #quartz-root .n-hero button.nr-jump {
-    margin-left: 14px;
-    font-size: 13px;
   }
 }
 @media (pointer: coarse) {

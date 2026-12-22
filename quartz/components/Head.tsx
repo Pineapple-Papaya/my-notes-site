@@ -56,14 +56,14 @@ export default (() => {
       (r) => r.loadTime === "beforeDOMReady" && r.contentType === "external",
     )
 
-    // The welcome intro (static/night-intro.js, started by night.js) opens the home page once
-    // per browser session. The page is marked before it paints, so the notes never flash first.
-    // `?intro` forces it; `?nointro`, the site's motion switch and the system's reduce-motion
-    // setting skip it. The keys match night.js: "night:" + the site root's path.
+    // The opening (static/night-sky.js, started by night.js) plays on the home page once per
+    // browser session. The page is marked before it paints, so the star chart never flashes first.
+    // `?intro` forces it; `?nointro`, a link to one constellation (`#hobbies`), the site's motion
+    // switch and the system's reduce-motion setting skip it. The keys match night.js: "night:" + the site root's path.
     const isHome = fileData.slug === "index"
     const introGate =
       'try{var d=document.documentElement,q=new URLSearchParams(location.search),k="night:"+new URL(".",location.href).pathname;' +
-      'if(q.has("intro")||!q.has("nointro")&&!sessionStorage.getItem(k+"intro")&&localStorage.getItem(k+"paused")!=="true"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("ni-pending")}catch(e){}'
+      'if(q.has("intro")||!q.has("nointro")&&location.hash.length<2&&!sessionStorage.getItem(k+"intro")&&localStorage.getItem(k+"paused")!=="true"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("sky-pending")}catch(e){}'
 
     return (
       <head>
@@ -134,9 +134,7 @@ export default (() => {
         {isHome && (
           <>
             <script dangerouslySetInnerHTML={{ __html: introGate }} />
-            <link rel="modulepreload" href={joinSegments(baseDir, "static/night-intro.js")} />
-            {/* the intro's display fonts come from jsDelivr (see night-intro.js) */}
-            <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+            <link rel="modulepreload" href={joinSegments(baseDir, "static/night-sky.js")} />
           </>
         )}
         {additionalHead.map((resource) => {

@@ -1,9 +1,9 @@
 @charset "UTF-8";
-/* 手绘图解：四门课的所有页面（课程目录页和里面的每篇笔记）。总首页保持 Nightfall。
+/* 手绘图解：四门课、考研、兴趣的所有页面（目录页和里面的每篇笔记）。总首页是星图，见 night-sky.css。
    纸和墨是同一套，每门课换两支笔（--sk-plum 主色、--sk-teal 辅色）；标题用思源宋体 900，手写小字用霞鹜文楷，正文仍是黑体。
    插图在 night-sketch-art.js，描线动画在 night-sketch.js；说明见 DESIGN.md。 */
 @import url("./fonts/noto-serif-sc/900.css");
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) {
   --light: #fbfaf7;
   --lightgray: #e3dde2;
   --dark: #26222b;
@@ -18,7 +18,7 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   background: var(--light);
 }
 
-:root[saved-theme=dark] body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) {
+:root[saved-theme=dark] body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) {
   --light: #1e1b22;
   --lightgray: #3b3541;
   --dark: #f6f1ea;
@@ -130,8 +130,58 @@ body[data-slug^="ai-books/"] {
   --n-tint: rgb(22.1137254902%, 18.0823529412%, 17.5137254902%);
 }
 
+/* 考研：朱红、墨蓝 */
+body[data-slug^="kaoyan/"] {
+  --sk-plum: #a32a1c;
+  --sk-teal: #2f6274;
+  --secondary: #a32a1c;
+  --tertiary: #2f6274;
+  --sk-wash-a: rgba(163, 42, 28, 0.12);
+  --sk-wash-b: rgba(63, 138, 163, 0.2);
+  --marker-soft: rgba(63, 138, 163, 0.24);
+  --textHighlight: rgba(63, 138, 163, 0.22);
+  --n-tint: #f4e9e5;
+}
+
+:root[saved-theme=dark] body[data-slug^="kaoyan/"] {
+  --sk-plum: #f39a88;
+  --sk-teal: #8fc3d6;
+  --secondary: #f39a88;
+  --tertiary: #8fc3d6;
+  --sk-wash-a: rgba(243, 154, 136, 0.18);
+  --sk-wash-b: rgba(143, 195, 214, 0.18);
+  --marker-soft: rgba(143, 195, 214, 0.25);
+  --textHighlight: rgba(143, 195, 214, 0.22);
+  --n-tint: #33282c;
+}
+
+/* 兴趣：竹青、赭石 */
+body[data-slug^="hobbies/"] {
+  --sk-plum: #146356;
+  --sk-teal: #b0561f;
+  --secondary: #146356;
+  --tertiary: #b0561f;
+  --sk-wash-a: rgba(20, 99, 86, 0.12);
+  --sk-wash-b: rgba(217, 131, 69, 0.2);
+  --marker-soft: rgba(217, 131, 69, 0.24);
+  --textHighlight: rgba(217, 131, 69, 0.22);
+  --n-tint: #e9eeea;
+}
+
+:root[saved-theme=dark] body[data-slug^="hobbies/"] {
+  --sk-plum: #7fd3c0;
+  --sk-teal: #eba878;
+  --secondary: #7fd3c0;
+  --tertiary: #eba878;
+  --sk-wash-a: rgba(127, 211, 192, 0.18);
+  --sk-wash-b: rgba(235, 168, 120, 0.18);
+  --marker-soft: rgba(235, 168, 120, 0.25);
+  --textHighlight: rgba(235, 168, 120, 0.22);
+  --n-tint: #282d32;
+}
+
 /* 纸上不要网格、光斑和噪点 */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nt-bg {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nt-bg {
   display: none;
 }
 
@@ -230,54 +280,54 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   }
 }
 /* ---------- 左侧栏：同一张纸，用一道墨线分开 ---------- */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root #quartz-body .sidebar.left {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root #quartz-body .sidebar.left {
   background: var(--n-panel);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .page-title a {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .page-title a {
   font: 900 19px / 1.3 var(--sk-serif);
   color: var(--dark) !important;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-logo path {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .n-logo path {
   stroke: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-logo path:nth-child(2) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .n-logo path:nth-child(2) {
   stroke: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-logo path:nth-child(3) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .n-logo path:nth-child(3) {
   stroke: var(--sk-teal);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .search-button {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .search-button {
   background: var(--n-card) !important;
   border: 1.5px solid var(--lightgray) !important;
   border-radius: var(--sk-wobble) !important;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .search-button:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .search-button:hover {
   border-color: var(--dark) !important;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-nav small {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .n-nav small {
   font: 14px var(--sk-hand);
   letter-spacing: 0;
   margin: 16px 12px 4px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-nav :is(a, button) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .n-nav :is(a, button) {
   border-radius: 0;
   min-height: 42px;
   padding: 9px 12px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-nav a svg {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .n-nav a svg {
   color: inherit;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-nav :is(a, button):hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .n-nav :is(a, button):hover {
   background: none;
   color: var(--secondary);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-nav a[aria-current] {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .n-nav a[aria-current] {
   background: none;
   color: var(--secondary);
   font-weight: 700;
   position: relative;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-nav a[aria-current]::after {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) #quartz-root .n-nav a[aria-current]::after {
   content: "";
   position: absolute;
   left: 42px;
@@ -287,39 +337,39 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   background: var(--sk-teal);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5C40 1 80 3 118 5S170 6 198 2' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .desktop-explorer h2 {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .desktop-explorer h2 {
   font: 15px var(--sk-hand);
 }
 
 /* ---------- 页头 ---------- */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .article-title {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .article-title {
   font: 900 clamp(30px, 3.6vw, 50px) / 1.25 var(--sk-serif);
   letter-spacing: 0;
   color: var(--dark);
   position: relative;
   padding-bottom: 14px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .article-title .sk-under {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .article-title .sk-under {
   position: absolute;
   left: 0;
   bottom: 0;
   width: min(260px, 62%);
   height: 13px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .article-title .sk-under .sk-ink {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .article-title .sk-under .sk-ink {
   stroke-width: 3;
   vector-effect: non-scaling-stroke;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .nb-sub {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .nb-sub {
   color: var(--gray);
   margin: 10px 0 6px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-help summary {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-help summary {
   font: 16px var(--sk-hand);
 }
 
 /* ---------- 翻卡复习：两张索引卡 ---------- */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr {
   --spark: var(--sk-plum);
   --edge: var(--dark);
   --nr-line: var(--lightgray);
@@ -327,10 +377,10 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   margin: 22px 0 34px;
 }
 
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr button.nr-flip {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr button.nr-flip {
   border-radius: 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-face {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-face {
   background: var(--n-card);
   color: var(--dark);
   border: 2px solid var(--dark);
@@ -338,77 +388,77 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   min-height: 268px;
   padding: 26px clamp(20px, 3.6cqw, 40px);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-back {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-back {
   background: var(--n-card);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-face::before, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-back::after, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-front canvas {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-face::before, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-back::after, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-front canvas {
   display: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-title {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-title {
   font: 17px var(--sk-hand);
   letter-spacing: 0;
   color: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-unit {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-unit {
   font: 15px var(--sk-hand);
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-unit::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-unit::before {
   background: var(--gray);
   opacity: 0.5;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-q {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-q {
   font: 900 clamp(23px, 3cqw, 33px) / 1.45 var(--sk-serif);
   max-width: 48%;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-a {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-a {
   font-size: clamp(17px, 1.9cqw, 20px);
   line-height: 1.8;
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-hint {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-hint {
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr :is(.nr-title, .nr-hint, .nr-source, .nr-mark, .nr-number) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr :is(.nr-title, .nr-hint, .nr-source, .nr-mark, .nr-number) {
   white-space: nowrap;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-steps {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-steps {
   gap: 8px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-steps i {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-steps i {
   height: 4px;
   border-radius: 3px 8px 2px 6px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-steps .known {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-steps .known {
   background: var(--sk-teal);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-steps .current {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-steps .current {
   background: var(--sk-plum);
   box-shadow: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-nav button {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-nav button {
   border: 1.5px solid var(--dark);
   color: var(--dark);
   border-radius: 14px 10px 16px 9px / 10px 15px 9px 14px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-nav button:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-nav button:hover {
   background: var(--sk-wash-b);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-number {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-number {
   font: 15px var(--sk-hand);
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr button.nr-fold {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr button.nr-fold {
   color: var(--gray);
   background: none;
   top: 10px;
   right: 14px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-fold:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-fold:hover {
   color: var(--dark);
   background: var(--highlight);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr.nr-folded button.nr-fold {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr.nr-folded button.nr-fold {
   background: var(--n-card);
   border: 1.5px solid var(--dark);
   border-radius: var(--sk-wobble);
@@ -424,17 +474,17 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr-flip:hover .nr-face {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr-flip:hover .nr-face {
     border-color: var(--sk-plum);
   }
 }
 @container (max-width: 630px) {
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-face {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-face {
     min-height: 0;
     padding: 18px 18px 20px;
     gap: 8px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-q {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-q {
     max-width: none;
     font-size: 22px;
     padding-right: 26px;
@@ -446,7 +496,7 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
     margin: 6px auto 4px;
     transform: none;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .nr .nr-front .nr-hint {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .nr .nr-front .nr-hint {
     order: 2;
   }
   .sk text {
@@ -454,107 +504,107 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   }
 }
 /* ---------- 章节目录 ---------- */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-catalog-title {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-catalog-title {
   font: 900 27px / 1.4 var(--sk-serif);
   margin: 34px 0 8px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-catalog-title span {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-catalog-title span {
   font: 16px var(--sk-hand);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-actions button {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-actions button {
   font: 15px var(--sk-hand);
   color: var(--darkgray);
   border: 1.5px solid var(--lightgray);
   border-radius: 12px 9px 14px 8px / 9px 13px 8px 12px;
   padding: 6px 13px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-actions button:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-actions button:hover {
   background: none;
   border-color: var(--dark);
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-type {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-type {
   font: 15px var(--sk-hand);
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-control:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-control:hover {
   background: var(--sk-wash-a);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-outline {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-outline {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-outline > :is(.n-start, .n-chapter) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-outline > :is(.n-start, .n-chapter) {
   grid-column: 1 / -1;
   margin: 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-start {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-start {
   gap: 14px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-start > .n-row {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-start > .n-row {
   border: 1.5px solid var(--lightgray);
   border-radius: var(--sk-wobble);
   background: none;
   padding: 8px 18px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-start > .n-row:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-start > .n-row:hover {
   border-color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root {
   /* 学过的章：一张实线卡片，左边是这一章的小图 */
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-outline .n-chapter {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-outline .n-chapter {
   background: var(--n-card);
   border: 2px solid var(--dark);
   border-radius: var(--sk-wobble);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-outline .n-chapter[open] {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-outline .n-chapter[open] {
   border-color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr) auto 14px;
   gap: 0 20px;
   align-items: center;
   padding: 14px 24px 14px 20px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary .sk-thumb {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary .sk-thumb {
   grid-column: 1;
   grid-row: 1 / 3;
   width: 96px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary .n-code {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary .n-code {
   grid-column: 2;
   grid-row: 1;
   align-self: end;
   font: 16px / 1.3 var(--sk-hand);
   color: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary strong {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary strong {
   grid-column: 2;
   grid-row: 2;
   align-self: start;
   font: 900 23px / 1.4 var(--sk-serif);
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary:hover strong {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary:hover strong {
   color: var(--secondary);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary small {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary small {
   grid-column: 3;
   grid-row: 1 / 3;
   font: 15px var(--sk-hand);
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary::after {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary::after {
   grid-column: 4;
   grid-row: 1 / 3;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root {
   /* 还没学的章：淡淡的小图，一行四张 */
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-planned {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-planned {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -565,57 +615,57 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   margin: 0;
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-planned .sk-thumb {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-planned .sk-thumb {
   width: 84px;
   margin-bottom: 8px;
   opacity: 0.5;
   transition: opacity 0.25s;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-planned:hover .sk-thumb {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-planned:hover .sk-thumb {
   opacity: 1;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-planned .n-code {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-planned .n-code {
   font: 15px / 1.4 var(--sk-hand);
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-planned strong {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-planned strong {
   font: 900 18px / 1.45 var(--sk-serif);
   color: var(--darkgray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-planned small:empty {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-planned small:empty {
   display: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-items {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-items {
   padding: 0 24px 12px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-row, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-concepts {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-row, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-concepts {
   padding: 7px 0;
   border-top: 1px dashed var(--lightgray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-row > a:first-of-type {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-row > a:first-of-type {
   font-size: 16px;
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-row > a:first-of-type, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-concepts a, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-run a {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-row > a:first-of-type, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-concepts a, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-run a {
   text-decoration: none;
   background: linear-gradient(var(--sk-teal), var(--sk-teal)) 0 calc(100% - 3px) / 0 2px no-repeat;
   transition: background-size 0.32s ease, color 0.2s;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-row > a:first-of-type {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-row > a:first-of-type {
   flex: 0 1 auto !important;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-row > .n-star {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-row > .n-star {
   margin-left: auto;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root :is(.n-row > a:first-of-type, .n-concepts a, .n-run a):hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root :is(.n-row > a:first-of-type, .n-concepts a, .n-run a):hover {
   background-size: 100% 2px;
   color: var(--secondary);
   box-shadow: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root {
   /* 有交互实验的笔记：右边一个手画的小框 */
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-row a.n-lab.n-lab {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-row a.n-lab.n-lab {
   font: 15px / 1.3 var(--sk-hand);
   color: var(--dark);
   background: none;
@@ -623,63 +673,63 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   border-radius: 12px 9px 14px 8px / 9px 13px 8px 12px;
   padding: 5px 13px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-row a.n-lab.n-lab:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-row a.n-lab.n-lab:hover {
   background: var(--sk-wash-b);
   color: var(--dark);
   box-shadow: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-row .n-desc {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-row .n-desc {
   color: var(--gray);
   font-size: 15px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-actions button[aria-pressed=true] {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-actions button[aria-pressed=true] {
   color: var(--dark);
   border-color: var(--dark);
   background: var(--sk-wash-b);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root {
   /* 书单目录：总览、自测两张入口卡，说明写在链接下面 */
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-books .n-start > .n-row {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-books .n-start > .n-row {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr) auto;
   column-gap: 12px;
   align-items: center;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-books .n-start > .n-row > .n-type {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-books .n-start > .n-row > .n-type {
   grid-column: 1;
   grid-row: 1 / span 2;
   width: auto;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-books .n-start > .n-row > a:first-of-type {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-books .n-start > .n-row > a:first-of-type {
   grid-column: 2;
   grid-row: 1;
   justify-self: start;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-books .n-start > .n-row > .n-desc {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-books .n-start > .n-row > .n-desc {
   grid-column: 2;
   grid-row: 2;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-books .n-start > .n-row > .n-star {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-books .n-start > .n-row > .n-star {
   grid-column: 3;
   grid-row: 1 / span 2;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary strong em {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary strong em {
   font: 16px / 1.4 var(--sk-hand);
   color: var(--gray);
   margin-left: 12px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root {
   /* 第 2 章起：先读 → 查概念 → 看实验 → 学习证明 */
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group {
   display: grid;
   grid-template-columns: 116px minmax(0, 1fr);
   gap: 0 20px;
   padding: 14px 0;
   border-top: 1.5px solid var(--lightgray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group-name {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group-name {
   grid-column: 1;
   grid-row: 1 / span 30;
   margin: 0;
@@ -687,28 +737,28 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   font: 900 18px / 1.4 var(--sk-serif);
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group-name small {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group-name small {
   display: block;
   font: 15px / 1.5 var(--sk-hand);
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group > :is(.n-row, .n-run, .n-concepts) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group > :is(.n-row, .n-run, .n-concepts) {
   grid-column: 2;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group:has(.n-concepts) .n-type, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group:last-child .n-type {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group:has(.n-concepts) .n-type, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group:last-child .n-type {
   display: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-concepts > div {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-concepts > div {
   gap: 6px 22px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-concepts a {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-concepts a {
   background-color: transparent;
   color: var(--dark);
   padding: 5px 0;
   border-radius: 0;
   font-size: 15px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-run {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-run {
   display: grid;
   grid-template-columns: 74px minmax(0, 5fr) minmax(0, 6fr);
   gap: 2px 14px;
@@ -716,15 +766,15 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   padding: 11px 0;
   border-top: 1px dashed var(--lightgray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-run .n-type {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-run .n-type {
   padding-top: 1px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-run-what strong {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-run-what strong {
   font-size: 16px;
   font-weight: 700;
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-run-what small {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-run-what small {
   display: block;
   max-width: none;
   text-align: left;
@@ -732,32 +782,32 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   line-height: 1.6;
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-sets {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-sets {
   display: grid;
   gap: 6px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-set {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-set {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 18px;
   align-items: baseline;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-set b {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-set b {
   flex: 0 0 100%;
   font-weight: 400;
   font-size: 14px;
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-run a {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-run a {
   color: var(--dark);
   font-size: 15px;
   font-weight: 500;
   padding: 3px 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group .n-group-name + * {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group .n-group-name + * {
   border-top: 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .nb-entry:not(.nb-cover) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .nb-entry:not(.nb-cover) {
   background: none;
   border: 0;
   border-radius: 0;
@@ -765,48 +815,48 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   margin-top: 40px;
   max-width: 760px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .nb-entry .nb-date {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .nb-entry .nb-date {
   font: 16px var(--sk-hand);
   color: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .nb-entry blockquote.nb-quote.nb-quote {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .nb-entry blockquote.nb-quote.nb-quote {
   padding-left: 16px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .nb-entry .nb-quote p {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .nb-entry .nb-quote p {
   font: 900 21px / 1.85 var(--sk-serif);
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .nb-entry .nb-cite {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .nb-entry .nb-cite {
   text-align: left;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (interpolate-size: allow-keywords) {
-    html:not(.n-still) body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-chapter {
+    html:not(.n-still) body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-chapter {
       interpolate-size: allow-keywords;
     }
-    html:not(.n-still) body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-chapter::details-content {
+    html:not(.n-still) body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-chapter::details-content {
       height: 0;
       overflow: clip;
       transition: height 0.38s cubic-bezier(0.3, 0.8, 0.3, 1), content-visibility 0.38s allow-discrete;
     }
-    html:not(.n-still) body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-chapter[open]::details-content {
+    html:not(.n-still) body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-chapter[open]::details-content {
       height: auto;
     }
   }
 }
 /* ---------- AI 书单精读：一条主线串起六本书，下面是六本画出来的书 ---------- */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-thread-title {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-thread-title {
   font: 900 27px / 1.4 var(--sk-serif);
   color: var(--dark);
   margin: 30px 0 18px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-thread {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-thread {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0 0 44px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-thread a.n-knot {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-thread a.n-knot {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -816,7 +866,7 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   text-decoration: none;
   background: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-knot::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-knot::before {
   content: "";
   position: absolute;
   left: 0;
@@ -829,7 +879,7 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   background: var(--n-card);
   transition: background 0.2s;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-knot:not(:last-child)::after {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-knot:not(:last-child)::after {
   content: "";
   position: absolute;
   left: 23px;
@@ -839,26 +889,26 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   background: var(--sk-teal);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 9' preserveAspectRatio='none'%3E%3Cpath d='M2 5C34 1 62 8 100 5S168 2 198 5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-knot:hover::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-knot:hover::before {
   background: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-knot small {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-knot small {
   font: 16px / 1.45 var(--sk-hand);
   color: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-knot b {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-knot b {
   font: 900 17px / 1.45 var(--sk-serif);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-knot:hover b {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-knot:hover b {
   color: var(--secondary);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-shelf {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-shelf {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px 20px;
   margin: 0 0 24px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root a.n-volume {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root a.n-volume {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-content: start;
@@ -873,10 +923,10 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   border: 2px solid var(--dark);
   border-radius: 5px 14px 11px 6px / 7px 12px 15px 5px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root {
   /* 书脊 */
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root a.n-volume::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root a.n-volume::before {
   content: "";
   position: absolute;
   left: 0;
@@ -888,28 +938,28 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   background: var(--sk-wash-a);
   transition: background 0.2s;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root a.n-volume:nth-child(even)::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root a.n-volume:nth-child(even)::before {
   background: var(--sk-wash-b);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root a.n-volume:hover::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root a.n-volume:hover::before {
   background: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root a.n-volume:nth-child(even):hover::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root a.n-volume:nth-child(even):hover::before {
   background: var(--sk-teal);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-volume .sk-cover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-volume .sk-cover {
   grid-column: 1;
   grid-row: 1 / span 2;
   width: 112px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-vol-no {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-vol-no {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
   font: 22px / 1.2 var(--sk-hand);
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-vol-stars {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-vol-stars {
   grid-column: 2;
   grid-row: 2;
   justify-self: end;
@@ -918,28 +968,28 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   letter-spacing: 1px;
   color: var(--sk-teal);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-volume :is(strong, small, .n-vol-line, .n-vol-meta) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-volume :is(strong, small, .n-vol-line, .n-vol-meta) {
   grid-column: 1 / -1;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-volume strong {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-volume strong {
   margin-top: 10px;
   font: 900 21px / 1.4 var(--sk-serif);
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-volume:hover strong {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-volume:hover strong {
   color: var(--secondary);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-volume small {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-volume small {
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-vol-line {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-vol-line {
   font-size: 15px;
   line-height: 1.7;
   margin: 6px 0 8px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-vol-meta {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-vol-meta {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -948,12 +998,12 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   font: 15px / 1.5 var(--sk-hand);
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-tally {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-tally {
   font: 17px / 2 var(--sk-hand);
   color: var(--darkgray);
   margin: 0 0 12px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-tally b {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-tally b {
   font: 900 21px / 1.5 var(--sk-serif);
   color: var(--dark);
   padding: 0 3px;
@@ -961,7 +1011,7 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
 }
 
 /* ---------- 总思维导图：中间是课程，左右是学过的章，还没学的排在下面 ---------- */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-map-title {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-map-title {
   font: 900 27px / 1.4 var(--sk-serif);
   color: var(--dark);
   display: flex;
@@ -972,11 +1022,11 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   margin: 40px 0 14px;
   scroll-margin-top: 24px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-map-title span {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-map-title span {
   font: 16px var(--sk-hand);
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .sk-back {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .sk-back {
   display: inline-block;
   margin: 12px 0 4px;
   font: 16px var(--sk-hand);
@@ -984,57 +1034,57 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   text-decoration: underline 1.5px color-mix(in srgb, var(--sk-teal) 60%, transparent);
   text-underline-offset: 5px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .sk-back:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .sk-back:hover {
   color: var(--secondary);
 }
 
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external) {
   text-decoration: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external):not(.m-cn) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external):not(.m-cn) {
   background: linear-gradient(var(--sk-teal), var(--sk-teal)) 0 100% / 0 2px no-repeat;
   transition: background-size 0.28s ease;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external):not(.m-cn):hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external):not(.m-cn):hover {
   background-size: 100% 2px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external).m-cn {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external).m-cn {
   background: var(--n-card);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external).m-cn:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article :is(.n-map, .n-outline) a:is(.internal, .external).m-cn:hover {
   background: var(--n-tint);
 }
 
-body[data-slug^="ai-books/"][data-slug$=index] .page-listing {
+body:is([data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"])[data-slug$=index] .page-listing {
   display: none;
 }
 
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article :is(.n-thread, .n-shelf) a.internal {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article :is(.n-thread, .n-shelf) a.internal {
   text-decoration: none;
 }
 
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map {
   container-type: inline-size;
   margin: 0 0 40px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map ul {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map li {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map li {
   margin: 0;
   padding: 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .list-bullet, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .list-collapse-indicator {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .list-bullet, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .list-collapse-indicator {
   display: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map a {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map a {
   color: var(--dark);
   font-weight: 450;
   text-decoration: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-in {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-in {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -1043,7 +1093,7 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   align-items: center;
   column-gap: clamp(24px, 2.8cqw, 44px);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-lines {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-lines {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1052,29 +1102,29 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   z-index: 0;
   pointer-events: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-lines .sk-ink {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-lines .sk-ink {
   stroke-width: 1.4;
   stroke: var(--gray);
   transition: stroke-width 0.18s;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-lines .d0 {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-lines .d0 {
   stroke-width: 2.4;
   stroke: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-lines .m-point {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-lines .m-point {
   stroke: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-lines .m-idea {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-lines .m-idea {
   stroke: var(--sk-teal);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-lines .on {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-lines .on {
   stroke-width: 3.4;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-mid, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-side {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-mid, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-side {
   position: relative;
   z-index: 1;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-mid {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-mid {
   grid-area: mid;
   align-self: end;
   display: flex;
@@ -1082,7 +1132,7 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   align-items: center;
   gap: 22px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-root {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-root {
   font: 900 22px / 1.3 var(--sk-serif);
   color: var(--dark);
   background: var(--n-card);
@@ -1091,13 +1141,13 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   padding: 14px 20px;
   white-space: nowrap;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-pre {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-pre {
   display: grid;
   gap: 4px;
   text-align: center;
   font-size: 15px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-next {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-next {
   grid-area: next;
   align-self: start;
   justify-self: center;
@@ -1110,50 +1160,50 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   border-left: 1.5px dashed var(--gray);
   padding-left: 14px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-next small {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-next small {
   font: 14px var(--sk-hand);
   margin-right: 7px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-side {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-side {
   display: grid;
   gap: 34px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left {
   grid-area: left;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-right {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-right {
   grid-area: right;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-ch, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-ch, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g {
   display: flex;
   align-items: center;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-ch > ul {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-ch > ul {
   display: grid;
   gap: 16px;
   margin-left: 22px;
   min-width: 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g > ul {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g > ul {
   display: grid;
   gap: 3px;
   margin-left: 20px;
   min-width: 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-ch, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-g {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-ch, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-g {
   flex-direction: row-reverse;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-ch > ul {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-ch > ul {
   margin: 0 22px 0 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-g > ul {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-g > ul {
   margin: 0 20px 0 0;
   text-align: right;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-shut > ul {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-shut > ul {
   display: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-cn {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-cn {
   flex: none;
   width: 104px;
   box-sizing: border-box;
@@ -1165,15 +1215,15 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   border-radius: 18px 12px 20px 10px / 12px 19px 10px 17px;
   padding: 8px 7px 9px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-cn small {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-cn small {
   display: block;
   font: 15px / 1.3 var(--sk-hand);
   color: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map a.m-cn:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map a.m-cn:hover {
   background: var(--n-tint);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-gn {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-gn {
   flex: none;
   font: 16px / 1.4 var(--sk-hand);
   color: var(--dark);
@@ -1182,47 +1232,47 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   margin: 0;
   padding: 5px 4px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map button.m-gn {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map button.m-gn {
   cursor: pointer;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map button.m-gn:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map button.m-gn:hover {
   text-decoration: underline 1.5px;
   text-underline-offset: 5px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-point .m-gn {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-point .m-gn {
   color: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-idea .m-gn {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-idea .m-gn {
   color: var(--sk-teal);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g li {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g li {
   font-size: 14.5px;
   line-height: 1.5;
   padding: 1px 4px;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g li > span:not([class]) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g li > span:not([class]) {
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g li > span:not([class]) + a, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g li > a + a {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g li > span:not([class]) + a, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g li > a + a {
   display: inline-block;
   margin-left: 9px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g li a {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g li a {
   background: linear-gradient(var(--sk-teal), var(--sk-teal)) 0 100% / 0 2px no-repeat;
   transition: background-size 0.28s ease;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g li a:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g li a:hover {
   color: var(--secondary);
   background-size: 100% 2px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g li a.m-here {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g li a.m-here {
   color: var(--secondary);
   font-weight: 700;
   border-bottom: 2px dotted var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-fold {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-fold {
   flex: none;
   width: 22px;
   height: 22px;
@@ -1236,19 +1286,19 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   cursor: pointer;
   position: relative;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-fold::after {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-fold::after {
   content: "";
   position: absolute;
   inset: -9px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-fold:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-fold:hover {
   color: var(--dark);
   border-color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-shut > .m-gn {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-shut > .m-gn {
   border-bottom: 1.5px dashed currentColor;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-shut > .m-fold {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-shut > .m-fold {
   background: var(--n-tint);
   color: var(--secondary);
   border-color: var(--secondary);
@@ -1256,21 +1306,21 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
 
 /* 放不下左右两边时，改成从上往下的一棵树 */
 @container (max-width: 940px) {
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-in {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-in {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
     grid-template-areas: "mid" "left" "right" "next";
     row-gap: 26px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-mid {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-mid {
     flex-flow: row-reverse wrap;
     justify-content: space-between;
     gap: 10px 16px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-pre {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-pre {
     text-align: right;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-next {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-next {
     justify-self: stretch;
     margin: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1279,66 +1329,66 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
     border-top: 1.5px dashed var(--lightgray);
     padding: 14px 0 0;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-side {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-side {
     padding-left: 34px;
     gap: 26px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-ch, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-g {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-ch, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-g {
     flex-direction: row;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-ch > ul {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-ch > ul {
     margin: 0 0 0 22px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-g > ul {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-g > ul {
     margin: 0 0 0 20px;
     text-align: left;
   }
 }
 @container (max-width: 480px) {
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-side {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-side {
     padding-left: 26px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-ch {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-ch {
     align-items: flex-start;
     flex-wrap: wrap;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-cn {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-cn {
     width: auto;
     text-align: left;
     padding: 6px 14px 7px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-cn small {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-cn small {
     display: inline;
     margin-right: 8px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-ch > .m-fold {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-ch > .m-fold {
     align-self: center;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-ch > ul, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-ch > ul {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-ch > ul, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-ch > ul {
     flex: 0 0 100%;
     box-sizing: border-box;
     margin: 14px 0 0;
     padding-left: 30px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g > ul, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-left .m-g > ul {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g > ul, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-left .m-g > ul {
     margin-left: 18px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-map .m-g li {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-map .m-g li {
     padding-block: 4px;
   }
 }
 /* ---------- 笔记正文：安静，只有标题下的一笔 ---------- */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article {
   font-size: 17px;
   line-height: 1.9;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article :is(h1, h2) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article :is(h1, h2) {
   font-family: var(--sk-serif);
   font-weight: 900;
   color: var(--dark);
   letter-spacing: 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article h2 {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article h2 {
   font-size: 27px;
   line-height: 1.45;
   margin: 60px 0 18px;
@@ -1346,10 +1396,10 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   border: 0;
   position: relative;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article h2::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article h2::before {
   display: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article h2::after {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article h2::after {
   content: "";
   position: absolute;
   left: 0;
@@ -1359,27 +1409,27 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   background: var(--sk-teal);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 118 8'%3E%3Cpath d='M2 5C24 2 48 2 70 4S102 6 116 3' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") left / 100% 100% no-repeat;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article h3 {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article h3 {
   font: 700 20px / 1.6 var(--bodyFont);
   color: var(--secondary);
   margin: 40px 0 10px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article h4 {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article h4 {
   font: 700 17px / 1.7 var(--bodyFont);
   color: var(--dark);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article a:is(.internal, .external) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article a:is(.internal, .external) {
   color: inherit;
   font-weight: 500;
   background: none;
   text-decoration: underline 2px color-mix(in srgb, var(--sk-teal) 60%, transparent);
   text-underline-offset: 5px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article a:is(.internal, .external):hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article a:is(.internal, .external):hover {
   color: var(--secondary);
   text-decoration-color: var(--secondary);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article hr {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article hr {
   border: 0;
   height: 9px;
   width: 96px;
@@ -1387,11 +1437,11 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   background: var(--lightgray);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 9'%3E%3Cpath d='M2 5Q8 0 14 5T26 5 38 5 50 5 62 5 74 5 86 5 94 4' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left / 100% 100% no-repeat;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article blockquote:not(.callout) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article blockquote:not(.callout) {
   border-left: 3px solid var(--sk-teal);
   color: var(--darkgray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .callout.callout.callout {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .callout.callout.callout {
   --color: var(--sk-c);
   border: 1.6px solid color-mix(in srgb, var(--sk-c, var(--sk-teal)) 75%, var(--light)) !important;
   border-radius: var(--sk-wobble) !important;
@@ -1401,91 +1451,91 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
   margin: 26px 0;
   --sk-c: var(--sk-teal);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .callout::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .callout::before {
   display: none;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .callout.callout.callout:is([data-callout=warning], [data-callout=important], [data-callout=bug], [data-callout=question], [data-callout=danger]) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .callout.callout.callout:is([data-callout=warning], [data-callout=important], [data-callout=bug], [data-callout=question], [data-callout=danger]) {
   --sk-c: var(--sk-plum);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .callout > .callout-title, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .callout .callout-title {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .callout > .callout-title, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .callout .callout-title {
   color: var(--sk-c);
   font: 700 18px / 1.6 var(--sk-hand);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .callout .callout-content > :last-child {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .callout .callout-content > :last-child {
   margin-bottom: 6px;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .callout .callout-title :is(p, .callout-title-inner) {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .callout .callout-title :is(p, .callout-title-inner) {
   font: inherit;
   color: inherit;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .callout .callout-title > .callout-icon {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .callout .callout-title > .callout-icon {
   background-color: var(--sk-c);
   color: var(--sk-c);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .table-container {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .table-container {
   margin: 24px 0;
   overflow-x: auto;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article table th {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article table th {
   font: 700 17px / 1.5 var(--sk-hand);
   color: var(--dark);
   border-bottom: 2px solid var(--dark) !important;
   white-space: nowrap;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article table td {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article table td {
   font-size: 15.5px;
   line-height: 1.7;
   border-bottom: 1px dashed var(--lightgray) !important;
   vertical-align: top;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article table tbody tr:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article table tbody tr:hover {
   background: var(--highlight);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article pre {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article pre {
   background: var(--n-panel);
   border: 1.5px solid var(--lightgray) !important;
   border-radius: 10px 6px 12px 7px / 7px 11px 6px 10px !important;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article :is(p, li, td, th) > code {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article :is(p, li, td, th) > code {
   background: var(--highlight) !important;
   color: var(--dark);
   border-radius: 5px;
   padding: 0.1em 0.35em;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article {
   /* 原书配图是白底的，深色下也留一张白纸，字才看得清 */
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article img {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article img {
   background: #fff;
   border: 1.5px solid var(--lightgray);
   border-radius: 10px 6px 12px 7px / 7px 11px 6px 10px;
   padding: 10px;
   box-sizing: border-box;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .mermaid-diagram {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .mermaid-diagram {
   --chart-surface: var(--n-card);
   border: 1.6px solid var(--lightgray);
   border-radius: var(--sk-wobble);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article img[src$=".svg"] {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article img[src$=".svg"] {
   background: #fffdf9;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .katex-display {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 4px 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .mermaid-diagram::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .mermaid-diagram::before {
   background: none;
   border: 0;
   font: 17px var(--sk-hand);
   color: var(--gray);
   border-radius: 0;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .mermaid-diagram:has(.pele-mindmap)::before {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .mermaid-diagram:has(.pele-mindmap)::before {
   content: "思维导图";
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article .mermaid-diagram .mermaid {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article .mermaid-diagram .mermaid {
   --pele-series-1: var(--sk-plum);
   --pele-series-2: var(--sk-teal);
   --pele-series-3: var(--gray);
@@ -1498,14 +1548,14 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
 }
 
 /* 阅读进度：一道正在画的线，笔尖跟着走 */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-progress {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-progress {
   height: 3px;
   background: var(--sk-plum) !important;
   box-shadow: none;
   border-radius: 0 3px 3px 0;
 }
 
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-progress::after {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) .n-progress::after {
   content: "";
   position: absolute;
   right: -13px;
@@ -1517,29 +1567,29 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
 }
 
 /* ---------- 右侧栏 ---------- */
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .sidebar.right h3 {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .sidebar.right h3 {
   font: 17px var(--sk-hand);
   color: var(--gray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .sidebar.right .toc a, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .sidebar.right .backlinks a {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .sidebar.right .toc a, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .sidebar.right .backlinks a {
   font-weight: 450;
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--darkgray);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .sidebar.right .toc a:hover, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .sidebar.right .backlinks a:hover {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .sidebar.right .toc a:hover, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .sidebar.right .backlinks a:hover {
   color: var(--secondary);
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .sidebar.right .toc a.in-view {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .sidebar.right .toc a.in-view {
   color: var(--secondary);
   opacity: 1;
 }
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .sidebar.right .graph .graph-outer {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .sidebar.right .graph .graph-outer {
   border: 1.5px solid var(--lightgray) !important;
   border-radius: 12px 8px 14px 9px / 9px 13px 8px 12px !important;
 }
 
-body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) .n-dialog {
+body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"], [data-slug="index"]) .n-dialog {
   border: 2px solid var(--dark);
   border-radius: 16px 12px 18px 10px / 12px 17px 10px 15px;
   background: var(--light);
@@ -1547,108 +1597,108 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
 
 /* ---------- 窄屏 ---------- */
 @media (max-width: 1100px) {
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-outline, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-shelf {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-outline, body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-shelf {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-thread {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-thread {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 26px;
   }
 }
 @media (max-width: 800px) {
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary {
     grid-template-columns: 74px minmax(0, 1fr) auto 12px;
     gap: 0 12px;
     padding: 12px 14px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary .sk-thumb {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary .sk-thumb {
     width: 74px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary strong {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary strong {
     font-size: 19px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary small {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary small {
     max-width: none;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-items {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-items {
     padding: 0 16px 8px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group {
     grid-template-columns: minmax(0, 1fr);
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group-name {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group-name {
     grid-row: auto;
     padding: 0 0 2px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group-name small {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group-name small {
     display: inline;
     margin-left: 10px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-group > :is(.n-row, .n-run, .n-concepts) {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-group > :is(.n-row, .n-run, .n-concepts) {
     grid-column: 1;
     padding-inline: 0;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-run {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-run {
     grid-template-columns: 66px minmax(0, 1fr);
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-sets {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-sets {
     grid-column: 2;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article {
     font-size: 16px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .center article h2 {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .center article h2 {
     font-size: 23px;
     margin-top: 46px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-row > a:first-of-type {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-row > a:first-of-type {
     font-size: 15.5px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-planned {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-planned {
     padding: 12px 14px 14px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-chapter > summary strong em {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-chapter > summary strong em {
     display: block;
     margin: 0;
     font-size: 15px;
     line-height: 1.35;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-labs .n-row {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-labs .n-row {
     grid-template-columns: 48px minmax(0, 1fr) auto 32px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-labs .n-items .n-row {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-labs .n-items .n-row {
     padding-inline: 0;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-labs .n-start > .n-row {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-labs .n-start > .n-row {
     padding-inline: 14px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-labs .n-row .n-desc {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-labs .n-row .n-desc {
     font-size: 14px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-planned strong {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-planned strong {
     font-size: 16.5px;
   }
 }
 @media (max-width: 600px) {
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-shelf {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-shelf {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-thread {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-thread {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0;
     margin-bottom: 34px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-thread a.n-knot {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-thread a.n-knot {
     flex-direction: row;
     align-items: baseline;
     gap: 12px;
     padding: 0 0 18px 32px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-knot::before {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-knot::before {
     top: 5px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-knot:not(:last-child)::after {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-knot:not(:last-child)::after {
     left: 8px;
     right: auto;
     top: 25px;
@@ -1658,11 +1708,11 @@ body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai
     mask: none;
     border-radius: 2px;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-knot small {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-knot small {
     flex: none;
     min-width: 5em;
   }
-  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"]) #quartz-root .n-books .n-items .n-type {
+  body:is([data-slug^="how-agentic/"], [data-slug^="agentic-rl/"], [data-slug^="ai-infra/"], [data-slug^="ai-books/"], [data-slug^="kaoyan/"], [data-slug^="hobbies/"]) #quartz-root .n-books .n-items .n-type {
     width: auto;
     min-width: 58px;
     white-space: nowrap;

@@ -1,4 +1,4 @@
-// 手绘图解：四门课的动效和页面逻辑（插图在 night-sketch-art.js，样式在 night-sketch.css，说明见 DESIGN.md）。
+// 手绘图解：四门课、考研、兴趣的动效和页面逻辑（插图在 night-sketch-art.js，样式在 night-sketch.css，说明见 DESIGN.md）。
 // 图只做辅助，对读屏软件隐藏；「动态效果」关闭或系统要求减少动态效果时，直接显示画好的样子。
 import { drawing, f, sceneFor, setSeed, thumbFor, underline, wob } from "./night-sketch-art.js"
 
@@ -157,13 +157,14 @@ function holdAnchor(article, signal) {
   ro.observe(article)
 }
 
-const courses = ["how-agentic", "agentic-rl", "ai-infra", "ai-books"]
+const courses = ["how-agentic", "agentic-rl", "ai-infra", "ai-books", "kaoyan", "hobbies"]
 // 书单里六本书的文件夹，顺序和 scripts/books.mjs 的 BOOKS 一致
 const books = ["nndl-v2", "nndl-ge", "nndl-practice", "llm-agent", "infra-book", "agent-book"]
 
 export function sketch({ slug, article, paused, signal, url, last }) {
   quiet = paused
   const [course, book] = slug.split("/")
+  if (slug === "index") return reviewArt(article, signal)
   if (!courses.includes(course)) return
   const seen = new IntersectionObserver(
     (entries) => {
@@ -184,6 +185,15 @@ export function sketch({ slug, article, paused, signal, url, last }) {
   }
 
   if (article) holdAnchor(article, signal)
+  // 考研、兴趣的笔记：配图看到时画一遍；棋盘和小实验换成能操作的
+  if (article && $("[data-play]", article))
+    import("./night-play.js").then(({ setup }) => !signal.aborted && setup(article)).catch((err) => console.error("[night-play]", err))
+  for (const svg of all(".tp-fig .sk", article || document)) seen.observe(svg)
+  // 同步时已经画进页面里的小图：看到时画一遍，鼠标移上去再画
+  for (const svg of all(".tp-card .sk, .sk-thumb .sk", article || document)) {
+    seen.observe(svg)
+    svg.closest("a, summary, .n-planned")?.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && redraw(svg), { signal })
+  }
   const list = article && $(".n-outline", article)
   // How-Agentic 有总思维导图：每篇笔记的标题下面，放一个回到导图的入口
   if (!list) {
@@ -210,8 +220,12 @@ export function sketch({ slug, article, paused, signal, url, last }) {
   })
   all(".n-volume", article).forEach((card, i) => place(card, i, "sk-cover"))
 
-  // 复习卡：每换一张题，换一张对应的图
-  const panel = $(".nr", article)
+  reviewArt(article, signal)
+}
+
+// 复习卡：每换一张题，换一张对应的图
+function reviewArt(article, signal) {
+  const panel = article && $(".nr", article)
   if (!panel) return
   const holder = document.createElement("span")
   holder.className = "sk-scene"

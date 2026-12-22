@@ -192,15 +192,9 @@ export function bookPages(source, data, { esc, href, link, entryHtml, write }) {
     quote,
     `<p class="nb-foot">原书版权归作者所有，这里只放我的读书笔记：复述、补充例子和思考题，书的内容以原书为准。笔记里标“实测”的数字是本机按书中代码重跑或补做对照得到的；整理和排版由 Claude 帮忙。</p>`,
   ]
-  const metric = `${shelf.length} 本书`
   return {
     body,
     count: `${shelf.length} 本书，${stats.chapters} 篇精读`,
-    go: from ? `从这里开始：${link(from, "AI 书单精读·总览")}` : "",
-    metric,
-    quick: from ? href(source.dest, from.rel) : bookHref(shelf[0]),
-    quickLabel: `${stats.chapters} 篇精读`,
     stat: `${c.folderTitle} ${shelf.length} 本书、精读 ${stats.chapters} 篇、难点 ${stats.hard} 个`,
-    stats,
   }
 }

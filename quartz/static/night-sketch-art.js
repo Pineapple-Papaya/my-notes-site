@@ -61,6 +61,9 @@ export function drawing(w, h, make, cls = "") {
   const parts = []
   const pen = {
     ink: (d, c = "") => parts.push(`<path class="sk-ink ${c}" pathLength="1" style="--k:${k++}" d="${d}"/>`),
+    // 棋子：黑子实心、白子空心，深色模式下也不反过来
+    solid: (d) => parts.push(`<path class="sk-stone black" style="--k:${k++}" d="${d}"/>`),
+    paper: (d) => parts.push(`<path class="sk-stone white" style="--k:${k++}" d="${d}"/>`),
     wash: (d, c = "a") => parts.push(`<path class="sk-wash ${c}" style="--k:${k}" d="${d}"/>`),
     text: (x, y, s, c = "") => parts.push(`<text class="${c}" x="${x}" y="${y}" style="--k:${k}">${s}</text>`),
     open: (c) => parts.push(`<g class="${c}">`),
@@ -723,3 +726,4 @@ export const thumbFor = (course, i) => (course === "how-agentic" ? chapterArt : 
 
 export const underline = () =>
   `<svg class="sk sk-under" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true"><path class="sk-ink sk-b" pathLength="1" style="--k:0" d="M3 9C40 4 78 5 118 7S212 10 257 5"/></svg>`
+export { line, poly, rect, oval, curve, arrow, block, disc }

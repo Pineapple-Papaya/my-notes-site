@@ -1,0 +1,395 @@
+/* 考研、兴趣：栏目首页的卡片、笔记里的配图、棋盘和小实验。纸、墨和笔在 night-sketch.css */
+.tp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 22px;
+  margin: 18px 0 34px;
+}
+.tp-group {
+  margin: 26px 0 0;
+  font: 19px var(--sk-hand);
+  color: var(--sk-plum);
+}
+#quartz-root a.tp-card {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 20px 20px 16px;
+  border: 1.6px solid var(--dark);
+  border-radius: var(--sk-wobble);
+  background: var(--n-card);
+  text-decoration: none;
+  color: var(--dark);
+  transition: transform 0.2s;
+}
+#quartz-root a.tp-card:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+}
+.tp-card .sk {
+  width: 104px;
+  margin-bottom: 8px;
+}
+.tp-card strong {
+  font: 900 21px/1.35 var(--sk-serif);
+}
+#quartz-root .tp-card:hover strong {
+  color: var(--sk-plum);
+}
+.tp-card span {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--gray);
+}
+.tp-card small {
+  font: 16px var(--sk-hand);
+  color: var(--sk-teal);
+}
+/* 一篇笔记占一行：左边写「起步」或「笔记」，标题下面是一句话介绍 */
+#quartz-root :is(.n-topic, .n-first) .n-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 36px;
+  gap: 0 12px;
+}
+#quartz-root :is(.n-topic, .n-first) .n-row > a:first-of-type {
+  grid-area: 1 / 2;
+  justify-self: start;
+  font-size: 17px;
+}
+:is(.n-topic, .n-first) .n-row .n-type {
+  grid-area: 1 / 1;
+  width: auto;
+}
+:is(.n-topic, .n-first) .n-row .n-desc {
+  grid-area: 2 / 2;
+  padding-bottom: 4px;
+  font-size: 14px;
+  color: var(--gray);
+}
+:is(.n-topic, .n-first) .n-row .n-star {
+  grid-area: 1 / 3 / span 2;
+}
+
+/* ---------- 配图 ---------- */
+.tp-fig {
+  margin: 26px 0;
+}
+.tp-fig .sk {
+  max-width: 660px;
+  margin: 0 auto;
+}
+@media (max-width: 640px) {
+  /* 手机上字太小：图放大一点，左右滑着看 */
+  .tp-fig {
+    overflow-x: auto;
+  }
+  .tp-fig .sk {
+    width: 540px;
+    max-width: none;
+  }
+}
+
+/* ---------- 棋子和棋盘 ---------- */
+.sk-stone {
+  stroke: var(--dark);
+  stroke-width: 1.4;
+}
+.sk-stone.black {
+  fill: #221f26;
+}
+.sk-stone.white {
+  fill: #fffefa;
+}
+:root[saved-theme="dark"] .sk-stone.black {
+  fill: #0c0a0e;
+  stroke: #8f8895;
+}
+.wq {
+  margin: 26px auto;
+}
+.wq-board {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  touch-action: manipulation;
+}
+.wq-wood {
+  fill: #efdcb4;
+}
+.wq-line {
+  fill: none;
+  stroke: #6f5a35;
+  stroke-width: 1.2;
+}
+.wq-edge {
+  stroke-width: 2.4;
+}
+.wq-dot {
+  fill: #6f5a35;
+}
+:root[saved-theme="dark"] .wq-wood {
+  fill: #4b3f2c;
+}
+:root[saved-theme="dark"] :is(.wq-line, .wq-dot) {
+  stroke: #a08a62;
+}
+.wq-n {
+  font: 700 16px var(--bodyFont);
+  text-anchor: middle;
+  fill: var(--dark);
+}
+.wq-n.on-black {
+  fill: #fff;
+}
+.wq-n.on-white {
+  fill: #221f26;
+}
+.wq-mark {
+  fill: none;
+  stroke: var(--sk-plum);
+  stroke-width: 3;
+}
+.wq-last {
+  fill: none;
+  stroke-width: 2;
+}
+.wq-last.on-black {
+  stroke: #fff;
+}
+.wq-last.on-white {
+  stroke: #221f26;
+}
+.wq-tap {
+  fill: transparent;
+  cursor: pointer;
+}
+.wq-tap:is(:hover, :focus-visible) {
+  fill: var(--sk-wash-a);
+  stroke: var(--sk-plum);
+  stroke-width: 1.5;
+  outline: none;
+}
+.wq figcaption {
+  margin: 10px auto 0;
+  max-width: 34em;
+  text-align: center;
+  font: 17px/1.6 var(--sk-hand);
+  color: var(--gray);
+}
+
+/* ---------- 小实验 ---------- */
+.np {
+  margin: 28px 0;
+  padding: 20px 22px;
+  border: 1.6px solid var(--dark);
+  border-radius: var(--sk-wobble);
+  background: var(--n-card);
+}
+.np :is(p, fieldset) {
+  margin: 0;
+}
+.np label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  align-items: center;
+  margin: 12px 0;
+  font: 18px var(--sk-hand);
+}
+.np output {
+  font: 700 17px var(--bodyFont);
+  color: var(--sk-plum);
+}
+.np input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 28px;
+  accent-color: var(--sk-plum);
+}
+.np fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  padding: 6px 0;
+  border: 0;
+}
+.np legend {
+  padding: 0;
+  font: 18px var(--sk-hand);
+  color: var(--gray);
+}
+.np label.np-pick {
+  display: inline-flex;
+  gap: 7px;
+  min-height: 36px;
+  margin: 0;
+}
+.np label.np-pick input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sk-plum);
+}
+.np-out {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.np-out b {
+  color: var(--sk-plum);
+}
+.np-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  font: 17px var(--sk-hand);
+}
+.np-bar button {
+  min-height: 42px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--dark);
+  border-radius: var(--sk-wobble);
+  background: var(--n-card);
+  font: 17px var(--sk-hand);
+  color: var(--dark);
+  cursor: pointer;
+}
+.np-bar button:hover:not(:disabled) {
+  background: var(--sk-wash-b);
+}
+.np-bar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@keyframes np-no {
+  25%,
+  75% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+html:not(.n-still) .np-no svg {
+  animation: np-no 0.25s;
+}
+/* 水管：点越密、跑得越快，电流越大 */
+.np-ohm {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  height: 64px;
+  overflow: hidden;
+  border-block: 2px solid var(--dark);
+  clip-path: polygon(0 0, 36% 0, 44% var(--gap, 20px), 56% var(--gap, 20px), 64% 0, 100% 0, 100% 100%, 64% 100%, 56% calc(100% - var(--gap, 20px)), 44% calc(100% - var(--gap, 20px)), 36% 100%, 0 100%);
+  background: var(--sk-wash-b);
+  --gap: 20px;
+}
+.np-ohm i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-right: 90px;
+  border-radius: 50%;
+  background: var(--sk-teal);
+  animation: np-flow var(--time, 3s) linear infinite;
+}
+@keyframes np-flow {
+  from {
+    transform: translateX(-134px);
+  }
+  to {
+    transform: none;
+  }
+}
+.np-led {
+  display: grid;
+  place-items: center;
+  height: 96px;
+}
+.np-led b {
+  width: 46px;
+  height: 46px;
+  border: 1.8px solid var(--dark);
+  border-radius: 50% 50% 30% 30%;
+  background: color-mix(in srgb, var(--led) calc(var(--on) * 100%), var(--n-card));
+  box-shadow: 0 0 calc(var(--on) * 44px) calc(var(--on) * 12px) color-mix(in srgb, var(--led) 65%, transparent);
+}
+.np-led.burnt b {
+  background: #4a4248;
+  box-shadow: none;
+}
+.np-plc svg {
+  display: block;
+  width: 100%;
+}
+.np-plc svg path,
+.np-plc svg circle {
+  fill: none;
+  stroke: var(--gray);
+  stroke-width: 3;
+}
+.np-plc svg .np-rail {
+  stroke: var(--dark);
+  stroke-width: 5;
+}
+.np-plc svg text {
+  font: 19px var(--sk-hand);
+  text-anchor: middle;
+  fill: var(--dark);
+}
+.np-plc svg .on :is(path, circle) {
+  stroke: var(--sk-plum);
+  stroke-width: 5;
+}
+.np-plc svg .np-coil.on circle {
+  fill: var(--sk-wash-a);
+}
+.np-plc button {
+  touch-action: none;
+  user-select: none;
+}
+.np-plc button.down {
+  background: var(--sk-wash-a);
+  transform: translateY(2px);
+}
+.np-plc .np-bar span {
+  flex: 1 1 100%;
+  min-height: 1.6em;
+  text-align: center;
+  color: var(--sk-plum);
+}
+.np-stroop {
+  text-align: center;
+}
+.np .np-word {
+  padding: 14px 0 6px;
+  font: 900 78px/1.2 var(--sk-serif);
+}
+.np-count {
+  font: 16px var(--sk-hand);
+  color: var(--gray);
+}
+.np-inks button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.np-inks i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.np-inks .bad {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-ohm i,
+  .np-no svg {
+    animation: none !important;
+  }
+}
+html.n-still .np-ohm i {
+  animation: none;
+}
