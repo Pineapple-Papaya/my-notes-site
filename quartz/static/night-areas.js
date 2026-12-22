@@ -12,7 +12,7 @@ export const areas = [
     "name": "How-Agentic",
     "sub": "从零开始设计智能体",
     "href": "how-agentic/",
-    "meta": "已完成 3 / 10 章，笔记更新至第 3 章"
+    "meta": "已完成 3 / 10 章"
    },
    {
     "id": "agentic-rl",
@@ -41,7 +41,7 @@ export const areas = [
   "id": "kaoyan",
   "title": "考研",
   "shape": "pen",
-  "blurb": "英语、数学、政治、专业课，四科分开放",
+  "blurb": "四科分开放",
   "hub": "kaoyan/",
   "items": [
    {

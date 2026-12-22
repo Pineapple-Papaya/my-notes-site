@@ -413,7 +413,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
       studyOutline(chapters, mine, latestNum, { link, esc, chNum, title, isNote, isProof }),
       excerpt(source, mine),
     )
-    metric = count
+    metric = count.split("，")[0]
     stats.push(`${c.folderTitle} 完成 ${done}/${chapters.length} 章、笔记 ${daily.length} 篇、概念 ${concepts.length} 个`)
   }
 

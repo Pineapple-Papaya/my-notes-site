@@ -297,6 +297,8 @@ function mount() {
       paused: () => paused,
       signal: events.signal,
       icons: { reset: ic("reset") },
+      load,
+      store,
     })
   else if (article && $(".n-outline", article)) catalog(article, slug)
   else if (article && !slug.endsWith("/index") && !slug.startsWith("tags/")) setupArticle(slug)

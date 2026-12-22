@@ -3,7 +3,7 @@
 // 项目再多也排得下：
 //   总图  每个星座最多标 6 颗有名字的星，其余画成小星。点星座那一片，镜头推进去
 //   放大  整片天空只放这一个主题；星按行蛇形排开，有多少排多少，超过 12 个就有查找框
-//   星表  首页下方，所有项目的名字像一段文字那样排开，全部看得到；指到哪个，旁边就画出它的图和介绍
+//   清单  首页下方，一个主题一列；每列是一个能折叠的窗口，露出 4 个，其余在窗口里上下滑
 // 开场动画就是这张图自己：星空从远处冲过来停住，星座一笔一笔连上，标题升起。样式在 night-sky.css。
 import { areas } from "./night-areas.js"
 import { drawing, setSeed, thumbFor } from "./night-sketch-art.js"
@@ -89,35 +89,44 @@ function sign(area, i) {
 <svg viewBox="0 0 440 330" role="group" aria-label="${area.title}">${out.join("")}</svg></section>`
 }
 
-// ---------- 星表 ----------
-// 总数越多，字越小一档，几十个项目也只占几行
-const size = (n) => (n <= 14 ? "xl" : n <= 34 ? "l" : n <= 70 ? "m" : "s")
-const names = (area) =>
-  `<section><h2><a href="#${area.id}" data-router-ignore data-no-popover="true">${area.title}</a></h2><ul>${area.items
-    .map((it, i) => `<li><a href="${esc(it.url)}" data-no-popover="true" data-at="${area.id}/${i}">${esc(it.name)}</a></li>`)
-    .join("")}</ul></section>`
+// ---------- 下方清单 ----------
 const picture = (area, i) => {
   const it = area.items[i]
   setSeed((i + 1) * 977 + 11)
   return drawing(88, 64, (area.hub ? topicArt[area.id]?.[i] : thumbFor(it.id, it.id === "ai-infra" ? 1 : 0)) ?? plainArt)
 }
-function catalogue(box, { still, signal }) {
-  const card = $(".sky-card", box)
-  let now
-  const show = (a) => {
-    if (!a || a === now) return
-    now?.classList.remove("on")
-    now = a
-    a.classList.add("on")
-    const [id, i] = a.dataset.at.split("/"), area = areas.find((x) => x.id === id), it = area.items[i]
-    card.href = it.url
-    card.innerHTML = `${picture(area, +i)}<b>${esc(it.name)}</b><span>${esc(it.sub)}</span><em>${esc(it.meta)}</em>`
-    if (!still()) $(".sk", card).classList.add("sk-draw") // 指到哪个，就把那张小图一笔一笔画出来
+const column = (area, folded) => `<details class="sky-col" data-id="${area.id}"${folded.includes(area.id) ? "" : " open"}>
+<summary><h2>${area.title}</h2><span>${esc(area.blurb)}</span></summary>
+<div class="sky-win"><ul>${area.items
+  .map((it, i) => `<li><a href="${esc(it.url)}" data-no-popover="true"><i>${picture(area, i)}</i><b>${esc(it.name)}</b><span title="${esc(it.sub)}">${esc(it.sub)}</span><em>${esc(it.meta)}</em></a></li>`)
+  .join("")}</ul></div></details>`
+function columns(box, { still, store, signal }) {
+  for (const col of all(".sky-col", box)) {
+    const win = $(".sky-win", col)
+    // 上面、下面还有内容时，那一边的边缘淡出
+    const edge = () => {
+      const more = win.scrollHeight - win.clientHeight
+      win.classList.toggle("up", win.scrollTop > 4)
+      win.classList.toggle("down", win.scrollTop < more - 4)
+      more > 4 ? (win.tabIndex = 0) : win.removeAttribute("tabindex")
+    }
+    win.addEventListener("scroll", edge, { signal, passive: true })
+    const ro = new ResizeObserver(edge)
+    ro.observe(win)
+    signal.addEventListener("abort", () => ro.disconnect())
+    col.addEventListener("toggle", () => {
+      edge()
+      if (box.isConnected) store("folded", all(".sky-col:not([open])", box).map((c) => c.dataset.id))
+    }, { signal })
   }
-  const hit = (e) => show(e.target.closest("a[data-at]"))
-  box.addEventListener("pointerover", (e) => e.pointerType === "mouse" && hit(e), { signal })
-  box.addEventListener("focusin", hit, { signal })
-  show($("a[data-at]", box))
+  // 指到哪个，就把那张小图重新画一遍
+  box.addEventListener("pointerover", (e) => {
+    const li = e.target.closest("li"), svg = li && $(".sk", li)
+    if (!svg || li.contains(e.relatedTarget) || e.pointerType !== "mouse" || still()) return
+    svg.classList.remove("sk-draw")
+    void svg.getBoundingClientRect()
+    svg.classList.add("sk-draw")
+  }, { signal })
 }
 
 // ---------- 放大一个主题 ----------
@@ -310,7 +319,8 @@ const leave = (how) => {
 
 // ---------- 首页 ----------
 let current // 当前这张首页；换页后作废
-export function sky({ article, url, last, resume, paused, signal, icons }) {
+export function sky({ article, url, last, resume, paused, signal, icons, load, store }) {
+  const folded = [load("folded", [])].flat()
   for (const a of areas) for (const it of a.items) it.url = url(it.href)
   const old = all(".sky-list", article)
   const go = resume ? { href: last.href, title: last.title, tag: "最近亮起的一颗", note: "接着读" } : { href: areas[0].items[0].url, title: areas[0].items[0].name, tag: "从这颗星开始", note: areas[0].items[0].sub }
@@ -322,13 +332,13 @@ export function sky({ article, url, last, resume, paused, signal, icons }) {
 <div class="sky-zoom" hidden></div>
 <div class="sky-foot"><button type="button" data-do="intro">${icons.reset}重播开场</button><button type="button" data-do="motion" class="n-motion"></button></div></section>
 <div class="sky-below"><section class="sky-now"><a class="sky-resume" href="${esc(go.href)}"${resume ? ' data-resume="true"' : ""} data-no-popover="true"><small>${go.tag}</small><b>${esc(go.title)}</b><span>${esc(go.note)}</span></a><i class="sky-review" hidden></i></section>
-<section class="sky-names" data-size="${size(areas.reduce((n, a) => n + a.items.length, 0))}" aria-label="全部项目"><div>${areas.map(names).join("")}</div><a class="sky-card" tabindex="-1" aria-hidden="true" data-no-popover="true"></a></section></div></div>`,
+<section class="sky-cols" aria-label="全部项目">${areas.map((a) => column(a, folded)).join("")}</section></div></div>`,
   )
   old.forEach((el) => el.remove())
   const home = $(".sky", article), map = $(".sky-map", home), zoom = $(".sky-zoom", home), top = $(".sky-top", home)
   const night = field($("canvas", home), paused, signal)
   const still = () => paused() || reduced.matches
-  catalogue($(".sky-names", article), { still, signal })
+  columns($(".sky-cols", article), { still, store, signal })
   let stop, from, turn = 0
   const set = (area) => {
     stop?.()
@@ -373,7 +383,7 @@ export function sky({ article, url, last, resume, paused, signal, icons }) {
     for (const a of all(".n-nav .n-area")) a.toggleAttribute("aria-current", a.dataset.area === id)
     let arrive
     if (moved) {
-      // 从星表或导航点进来时，先把天空移回眼前
+      // 从下面或导航点进来时，先把天空移回眼前
       scrollTo({ top: 0, behavior: still() ? "instant" : "smooth" })
       if (!still() && !(id && old)) arrive = await camera(id || old, Boolean(id))
       if (mine !== turn || signal.aborted) return arrive?.()

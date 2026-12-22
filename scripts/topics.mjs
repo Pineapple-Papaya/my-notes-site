@@ -25,7 +25,7 @@ export const AREAS = [
     title: "考研",
     shape: "pen",
     folder: "考研",
-    blurb: "英语、数学、政治、专业课，四科分开放",
+    blurb: "四科分开放",
     intro: "四科分开放，每科一个目录。先读考研全景，弄清考什么、哪天考，再进各科。",
     topics: [
       { id: "english", folder: "英语", title: "考研英语", sub: "单词、阅读、翻译、写作", tag: "100 分", groups: ["单词", "阅读", "翻译和完形", "写作"] },
