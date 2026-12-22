@@ -48,6 +48,38 @@ const decks = [
       path: "how-agentic/概念/版本检查与回读",
       scene: "read-back",
     },
+    {
+      course: 0,
+      unit: "第 3 章",
+      q: "步行上限改成 5 公里，怎样保证模型看得到？",
+      a: "把确认过的 5 公里记进任务状态，盖掉旧值。每次调用模型前都重新附上，旧对话被压缩或移出，它也还在。",
+      path: "how-agentic/概念/任务状态（taskstate）",
+      scene: "latest-limit",
+    },
+    {
+      course: 0,
+      unit: "第 3 章",
+      q: "窗口有 8,000 token，输入能全部占满吗？",
+      a: "不能。输入和输出共用这个窗口，要先给回答留地方。比如预留 2,000 给输出，输入最多 6,000，还要给下一次工具返回留余量。",
+      path: "how-agentic/概念/输入预算（context-budget）",
+      scene: "window-full",
+    },
+    {
+      course: 0,
+      unit: "第 3 章",
+      q: "旧结果只留下开头预览，要用后面的细节怎么办？",
+      a: "原文在压缩时已存进归档，预览里带着归档标识。模型拿标识调用 read_archive，就能取回当时的完整原文。",
+      path: "how-agentic/概念/上下文压缩与归档回读",
+      scene: "preview-only",
+    },
+    {
+      course: 0,
+      unit: "第 3 章",
+      q: "每次都变的内容，放开头还是末尾更省？",
+      a: "放末尾。前缀缓存从头比对 token，遇到不同就断开，后面都要重算。实验 3-4 每次换一个代号：代号放最前命中 0，放到资料后面命中约 87%。",
+      path: "how-agentic/概念/前缀缓存（prefix-caching）",
+      scene: "prefix-order",
+    },
   ],
   [
     {
@@ -413,7 +445,11 @@ function photons(canvas, signal) {
 export function attachReview({ before, course, hero, source, load, store, paused, signal }) {
   if (!before) return
   const mixed = course < 0
-  const cards = mixed ? decks[0].flatMap((_, i) => decks.map((d) => d[i])) : decks[course]
+  // Decks can differ in length: deal one card from each in turn, skipping any that have run out.
+  const rounds = Math.max(...decks.map((d) => d.length))
+  const cards = mixed
+    ? Array.from({ length: rounds }, (_, i) => decks.map((d) => d[i]).filter(Boolean)).flat()
+    : decks[course]
   if (!cards) return
   const cursor = "review-index-" + course
   const panel = document.createElement("section")

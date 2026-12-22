@@ -413,6 +413,67 @@ const scenes = {
     p.ink(arrow([184, 142], [150, 158], [118, 142]))
     p.text(150, 178, "回读核对", "sk-note")
   },
+  // 任务状态：新要求埋在一长串对话里
+  "latest-limit": (p) => {
+    p.ink(rect(20, 14, 98, 32))
+    p.text(69, 36, "8 公里", "sk-soft")
+    p.ink(line(24, 62, 128, 62) + line(24, 77, 98, 77))
+    p.wash(block(76, 94, 104, 34), "a")
+    p.ink(rect(72, 91, 104, 34), "sk-a")
+    p.text(124, 114, "5 公里", "sk-strong")
+    p.ink(line(24, 144, 132, 144) + line(24, 159, 108, 159) + line(24, 174, 122, 174))
+    p.ink(arrow([188, 106], [214, 94], [242, 100]), "sk-a")
+    p.wash(block(262, 72, 76, 56), "b")
+    p.ink(rect(258, 68, 76, 56))
+    p.ink(oval(280, 92, 4) + oval(312, 92, 4))
+    p.ink(curve([282, 108], [296, 113], [310, 108]))
+    p.ink(line(296, 67, 296, 52) + oval(296, 46, 5))
+    p.text(296, 156, "下一次调用", "sk-soft")
+    p.text(296, 182, "还看得到吗？", "sk-note")
+  },
+  // 输入预算：窗口快满了，剩的一点也填上吗
+  "window-full": (p) => {
+    p.text(20, 40, "窗口 8,000 token", "sk-start sk-strong")
+    p.ink(rect(18, 60, 336, 88), "sk-bold")
+    ;[[28, 62, "指令", "b"], [98, 82, "历史", "a"], [188, 88, "工具结果", "b"]].forEach(([x, w, t, c]) => {
+      p.wash(block(x + 4, 74, w, 66), c)
+      p.ink(rect(x, 70, w, 68))
+      p.text(x + w / 2, 110, t)
+    })
+    p.ink(arrow([316, 26], [328, 50], [318, 92]), "sk-a")
+    p.text(268, 26, "再放一些", "sk-note")
+    p.text(186, 184, "剩下的也填满？", "sk-note")
+  },
+  // 归档回读：长长的原文只剩开头一小块
+  "preview-only": (p) => {
+    p.wash(block(30, 18, 92, 55), "b")
+    p.ink(rect(26, 14, 96, 180))
+    for (let i = 0; i < 9; i++) p.ink(line(38, 30 + i * 18, i % 3 === 2 ? 88 : 110, 30 + i * 18))
+    for (let x = 12; x < 136; x += 16) p.ink(line(x, 74, x + 9, 74), "sk-a")
+    p.ink(arrow([134, 44], [168, 34], [202, 48]), "sk-a")
+    p.wash(block(216, 42, 132, 60), "b")
+    p.ink(rect(212, 38, 132, 60))
+    p.text(278, 62, "预览")
+    p.ink(line(228, 80, 300, 80) + oval(311, 81, 1) + oval(320, 81, 1) + oval(329, 81, 1))
+    p.text(278, 144, "后面这些字", "sk-soft")
+    p.text(278, 170, "去哪儿找？", "sk-note")
+    p.ink(arrow([224, 152], [180, 160], [132, 140]))
+  },
+  // 前缀缓存：会变的那一格，放最前还是最后
+  "prefix-order": (p) => {
+    for (const [y, label, first] of [[34, "放开头", true], [108, "放末尾", false]]) {
+      const x = first ? 84 : 314,
+        rest = first ? 130 : 84
+      p.text(18, y + 28, label, "sk-start")
+      p.wash(block(rest + 3, y + 4, 228, 42), "b")
+      p.ink(rect(rest, y, 228, 42))
+      p.text(rest + 114, y + 28, "不变的资料")
+      p.wash(block(x + 3, y + 4, 42, 42), "a")
+      p.ink(rect(x, y, 42, 42), "sk-a")
+      p.text(x + 21, y + 28, "变", "sk-strong")
+    }
+    p.text(220, 190, "哪种更省？", "sk-note")
+  },
   // GRPO：四个回答全对，分数一样高
   "grpo-tie": (p) => {
     p.text(20, 40, "同一道题，全答对", "sk-start sk-strong")
