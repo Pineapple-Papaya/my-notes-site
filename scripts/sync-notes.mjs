@@ -6,7 +6,7 @@
 //   /             总首页（content/index.md，模板 scripts/home.template.md）：只放每门课的入口
 //   /<dest>/      课程首页（content/<dest>/index.md，本脚本生成）：只有这门课的摘录、目录、笔记、概念
 //   /<dest>/...   这门课的笔记、附件、网页版
-import { labOutline, studyOutline } from "./chapters.mjs"
+import { labOutline, runLabel, studyMap, studyOutline } from "./chapters.mjs"
 import { copyBooks, bookPages } from "./books.mjs"
 import fs from "node:fs"
 import path from "node:path"
@@ -291,6 +291,11 @@ for (const source of SOURCES) {
           const label = path.basename(path.dirname(rel))
           text = `---\ntitle: ${JSON.stringify(label)}\n---\n\n${text}`
         }
+        // 行程和每轮回答原来没有标题，网站上全叫 itinerary、turn-1。只给发布的副本补标题，正文不动
+        if (c?.kind === "study" && /\/(itinerary|turn-\d+)\.md$/.test(rel) && !text.startsWith("---")) {
+          const label = path.basename(path.dirname(rel))
+          text = `---\ntitle: ${JSON.stringify(`${label} · ${runLabel(path.basename(rel, ".md"))}`)}\n---\n\n${text}`
+        }
         write(rel, rewriteMarkdown(text, dest))
         notes.push({ source, rel, fm: frontmatter(text), text })
       } else {
@@ -318,6 +323,10 @@ const noteOrder = (a, b) =>
   Number(title(a).includes("补充")) - Number(title(b).includes("补充")) ||
   title(a).localeCompare(title(b), "zh")
 const link = (n, text = title(n)) => `<a href="${href(n.source.dest, n.rel)}">${esc(text)}</a>`
+
+// 链到笔记里的某一节；html 是已经转义好的内容
+const linkTo = (n, id, html, cls = "") =>
+  `<a${cls ? ` class="${cls}"` : ""} href="${href(n.source.dest, n.rel)}${id ? "#" + id : ""}">${html}</a>`
 
 // 方格纸摘录：边学边记的课取最新一章正篇笔记的「一句话总结」；讲解笔记取导读里「眼前一亮」的标题
 function excerpt(source, mine) {
@@ -399,6 +408,8 @@ for (const source of SOURCES.filter((s) => s.course)) {
     count = `已完成 ${done} / ${chapters.length} 章` + (latestNum ? `，笔记更新至第 ${latestNum} 章` : "")
     body.push(
       `<p class="nb-intro">${esc(c.intro).replace("{{home}}", home ? link(home, "学习主页") : "学习主页")}</p>`,
+      `<p class="n-map-title" id="map">总思维导图<span>点一处，跳到那篇笔记</span></p>`,
+      studyMap(chapters, mine, c.folderTitle, { link, linkTo, esc, chNum, title, isNote, isProof }),
       `<p class="n-catalog-title">章节目录<span>${count}</span></p>`,
       studyOutline(chapters, mine, latestNum, { link, esc, chNum, title, isNote, isProof }),
       excerpt(source, mine),

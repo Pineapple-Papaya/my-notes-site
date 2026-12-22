@@ -161,8 +161,9 @@ plugins:
   - source: "@quartz-community/explorer"
     enabled: true
     options:
+      # 运行记录：answer / itinerary 显示成「最终回答」「保存的行程」，文件夹名里补上空格
       # AI 书单精读：左侧目录里每本书显示成「00 全书复习卡、01 绪论、02 …」，复习卡排在最前
-      mapFn: '(node) => { if (node.isFolder || !node.data || !String(node.data.slug || "").startsWith("ai-books/")) return; const t = node.displayName || ""; const m = t.match(/^第(\d+)章\s*/); if (m) node.displayName = m[1].padStart(2, "0") + " " + t.slice(m[0].length); else if (t.startsWith("全书复习卡")) node.displayName = "00 全书复习卡" }'
+      mapFn: '(node) => { const slug = String((node.data && node.data.slug) || node.slug || ""); const t = node.displayName || ""; if (!node.isFolder && slug.startsWith("ai-books/")) { const m = t.match(/^第(\d+)章\s*/); if (m) node.displayName = m[1].padStart(2, "0") + " " + t.slice(m[0].length); else if (t.startsWith("全书复习卡")) node.displayName = "00 全书复习卡" } if (!node.isFolder && slug.includes("/运行记录/")) { if (slug.endsWith("/answer")) node.displayName = "最终回答"; if (slug.endsWith("/itinerary")) node.displayName = "保存的行程"; const turn = slug.match(/\/turn-(\d+)$/); if (turn) node.displayName = "第 " + turn[1] + " 轮回答" } if (node.isFolder && /^第\d+章\S/.test(t)) node.displayName = t.replace(/^(第\d+章)(实验\d+-\d+)?/, (_, a, b) => a + " " + (b ? b.replace("实验", "实验 ") + " " : "")) }'
     layout:
       position: left
       priority: 50

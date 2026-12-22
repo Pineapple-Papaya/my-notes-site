@@ -1,0 +1,1254 @@
+@charset "UTF-8";
+/* 手绘图解：只作用于 How-Agentic 栏目（课程目录页和里面的每篇笔记），其他栏目保持 Nightfall。
+   纸、墨、莓红、湖绿四种颜色；标题用思源宋体 900，手写小字用霞鹜文楷，正文仍是黑体。
+   插图和描线动画在 night-sketch.js；说明见 DESIGN.md。 */
+@import url("./fonts/noto-serif-sc/900.css");
+body[data-slug^="how-agentic/"] {
+  --light: #fbfaf7;
+  --lightgray: #e3dde2;
+  --dark: #26222b;
+  --darkgray: #3a343f;
+  --gray: #6d6573;
+  --secondary: #8b1060;
+  --tertiary: #0c7480;
+  --highlight: #f3eef0;
+  --textHighlight: #17a2ae38;
+  --marker-soft: #17a2ae3d;
+  --n-panel: #f6f3ee;
+  --n-card: #fffefb;
+  --n-tint: #f4e8ef;
+  --sk-plum: #8b1060;
+  --sk-teal: #0f8390;
+  --sk-wash-a: #8b10601f;
+  --sk-wash-b: #17a2ae33;
+  --sk-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+  --sk-hand: "LXGW WenKai Screen", "Kaiti SC", STKaiti, KaiTi, serif;
+  --sk-wobble: 225px 14px 245px 12px / 12px 235px 14px 255px;
+  background: var(--light);
+}
+
+:root[saved-theme=dark] body[data-slug^="how-agentic/"] {
+  --light: #1e1b22;
+  --lightgray: #3b3541;
+  --dark: #f6f1ea;
+  --darkgray: #ddd7dc;
+  --gray: #a9a0af;
+  --secondary: #f39ccb;
+  --tertiary: #76d3db;
+  --highlight: #2a2530;
+  --textHighlight: #76d3db38;
+  --marker-soft: #76d3db40;
+  --n-panel: #1a171e;
+  --n-card: #26222b;
+  --n-tint: #3a2434;
+  --sk-plum: #f08ac2;
+  --sk-teal: #6fd0d8;
+  --sk-wash-a: #f08ac22e;
+  --sk-wash-b: #6fd0d82e;
+}
+
+/* 纸上不要网格、光斑和噪点 */
+body[data-slug^="how-agentic/"] .nt-bg {
+  display: none;
+}
+
+/* ---------- 插图 ---------- */
+.sk {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sk-ink {
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sk-ink.sk-a {
+  stroke: var(--sk-plum);
+}
+
+.sk-ink.sk-b {
+  stroke: var(--sk-teal);
+}
+
+.sk-ink.sk-bold {
+  stroke-width: 3.2;
+}
+
+.sk-wash.a {
+  fill: var(--sk-wash-a);
+}
+
+.sk-wash.b {
+  fill: var(--sk-wash-b);
+}
+
+.sk text {
+  font: 17px var(--sk-hand);
+  fill: var(--dark);
+  text-anchor: middle;
+}
+
+.sk text.sk-start {
+  text-anchor: start;
+}
+
+.sk text.sk-soft {
+  fill: var(--gray);
+}
+
+.sk text.sk-note {
+  fill: var(--sk-plum);
+}
+
+.sk text.sk-strong {
+  font-weight: 700;
+}
+
+.sk-loop .sk-node .sk-wash {
+  opacity: 0.12;
+  transition: opacity 0.5s;
+}
+
+.sk-loop .sk-node.on .sk-wash {
+  opacity: 1;
+}
+
+@keyframes sk-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sk-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.n-still) .sk-draw .sk-ink {
+    stroke-dasharray: 1;
+    animation: sk-line 0.55s cubic-bezier(0.5, 0.1, 0.3, 1) both;
+    animation-delay: calc(var(--k) * 70ms);
+  }
+  html:not(.n-still) .sk-draw :is(.sk-wash, text) {
+    animation: sk-fade 0.4s ease-out backwards;
+    animation-delay: calc(var(--k) * 70ms + 160ms);
+  }
+  html:not(.n-still) .sk-under.sk-draw .sk-ink {
+    animation-duration: 0.9s;
+  }
+}
+/* ---------- 左侧栏：同一张纸，用一道墨线分开 ---------- */
+body[data-slug^="how-agentic/"] #quartz-root #quartz-body .sidebar.left {
+  background: var(--n-panel);
+}
+body[data-slug^="how-agentic/"] #quartz-root .page-title a {
+  font: 900 19px / 1.3 var(--sk-serif);
+  color: var(--dark) !important;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-logo path {
+  stroke: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-logo path:nth-child(2) {
+  stroke: var(--sk-plum);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-logo path:nth-child(3) {
+  stroke: var(--sk-teal);
+}
+body[data-slug^="how-agentic/"] #quartz-root .search-button {
+  background: var(--n-card) !important;
+  border: 1.5px solid var(--lightgray) !important;
+  border-radius: var(--sk-wobble) !important;
+}
+body[data-slug^="how-agentic/"] #quartz-root .search-button:hover {
+  border-color: var(--dark) !important;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-nav small {
+  font: 14px var(--sk-hand);
+  letter-spacing: 0;
+  margin: 16px 12px 4px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-nav :is(a, button) {
+  border-radius: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-nav a svg {
+  color: inherit;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-nav :is(a, button):hover {
+  background: none;
+  color: var(--secondary);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-nav a[aria-current] {
+  background: none;
+  color: var(--secondary);
+  font-weight: 700;
+  position: relative;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 42px;
+  right: 14px;
+  bottom: 5px;
+  height: 7px;
+  background: var(--sk-teal);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5C40 1 80 3 118 5S170 6 198 2' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+body[data-slug^="how-agentic/"] #quartz-root .desktop-explorer h2 {
+  font: 15px var(--sk-hand);
+}
+
+/* ---------- 页头 ---------- */
+body[data-slug^="how-agentic/"] #quartz-root .article-title {
+  font: 900 clamp(30px, 3.6vw, 50px) / 1.25 var(--sk-serif);
+  letter-spacing: 0;
+  color: var(--dark);
+  position: relative;
+  padding-bottom: 14px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .article-title .sk-under {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(260px, 62%);
+  height: 13px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .article-title .sk-under .sk-ink {
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+body[data-slug^="how-agentic/"] #quartz-root .nb-sub {
+  color: var(--gray);
+  margin: 10px 0 6px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-help summary {
+  font: 16px var(--sk-hand);
+}
+
+/* ---------- 翻卡复习：两张索引卡 ---------- */
+body[data-slug^="how-agentic/"] .nr {
+  --spark: var(--sk-plum);
+  --edge: var(--dark);
+  --nr-line: var(--lightgray);
+  --nr-dim: var(--gray);
+  margin: 22px 0 34px;
+}
+
+body[data-slug^="how-agentic/"] .nr button.nr-flip {
+  border-radius: 0;
+}
+body[data-slug^="how-agentic/"] .nr .nr-face {
+  background: var(--n-card);
+  color: var(--dark);
+  border: 2px solid var(--dark);
+  border-radius: var(--sk-wobble);
+  min-height: 268px;
+  padding: 26px clamp(20px, 3.6cqw, 40px);
+}
+body[data-slug^="how-agentic/"] .nr .nr-back {
+  background: var(--n-card);
+}
+body[data-slug^="how-agentic/"] .nr .nr-face::before, body[data-slug^="how-agentic/"] .nr .nr-back::after, body[data-slug^="how-agentic/"] .nr .nr-front canvas {
+  display: none;
+}
+body[data-slug^="how-agentic/"] .nr .nr-title {
+  font: 17px var(--sk-hand);
+  letter-spacing: 0;
+  color: var(--sk-plum);
+}
+body[data-slug^="how-agentic/"] .nr .nr-unit {
+  font: 15px var(--sk-hand);
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] .nr .nr-unit::before {
+  background: var(--gray);
+  opacity: 0.5;
+}
+body[data-slug^="how-agentic/"] .nr .nr-q {
+  font: 900 clamp(23px, 3cqw, 33px) / 1.45 var(--sk-serif);
+  max-width: 48%;
+}
+body[data-slug^="how-agentic/"] .nr .nr-a {
+  font-size: clamp(17px, 1.9cqw, 20px);
+  line-height: 1.8;
+  color: var(--dark);
+}
+body[data-slug^="how-agentic/"] .nr .nr-hint {
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] .nr :is(.nr-title, .nr-hint, .nr-source, .nr-mark, .nr-number) {
+  white-space: nowrap;
+}
+body[data-slug^="how-agentic/"] .nr .nr-steps {
+  gap: 8px;
+}
+body[data-slug^="how-agentic/"] .nr .nr-steps i {
+  height: 4px;
+  border-radius: 3px 8px 2px 6px;
+}
+body[data-slug^="how-agentic/"] .nr .nr-steps .known {
+  background: var(--sk-teal);
+}
+body[data-slug^="how-agentic/"] .nr .nr-steps .current {
+  background: var(--sk-plum);
+  box-shadow: none;
+}
+body[data-slug^="how-agentic/"] .nr .nr-nav button {
+  border: 1.5px solid var(--dark);
+  color: var(--dark);
+  border-radius: 14px 10px 16px 9px / 10px 15px 9px 14px;
+}
+body[data-slug^="how-agentic/"] .nr .nr-nav button:hover {
+  background: var(--sk-wash-b);
+}
+body[data-slug^="how-agentic/"] .nr .nr-number {
+  font: 15px var(--sk-hand);
+  color: var(--dark);
+}
+body[data-slug^="how-agentic/"] .nr button.nr-fold {
+  color: var(--gray);
+  background: none;
+  top: 10px;
+  right: 14px;
+}
+body[data-slug^="how-agentic/"] .nr .nr-fold:hover {
+  color: var(--dark);
+  background: var(--highlight);
+}
+body[data-slug^="how-agentic/"] .nr.nr-folded button.nr-fold {
+  background: var(--n-card);
+  border: 1.5px solid var(--dark);
+  border-radius: var(--sk-wobble);
+}
+
+.sk-scene {
+  position: absolute;
+  right: clamp(16px, 4cqw, 48px);
+  top: 50%;
+  width: min(44%, 420px);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-slug^="how-agentic/"] .nr-flip:hover .nr-face {
+    border-color: var(--sk-plum);
+  }
+}
+@container (max-width: 630px) {
+  body[data-slug^="how-agentic/"] .nr .nr-face {
+    min-height: 0;
+    padding: 18px 18px 20px;
+    gap: 8px;
+  }
+  body[data-slug^="how-agentic/"] .nr .nr-q {
+    max-width: none;
+    font-size: 22px;
+    padding-right: 26px;
+  }
+  .sk-scene {
+    position: static;
+    order: 1;
+    width: min(100%, 340px);
+    margin: 6px auto 4px;
+    transform: none;
+  }
+  body[data-slug^="how-agentic/"] .nr .nr-front .nr-hint {
+    order: 2;
+  }
+  .sk text {
+    font-size: 18px;
+  }
+}
+/* ---------- 章节目录 ---------- */
+body[data-slug^="how-agentic/"] #quartz-root .n-catalog-title {
+  font: 900 27px / 1.4 var(--sk-serif);
+  margin: 34px 0 8px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-catalog-title span {
+  font: 16px var(--sk-hand);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-actions button {
+  font: 15px var(--sk-hand);
+  color: var(--darkgray);
+  border: 1.5px solid var(--lightgray);
+  border-radius: 12px 9px 14px 8px / 9px 13px 8px 12px;
+  padding: 6px 13px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-actions button:hover {
+  background: none;
+  border-color: var(--dark);
+  color: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-type {
+  font: 15px var(--sk-hand);
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-control:hover {
+  background: var(--sk-wash-a);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-outline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-outline > :is(.n-start, .n-chapter) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-start {
+  gap: 14px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-start > .n-row {
+  border: 1.5px solid var(--lightgray);
+  border-radius: var(--sk-wobble);
+  background: none;
+  padding: 8px 18px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-start > .n-row:hover {
+  border-color: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root {
+  /* 学过的章：一张实线卡片，左边是这一章的小图 */
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-outline .n-chapter {
+  background: var(--n-card);
+  border: 2px solid var(--dark);
+  border-radius: var(--sk-wobble);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-outline .n-chapter[open] {
+  border-color: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto 14px;
+  gap: 0 20px;
+  align-items: center;
+  padding: 14px 24px 14px 20px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary .sk-thumb {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 96px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary .n-code {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  font: 16px / 1.3 var(--sk-hand);
+  color: var(--sk-plum);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary strong {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  font: 900 23px / 1.4 var(--sk-serif);
+  color: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary:hover strong {
+  color: var(--secondary);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary small {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  font: 15px var(--sk-hand);
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary::after {
+  grid-column: 4;
+  grid-row: 1 / 3;
+}
+body[data-slug^="how-agentic/"] #quartz-root {
+  /* 还没学的章：淡淡的小图，一行四张 */
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-planned {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  border: 1.5px dashed var(--lightgray);
+  border-radius: var(--sk-wobble);
+  padding: 14px 18px 16px;
+  margin: 0;
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-planned .sk-thumb {
+  width: 84px;
+  margin-bottom: 8px;
+  opacity: 0.5;
+  transition: opacity 0.25s;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-planned:hover .sk-thumb {
+  opacity: 1;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-planned .n-code {
+  font: 15px / 1.4 var(--sk-hand);
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-planned strong {
+  font: 900 18px / 1.45 var(--sk-serif);
+  color: var(--darkgray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-planned small:empty {
+  display: none;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-items {
+  padding: 0 24px 12px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-row, body[data-slug^="how-agentic/"] #quartz-root .n-concepts {
+  padding: 7px 0;
+  border-top: 1px dashed var(--lightgray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-row > a:first-of-type {
+  font-size: 16px;
+  color: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-row > a:first-of-type, body[data-slug^="how-agentic/"] #quartz-root .n-concepts a, body[data-slug^="how-agentic/"] #quartz-root .n-run a {
+  text-decoration: none;
+  background: linear-gradient(var(--sk-teal), var(--sk-teal)) 0 calc(100% - 3px) / 0 2px no-repeat;
+  transition: background-size 0.32s ease, color 0.2s;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-row > a:first-of-type {
+  flex: 0 1 auto !important;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-row > .n-star {
+  margin-left: auto;
+}
+body[data-slug^="how-agentic/"] #quartz-root :is(.n-row > a:first-of-type, .n-concepts a, .n-run a):hover {
+  background-size: 100% 2px;
+  color: var(--secondary);
+  box-shadow: none;
+}
+body[data-slug^="how-agentic/"] #quartz-root {
+  /* 第 2 章起：先读 → 查概念 → 看实验 → 学习证明 */
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-group {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 0 20px;
+  padding: 14px 0;
+  border-top: 1.5px solid var(--lightgray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-group-name {
+  grid-column: 1;
+  grid-row: 1 / span 30;
+  margin: 0;
+  padding-top: 7px;
+  font: 900 18px / 1.4 var(--sk-serif);
+  color: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-group-name small {
+  display: block;
+  font: 15px / 1.5 var(--sk-hand);
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-group > :is(.n-row, .n-run, .n-concepts) {
+  grid-column: 2;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-group:has(.n-concepts) .n-type, body[data-slug^="how-agentic/"] #quartz-root .n-group:last-child .n-type {
+  display: none;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-concepts > div {
+  gap: 6px 22px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-concepts a {
+  background-color: transparent;
+  color: var(--dark);
+  padding: 5px 0;
+  border-radius: 0;
+  font-size: 15px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-run {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 5fr) minmax(0, 6fr);
+  gap: 2px 14px;
+  align-items: start;
+  padding: 11px 0;
+  border-top: 1px dashed var(--lightgray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-run .n-type {
+  padding-top: 1px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-run-what strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-run-what small {
+  display: block;
+  max-width: none;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-sets {
+  display: grid;
+  gap: 6px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  align-items: baseline;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-set b {
+  flex: 0 0 100%;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-run a {
+  color: var(--dark);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 3px 0;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-group .n-group-name + * {
+  border-top: 0;
+}
+body[data-slug^="how-agentic/"] #quartz-root .nb-entry:not(.nb-cover) {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 0 0;
+  margin-top: 40px;
+  max-width: 760px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .nb-entry .nb-date {
+  font: 16px var(--sk-hand);
+  color: var(--sk-plum);
+}
+body[data-slug^="how-agentic/"] #quartz-root .nb-entry .nb-quote p {
+  font: 900 21px / 1.85 var(--sk-serif);
+  color: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root .nb-entry .nb-cite {
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    html:not(.n-still) body[data-slug^="how-agentic/"] .n-chapter {
+      interpolate-size: allow-keywords;
+    }
+    html:not(.n-still) body[data-slug^="how-agentic/"] .n-chapter::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.38s cubic-bezier(0.3, 0.8, 0.3, 1), content-visibility 0.38s allow-discrete;
+    }
+    html:not(.n-still) body[data-slug^="how-agentic/"] .n-chapter[open]::details-content {
+      height: auto;
+    }
+  }
+}
+/* ---------- 总思维导图：中间是课程，左右是学过的章，还没学的排在下面 ---------- */
+body[data-slug^="how-agentic/"] #quartz-root .n-map-title {
+  font: 900 27px / 1.4 var(--sk-serif);
+  color: var(--dark);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 40px 0 14px;
+  scroll-margin-top: 24px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .n-map-title span {
+  font: 16px var(--sk-hand);
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .sk-back {
+  display: inline-block;
+  margin: 12px 0 4px;
+  font: 16px var(--sk-hand);
+  color: var(--gray);
+  text-decoration: underline 1.5px color-mix(in srgb, var(--sk-teal) 60%, transparent);
+  text-underline-offset: 5px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .sk-back:hover {
+  color: var(--secondary);
+}
+
+body[data-slug^="how-agentic/"] .n-map {
+  container-type: inline-size;
+  margin: 0 0 40px;
+}
+body[data-slug^="how-agentic/"] .n-map ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+body[data-slug^="how-agentic/"] .n-map li {
+  margin: 0;
+  padding: 0;
+}
+body[data-slug^="how-agentic/"] .n-map .list-bullet, body[data-slug^="how-agentic/"] .n-map .list-collapse-indicator {
+  display: none;
+}
+body[data-slug^="how-agentic/"] .n-map a {
+  color: var(--dark);
+  font-weight: 450;
+  text-decoration: none;
+}
+body[data-slug^="how-agentic/"] .n-map .m-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas: "left mid right" "left next right";
+  align-items: center;
+  column-gap: clamp(24px, 2.8cqw, 44px);
+}
+body[data-slug^="how-agentic/"] .n-map .m-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 0;
+  pointer-events: none;
+}
+body[data-slug^="how-agentic/"] .n-map .m-lines .sk-ink {
+  stroke-width: 1.4;
+  stroke: var(--gray);
+  transition: stroke-width 0.18s;
+}
+body[data-slug^="how-agentic/"] .n-map .m-lines .d0 {
+  stroke-width: 2.4;
+  stroke: var(--dark);
+}
+body[data-slug^="how-agentic/"] .n-map .m-lines .m-point {
+  stroke: var(--sk-plum);
+}
+body[data-slug^="how-agentic/"] .n-map .m-lines .m-idea {
+  stroke: var(--sk-teal);
+}
+body[data-slug^="how-agentic/"] .n-map .m-lines .on {
+  stroke-width: 3.4;
+}
+body[data-slug^="how-agentic/"] .n-map .m-mid, body[data-slug^="how-agentic/"] .n-map .m-side {
+  position: relative;
+  z-index: 1;
+}
+body[data-slug^="how-agentic/"] .n-map .m-mid {
+  grid-area: mid;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-root {
+  font: 900 22px / 1.3 var(--sk-serif);
+  color: var(--dark);
+  background: var(--n-card);
+  border: 2.4px solid var(--dark);
+  border-radius: var(--sk-wobble);
+  padding: 14px 20px;
+  white-space: nowrap;
+}
+body[data-slug^="how-agentic/"] .n-map .m-pre {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  font-size: 15px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-next {
+  grid-area: next;
+  align-self: start;
+  justify-self: center;
+  margin-top: 24px;
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--gray);
+  border-left: 1.5px dashed var(--gray);
+  padding-left: 14px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-next small {
+  font: 14px var(--sk-hand);
+  margin-right: 7px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-side {
+  display: grid;
+  gap: 34px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-left {
+  grid-area: left;
+}
+body[data-slug^="how-agentic/"] .n-map .m-right {
+  grid-area: right;
+}
+body[data-slug^="how-agentic/"] .n-map .m-ch, body[data-slug^="how-agentic/"] .n-map .m-g {
+  display: flex;
+  align-items: center;
+}
+body[data-slug^="how-agentic/"] .n-map .m-ch > ul {
+  display: grid;
+  gap: 16px;
+  margin-left: 22px;
+  min-width: 0;
+}
+body[data-slug^="how-agentic/"] .n-map .m-g > ul {
+  display: grid;
+  gap: 3px;
+  margin-left: 20px;
+  min-width: 0;
+}
+body[data-slug^="how-agentic/"] .n-map .m-left .m-ch, body[data-slug^="how-agentic/"] .n-map .m-left .m-g {
+  flex-direction: row-reverse;
+}
+body[data-slug^="how-agentic/"] .n-map .m-left .m-ch > ul {
+  margin: 0 22px 0 0;
+}
+body[data-slug^="how-agentic/"] .n-map .m-left .m-g > ul {
+  margin: 0 20px 0 0;
+  text-align: right;
+}
+body[data-slug^="how-agentic/"] .n-map .m-shut > ul {
+  display: none;
+}
+body[data-slug^="how-agentic/"] .n-map .m-cn {
+  flex: none;
+  width: 104px;
+  box-sizing: border-box;
+  text-align: center;
+  font: 900 16px / 1.4 var(--sk-serif);
+  color: var(--dark);
+  background: var(--n-card);
+  border: 2px solid var(--dark);
+  border-radius: 18px 12px 20px 10px / 12px 19px 10px 17px;
+  padding: 8px 7px 9px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-cn small {
+  display: block;
+  font: 15px / 1.3 var(--sk-hand);
+  color: var(--sk-plum);
+}
+body[data-slug^="how-agentic/"] .n-map a.m-cn:hover {
+  background: var(--n-tint);
+}
+body[data-slug^="how-agentic/"] .n-map .m-gn {
+  flex: none;
+  font: 16px / 1.4 var(--sk-hand);
+  color: var(--dark);
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 5px 4px;
+}
+body[data-slug^="how-agentic/"] .n-map button.m-gn {
+  cursor: pointer;
+}
+body[data-slug^="how-agentic/"] .n-map button.m-gn:hover {
+  text-decoration: underline 1.5px;
+  text-underline-offset: 5px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-point .m-gn {
+  color: var(--sk-plum);
+}
+body[data-slug^="how-agentic/"] .n-map .m-idea .m-gn {
+  color: var(--sk-teal);
+}
+body[data-slug^="how-agentic/"] .n-map .m-g li {
+  font-size: 14.5px;
+  line-height: 1.5;
+  padding: 1px 4px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+body[data-slug^="how-agentic/"] .n-map .m-g li > span:not([class]) {
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] .n-map .m-g li > span:not([class]) + a, body[data-slug^="how-agentic/"] .n-map .m-g li > a + a {
+  display: inline-block;
+  margin-left: 9px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-g li a {
+  background: linear-gradient(var(--sk-teal), var(--sk-teal)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.28s ease;
+}
+body[data-slug^="how-agentic/"] .n-map .m-g li a:hover {
+  color: var(--secondary);
+  background-size: 100% 2px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-g li a.m-here {
+  color: var(--secondary);
+  font-weight: 700;
+  border-bottom: 2px dotted var(--sk-plum);
+}
+body[data-slug^="how-agentic/"] .n-map .m-fold {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0 -2px;
+  font: 14px / 1 var(--sk-hand);
+  color: var(--gray);
+  background: var(--n-card);
+  border: 1.4px solid var(--gray);
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+}
+body[data-slug^="how-agentic/"] .n-map .m-fold::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+body[data-slug^="how-agentic/"] .n-map .m-fold:hover {
+  color: var(--dark);
+  border-color: var(--dark);
+}
+body[data-slug^="how-agentic/"] .n-map .m-shut > .m-gn {
+  border-bottom: 1.5px dashed currentColor;
+}
+body[data-slug^="how-agentic/"] .n-map .m-shut > .m-fold {
+  background: var(--n-tint);
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+/* 放不下左右两边时，改成从上往下的一棵树 */
+@container (max-width: 940px) {
+  body[data-slug^="how-agentic/"] .n-map .m-in {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "mid" "left" "right" "next";
+    row-gap: 26px;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-mid {
+    flex-flow: row-reverse wrap;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-pre {
+    text-align: right;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-next {
+    justify-self: stretch;
+    margin: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+    border-left: 0;
+    border-top: 1.5px dashed var(--lightgray);
+    padding: 14px 0 0;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-side {
+    padding-left: 34px;
+    gap: 26px;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-left .m-ch, body[data-slug^="how-agentic/"] .n-map .m-left .m-g {
+    flex-direction: row;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-left .m-ch > ul {
+    margin: 0 0 0 22px;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-left .m-g > ul {
+    margin: 0 0 0 20px;
+    text-align: left;
+  }
+}
+@container (max-width: 480px) {
+  body[data-slug^="how-agentic/"] .n-map .m-side {
+    padding-left: 26px;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-ch {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-cn {
+    width: auto;
+    text-align: left;
+    padding: 6px 14px 7px;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-cn small {
+    display: inline;
+    margin-right: 8px;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-ch > .m-fold {
+    align-self: center;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-ch > ul, body[data-slug^="how-agentic/"] .n-map .m-left .m-ch > ul {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    margin: 14px 0 0;
+    padding-left: 30px;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-g > ul, body[data-slug^="how-agentic/"] .n-map .m-left .m-g > ul {
+    margin-left: 18px;
+  }
+  body[data-slug^="how-agentic/"] .n-map .m-g li {
+    padding-block: 4px;
+  }
+}
+/* ---------- 笔记正文：安静，只有标题下的一笔 ---------- */
+body[data-slug^="how-agentic/"] #quartz-root .center article {
+  font-size: 17px;
+  line-height: 1.9;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article :is(h1, h2) {
+  font-family: var(--sk-serif);
+  font-weight: 900;
+  color: var(--dark);
+  letter-spacing: 0;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article h2 {
+  font-size: 27px;
+  line-height: 1.45;
+  margin: 60px 0 18px;
+  padding: 0 0 12px;
+  border: 0;
+  position: relative;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article h2::before {
+  display: none;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 118px;
+  height: 8px;
+  background: var(--sk-teal);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 118 8'%3E%3Cpath d='M2 5C24 2 48 2 70 4S102 6 116 3' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") left / 100% 100% no-repeat;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article h3 {
+  font: 700 20px / 1.6 var(--bodyFont);
+  color: var(--secondary);
+  margin: 40px 0 10px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article h4 {
+  font: 700 17px / 1.7 var(--bodyFont);
+  color: var(--dark);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article a:is(.internal, .external) {
+  color: inherit;
+  font-weight: 500;
+  background: none;
+  text-decoration: underline 2px color-mix(in srgb, var(--sk-teal) 60%, transparent);
+  text-underline-offset: 5px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article a:is(.internal, .external):hover {
+  color: var(--secondary);
+  text-decoration-color: var(--secondary);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article hr {
+  border: 0;
+  height: 9px;
+  width: 96px;
+  margin: 48px 0;
+  background: var(--lightgray);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 9'%3E%3Cpath d='M2 5Q8 0 14 5T26 5 38 5 50 5 62 5 74 5 86 5 94 4' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left / 100% 100% no-repeat;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article blockquote:not(.callout) {
+  border-left: 3px solid var(--sk-teal);
+  color: var(--darkgray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .callout.callout.callout {
+  --color: var(--sk-c);
+  border: 1.6px solid color-mix(in srgb, var(--sk-c, var(--sk-teal)) 75%, var(--light)) !important;
+  border-radius: var(--sk-wobble) !important;
+  background: color-mix(in srgb, var(--sk-c, var(--sk-teal)) 6%, var(--n-card)) !important;
+  box-shadow: none !important;
+  padding: 6px 22px 8px;
+  margin: 26px 0;
+  --sk-c: var(--sk-teal);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .callout::before {
+  display: none;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .callout.callout.callout:is([data-callout=warning], [data-callout=important], [data-callout=bug], [data-callout=question], [data-callout=danger]) {
+  --sk-c: var(--sk-plum);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .callout > .callout-title, body[data-slug^="how-agentic/"] #quartz-root .center article .callout .callout-title {
+  color: var(--sk-c);
+  font: 700 18px / 1.6 var(--sk-hand);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .callout .callout-content > :last-child {
+  margin-bottom: 6px;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .callout .callout-title :is(p, .callout-title-inner) {
+  font: inherit;
+  color: inherit;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .callout .callout-title > .callout-icon {
+  background-color: var(--sk-c);
+  color: var(--sk-c);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .table-container {
+  margin: 24px 0;
+  overflow-x: auto;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article table th {
+  font: 700 17px / 1.5 var(--sk-hand);
+  color: var(--dark);
+  border-bottom: 2px solid var(--dark) !important;
+  white-space: nowrap;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article table td {
+  font-size: 15.5px;
+  line-height: 1.7;
+  border-bottom: 1px dashed var(--lightgray) !important;
+  vertical-align: top;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article table tbody tr:hover {
+  background: var(--highlight);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article pre {
+  background: var(--n-panel);
+  border: 1.5px solid var(--lightgray) !important;
+  border-radius: 10px 6px 12px 7px / 7px 11px 6px 10px !important;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article :is(p, li, td, th) > code {
+  background: var(--highlight) !important;
+  color: var(--dark);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article {
+  /* 原书配图是白底的，深色下也留一张白纸，字才看得清 */
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article img {
+  background: #fff;
+  border: 1.5px solid var(--lightgray);
+  border-radius: 10px 6px 12px 7px / 7px 11px 6px 10px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .mermaid-diagram {
+  --chart-surface: var(--n-card);
+  border: 1.6px solid var(--lightgray);
+  border-radius: var(--sk-wobble);
+}
+body[data-slug^="how-agentic/"] #quartz-root .center article .mermaid-diagram::before {
+  background: none;
+  border: 0;
+  font: 17px var(--sk-hand);
+  color: var(--gray);
+  border-radius: 0;
+}
+
+/* 阅读进度：一道正在画的线，笔尖跟着走 */
+body[data-slug^="how-agentic/"] .n-progress {
+  height: 3px;
+  background: var(--sk-plum) !important;
+  box-shadow: none;
+  border-radius: 0 3px 3px 0;
+}
+
+body[data-slug^="how-agentic/"] .n-progress::after {
+  content: "";
+  position: absolute;
+  right: -13px;
+  top: 1px;
+  width: 16px;
+  height: 16px;
+  background: var(--dark);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1L6 2.6 15 11.6 11.6 15 2.6 6Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- 右侧栏 ---------- */
+body[data-slug^="how-agentic/"] #quartz-root .sidebar.right h3 {
+  font: 17px var(--sk-hand);
+  color: var(--gray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .sidebar.right .toc a, body[data-slug^="how-agentic/"] #quartz-root .sidebar.right .backlinks a {
+  font-weight: 450;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--darkgray);
+}
+body[data-slug^="how-agentic/"] #quartz-root .sidebar.right .toc a:hover, body[data-slug^="how-agentic/"] #quartz-root .sidebar.right .backlinks a:hover {
+  color: var(--secondary);
+}
+body[data-slug^="how-agentic/"] #quartz-root .sidebar.right .toc a.in-view {
+  color: var(--secondary);
+  opacity: 1;
+}
+body[data-slug^="how-agentic/"] #quartz-root .sidebar.right .graph .graph-outer {
+  border: 1.5px solid var(--lightgray) !important;
+  border-radius: 12px 8px 14px 9px / 9px 13px 8px 12px !important;
+}
+
+body[data-slug^="how-agentic/"] .n-dialog {
+  border: 2px solid var(--dark);
+  border-radius: 16px 12px 18px 10px / 12px 17px 10px 15px;
+  background: var(--light);
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 1100px) {
+  body[data-slug^="how-agentic/"] #quartz-root .n-outline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary {
+    grid-template-columns: 74px minmax(0, 1fr) auto 12px;
+    gap: 0 12px;
+    padding: 12px 14px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary .sk-thumb {
+    width: 74px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary strong {
+    font-size: 19px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-chapter > summary small {
+    max-width: none;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-items {
+    padding: 0 16px 8px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-group-name {
+    grid-row: auto;
+    padding: 0 0 2px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-group-name small {
+    display: inline;
+    margin-left: 10px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-group > :is(.n-row, .n-run, .n-concepts) {
+    grid-column: 1;
+    padding-inline: 0;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-run {
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-sets {
+    grid-column: 2;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .center article {
+    font-size: 16px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .center article h2 {
+    font-size: 23px;
+    margin-top: 46px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-row > a:first-of-type {
+    font-size: 15.5px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-planned {
+    padding: 12px 14px 14px;
+  }
+  body[data-slug^="how-agentic/"] #quartz-root .n-planned strong {
+    font-size: 16.5px;
+  }
+}

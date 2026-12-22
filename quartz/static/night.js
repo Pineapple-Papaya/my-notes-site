@@ -1,5 +1,6 @@
 import { attachReview } from "./night-review.js"
 import { tech, techMotion, homeExtras, beamStrip } from "./night-tech.js"
+import { sketch } from "./night-sketch.js"
 let reviewMotion
 // Night navigation augments the existing Quartz frame; articles, search and SPA stay native.
 const root = new URL("../", import.meta.url)
@@ -493,7 +494,7 @@ function mount() {
     ([path]) => slug === path + "/index" || (slug.startsWith(path + "/") && slug.endsWith("/index")),
   )
   reviewMotion = attachReview({
-    before: $(".n-catalog-title, .n-more", article || document),
+    before: $(".n-map-title, .n-catalog-title, .n-more", article || document),
     hero: $(".n-hero .n-go"),
     course,
     source: url,
@@ -508,6 +509,7 @@ function mount() {
   const start = () => {
     if (signal.aborted) return
     tech({ slug, article, paused: () => paused, signal, colors })
+    sketch({ slug, article, paused: () => paused, signal, url, last: load("last", null)?.href })
     motion()
   }
   if (slug === "index" && document.documentElement.classList.contains("ni-pending")) welcome(start)

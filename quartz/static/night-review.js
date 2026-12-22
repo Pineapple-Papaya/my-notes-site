@@ -501,6 +501,7 @@ export function attachReview({ before, course, hero, source, load, store, paused
   function show() {
     const c = cards[pos]
     panel.dataset.course = c.course
+    panel.dataset.path = c.path
     panel
       .querySelectorAll(".nr-unit")
       .forEach((el) => (el.textContent = (mixed ? courseNames[c.course] + "  ·  " : "") + c.unit))
@@ -519,6 +520,7 @@ export function attachReview({ before, course, hero, source, load, store, paused
     peek = false
     turn(false)
     status()
+    panel.dispatchEvent(new CustomEvent("nr:card"))
   }
   function move(by) {
     pos = (pos + cards.length + by) % cards.length
