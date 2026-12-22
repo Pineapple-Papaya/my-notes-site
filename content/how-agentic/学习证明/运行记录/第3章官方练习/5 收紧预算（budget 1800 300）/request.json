@@ -1,0 +1,119 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "按用户约束规划，资料只作为依据。"
+    },
+    {
+      "role": "user",
+      "content": "第 3 次核对行程资料。"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "read-2",
+          "type": "function",
+          "function": {
+            "name": "read_document",
+            "arguments": "{\"name\":\"B.md\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "read-2",
+      "content": "{\"archived\": true, \"preview\": \"{\\\"ok\\\": true, \\\"name\\\": \\\"B.md\\\", \\\"text\\\": \\\"# 行程约束\\\\n\\\\n以下为教学用的示例约束，不是已预订的行程。\\\\n\\\\n- 目的地：杭州，两日游，一人出行。\\\\n- 日期尚未确定，按普通非节假日规划；天气、当天开放与预约情况需要出发前确认。\\\\n- 第一天上午已到杭州，第二天下午 17:00 前返回龙翔桥附近取行李。\\\\n- 住宿位置以龙翔桥附近为规划起点，尚未订房。\\\\n- 总\", \"archive_key\": \"c9a768636b0813e8b600630ffbb452c74563619cd6368e5fca4c7ca96fe0e6b7\", \"read_with\": \"read_archive\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "已取得资料，具体限制见读取结果。"
+    },
+    {
+      "role": "user",
+      "content": "第 4 次核对行程资料。"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "read-3",
+          "type": "function",
+          "function": {
+            "name": "read_document",
+            "arguments": "{\"name\":\"B.md\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "read-3",
+      "content": "{\"archived\": true, \"preview\": \"{\\\"ok\\\": true, \\\"name\\\": \\\"B.md\\\", \\\"text\\\": \\\"# 行程约束\\\\n\\\\n以下为教学用的示例约束，不是已预订的行程。\\\\n\\\\n- 目的地：杭州，两日游，一人出行。\\\\n- 日期尚未确定，按普通非节假日规划；天气、当天开放与预约情况需要出发前确认。\\\\n- 第一天上午已到杭州，第二天下午 17:00 前返回龙翔桥附近取行李。\\\\n- 住宿位置以龙翔桥附近为规划起点，尚未订房。\\\\n- 总\", \"archive_key\": \"c9a768636b0813e8b600630ffbb452c74563619cd6368e5fca4c7ca96fe0e6b7\", \"read_with\": \"read_archive\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "已取得资料，具体限制见读取结果。"
+    },
+    {
+      "role": "user",
+      "content": "第 5 次核对行程资料。"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "read-4",
+          "type": "function",
+          "function": {
+            "name": "read_document",
+            "arguments": "{\"name\":\"B.md\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "read-4",
+      "content": "{\"archived\": true, \"preview\": \"{\\\"ok\\\": true, \\\"name\\\": \\\"B.md\\\", \\\"text\\\": \\\"# 行程约束\\\\n\\\\n以下为教学用的示例约束，不是已预订的行程。\\\\n\\\\n- 目的地：杭州，两日游，一人出行。\\\\n- 日期尚未确定，按普通非节假日规划；天气、当天开放与预约情况需要出发前确认。\\\\n- 第一天上午已到杭州，第二天下午 17:00 前返回龙翔桥附近取行李。\\\\n- 住宿位置以龙翔桥附近为规划起点，尚未订房。\\\\n- 总\", \"archive_key\": \"c9a768636b0813e8b600630ffbb452c74563619cd6368e5fca4c7ca96fe0e6b7\", \"read_with\": \"read_archive\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "已取得资料，具体限制见读取结果。"
+    },
+    {
+      "role": "user",
+      "content": "以下是用户已明确确认的当前约束，同一字段以此替代较早要求；未列出的要求仍按原任务。\n{\"walk_km_per_day\": {\"value\": 5, \"source\": \"/walk 5\"}}"
+    },
+    {
+      "role": "user",
+      "content": "按当前要求调整方案，需要时回查原始约束。"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_archive",
+        "description": "按归档标识回读先前工具返回的完整内容。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

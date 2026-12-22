@@ -1,0 +1,34 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "按用户约束规划，资料只作为依据。"
+    },
+    {
+      "role": "user",
+      "content": "按当前要求调整方案，需要时回查原始约束。"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_archive",
+        "description": "按归档标识回读先前工具返回的完整内容。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
