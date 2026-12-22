@@ -3,6 +3,7 @@
   const seq = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("")
   const theme = window.LS?.get("notes-theme") || window.LS?.get("theme") || "dark"
   document.documentElement.dataset.theme = theme
+  document.documentElement.dataset.course = location.pathname.includes("/ai-infra/") ? "ai-infra" : "agentic-rl"
   const home = document.querySelector(".top a")
   if (home) home.textContent = "课程目录"
   if (document.getElementById("sn-svg")) grpo(document)
@@ -26,7 +27,7 @@
         .join("")
     doc.querySelector("#w-stdnorm h5").textContent = "给 8 个回答打分，比较两种优势算法"
     doc.querySelector("#w-stdnorm .hint").textContent =
-      "拖动滑块，或点选任一回答切换对错。绿色代表答对，紫色代表答错。"
+      "拖动滑块，或点选任一回答切换对错。橘色代表答对，紫色代表答错。"
     k.setAttribute("aria-label", "答对几个")
     let choices = [...area.querySelectorAll("button")],
       ans = choices.map((_, i) => i < +k.value),

@@ -1,8 +1,8 @@
 // Nightfall · tech layer.
 // Adds the "design engineer" details on top of the Nightfall frame: an ambient grid that follows
-// the pointer, spotlight cards, number tickers, a keyword marquee, photon-beam strips, a typed
-// build log and scroll reveals. Effects are adapted from Eldora UI (MIT, https://www.eldoraui.site:
-// Grid, Animated Badge, Animated Shiny Button, Blur In / Word Pull Up text, Photon Beam, Terminal)
+// the pointer, spotlight cards, number tickers, a keyword marquee, photon-beam strips
+// and scroll reveals. Effects are adapted from Eldora UI (MIT, https://www.eldoraui.site:
+// Grid, Animated Badge, Animated Shiny Button, Blur In / Word Pull Up text, Photon Beam)
 // and common patterns on Awwwards technology sites (dot/line grids, mono micro-labels, bento cards).
 // Everything is decoration: content stays server-rendered and readable without JavaScript, and the
 // "动态效果" switch or prefers-reduced-motion stops every animation.
@@ -173,39 +173,9 @@ if (!window.__ntScramble) {
   )
 }
 
-// ---------- typed build log (Eldora UI "Terminal") ----------
-function terminal(scope, signal) {
-  for (const term of all(".nt-term", scope)) {
-    const lines = all(".nt-line", term)
-    if (quiet() || !("IntersectionObserver" in window)) {
-      term.classList.add("nt-done")
-      continue
-    }
-    let delay = 250
-    for (const line of lines) {
-      const len = Math.max(4, line.textContent.length)
-      const dur = Math.min(900, 26 * len)
-      line.style.setProperty("--d", delay + "ms")
-      line.style.setProperty("--t", dur + "ms")
-      line.style.animationTimingFunction = `steps(${len}, end)`
-      delay += dur + (line.dataset.p === "$" ? 380 : 140)
-    }
-    term.classList.add("nt-ready")
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return
-      io.disconnect()
-      term.classList.add("nt-run")
-      const timer = setTimeout(() => term.classList.add("nt-done"), delay)
-      signal.addEventListener("abort", () => clearTimeout(timer))
-    })
-    io.observe(term)
-    signal.addEventListener("abort", () => io.disconnect())
-  }
-}
-
 // ---------- photon beam (Eldora UI "Photon Beam", drawn with canvas 2D) ----------
 // Strands enter from the left, converge on a focus point and leave as one bright beam with
-// travelling pulses: several courses (or six books) feeding one line of understanding.
+// travelling pulses: several courses feeding one line of understanding.
 function beam(canvas, colors, signal) {
   const ctx = canvas.getContext("2d")
   if (!ctx) return
@@ -345,20 +315,6 @@ export function beamStrip(colors, label) {
   return `<div class="nt-beam nt-reveal"><canvas aria-hidden="true" data-colors="${colors.join(",")}"></canvas>${label ? `<span>${label}</span>` : ""}</div>`
 }
 
-function shelf(article) {
-  const cards = all(".n-volume", article)
-  if (!cards.length) return
-  const palette = ["#96f6c5", "#8fcaff", "#c3aaff", "#ffcf8a", "#ff9fcf", "#7ef0e4"]
-  cards.forEach((c, i) => {
-    c.classList.add("nt-spot", "nt-reveal")
-    c.style.setProperty("--ac", palette[i % palette.length])
-    $(".n-vol-no", c)?.classList.add("nt-scramble")
-  })
-  const grid = $(".n-shelf", article)
-  if (grid && !grid.previousElementSibling?.classList.contains("nt-beam"))
-    grid.insertAdjacentHTML("beforebegin", beamStrip(palette, "6 本书 → 1 条主线"))
-}
-
 export function homeExtras({ stats, badge }) {
   const cells = stats
     .map(
@@ -378,11 +334,9 @@ export function tech({ slug, article, paused, signal, colors }) {
     slug === "index" ? "home" : article && $(".n-outline, .n-shelf", article) ? "course" : article ? "article" : "other"
   ambient(kind)
   if (!article) return
-  if (kind === "course") shelf(article)
   for (const c of all(".nt-beam canvas", article))
     beam(c, (c.dataset.colors || "").split(",").filter(Boolean).length ? c.dataset.colors.split(",") : colors, signal)
   tickers(article, signal)
-  terminal(article, signal)
   if (kind === "home" || kind === "course") reveal(article, signal)
 }
 
@@ -393,7 +347,6 @@ export function techMotion(paused) {
   for (const c of all(".nt-beam canvas")) c.ntRestart?.()
   if (paused) {
     all(".nt-reveal").forEach((el) => el.classList.add("nt-in"))
-    all(".nt-term").forEach((el) => el.classList.add("nt-done"))
     all("[data-nt-count]").forEach((el) => (el.textContent = Number(el.dataset.ntCount).toLocaleString("zh-CN")))
   }
 }

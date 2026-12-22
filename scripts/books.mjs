@@ -15,6 +15,15 @@ export const BOOKS = [
   { no: "05", dir: "infra-book", short: "深入理解 AI Infra" },
   { no: "06", dir: "agent-book", short: "深入理解 AI Agent" },
 ]
+// 栏目首页的主线：每本书回答一个问题，按这个顺序读
+const THREAD = [
+  ["nndl-ge", "为什么"],
+  ["nndl-v2", "是什么"],
+  ["nndl-practice", "怎么写"],
+  ["llm-agent", "大模型"],
+  ["infra-book", "跑在什么上"],
+  ["agent-book", "怎样做成可靠的 Agent"],
+]
 
 const stripMd = (s) => s.replace(/\*\*|==/g, "").replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g, "$2").trim()
 
@@ -136,7 +145,7 @@ export function bookPages(source, data, { esc, href, link, entryHtml, write }) {
     )
   }
 
-  // 栏目首页：书架（6 张卡）、构建记录、全部目录、摘录
+  // 栏目首页：主线、书架（6 张卡）、统计、全部目录、摘录
   const card = (b, i) =>
     `<a class="n-volume" href="${bookHref(b)}" style="--i:${i}">` +
     `<span class="n-vol-no">${b.no}</span>` +
@@ -148,21 +157,15 @@ export function bookPages(source, data, { esc, href, link, entryHtml, write }) {
     `</a>`
   const shelfHtml = `<div class="n-shelf">${shelf.map(card).join("")}</div>`
 
-  const term = [
-    ["$", "notes build --shelf ai-books"],
-    ["›", "读入 6 本书的复习卡", "6 篇"],
-    ["›", "展开逐节精读", `${stats.chapters} 篇`],
-    ["›", "统计难点框", `${fmt(stats.hard)} 个`],
-    ["›", "收集思考题", `${fmt(stats.questions)} 道`],
-    ["›", "渲染思维导图", `${fmt(stats.maps)} 张`],
-    ["✓", `完成，约 ${Math.round(stats.han / 10000)} 万字`, ""],
-  ]
-  const termHtml =
-    `<div class="nt-term" role="img" aria-label="${esc(`栏目统计：逐节精读 ${stats.chapters} 篇，难点 ${stats.hard} 个，思考题 ${stats.questions} 道，思维导图 ${stats.maps} 张`)}">` +
-    `<div class="nt-term-bar"><i></i><i></i><i></i><span>ai-books — build log</span></div>` +
-    `<pre>${term
-      .map(([p, t, v = ""]) => `<span class="nt-line" data-p="${esc(p)}"><b>${esc(p)}</b> ${esc(t)}${v ? ` <em>${esc(v)}</em>` : ""}</span>`)
-      .join("\n")}</pre></div>`
+  const threadHtml =
+    `<p class="n-thread-title">六本书，一条主线</p>` +
+    `<nav class="n-thread" aria-label="六本书的阅读主线">${THREAD.map(([dir, ask]) => {
+      const b = shelf.find((x) => x.dir === dir)
+      return `<a class="n-knot" href="${bookHref(b)}"><small>${ask}</small><b>${esc(b.short)}</b></a>`
+    }).join("")}</nav>`
+  const tally =
+    `<p class="n-tally">这里有 <b>${stats.chapters}</b> 篇逐节精读、<b>${fmt(stats.hard)}</b> 个难点、` +
+    `<b>${fmt(stats.questions)}</b> 道思考题、<b>${fmt(stats.maps)}</b> 张思维导图，一共约 ${Math.round(stats.han / 10000)} 万字。</p>`
 
   const start = [
     row("总览", link(data.root.overview, "AI 书单精读·总览"), `<span class="n-desc">六本书的关系、知识地图、阅读路线、术语表</span>`),
@@ -181,8 +184,9 @@ export function bookPages(source, data, { esc, href, link, entryHtml, write }) {
   const from = data.root.overview
   const quote = data.excerpt ? entryHtml("总览", data.excerpt, from) : ""
   const body = [
+    threadHtml,
     shelfHtml,
-    termHtml,
+    tally,
     `<p class="n-catalog-title">全部目录<span>复习卡 6 篇，逐节精读 ${stats.chapters} 篇</span></p>`,
     outline,
     quote,

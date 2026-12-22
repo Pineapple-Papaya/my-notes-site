@@ -6,6 +6,7 @@ const decks = [
       q: "智能体执行完工具，下一步做什么？",
       a: "把执行结果放回上下文，再判断任务是否完成。比如查到航班后，还要核对它是否满足出发时间和预算。",
       path: "how-agentic/概念/agent-loop",
+      scene: "agent-loop",
     },
     {
       course: 0,
@@ -13,6 +14,7 @@ const decks = [
       q: "模型说要查天气，谁来调用函数？",
       a: "运行程序根据工具名查登记表，检查参数，再调用对应的函数，把结果交回模型。",
       path: "how-agentic/概念/工具登记表（tool-registry）",
+      scene: "tool-registry",
     },
     {
       course: 0,
@@ -20,6 +22,7 @@ const decks = [
       q: "下单超时后重试，怎样避免重复下单？",
       a: "让同一次下单的重试共用一个幂等键。服务端按键识别重复请求，只创建一笔订单，并返回已有结果。",
       path: "how-agentic/概念/幂等（idempotency）",
+      scene: "idempotency",
     },
     {
       course: 0,
@@ -27,6 +30,7 @@ const decks = [
       q: "参数通过了格式检查，就一定能用吗？",
       a: "不一定。格式检查可以确认城市名是字符串，但无法保证城市存在。调用前还要核对具体的业务条件。",
       path: "how-agentic/概念/参数规则（json-schema）",
+      scene: "json-schema",
     },
     {
       course: 0,
@@ -34,6 +38,7 @@ const decks = [
       q: "工作流和智能体，谁来决定下一步？",
       a: "固定工作流按人预先写好的路径推进。智能体可以根据目标和刚得到的结果，动态决定接下来调用哪个工具。",
       path: "how-agentic/概念/工作流与智能体",
+      scene: "workflow-agent",
     },
     {
       course: 0,
@@ -41,6 +46,7 @@ const decks = [
       q: "工具报告写入成功，还要回读吗？",
       a: "对重要修改，可以重新读取实际保存的内容并与目标比对。写入前检查版本，还能减少覆盖别人新修改的风险。",
       path: "how-agentic/概念/版本检查与回读",
+      scene: "read-back",
     },
   ],
   [
@@ -50,6 +56,7 @@ const decks = [
       q: "GRPO 全组答对时，优势值是多少？",
       a: "如果奖励全是 1，组均值也是 1，每条回答的相对优势都为 0。这组奖励无法告诉模型哪条回答更好。",
       path: "agentic-rl/rl02-grpo",
+      scene: "grpo-tie",
     },
     {
       course: 1,
@@ -57,6 +64,7 @@ const decks = [
       q: "同一动作的概率从 0.2 升到 0.3，ratio 是多少？",
       a: "新策略概率除以旧策略概率，0.3 ÷ 0.2 = 1.5。这个动作在同一条件下的概率增加了 50%。",
       path: "agentic-rl/rl01-loss-functions",
+      scene: "policy-ratio",
     },
     {
       course: 1,
@@ -64,6 +72,7 @@ const decks = [
       q: "DAPO 为什么会跳过全对或全错的组？",
       a: "只有对错两档奖励时，这些组内的奖励没有差异。动态采样会补采其他题，凑够能提供比较信号的样本。",
       path: "agentic-rl/rl07-dapo",
+      scene: "skip-group",
     },
     {
       course: 1,
@@ -71,6 +80,7 @@ const decks = [
       q: "GSPO 把概率比的计算单位换成了什么？",
       a: "换成整条回答。它先对各个 token 的对数概率差求平均，再取指数，得到长度归一化的序列概率比。",
       path: "agentic-rl/rl08-gspo",
+      scene: "token-or-sequence",
     },
     {
       course: 1,
@@ -78,6 +88,7 @@ const decks = [
       q: "搜索引擎返回的文字也要算进策略损失吗？",
       a: "在 Search-R1 中，检索结果供模型接着推理。计算策略损失时会屏蔽这些外部返回的文字，只训练模型自己生成的部分。",
       path: "agentic-rl/rl11-search-r1",
+      scene: "search-mask",
     },
     {
       course: 1,
@@ -85,6 +96,7 @@ const decks = [
       q: "ReTool 写完一段代码，怎样接着推理？",
       a: "模型暂停生成，沙箱执行代码，系统把结果拼回上下文。模型读到运行结果后，继续计算或给出答案。",
       path: "agentic-rl/rl12-retool",
+      scene: "code-sandbox",
     },
   ],
   [
@@ -94,6 +106,7 @@ const decks = [
       q: "LoRA 为什么能少训练很多参数？",
       a: "它冻结原来的权重，只训练两个较小的低秩矩阵。对一个 1024 × 1024 的权重，秩为 8 时只需训练 16,384 个新增参数。",
       path: "ai-infra/if06-微调总览",
+      scene: "lora-size",
     },
     {
       course: 2,
@@ -101,6 +114,7 @@ const decks = [
       q: "70 亿个 FP16 权重，至少占多少显存？",
       a: "每个 FP16 权重占 2 字节，合计约 14 GB（13.0 GiB）。推理时还要为 KV 缓存和中间结果预留空间。",
       path: "ai-infra/if04-模型与显存",
+      scene: "vram-weights",
     },
     {
       course: 2,
@@ -108,6 +122,7 @@ const decks = [
       q: "每次读 4 条，累积 4 次再更新，等效批量多大？",
       a: "单卡且每批都满时，一次参数更新相当于用了 4 × 4 = 16 条样本。多卡数据并行时还要乘以并行卡数。",
       path: "ai-infra/if07-lora-实战",
+      scene: "grad-accumulate",
     },
     {
       course: 2,
@@ -115,6 +130,7 @@ const decks = [
       q: "一维网格中，线程的全局编号怎么算？",
       a: "块编号 × 每块线程数 + 块内线程编号。以 0 起算，每块 256 个线程时，块 2 中的线程 3 对应编号 515。",
       path: "ai-infra/if10-手写第一个-hip-算子",
+      scene: "thread-index",
     },
     {
       course: 2,
@@ -122,6 +138,7 @@ const decks = [
       q: "笔记本上的 NPU 适合做什么？",
       a: "适合持续运行、功耗敏感且算子受支持的推理任务，例如视频会议中的背景虚化。部署前要确认模型和运行时兼容。",
       path: "ai-infra/if02-ryzen-ai-npu",
+      scene: "laptop-npu",
     },
     {
       course: 2,
@@ -129,6 +146,7 @@ const decks = [
       q: "部署模型前，为什么先估算显存？",
       a: "权重能放下只是第一步。上下文长度和并发请求数还会影响缓存占用，估算后才能选择模型大小、精度和部署方式。",
       path: "ai-infra/if03-部署方式怎么选",
+      scene: "fits-vram",
     },
   ],
   [
@@ -138,6 +156,7 @@ const decks = [
       q: "缩放点积注意力为什么要除以 √d？",
       a: "若查询和键的各分量相互独立、均值为 0、方差为 1，点积的方差就是 d。不缩放时维度越高分数越大，Softmax 越接近“只选一个”，梯度也变小。除以 √d 把分数尺度拉回与维度无关；训练后的分量未必满足这个假设，所以这是动机，不是保证。",
       path: "ai-books/nndl-practice/03-08-注意力机制",
+      scene: "sqrt-d",
     },
     {
       course: 3,
@@ -145,6 +164,7 @@ const decks = [
       q: "LoRA 的 B 初始化为 0，训练第一步谁在动？",
       a: "此时 BA = 0，模型输出和原模型完全一样；A 的梯度要乘以 B，也是 0，所以第一步只有 B 在动，B 离开 0 之后 A 才开始收到梯度。A、B 都初始化为 0，就永远学不动。",
       path: "ai-books/nndl-practice/03-10-大语言模型与智能体",
+      scene: "lora-zero",
     },
     {
       course: 3,
@@ -152,6 +172,7 @@ const decks = [
       q: "8 层 GCN 准确率掉到 50%，能说是过度平滑吗？",
       a: "不能直接下结论。本机复现时，8 层模型连两个训练节点都没拟合好，训练损失停在 0.57，更像优化失败；只做传播、不训练的控制实验里，节点表示才会一步步趋同。",
       path: "ai-books/nndl-practice/03-09-图神经网络",
+      scene: "deep-gcn",
     },
     {
       course: 3,
@@ -159,6 +180,7 @@ const decks = [
       q: "Llama 3.1 70B 跑 128K 上下文，一条序列的 KV 缓存有多大？",
       a: "每个词元要存 K 和 V：2 × 80 层 × 8 个 KV 头 × 128 维 × 2 字节 = 320 KiB；128K 个词元约 40 GiB，超过一张 80 GB 卡的一半。长上下文的瓶颈常常不是参数，而是 KV 缓存。",
       path: "ai-books/llm-agent/04-06-大模型工程",
+      scene: "long-kv",
     },
     {
       course: 3,
@@ -166,6 +188,7 @@ const decks = [
       q: "每步 95% 正确，50 步全对的概率是多少？前提是什么？",
       a: "若每一步在前面都正确的条件下，正确率恒为 95%，全对的概率是 0.95^50 ≈ 7.7%。只知道单步的平均正确率不够：如果各步共享同一个失败原因，结论会完全不同。",
       path: "ai-books/nndl-ge/02-10-ai-智能体",
+      scene: "fifty-steps",
     },
     {
       course: 3,
@@ -173,6 +196,7 @@ const decks = [
       q: "DPO 训练刚开始时，损失为什么应该是 ln 2？",
       a: "策略和参考模型完全相同、关闭暂退时，两个对数概率比都是 0，损失为 −log σ(0) = ln 2 ≈ 0.693。起点不是 ln 2，多半是忘了关暂退，或者参考模型不是同一份权重。",
       path: "ai-books/nndl-practice/03-10-大语言模型与智能体",
+      scene: "dpo-start",
     },
   ],
 ]
@@ -501,7 +525,7 @@ export function attachReview({ before, course, hero, source, load, store, paused
   function show() {
     const c = cards[pos]
     panel.dataset.course = c.course
-    panel.dataset.path = c.path
+    panel.dataset.scene = c.scene
     panel
       .querySelectorAll(".nr-unit")
       .forEach((el) => (el.textContent = (mixed ? courseNames[c.course] + "  ·  " : "") + c.unit))

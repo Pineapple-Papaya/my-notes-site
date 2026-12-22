@@ -1,98 +1,321 @@
-html:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0e1218;
-  --paper: #141c25;
-  --fg: #e6eef6;
-  --fg2: #bdcada;
-  --mut: #9faec0;
-  --line: #2a3542;
-  --line2: #394854;
-  --mint: #93efc8;
-  --mint-bg: #182d2c;
-  --code: #1b2631;
-  --sky: #92ccff;
-  --sky-bg: #182736;
-  --lilac-bg: #252338;
-  --sage-bg: #192f28;
-  --butter-bg: #292920;
-  --peach-bg: #302623;
-  --rose-bg: #31232c;
+/* 独立的实验网页（/agentic-rl/web/、/ai-infra/web/）：和课程笔记同一套「手绘图解」。
+   页面自带的样式在 HTML 里，这里只换颜色、字体和线条；data-course 由 night-lab.js 写上。
+   页面里的六种标注色（公式、代码、图例）有含义，保持原样。 */
+@import url("./fonts/noto-serif-sc/900.css");
+@import url("./fonts/lxgw/wenkai.css");
+
+html:root {
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+  --hand: "LXGW WenKai Screen", "Kaiti SC", STKaiti, KaiTi, serif;
+  --wobble: 225px 14px 245px 12px / 12px 235px 14px 255px;
+  --small-wobble: 12px 9px 14px 8px / 9px 13px 8px 12px;
   --shadow: none;
 }
 html:root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f7fafc;
-  --paper: #fff;
-  --fg: #172334;
-  --fg2: #344758;
-  --mut: #546577;
-  --line: #d9e2e8;
-  --line2: #c7d2de;
-  --mint: #087757;
-  --code: #ebf2f6;
-  --sky: #1659a3;
-  --sage: #146345;
-  --lilac: #6245ad;
+  --bg: #fbfaf7;
+  --paper: #fffefb;
+  --fg: #26222b;
+  --fg2: #3a343f;
+  --mut: #6d6573;
+  --line: #e3dde2;
+  --line2: #cfc7ce;
+  --code: #f3eef0;
+  --pen-a: #55369e;
+  --pen-b: #b4560a;
+}
+html:root[data-theme="light"][data-course="ai-infra"] {
+  --pen-a: #1a5796;
+  --pen-b: #8f6b00;
+}
+html:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1b22;
+  --paper: #26222b;
+  --fg: #f6f1ea;
+  --fg2: #ddd7dc;
+  --mut: #a9a0af;
+  --line: #3b3541;
+  --line2: #534b5a;
+  --code: #2a2530;
+  --pen-a: #b9a3f2;
+  --pen-b: #f0a869;
+}
+html:root[data-theme="dark"][data-course="ai-infra"] {
+  --pen-a: #8fbdf0;
+  --pen-b: #e2c063;
+}
+html:root[data-theme] {
+  --accent: var(--pen-a);
+  --accent-s: var(--pen-a);
+  --accent-bg: color-mix(in srgb, var(--pen-a) 9%, var(--paper));
 }
 body {
   font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
 }
-body .hero,
-body .widget,
-body .co {
-  border-radius: 12px;
-}
-body .widget {
-  scroll-margin-top: 84px;
-  border: 1px solid #477769;
-}
-body .widget:target {
-  border-color: var(--mint);
+
+/* ---------- 顶栏、目录 ---------- */
+body .top {
+  background: var(--bg);
+  backdrop-filter: none;
+  border-bottom: 1.5px solid var(--line);
 }
 body .top .in {
   min-height: 52px;
 }
+body .top a,
+body .top .crumb {
+  font: 16px/1.4 var(--hand);
+}
 body .top a {
-  color: var(--mint);
+  color: var(--fg);
+}
+body .top a:hover {
+  color: var(--pen-a);
+}
+body .top .nav a,
+body .top button {
+  background: none;
+  border: 1.5px solid var(--line2);
+  border-radius: var(--small-wobble);
 }
 body .top .nav a {
-  padding: 10px 6px;
+  padding: 6px 12px;
 }
-main h2 {
+body .top .nav a:hover,
+body .top button:hover {
+  border-color: var(--fg);
+}
+body aside.toc .tt {
+  font: 17px/1.5 var(--hand);
+  letter-spacing: 0;
+}
+body aside.toc a {
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+}
+body aside.toc a:hover {
+  background: none;
+  color: var(--pen-a);
+}
+body aside.toc a.on {
+  background: none;
+  color: var(--pen-a);
+}
+
+/* ---------- 标题、正文 ---------- */
+body .hero {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  padding: 8px 0 12px;
+}
+body .hero::before {
+  display: none;
+}
+body .hero .no {
+  font: 17px/1.3 var(--hand);
+  letter-spacing: 0;
+}
+body .hero h1,
+body main h2 {
+  font-family: var(--serif);
+  font-weight: 900;
+  letter-spacing: 0;
+}
+body .hero h1 {
+  font-size: clamp(30px, 4.4vw, 46px);
+}
+body main h2 {
+  display: block;
+  position: relative;
+  font-size: 26px;
+  padding-bottom: 13px;
   scroll-margin-top: 80px;
+}
+body .hero h1::after,
+body main h2::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 118px;
+  height: 8px;
+  transform: none;
+  border-radius: 0;
+  background: var(--pen-b);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 118 8'%3E%3Cpath d='M2 5C24 2 48 2 70 4S102 6 116 3' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    left / 100% 100% no-repeat;
+}
+body .hero h1::after {
+  position: static;
+  width: 200px;
+  height: 11px;
+  margin-top: 6px;
+}
+body main h3 {
+  color: var(--pen-a);
+}
+body main a:not(.pager a) {
+  color: inherit;
+  border-bottom: 2px solid color-mix(in srgb, var(--pen-b) 60%, transparent);
+}
+body main a:not(.pager a):hover {
+  color: var(--pen-a);
+  border-bottom-color: var(--pen-a);
+}
+body .chip {
+  background: none;
+  border: 1.5px solid var(--line2);
+  border-radius: var(--small-wobble);
+  font: 15px/1.4 var(--hand);
+}
+body .chip a {
+  border: 0 !important;
+}
+body .hero .promise {
+  border: 1.6px solid var(--pen-a);
+  border-radius: var(--wobble);
+  padding: 16px 22px;
+}
+body .tbl {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+body th {
+  background: none;
+  color: var(--fg);
+  font: 700 17px/1.5 var(--hand);
+  border-bottom: 2px solid var(--fg);
+}
+body td {
+  border-bottom: 1px dashed var(--line2);
+}
+body .formula {
+  border: 1.6px dashed var(--line2);
+  border-radius: var(--wobble);
+}
+body .fig .svgbox,
+body pre.code {
+  border: 1.5px solid var(--line);
+  border-radius: 10px 6px 12px 7px / 7px 11px 6px 10px;
+}
+body .lv {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: 16px/1.4 var(--hand);
+}
+body .lv3 {
+  color: var(--pen-a);
+}
+body .lv2 {
+  color: var(--pen-b);
+}
+body .lv1 {
+  color: var(--mut);
+}
+
+/* ---------- 提示框：两支笔，注意和重点用主色，其余用辅色 ---------- */
+body .co.co.co {
+  --co: var(--pen-b);
+  background: color-mix(in srgb, var(--co) 6%, var(--paper));
+  border: 1.6px solid color-mix(in srgb, var(--co) 75%, var(--bg));
+  border-radius: var(--wobble);
+  padding: 14px 22px 12px;
+}
+body .co.co.co:is(.key, .warn, .quiz, .cheer, .deep) {
+  --co: var(--pen-a);
+}
+body .co.co.co .ct,
+body details.co.co.co.deep summary {
+  color: var(--co);
+  font: 700 18px/1.6 var(--hand);
+}
+body .quizlist > li {
+  background: none;
+  border: 0;
+  border-top: 1px dashed var(--line2);
+  border-radius: 0;
+}
+body .quizlist > li::before {
+  background: none;
+  color: var(--pen-a);
+  border: 1.6px solid var(--pen-a);
+  box-sizing: border-box;
+  line-height: 23px;
+  font: 15px/23px var(--hand);
+}
+body .quizlist summary {
+  color: var(--pen-a);
+}
+body .quizlist .a {
+  border: 1.5px dashed var(--line2);
+  border-radius: var(--small-wobble);
+}
+
+/* ---------- 实验 ---------- */
+body .widget {
+  scroll-margin-top: 84px;
+  background: var(--paper);
+  border: 2px solid var(--fg);
+  border-radius: var(--wobble);
+  box-shadow: none;
+  padding: 20px 26px;
+}
+body .widget:target {
+  border-color: var(--pen-a);
+}
+body .widget h5 {
+  font: 900 20px/1.45 var(--serif);
+}
+body .widget button {
+  background: none;
+  border: 1.5px solid var(--line2);
+  border-radius: var(--small-wobble);
+}
+body .widget button:hover {
+  border-color: var(--fg);
+}
+body .widget button.on {
+  color: var(--pen-a);
+  border-color: var(--pen-a);
+  background: color-mix(in srgb, var(--pen-a) 10%, var(--paper));
 }
 body .widget input,
 body .widget select {
   font: inherit;
   color: var(--fg);
-  border: 1px solid var(--line2);
-  border-radius: 6px;
+  border: 1.5px solid var(--line2);
+  border-radius: var(--small-wobble);
   max-width: 100%;
   padding: 6px;
-  background: var(--code);
+  background: var(--bg);
 }
 body .widget .row {
   flex-wrap: wrap;
 }
 body .widget input[type="range"] {
-  accent-color: #96f6c5;
+  accent-color: var(--pen-a);
   cursor: pointer;
   max-width: 100%;
 }
 body .widget .out {
   font-family: inherit;
   line-height: 1.8;
-  background: #102421;
-  padding: 12px 15px;
-  border-radius: 9px;
-  color: #b2e4d4;
+  background: color-mix(in srgb, var(--pen-b) 9%, var(--paper));
+  color: var(--fg);
+  padding: 12px 16px;
+  border-radius: 10px 6px 12px 7px / 7px 11px 6px 10px;
 }
-body .widget h5 {
-  font-size: 18px;
-}
-body .widget select {
-  background: #192935;
-  color: #dce9f6;
+body .widget svg {
+  border: 1.5px solid var(--line);
+  border-radius: 10px 6px 12px 7px / 7px 11px 6px 10px;
 }
 body .widget .choices {
   display: grid;
@@ -103,20 +326,19 @@ body .widget .choices {
 body .widget .choices button {
   font: 600 18px/1.5 Arial;
   padding: 9px 0;
-  border-radius: 9px;
   transition:
     transform 0.17s,
     background 0.2s;
 }
 body .widget .choices button.yes {
-  background: #204238;
-  border-color: #3b8066;
-  color: #a0facd;
+  color: var(--pen-b);
+  border-color: var(--pen-b);
+  background: color-mix(in srgb, var(--pen-b) 12%, var(--paper));
 }
 body .widget .choices button.no {
-  background: #28243d;
-  border-color: #544681;
-  color: #cab1ff;
+  color: var(--pen-a);
+  border-color: var(--pen-a);
+  background: color-mix(in srgb, var(--pen-a) 12%, var(--paper));
 }
 body .widget .choices button:hover {
   transform: translateY(-3px);
@@ -135,7 +357,7 @@ body .widget .choices button:hover {
 .measure div {
   height: 19px;
   position: relative;
-  background: #0e141e;
+  background: var(--code);
   border-radius: 4px;
 }
 .measure div:after {
@@ -144,7 +366,7 @@ body .widget .choices button:hover {
   left: 50%;
   top: -3px;
   bottom: -3px;
-  border-left: 1px solid #d2e0f0;
+  border-left: 1.6px solid var(--fg);
 }
 .measure div i,
 .measure div em {
@@ -155,11 +377,11 @@ body .widget .choices button:hover {
 }
 .measure div i {
   right: 50%;
-  background: #bba1fa;
+  background: var(--pen-a);
 }
 .measure div em {
   left: 50%;
-  background: #90efc2;
+  background: var(--pen-b);
 }
 .measure span {
   display: flex;
@@ -169,13 +391,42 @@ body .widget .choices button:hover {
     monospace;
 }
 .measure span i {
-  color: #c0a6ff;
+  color: var(--pen-a);
   font-style: normal;
 }
 .measure span em {
-  color: #90efc2;
+  color: var(--pen-b);
   font-style: normal;
 }
+
+/* ---------- 翻页 ---------- */
+body .pager a {
+  background: var(--paper);
+  border: 1.6px solid var(--line2);
+  border-radius: var(--wobble);
+}
+body .pager a:hover {
+  border-color: var(--fg);
+  color: var(--pen-a);
+}
+body .pager small {
+  font: 15px/1.5 var(--hand);
+}
+body .done button {
+  background: none;
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  border-radius: var(--small-wobble);
+}
+body .done button:hover {
+  background: color-mix(in srgb, var(--pen-b) 12%, var(--paper));
+}
+body .done button.on {
+  background: var(--pen-a);
+  border-color: var(--pen-a);
+  color: var(--bg);
+}
+
 @media (max-width: 600px) {
   .measure {
     grid-template-columns: 1fr 115px;
@@ -185,8 +436,8 @@ body .widget .choices button:hover {
     grid-row: 2;
     grid-column: span 2;
   }
-  .widget#w-stdnorm {
-    padding: 15px 13px;
+  body .widget {
+    padding: 15px 14px;
   }
   body .widget .choices {
     gap: 4px;
@@ -195,27 +446,15 @@ body .widget .choices button:hover {
     height: 16px;
   }
   body .widget h5 {
-    font-size: 16px;
+    font-size: 17px;
+  }
+  body main h2 {
+    font-size: 23px;
   }
 }
 html.still * {
   transition: none !important;
   animation: none !important;
-}
-
-html:root[data-theme="light"] .widget .out {
-  background: #e6f6ee;
-  color: #134535;
-}
-html:root[data-theme="light"] .widget select {
-  background: white;
-  color: var(--fg);
-}
-html:root[data-theme="light"] .measure span i {
-  color: #6945b7;
-}
-html:root[data-theme="light"] .measure span em {
-  color: #147658;
 }
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -245,7 +484,7 @@ html:root[data-theme="light"] .measure span em {
     justify-content: center;
     align-items: center;
     white-space: nowrap;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.2;
     min-height: 36px;
     box-sizing: border-box;

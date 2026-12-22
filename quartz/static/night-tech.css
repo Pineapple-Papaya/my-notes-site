@@ -403,12 +403,10 @@
   --sy: 50%;
 }
 /* 识别色是给深色背景调的；浅色下文字和描边用加深的版本 */
-.n-book,
-.n-volume {
+.n-book {
   --ink: var(--ac);
 }
-:root[saved-theme="light"] .n-book,
-:root[saved-theme="light"] .n-volume {
+:root[saved-theme="light"] .n-book {
   --ink: color-mix(in srgb, var(--ac) 46%, #0f2b35);
 }
 .nt-spot::before {
@@ -442,238 +440,6 @@
   margin-bottom: 3px;
 }
 
-/* ---------- AI 书单精读: shelf of six books ---------- */
-.n-shelf {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 8px 0 22px;
-}
-#quartz-root a.n-volume {
-  --ac: var(--nt-a1);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-  padding: 20px 20px 16px;
-  border-radius: 14px;
-  border: 1px solid var(--lightgray);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--ac) 6%, var(--n-card)), var(--n-card) 60%);
-  color: var(--darkgray);
-  text-decoration: none;
-  font-weight: 400;
-  overflow: hidden;
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.65, 0.3, 1),
-    border-color 0.3s,
-    box-shadow 0.35s;
-}
-#quartz-root a.n-volume:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--ac) 55%, var(--lightgray));
-  box-shadow: 0 18px 40px -26px var(--ac);
-}
-#quartz-root a.n-volume::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(color-mix(in srgb, var(--ac) 55%, transparent), color-mix(in srgb, var(--ac) 55%, transparent)) 10px 4px / 1px 11px,
-    linear-gradient(color-mix(in srgb, var(--ac) 55%, transparent), color-mix(in srgb, var(--ac) 55%, transparent)) 5px 9px / 11px 1px,
-    linear-gradient(color-mix(in srgb, var(--ac) 55%, transparent), color-mix(in srgb, var(--ac) 55%, transparent)) calc(100% - 10px) calc(100% - 4px) / 1px 11px,
-    linear-gradient(color-mix(in srgb, var(--ac) 55%, transparent), color-mix(in srgb, var(--ac) 55%, transparent)) calc(100% - 5px) calc(100% - 9px) / 11px 1px;
-  background-repeat: no-repeat;
-  opacity: 0.5;
-  transition: opacity 0.3s;
-}
-#quartz-root a.n-volume:hover::after {
-  opacity: 1;
-}
-.n-volume > * {
-  position: relative;
-  z-index: 1;
-}
-.n-vol-no {
-  font: 600 38px/1 var(--nt-mono);
-  letter-spacing: -0.02em;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 80%, transparent);
-  transition:
-    color 0.3s,
-    text-shadow 0.3s;
-}
-.n-volume:hover .n-vol-no {
-  color: var(--ink);
-  text-shadow: 0 0 22px color-mix(in srgb, var(--ac) 50%, transparent);
-}
-.n-vol-stars {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--ink);
-}
-#quartz-root .n-volume strong {
-  margin-top: 8px;
-  font-size: 19px;
-  font-weight: 650;
-  color: var(--dark);
-}
-.n-volume small {
-  font-size: 12.5px;
-  color: var(--gray);
-}
-.n-vol-line {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--darkgray);
-  margin: 4px 0 6px;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.n-vol-meta {
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px dashed var(--lightgray);
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font: 12px/1.5 var(--nt-mono);
-  color: var(--gray);
-}
-/* 书单目录：总览、自测两张入口卡，说明写在链接下面 */
-.n-outline.n-books .n-start > .n-row {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
-  column-gap: 12px;
-  row-gap: 0;
-  align-items: center;
-}
-.n-outline.n-books .n-start > .n-row > .n-type {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  width: auto;
-}
-.n-outline.n-books .n-start > .n-row > a:first-of-type {
-  grid-column: 2;
-  grid-row: 1;
-  padding-bottom: 0;
-}
-.n-outline.n-books .n-start > .n-row > .n-desc {
-  grid-column: 2;
-  grid-row: 2;
-  padding-bottom: 6px;
-}
-.n-outline.n-books .n-start > .n-row > .n-star {
-  grid-column: 3;
-  grid-row: 1 / span 2;
-}
-.n-outline.n-books .n-chapter > summary strong em {
-  font-style: normal;
-  font-weight: 400;
-  font-size: 13px;
-  color: var(--gray);
-  margin-left: 10px;
-}
-
-/* ---------- typed build log (Eldora UI "Terminal") ---------- */
-#quartz-root .nt-term {
-  margin: 4px 0 24px;
-  border: 1px solid #22303d;
-  border-radius: 12px;
-  background: #0b1117;
-  box-shadow: 0 24px 50px -34px #000;
-  overflow: hidden;
-}
-.nt-term-bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 14px;
-  border-bottom: 1px solid #1d2833;
-  background: #0f1720;
-}
-.nt-term-bar i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ff6b6b99;
-}
-.nt-term-bar i:nth-child(2) {
-  background: #ffcf6b99;
-}
-.nt-term-bar i:nth-child(3) {
-  background: #63e6a099;
-}
-.nt-term-bar span {
-  margin-left: 8px;
-  font: 12px/1 var(--nt-mono);
-  color: #7f91a3;
-}
-#quartz-root .nt-term pre {
-  margin: 0;
-  padding: 16px 18px 18px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font: 13px/1.85 var(--nt-mono);
-  color: #c9dbe6;
-  white-space: normal;
-  overflow: visible;
-}
-.nt-line {
-  display: block;
-  white-space: pre-wrap;
-}
-.nt-line b {
-  color: #96f6c5;
-  font-weight: 600;
-}
-.nt-line[data-p="$"] {
-  color: #ffffff;
-}
-.nt-line[data-p="✓"] b,
-.nt-line[data-p="✓"] {
-  color: #96f6c5;
-}
-.nt-line em {
-  font-style: normal;
-  color: #ffcf8a;
-}
-.nt-term.nt-ready:not(.nt-done) .nt-line {
-  clip-path: inset(0 100% 0 0);
-}
-.nt-term.nt-run:not(.nt-done) .nt-line {
-  animation-name: nt-type;
-  animation-duration: var(--t, 0.6s);
-  animation-delay: var(--d, 0s);
-  animation-fill-mode: forwards;
-}
-@keyframes nt-type {
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.nt-term.nt-done pre::after {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 15px;
-  margin: 6px 0 0;
-  background: #96f6c5;
-  animation: nt-blink 1.05s steps(1) infinite;
-}
-@keyframes nt-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 /* ---------- scroll reveal ---------- */
 .nt-reveal {
   transition:
@@ -684,16 +450,6 @@
 .nt-armed .nt-reveal:not(.nt-in) {
   opacity: 0;
   transform: translateY(18px);
-}
-#quartz-root a.n-volume.nt-reveal {
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1),
-    border-color 0.3s,
-    box-shadow 0.35s;
-}
-#quartz-root a.n-volume.nt-reveal.nt-in:hover {
-  transition-delay: 0s;
 }
 
 /* ---------- article pages: calmer, but with the same signals ---------- */
@@ -740,7 +496,6 @@
 .nt-still .nt-track,
 .nt-still #quartz-root .n-hero h1 strong,
 .nt-still #quartz-root .n-hero h1.nt-words > span,
-.nt-still .nt-term.nt-done pre::after,
 .n-still .nt-frame::before,
 .n-still .nt-badge::before,
 .n-still .nt-pulse::after,
@@ -763,8 +518,7 @@
   .nt-shiny::after,
   .nt-track,
   #quartz-root .n-hero h1 strong,
-  #quartz-root .n-hero h1.nt-words > span,
-  .nt-term.nt-done pre::after {
+  #quartz-root .n-hero h1.nt-words > span {
     animation: none !important;
   }
   .nt-reveal {
@@ -776,9 +530,6 @@
 
 /* ---------- narrow screens ---------- */
 @media (max-width: 900px) {
-  .n-shelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .nt-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -790,16 +541,10 @@
   }
 }
 @media (max-width: 600px) {
-  .n-shelf {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .nt-beam {
     height: 64px;
   }
   .nt-beam > span {
     display: none;
-  }
-  #quartz-root .nt-term pre {
-    font-size: 12px;
   }
 }
