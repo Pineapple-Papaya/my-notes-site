@@ -36,7 +36,7 @@
 - 特殊写法：```` ```weiqi ```` 棋谱（写法见 `night-weiqi.js` 开头），`{{fig:图名}}` 配图，`{{play:ohm|led|plc|stroop}}` 小实验（`night-play.js`）。考研英语的练习写 `{{play:en-种类-哪一组}}`（见下一条）。棋谱写了「落子: 黑」就能在网页上接着下，会提子，也会拦住禁入点和打劫。
 
 - 一科超过 8 篇时，目录只展开「先读」，其余分组点开再看。
-- **考研英语**：内容按“六级刚过线，目标 80 分”来写。练习的逻辑在 `night-play-english.js`，卡片在 `night-english-cards.js`，文章和题目在 `night-english-tasks.js`，分步讲解（`en-walk-…`，先选或先写再看讲解）在 `night-english-walks.js`，配图在 `night-sketch-english.js`。文章、例句和题目都是原创的练习，不放真题原文。改动后跑 `node scripts/check-english.mjs`，它会核对题数、答案、引文和范文字数。做题进度和带写作文的草稿只存在访客自己的浏览器里（`en:` 开头）。
+- **考研英语**：内容按“六级刚过线，目标 80 分”来写。练习的逻辑在 `night-play-english.js`，卡片在 `night-english-cards.js`，文章和题目在 `night-english-tasks.js`，分步讲解（`en-walk-…`，先选或先写再看讲解）在 `night-english-walks.js`，每种题型的带做、小练习和认题型在 `night-english-types.js`（笔记里写 `en-walk-t…`、`en-read-t…`、`en-sort-…`），配图在 `night-sketch-english.js`。单词本写 `{{play:en-book-…}}`：`hot|warm|more|base|rest` 是大纲 5532 词，在 `night-english-words.js` 和 `night-english-words-rest.js`，数据来自 [NETEMVocabulary](https://github.com/exam-data/NETEMVocabulary)，这两个文件按 CC BY-NC-SA 4.0 共享，页面上要保留出处，不能商用；`poly|phrase|same|link` 是自己整理的词表，在 `night-english-lists.js`。文章、例句和题目都是原创的练习，不放真题原文。改动后跑 `node scripts/check-english.mjs`，它会核对题数、答案、引文和范文字数。做题进度和带写作文的草稿只存在访客自己的浏览器里（`en:` 开头）。
 
 ## 总首页：星图（`night-sky.js`、`night-sky.css`）
 

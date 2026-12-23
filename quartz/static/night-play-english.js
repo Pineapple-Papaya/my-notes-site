@@ -1,10 +1,15 @@
-// 考研英语笔记里能动手的部分：配分、排周数、词汇摸底、卡片、拆句、带做、阅读、完形、新题型、翻译、作文自查、过关清单。
+// 考研英语笔记里能动手的部分：配分、排周数、词汇摸底、卡片、单词本、拆句、带做、阅读、完形、新题型、翻译、作文自查、过关清单。
 // 笔记里写 {{play:en-cards-poly}} 这样的一行；en- 后面是种类，再后面是用哪一组内容。内容在 night-english-cards.js、night-english-tasks.js 和 night-english-walks.js。
 // 进度只存在自己的浏览器里（localStorage 的 en: 开头几项），带写作文的草稿也只存在这里；都不上传。
 import { decks, pool, probe } from "./night-english-cards.js"
-import { clozes, matches, readings, sections, sentences, stages, translations } from "./night-english-tasks.js"
-import { walks } from "./night-english-walks.js"
+import { clozes as mainClozes, matches, readings as mainReadings, sections, sentences, stages, translations } from "./night-english-tasks.js"
+import { walks as mainWalks } from "./night-english-walks.js"
+import { kindLines, sorts, typeReadings, typeWalks } from "./night-english-types.js"
 import { fig } from "./night-sketch-topics.js"
+
+// 题型小练习用 type 开头的名字，例如 en-read-tdetail、en-walk-tdetail
+const typed = (list) => Object.fromEntries(Object.entries(list).map(([k, v]) => ["t" + k, v]))
+const walks = { ...mainWalks, ...typed(typeWalks) }, readings = { ...mainReadings, ...typed(typeReadings) }, clozes = { ...mainClozes, kinds: kindLines }
 
 const $ = (s, p) => p.querySelector(s)
 const all = (s, p) => [...p.querySelectorAll(s)]
@@ -37,6 +42,29 @@ const onAct = (box, run) =>
     if (b && !b.disabled) run(b.dataset.a, b)
   })
 const abcd = "ABCDEFG"
+
+// 单词本：名字、每组几个；# 分了组的按原来的组。词表大，用到时才加载
+const books = {
+  hot: () => import("./night-english-words.js").then((m) => m.hot),
+  warm: () => import("./night-english-words.js").then((m) => m.warm),
+  more: () => import("./night-english-words-rest.js").then((m) => m.more),
+  base: () => import("./night-english-words-rest.js").then((m) => m.base),
+  rest: () => import("./night-english-words-rest.js").then((m) => m.rest),
+  poly: () => import("./night-english-lists.js").then((m) => m.poly),
+  phrase: () => import("./night-english-lists.js").then((m) => m.phrase),
+  same: () => import("./night-english-lists.js").then((m) => m.same),
+  link: () => import("./night-english-lists.js").then((m) => m.link),
+}
+// 每一行变成 { w 英文, s 音标或同义说法, m 要记的意思, old 常见的意思, eg 例子 }
+const entry = {
+  poly: ([w, old, m, eg, zh]) => ({ w, old, m, eg, zh }),
+  phrase: ([w, m]) => ({ w, m }),
+  link: ([w, m]) => ({ w, m }),
+  same: ([w, s, m]) => ({ w, m, s }),
+}
+// 两个意思有两个连着的字相同，就不放在一起当选项
+const pairs = (t) => new Set((t.match(/[\u4e00-\u9fff]+/g) ?? []).flatMap((x) => (x.length < 2 ? [x] : [...x].slice(1).map((c, i) => x[i] + c))))
+const alike = (a, b) => a === b || [...pairs(a)].some((x) => b.includes(x))
 
 // 作文自查：只看得出数得清的问题
 const links = /\b(however|therefore|moreover|instead|besides|yet|thus|meanwhile|nevertheless|otherwise|in addition|for example|for instance|as a result|in contrast|by contrast|on the other hand|to begin with|more importantly|above all|after all|in my view|first|second|finally|although|while|whereas|because|since|not only|then|so|if)\b/gi
@@ -165,6 +193,90 @@ const kinds = {
     deal()
   },
 
+  // 单词本：分组折叠，能搜、能遮住中文、能考这一组
+  async book(box, name) {
+    box.innerHTML = '<p class="np-out" role="status">正在打开词表。</p>'
+    const lines = (await books[name]()).split("\n"), make = entry[name] ?? (([w, s, m]) => ({ w, s: s && `/${s}/`, m }))
+    const units = [], known = new Set(load("book-" + name, []))
+    for (const l of lines) {
+      if (l[0] === "#") units.push({ t: l.slice(1), list: [] })
+      else {
+        if (!entry[name] && (!units.length || units.at(-1).list.length >= 50)) units.push({ list: [] })
+        units.at(-1).list.push(make(l.split("|")))
+      }
+    }
+    // 自己分的大组再切成 50 个一组，一次背得完
+    const parts = units.flatMap((u) => (u.list.length <= 60 ? [u] : Array.from({ length: Math.ceil(u.list.length / 50) }, (_, i) => ({ t: `${u.t} ${i + 1}`, list: u.list.slice(i * 50, i * 50 + 50) }))))
+    const words = parts.flatMap((u) => u.list), quiz = new Map()
+    const row = (x) => `<li><button type="button" data-a="know" data-w="${esc(x.w)}" aria-pressed="${known.has(x.w)}" aria-label="${esc(x.w)}，会了"></button><div><b lang="en">${esc(x.w)}</b>${x.s ? `<i lang="en">${esc(x.s)}</i>` : ""}${x.old ? `<s>${esc(x.old)}</s>` : ""}</div><div class="en-hide"><span>${esc(x.m)}</span>${x.eg ? `<small><span lang="en">${esc(x.eg)}</span>　${esc(x.zh)}</small>` : ""}</div></li>`
+    const left = (u) => u.list.filter((x) => known.has(x.w)).length
+    const title = (u, i) => u.t ?? `第 ${i + 1} 组　<span lang="en">${esc(u.list[0].w)} … ${esc(u.list.at(-1).w)}</span>`
+    box.innerHTML = `<p class="np-count" role="status"></p><div class="en-find"><input type="search" placeholder="搜单词或中文" aria-label="搜单词或中文" autocapitalize="off" spellcheck="false">${button("hide", "遮住中文", ' aria-pressed="false"')}</div><ul class="en-words en-found" hidden></ul><div class="en-units">${parts.map((u, i) => `<details data-u="${i}"><summary><b>${title(u, i)}</b><small></small></summary><div class="en-unit"></div></details>`).join("")}</div>`
+    const count = () => {
+      $(".np-count", box).textContent = `会了 ${words.filter((x) => known.has(x.w)).length} / ${words.length}`
+      all(".en-units summary small", box).forEach((el, i) => (el.textContent = `${left(parts[i])} / ${parts[i].list.length}`))
+    }
+    const list = (i) => ($(`[data-u="${i}"] .en-unit`, box).innerHTML = `<ul class="en-words" tabindex="0">${parts[i].list.map(row).join("")}</ul><div class="np-bar">${button("test", "考这一组")}</div>`)
+    const ask = (i) => {
+      const q = quiz.get(i), pane = $(`[data-u="${i}"] .en-unit`, box)
+      if (!q.todo.length) {
+        pane.innerHTML = `<p class="np-out" role="status">${q.size} 个里一次答对 <b>${q.size - q.miss.size}</b> 个。${q.miss.size ? "这几个再看一眼：" : ""}</p>${q.miss.size ? `<ul class="en-words">${[...q.miss].map(row).join("")}</ul>` : ""}<div class="np-bar">${button("list", "回到词表")}${button("test", "再考一次")}</div>`
+        return
+      }
+      const x = q.todo[0], pool = shuffle(words.filter((y) => !alike(y.m, x.m) && !(x.s && y.s && name === "same" && y.s === x.s)))
+      const opts = shuffle([x.m, ...[...new Set(pool.map((y) => y.m))].slice(0, 3)])
+      pane.innerHTML = `<p class="np-count">还有 ${q.todo.length} 个</p><p class="en-word" lang="en">${esc(x.w)}</p>${x.eg ? `<p class="en-zh" lang="en">${esc(x.eg)}</p>` : ""}<div class="en-opts">${opts.map((m) => button("answer", esc(m), ` data-m="${esc(m)}"`)).join("")}</div><div class="np-bar">${button("list", "回到词表")}</div>`
+    }
+    onAct(box, (a, b) => {
+      if (a === "hide") {
+        const on = box.classList.toggle("en-covered")
+        b.setAttribute("aria-pressed", String(on))
+        return void (b.textContent = on ? "显示中文" : "遮住中文")
+      }
+      if (a === "know") {
+        known.has(b.dataset.w) ? known.delete(b.dataset.w) : known.add(b.dataset.w)
+        all(".en-words [data-w]", box).forEach((el) => el.dataset.w === b.dataset.w && el.setAttribute("aria-pressed", String(known.has(b.dataset.w))))
+        save("book-" + name, [...known])
+        return count()
+      }
+      const i = +b.closest("[data-u]").dataset.u, q = quiz.get(i)
+      if (a === "list") return void list(i)
+      if (a === "test") {
+        // 先考还没会的；都会了就整组再来
+        const rest = parts[i].list.filter((x) => !known.has(x.w)), todo = shuffle(rest.length ? rest : parts[i].list)
+        quiz.set(i, { todo, size: todo.length, miss: new Set() })
+        return ask(i), $(`[data-u="${i}"] .en-opts button`, box).focus({ preventScroll: true })
+      }
+      if (a === "next") return ask(i), $(`[data-u="${i}"] .en-unit button`, box).focus({ preventScroll: true })
+      const x = q.todo.shift(), ok = b.dataset.m === x.m
+      if (ok && !q.miss.has(x)) known.add(x.w), save("book-" + name, [...known])
+      if (!ok) q.miss.add(x), known.delete(x.w), save("book-" + name, [...known]), q.todo.splice(Math.min(3, q.todo.length), 0, x)
+      count()
+      if (ok) return ask(i), $(`[data-u="${i}"] .en-unit button`, box).focus({ preventScroll: true })
+      // 答错了停一下，看清正确的意思再走
+      all(".en-opts button", b.closest(".en-unit")).forEach((el) => {
+        el.disabled = true
+        el.classList.toggle("yes", el.dataset.m === x.m)
+        el.classList.toggle("no", el === b)
+      })
+      $(".np-bar", b.closest(".en-unit")).innerHTML = button("list", "回到词表") + button("next", "记住了，下一个")
+      $('[data-a="next"]', b.closest(".en-unit")).focus({ preventScroll: true })
+    })
+    // 遮住时点一下这一行的中文就露出来
+    box.addEventListener("click", (e) => e.target.closest(".en-hide")?.classList.toggle("open"))
+    all(".en-units details", box).forEach((d) => d.addEventListener("toggle", () => d.open && !$(".en-unit", d).childElementCount && list(+d.dataset.u)))
+    $("[type=search]", box).addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase(), out = $(".en-found", box)
+      out.hidden = !q
+      $(".en-units", box).hidden = !!q
+      if (!q) return
+      const zh = /[\u4e00-\u9fff]/.test(q), hits = words.filter((x) => (zh ? x.m.includes(q) : x.w.toLowerCase().includes(q) || (name === "same" && x.s.includes(q))))
+      if (!zh) hits.sort((x, y) => y.w.toLowerCase().startsWith(q) - x.w.toLowerCase().startsWith(q))
+      out.innerHTML = hits.length ? hits.slice(0, 60).map(row).join("") : "<li>这个词表里没有。</li>"
+    })
+    count()
+  },
+
   // 点出主干
   split(box) {
     const names = { s: "主语", v: "谓语", o: "宾语或表语", m: "修饰", c: "框架" }
@@ -224,12 +336,38 @@ const kinds = {
           lab.classList.toggle("no", j === mine && mine !== q.a)
           lab.insertAdjacentHTML("beforeend", `<small>${esc(q.why[j])}</small>`)
         })
-        li.insertAdjacentHTML("beforeend", `<p class="en-where">答案在第 ${q.at} 段</p>`)
+        li.insertAdjacentHTML("beforeend", `<p class="en-where">${q.at ? `答案在第 ${q.at} 段` : "要看全文"}</p>`)
       })
       $(".np-out", box).innerHTML = `对了 <b>${right}</b> 题，共 ${it.qs.length} 题。`
       $(".np-bar", box).innerHTML = button("again", "重做")
     })
     show()
+  },
+
+  // 看一眼，认出是哪一种
+  sort(box, name) {
+    const it = sorts[name]
+    let list, miss
+    const idle = (html) => (box.innerHTML = `${html}<div class="np-bar">${button("go", miss ? "再来一次" : "开始")}</div>`)
+    const face = (s) => (s.includes("|") ? s.split("|").map((t, i) => `<p class="en-sort${i}" lang="en">${esc(t)}</p>`).join("") : `<p class="en-sort1" lang="en">${esc(s)}</p>`)
+    const next = () => {
+      if (!list.length) return idle(`<p class="np-out" role="status">${it.q.length} 个里一次认对 <b>${it.q.length - miss.size}</b> 个。</p>${miss.size ? `<ul class="en-notes">${[...miss].map((x) => `<li class="no"><b>${it.t[x[1]]}</b> <span lang="en">${esc(x[0].split("|").at(-1))}</span></li>`).join("")}</ul>` : ""}`)
+      box.innerHTML = `<p class="np-count">还有 ${list.length} 个</p><div class="en-sort">${face(list[0][0])}</div><p class="en-level">${it.ask}</p><div class="en-opts">${it.t.map((t, i) => button("pick", t, ` data-i="${i}"`)).join("")}</div><p class="np-out" role="status"></p><div class="np-bar"></div>`
+    }
+    onAct(box, (a, b) => {
+      if (a === "go") (list = shuffle(it.q)), (miss = new Set())
+      if (a === "pick") {
+        const x = list.shift(), ok = +b.dataset.i === x[1]
+        if (!ok) miss.add(x)
+        all(".en-opts button", box).forEach((el, i) => ((el.disabled = true), el.classList.toggle("yes", i === x[1]), el.classList.toggle("no", el === b && !ok)))
+        $(".np-out", box).textContent = x[2]
+        $(".np-bar", box).innerHTML = button("next", list.length ? "下一个" : "看结果")
+        return $(".np-bar button", box).focus({ preventScroll: true })
+      }
+      next()
+      $(".en-opts button, .np-bar button", box)?.focus({ preventScroll: true })
+    })
+    idle(`<p class="np-out">一共 ${it.q.length} 个，凭第一眼选。</p>`)
   },
 
   // 完形：每个空一个下拉框

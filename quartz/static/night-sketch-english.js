@@ -3,7 +3,41 @@ import { line, poly, rect, oval, curve, arrow, block, disc } from "./night-sketc
 const T = (p, list, c = "") => list.forEach(([x, y, s, k = c]) => p.text(x, y, s, k))
 const box = (p, x, y, w, h, wash, pen = "") => (wash && p.wash(block(x + 3, y + 3, w - 6, h - 6), wash), p.ink(rect(x, y, w, h), pen))
 
+// 一张文章纸：每段几行，hot 是答案常在的行 [段, 行, 颜色]，右边是按顺序做的几步
+const page = (rows, hot, notes, steps) => [660, 300, (p) => {
+  const at = []
+  let y = 34
+  p.ink(rect(16, 12, 300, 276))
+  rows.forEach((n) => { at.push(y); for (let j = 0; j < n; j++) p.ink(line(36, y + j * 15, j === n - 1 && n > 1 ? 220 : 296, y + j * 15), "sk-soft"); y += n * 15 + (276 - 34 - rows.reduce((a, b) => a + b, 0) * 15) / Math.max(1, rows.length - 1) })
+  hot.forEach(([r, j, c, w = 260]) => p.wash(block(34, at[r] + j * 15 - 7, w, 14), c))
+  hot.forEach(([r, j, c, w = 260]) => p.ink(line(36, at[r] + j * 15, 34 + w, at[r] + j * 15), c === "a" ? "sk-a sk-bold" : "sk-b sk-bold"))
+  notes.forEach(([r, j, s, c = "sk-note"]) => p.text(366, at[r] + j * 15 + 6, s, c))
+  steps.forEach((s, i) => { const h = 276 / steps.length, m = 12 + h * i + h / 2; p.wash(disc(440, m, 15), i % 2 ? "b" : "a"); p.ink(oval(440, m, 16)); p.text(440, m + 6, i + 1, "sk-strong"); p.text(556, m + 6, s); if (i < steps.length - 1) p.ink(arrow([440, m + 20], [441, m + h / 2], [440, m + h - 20]), "sk-b") })
+}]
+
 export const englishFigures = {
+  // 题干里有什么词，就去哪里看
+  "en-type": [660, 330, (p) => {
+    const R = [["According to、why", "细节", "一两句"], ["infer、imply、suggest", "推断", "几个事实"], ["best title、main idea", "主旨", "首段加末段"], ["Paragraph 3 mainly", "段落大意", "那段中心句"], ["is cited to show", "例证", "例子前一句"], ["attitude、feel about", "态度", "转折后面"], ["means、refers to", "词义", "前后各一句"]]
+    T(p, [[120, 22, "题干里有", "sk-soft"], [330, 22, "是哪种题", "sk-soft"], [546, 22, "去哪里看", "sk-soft"]])
+    R.forEach(([a, b, c], i) => { const y = 34 + i * 42; box(p, 14, y, 212, 32, ""); p.text(120, y + 22, a); p.ink(arrow([232, y + 16], [252, y + 14], [270, y + 16]), "sk-b"); box(p, 278, y, 104, 32, i % 2 ? "b" : "a"); p.text(330, y + 22, b, "sk-strong"); p.ink(arrow([388, y + 16], [416, y + 14], [440, y + 16]), "sk-a"); p.text(546, y + 22, c) })
+  }],
+  "en-at-detail": page([3, 5, 4], [[1, 2, "a"]], [[1, 2, "就这句"]], ["挑好找的词", "回原文找到它", "先自己说一遍", "找换了说法的"]),
+  "en-at-infer": page([3, 6, 3], [[1, 1, "b", 180], [1, 4, "b", 210]], [[1, 1, "事实一", "sk-soft"], [1, 4, "事实二", "sk-soft"]], ["看题干说哪一段", "找两三个事实", "合起来走一小步", "选语气轻的"]),
+  "en-at-main": page([3, 4, 4, 3], [[0, 2, "a"], [1, 0, "b"], [2, 0, "b"], [3, 1, "a"]], [[0, 2, "话题"], [1, 0, "首句", "sk-soft"], [2, 0, "首句", "sk-soft"], [3, 1, "主张"]], ["放到最后做", "每段写一句话", "连成一句", "量范围和态度"]),
+  "en-at-para": page([4, 4, 4], [[0, 0, "a"], [1, 2, "a"], [2, 3, "a", 190]], [[0, 0, "总分"], [1, 2, "转折"], [2, 3, "分总"]], ["看这段怎么写", "找到中心句", "没有就概括", "每句都要管住"]),
+  "en-at-example": page([3, 6, 3], [[1, 0, "a"], [1, 2, "b"], [1, 3, "b"], [1, 4, "b"]], [[1, 0, "观点"], [1, 3, "例子", "sk-soft"]], ["圈出例子边界", "往前看一句", "不行再看后面", "例子细节不选"]),
+  "en-at-attitude": page([4, 5, 3], [[0, 1, "b", 200], [1, 1, "a"], [2, 1, "a"]], [[0, 1, "先让步", "sk-soft"], [1, 1, "But"], [2, 1, "建议"]], ["谁对什么", "圈评价的词", "看转折后面", "选一个词"]),
+  "en-at-word": page([3, 7, 3], [[1, 1, "b"], [1, 3, "a", 90], [1, 5, "b"]], [[1, 1, "前一句", "sk-soft"], [1, 3, "盖住"], [1, 5, "后一句", "sk-soft"]], ["盖住这个词", "读前后两句", "自己填中文", "代回去再读"]),
+  // 七选五：空在段首、段中、段尾
+  "en-gap": [660, 250, (p) => {
+    ;[["段首", 0, "中心句", "看后面几句"], ["段中", 2, "过渡或解释", "前后都要扣上"], ["段尾", 4, "总结或引出下段", "把前面收起来"]].forEach(([a, k, b, c], i) => { const x = 14 + i * 216; p.text(x + 100, 26, `空在${a}`, "sk-strong"); p.ink(rect(x, 40, 200, 128)); for (let j = 0; j < 5; j++) { const y = 60 + j * 22; if (j === k) { p.wash(block(x + 14, y - 9, 172, 18), "a"); p.ink(rect(x + 12, y - 10, 176, 20), "sk-a") } else p.ink(line(x + 14, y, x + (j === 4 ? 130 : 186), y), "sk-soft") } p.text(x + 100, 198, b, "sk-note"); p.text(x + 100, 226, c, "sk-soft") })
+  }],
+  // 完形：看四个选项是什么词
+  "en-blank": [660, 300, (p) => {
+    p.wash(block(18, 124, 116, 52), "a"); p.ink(rect(16, 122, 120, 56)); p.text(76, 146, "四个选项", "sk-strong"); p.text(76, 168, "是什么词？", "sk-strong")
+    ;[["however、so、if", "逻辑", "两句话顺着还是掉头"], ["to、of、with、up", "搭配", "左右两个小词"], ["长得像或意思近", "辨析", "对象，再看程度"], ["四个都不相干", "复现", "前后各看两句"], ["it、did、which", "语法", "单复数和时态"]].forEach(([a, b, c], i) => { const y = 14 + i * 57; p.ink(arrow([140, 150], [158, (150 + y + 22) / 2], [178, y + 22]), "sk-b"); p.ink(rect(184, y, 164, 44)); p.text(266, y + 28, a); box(p, 364, y, 74, 44, i % 2 ? "b" : "a"); p.text(401, y + 28, b, "sk-strong"); p.text(550, y + 28, c) })
+  }],
   // 四个阶段，一路往上
   "en-route": [660, 300, (p) => {
     const S = [[96, 226, "打地基", "单词、长难句"], [252, 176, "精读真题", "阅读为主"], [412, 122, "限时和专项", "写作、翻译"], [556, 66, "整卷模考", "3 小时一套"]]
@@ -24,7 +58,7 @@ export const englishFigures = {
     ;[["完形", 15], ["阅读四篇", 75], ["新题型", 20], ["翻译", 20], ["小作文", 15], ["大作文", 30], ["", 5]].forEach(([n, m], i) => { const w = m * 3.5; if (n) p.wash(block(x + 2, 43, w - 5, 60), i % 2 ? "a" : "b"); p.ink(rect(x, 40, w - 2, 66)); p.text(x + w / 2 - 1, 32, m, "sk-strong"); if (m >= 20) p.text(x + w / 2 - 1, 80, n); else if (n) T(p, [...n].map((c, j) => [x + w / 2 - 1, 62 + j * 18 + (n.length === 2 ? 8 : 0), c])); x += w })
     p.text(330, 136, "单位：分钟，一共 180", "sk-soft"); p.text(330, 160, "最后 5 分钟只检查答题卡", "sk-note")
   }],
-  // 熟词生义
+  // 熟词僻义
   "en-poly": [660, 220, (p) => {
     ;[["address", "地址", "处理（问题）"], ["discipline", "纪律", "学科"], ["novel", "小说", "新颖的"]].forEach(([w, a, b], i) => { const y = 12 + i * 66; box(p, 20, y, 150, 46, "b"); p.text(95, y + 30, w, "sk-strong"); p.ink(line(172, y + 23, 214, y + 23)); p.text(262, y + 29, a, "sk-soft"); p.ink(line(226, y + 24, 298, y + 22), "sk-b"); p.ink(arrow([310, y + 23], [372, y + 20], [434, y + 23]), "sk-a"); box(p, 442, y, 190, 46, "a", "sk-a"); p.text(537, y + 30, b, "sk-strong") })
     p.text(330, 216, "越熟的词越要看上下文", "sk-note")
@@ -123,8 +157,12 @@ export const englishFigures = {
   }],
 }
 
-// 考研英语七组的小图（88 × 64），顺序和 scripts/topics.mjs 里的 groups 一致；「单词、阅读、翻译和完形、写作」四张沿用原来的
+// 考研英语九组的小图（88 × 64），顺序和 scripts/topics.mjs 里的 groups 一致；「单词、阅读、翻译和完形、写作」四张沿用原来的
 export const englishGroups = {
+  // 词表：一本翻开的小册子，几行打了勾
+  book: (p) => { p.wash(block(10, 9, 33, 44), "b"); p.ink(poly([44, 12], [10, 8], [10, 52], [44, 57], [78, 52], [78, 8], [44, 12]) + line(44, 12, 44, 57)); p.ink(line(17, 20, 36, 22) + line(17, 31, 36, 33) + line(17, 42, 36, 44)); p.ink(poly([52, 21], [56, 26], [63, 16]) + poly([52, 38], [56, 43], [63, 33]), "sk-a") },
+  // 阅读题型：一个题干，分到三种里
+  find: (p) => { p.wash(block(8, 23, 24, 20), "a"); p.ink(rect(7, 22, 25, 21)); p.text(19, 39, "?", "sk-strong"); p.ink(arrow([34, 32], [42, 22], [52, 13]) + arrow([34, 33], [43, 33], [52, 33]) + arrow([34, 34], [42, 44], [52, 53]), "sk-b"); p.wash(block(55, 27, 24, 11), "b"); p.ink(rect(54, 6, 25, 13) + rect(54, 26, 25, 13) + rect(54, 46, 25, 13)) },
   // 长难句：一长条，剪掉中间
   sentence: (p) => { p.wash(block(9, 34, 20, 14), "a"); p.wash(block(60, 34, 20, 14), "a"); p.ink(rect(8, 33, 72, 16)); p.ink(line(30, 33, 30, 49) + line(58, 33, 58, 49)); p.ink(curve([31, 30], [44, 12], [57, 30]), "sk-a"); p.ink(line(36, 41, 53, 41), "sk-b") },
   // 新题型：四段错开，箭头排好

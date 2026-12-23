@@ -1,9 +1,15 @@
 // 考研英语练习的自查：改了卡片、文章或题目之后跑一遍 node scripts/check-english.mjs
 import fs from "node:fs"
 import { decks, probe } from "../quartz/static/night-english-cards.js"
-import { clozes, matches, readings, sections, sentences, stages, translations } from "../quartz/static/night-english-tasks.js"
-import { walks } from "../quartz/static/night-english-walks.js"
+import { clozes as mainClozes, matches, readings as mainReadings, sections, sentences, stages, translations } from "../quartz/static/night-english-tasks.js"
+import { walks as mainWalks } from "../quartz/static/night-english-walks.js"
+import { kindLines, sorts, typeReadings, typeWalks } from "../quartz/static/night-english-types.js"
+import * as lists from "../quartz/static/night-english-lists.js"
+import * as high from "../quartz/static/night-english-words.js"
+import * as rest from "../quartz/static/night-english-words-rest.js"
 
+const typed = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => ["t" + k, v]))
+const walks = { ...mainWalks, ...typed(typeWalks) }, readings = { ...mainReadings, ...typed(typeReadings) }, clozes = { ...mainClozes, kinds: kindLines }
 const bad = []
 const must = (ok, msg) => ok || bad.push(msg)
 const count = (s) => (s.match(/[A-Za-z]+(?:['-][A-Za-z]+)*|\d[\d.,]*%?/g) ?? []).length
@@ -25,7 +31,7 @@ for (const [n, r] of Object.entries(readings)) {
   const text = flat(r.text.join(" "))
   console.log(`阅读 ${n}：${count(r.text.join(" "))} 词，答案 ${r.qs.map((q) => "ABCD"[q.a]).join("")}`)
   r.qs.forEach((q, i) => {
-    must(q.o.length === 4 && q.why.length === 4 && q.at <= r.text.length, `${n} 第 ${i + 1} 题缺选项或解释`)
+    must(q.o.length === 4 && q.why.length === 4 && q.at <= r.text.length && q.a < 4 && new Set(q.o).size === 4, `${n} 第 ${i + 1} 题缺选项或解释`)
     // 解释里引的英文，必须真的在文章或题目里（省略号隔开的分段查）
     const all = text + " " + flat(q.q + " " + q.o.join(" "))
     for (const w of q.why) for (const bit of w.split(/\.\.\.|[^\x00-\x7f]+/)) if (count(bit) > 2) must(all.includes(flat(bit)), `${n} 第 ${i + 1} 题引文不在原文里：${bit.trim()}`)
@@ -64,6 +70,25 @@ for (const [n, m] of Object.entries(matches)) {
 for (const t of translations) must(t.cut.join(" ") === t.en && t.pts.length === 4, `翻译切分和原句不一致：${t.en.slice(0, 30)}`)
 must(sections.reduce((n, s) => n + s[1], 0) === 100 && sections.reduce((n, s) => n + s[4], 0) === 80, "分项加起来不是 100 和 80")
 console.log(`2021 年平均合计 ${sections.reduce((n, s) => n + s[3], 0).toFixed(2)}，总时数 ${stages.reduce((n, s) => n + s[1], 0)}`)
+// 单词本：行的格式、有没有重复，五张词表合起来正好是大纲的 5532 个
+const rowsOf = (t) => t.split("\n").filter((l) => l[0] !== "#").map((l) => l.split("|"))
+const whole = [high.hot, high.warm, rest.more, rest.base, rest.rest].flatMap(rowsOf)
+must(whole.length === 5532 && new Set(whole.map((r) => r[0])).size === 5532, `大纲词 ${whole.length} 个，或有重复`)
+for (const r of whole) must(r.length === 3 && r[0] && r[2], `词表这一行不完整：${r.join("|")}`)
+for (const [k, n] of [["poly", 5], ["phrase", 2], ["same", 3], ["link", 2]]) {
+  const rows = rowsOf(lists[k])
+  must(rows.every((r) => r.length === n && r.every(Boolean)), `${k} 有不完整的行：${rows.find((r) => r.length !== n || !r.every(Boolean))}`)
+  must(new Set(rows.map((r) => r[0])).size === rows.length, `${k} 有重复`)
+  console.log(`${k}：${rows.length} 条`)
+}
+for (const [w, , , eg] of rowsOf(lists.poly)) must(w.includes(" ") || flat(eg).split(" ").some((x) => x.startsWith(w.slice(0, Math.max(2, w.length - 2)).toLowerCase())) || /^(sit|bear|hold|sink|wind|lie|fall|man|means|be)$/.test(w), `熟词僻义 ${w} 的例子里没有这个词：${eg}`)
+for (const [k, s] of Object.entries(sorts)) {
+  must(s.q.every((x) => x.length === 3 && x[1] < s.t.length && x[2]) && new Set(s.q.map((x) => x[1])).size === s.t.length, `认题型 ${k} 不完整`)
+  console.log(`认题型 ${k}：${s.q.length} 个`)
+}
+// 页面上写的个数要和词表一样
+const note = (f) => fs.readFileSync(new URL("./starters/kaoyan/english/" + encodeURIComponent(f) + ".md", import.meta.url), "utf8")
+for (const [f, n] of [["高频词", rowsOf(high.hot).length + rowsOf(high.warm).length], ["真题里的其余词", rowsOf(rest.more).length], ["大纲剩下的词", rowsOf(rest.base).length + rowsOf(rest.rest).length], ["熟词僻义", rowsOf(lists.poly).length], ["高频词组", rowsOf(lists.phrase).length], ["同义替换", rowsOf(lists.same).length], ["逻辑词", rowsOf(lists.link).length]]) must(note(f).includes(` ${n} `), `「${f}」页上的个数不是 ${n}`)
 // 范文字数
 const dir = new URL("./starters/kaoyan/english/", import.meta.url)
 for (const [f, lo, hi] of [["小作文.md", 90, 130], ["大作文.md", 160, 200]])

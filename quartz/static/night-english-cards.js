@@ -19,7 +19,7 @@ export const probe = [
 
 // 每张卡：正面（** ** 里是要想的词）、背面、句子的意思
 export const decks = {
-  // 熟词生义
+  // 熟词僻义
   poly: [
     ["The new law does not **address** the real cause of the housing shortage.", "v. 处理，解决（问题）", "新法律没有解决住房短缺的真正原因。"],
     ["She found a **novel** way to teach grammar through songs.", "a. 新颖的", "她找到了用歌曲教语法的新方法。"],

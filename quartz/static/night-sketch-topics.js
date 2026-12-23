@@ -70,9 +70,11 @@ export const groupArt = {
   "kaoyan/english": [
     // 单词：一叠单词卡
     (p) => { p.wash(block(26, 22, 46, 30), "b"); p.ink(line(20, 12, 62, 12) + line(22, 17, 66, 17)); p.ink(rect(22, 22, 48, 32)); p.text(46, 44, "word"); p.ink(line(30, 49, 62, 49), "sk-a") },
+    englishGroups.book,
     englishGroups.sentence,
     // 阅读：放大镜看一段话
     (p) => { p.ink(line(10, 12, 60, 12) + line(10, 22, 34, 22) + line(10, 32, 30, 32) + line(10, 42, 34, 42) + line(10, 52, 52, 52)); p.wash(disc(54, 30, 15), "b"); p.ink(oval(54, 30, 16)); p.ink(line(66, 42, 78, 55), "sk-bold"); p.ink(line(45, 27, 63, 27) + line(47, 34, 60, 34), "sk-a") },
+    englishGroups.find,
     englishGroups.order,
     // 翻译和完形：A 换成 文
     (p) => { p.wash(block(9, 10, 28, 28), "a"); p.ink(rect(8, 8, 28, 28)); p.text(22, 28, "A"); p.ink(rect(52, 28, 28, 28)); p.text(66, 48, "文"); p.ink(arrow([42, 14], [60, 12], [66, 22]) + arrow([46, 50], [26, 54], [22, 42]), "sk-b") },
