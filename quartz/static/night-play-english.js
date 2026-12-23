@@ -1,8 +1,10 @@
-// 考研英语笔记里能动手的部分：配分、排周数、词汇摸底、卡片、拆句、阅读、完形、新题型、翻译、作文自查、过关清单。
-// 笔记里写 {{play:en-cards-poly}} 这样的一行；en- 后面是种类，再后面是用哪一组内容。内容在 night-english-cards.js 和 night-english-tasks.js。
-// 进度只存在自己的浏览器里（localStorage 的 en: 开头几项），作文和译文不保存也不上传。
+// 考研英语笔记里能动手的部分：配分、排周数、词汇摸底、卡片、拆句、带做、阅读、完形、新题型、翻译、作文自查、过关清单。
+// 笔记里写 {{play:en-cards-poly}} 这样的一行；en- 后面是种类，再后面是用哪一组内容。内容在 night-english-cards.js、night-english-tasks.js 和 night-english-walks.js。
+// 进度只存在自己的浏览器里（localStorage 的 en: 开头几项），带写作文的草稿也只存在这里；都不上传。
 import { decks, pool, probe } from "./night-english-cards.js"
-import { cloze, matches, readings, sections, sentences, stages, translations } from "./night-english-tasks.js"
+import { clozes, matches, readings, sections, sentences, stages, translations } from "./night-english-tasks.js"
+import { walks } from "./night-english-walks.js"
+import { fig } from "./night-sketch-topics.js"
 
 const $ = (s, p) => p.querySelector(s)
 const all = (s, p) => [...p.querySelectorAll(s)]
@@ -35,6 +37,31 @@ const onAct = (box, run) =>
     if (b && !b.disabled) run(b.dataset.a, b)
   })
 const abcd = "ABCDEFG"
+
+// 作文自查：只看得出数得清的问题
+const links = /\b(however|therefore|moreover|instead|besides|yet|thus|meanwhile|nevertheless|otherwise|in addition|for example|for instance|as a result|in contrast|by contrast|on the other hand|to begin with|more importantly|above all|after all|in my view|first|second|finally|although|while|whereas|because|since|not only|then|so|if)\b/gi
+const dull = /\b(more and more|a lot of|lots of|very|good|bad|things?|i think|with the development of|as we all know|every coin has two sides)\b/gi
+const small = new Set("the a an and or but of to in on at for from by with as is are was were be been it its this that these those they them their we our us you your he she his her i my me not no do does did have has had can could will would should may might than then so if who which what when where how there here one all more most some any only also into about over up out".split(" "))
+function essayNotes(raw, aim, lo, hi) {
+  const text = raw.replace(/[’‘]/g, "'")
+  const words = text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*|\d[\d.,]*%?/g) ?? [], n = words.length
+  if (!n) return ""
+  const lens = text.split(/(?<=[.!?])\s+|\n+/).map((s) => (s.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g) ?? []).length).filter((x) => x > 3)
+  const tally = {}
+  for (const w of words.map((w) => w.toLowerCase())) if (w.length > 3 && !small.has(w)) tally[w] = (tally[w] ?? 0) + 1
+  const often = Object.entries(tally).filter(([, c]) => c >= 6).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w} ${c} 次`)
+  const uniq = (re) => [...new Set((text.match(re) ?? []).map((s) => s.toLowerCase()))]
+  const short = uniq(/\b[a-z]+n't\b|\b(?:i'm|i've|i'd|i'll|it's|that's|there's|let's|we're|they're|you're|we've|can't)\b/gi), flat = uniq(dull), joins = uniq(links)
+  const line = (ok, t) => `<li class="${ok ? "yes" : "no"}">${t}</li>`
+  return [
+    line(n >= lo && n <= hi, `<b>${n} 词</b>，${n < lo ? `还差 ${lo - n} 词` : n > hi ? `多了 ${n - hi} 词，删掉重复的` : aim === 100 ? "小作文约 100 词，够了" : "在 160 到 200 之间"}`),
+    lens.length ? line(Math.max(...lens) <= 40, `平均每句 ${Math.round(lens.reduce((a, b) => a + b, 0) / lens.length)} 词，最长 ${Math.max(...lens)} 词${Math.max(...lens) > 40 ? "，太长的那句容易出错" : ""}`) : "",
+    line(joins.length >= (aim === 100 ? 2 : 4), `衔接词 ${joins.length} 种${joins.length ? "：" + joins.join("、") : ""}`),
+    often.length ? line(false, `重复较多：${often.join("、")}`) : line(true, "没有反复用的实词"),
+    flat.length ? line(false, `可以换掉：${flat.join("、")}`) : "",
+    short.length ? line(false, `缩写要写全：${short.join("、")}`) : "",
+  ].join("")
+}
 
 const kinds = {
   // 每一部分拿几分，加起来是多少
@@ -206,11 +233,12 @@ const kinds = {
   },
 
   // 完形：每个空一个下拉框
-  cloze(box) {
+  cloze(box, name) {
+    const it = clozes[name]
     let picks
     const show = () => {
-      picks = cloze.q.map(([o]) => shuffle(o))
-      box.innerHTML = `<div class="en-text en-cloze" lang="en">${cloze.text.map((t) => `<p>${esc(t).replace(/\{(\d+)\}/g, (m, n) => `<label class="en-gap"><span>${n}</span><select data-n="${n}" aria-label="第 ${n} 空"><option value=""></option>${picks[n - 1].map((o) => `<option>${o}</option>`).join("")}</select></label>`)}</p>`).join("")}</div><p class="np-out" role="status"></p><div class="np-bar">${button("check", "对答案")}</div>`
+      picks = it.q.map(([o]) => shuffle(o))
+      box.innerHTML = `<div class="en-text en-cloze" lang="en">${it.text.map((t) => `<p>${esc(t).replace(/\{(\d+)\}/g, (m, n) => `<label class="en-gap"><span>${n}</span><select data-n="${n}" aria-label="第 ${n} 空"><option value=""></option>${picks[n - 1].map((o) => `<option>${o}</option>`).join("")}</select></label>`)}</p>`).join("")}</div><p class="np-out" role="status"></p><div class="np-bar">${button("check", "对答案")}</div>`
     }
     onAct(box, (a) => {
       if (a === "again") return show(), box.scrollIntoView({ block: "start" })
@@ -218,13 +246,13 @@ const kinds = {
       if (left) return void ($(".np-out", box).textContent = `还有 ${left} 个空没填。`)
       let right = 0
       const notes = gaps.map((g) => {
-        const [o, why] = cloze.q[g.dataset.n - 1], ok = g.value === o[0]
+        const [o, why] = it.q[g.dataset.n - 1], ok = g.value === o[0]
         if (ok) right++
         g.disabled = true
         g.parentNode.classList.add(ok ? "yes" : "no")
         return `<li class="${ok ? "yes" : "no"}"><b lang="en">${o[0]}</b> ${ok ? "" : `你选了 <span lang="en">${esc(g.value)}</span>。`}${why}</li>`
       })
-      $(".np-out", box).innerHTML = `对了 <b>${right}</b> 个，折合 ${right / 2} 分（满分 10 分）。`
+      $(".np-out", box).innerHTML = `对了 <b>${right}</b> 个，共 ${gaps.length} 个${it.lines ? "" : `，折合 ${right / 2} 分（满分 10 分）`}。`
       $(".np-bar", box).innerHTML = button("again", "重做")
       $(".np-out", box).insertAdjacentHTML("afterend", `<details class="en-more" open><summary>每个空为什么这样选</summary><ol>${notes.join("")}</ol></details>`)
     })
@@ -281,33 +309,71 @@ const kinds = {
     box.addEventListener("change", total)
   },
 
-  // 作文自查：只看得出数得清的问题
+  // 作文自查
   check(box) {
-    const links = /\b(however|therefore|moreover|instead|besides|yet|thus|meanwhile|nevertheless|otherwise|in addition|for example|for instance|as a result|in contrast|by contrast|on the other hand|to begin with|more importantly|above all|after all|in my view|first|second|finally|although|while|whereas|because|since)\b/gi
-    const dull = /\b(more and more|a lot of|lots of|very|good|bad|things?|i think|with the development of|as we all know|every coin has two sides)\b/gi
-    const small = new Set("the a an and or but of to in on at for from by with as is are was were be been it its this that these those they them their we our us you your he she his her i my me not no do does did have has had can could will would should may might than then so if who which what when where how there here one all more most some any only also into about over up out".split(" "))
     box.innerHTML = `<fieldset><label class="np-pick"><input type="radio" name="en-kind" value="100,90,130" checked>小作文</label><label class="np-pick"><input type="radio" name="en-kind" value="180,160,200">大作文</label></fieldset><textarea rows="10" lang="en" spellcheck="false" aria-label="把作文贴在这里" placeholder="Dear Paul, ..."></textarea><ul class="en-notes" role="status"></ul>`
-    const show = () => {
-      const [aim, lo, hi] = $("[name=en-kind]:checked", box).value.split(",").map(Number), text = $("textarea", box).value.replace(/[’‘]/g, "'")
-      const words = text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*|\d[\d.,]*%?/g) ?? [], n = words.length
-      if (!n) return void ($(".en-notes", box).innerHTML = "")
-      const lens = text.split(/(?<=[.!?])\s+|\n+/).map((s) => (s.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g) ?? []).length).filter((x) => x > 3)
-      const tally = {}
-      for (const w of words.map((w) => w.toLowerCase())) if (w.length > 3 && !small.has(w)) tally[w] = (tally[w] ?? 0) + 1
-      const often = Object.entries(tally).filter(([, c]) => c >= 5).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w} ${c} 次`)
-      const uniq = (re) => [...new Set((text.match(re) ?? []).map((s) => s.toLowerCase()))]
-      const short = uniq(/\b[a-z]+n't\b|\b(?:i'm|i've|i'd|i'll|it's|that's|there's|let's|we're|they're|you're|we've|can't)\b/gi), flat = uniq(dull), joins = uniq(links)
-      const line = (ok, t) => `<li class="${ok ? "yes" : "no"}">${t}</li>`
-      $(".en-notes", box).innerHTML = [
-        line(n >= lo && n <= hi, `<b>${n} 词</b>，${n < lo ? `还差 ${lo - n} 词` : n > hi ? `多了 ${n - hi} 词，删掉重复的` : aim === 100 ? "小作文约 100 词，够了" : "在 160 到 200 之间"}`),
-        lens.length ? line(Math.max(...lens) <= 40, `平均每句 ${Math.round(lens.reduce((a, b) => a + b, 0) / lens.length)} 词，最长 ${Math.max(...lens)} 词${Math.max(...lens) > 40 ? "，太长的那句容易出错" : ""}`) : "",
-        line(joins.length >= (aim === 100 ? 2 : 4), `衔接词 ${joins.length} 种${joins.length ? "：" + joins.join("、") : ""}`),
-        often.length ? line(false, `重复较多：${often.join("、")}`) : line(true, "没有反复用的实词"),
-        flat.length ? line(false, `可以换掉：${flat.join("、")}`) : "",
-        short.length ? line(false, `缩写要写全：${short.join("、")}`) : "",
-      ].join("")
+    box.addEventListener("input", () => ($(".en-notes", box).innerHTML = essayNotes($("textarea", box).value, ...$("[name=en-kind]:checked", box).value.split(",").map(Number))))
+  },
+
+  // 带做：一步一步来，先想、先选或先写，再看讲解
+  walk(box, name) {
+    const it = walks[name], steps = it.steps, key = "walk-" + name
+    const picked = new Map(), drafts = load("draft-" + name, {}), shown = new Set()
+    let at = Math.min(load(key, 0), steps.length - 1)
+    const sizes = it.kind === "small" ? [100, 90, 130] : [180, 160, 200]
+    // 做过的空填上答案，还没做的留着编号
+    const fills = () => Object.fromEntries(steps.filter((s, i) => s.n && (i < at || (i === at && picked.has(i)))).map((s) => [s.n, s.ask.o[s.ask.a]]))
+    const mark = (t, hi = []) => {
+      let h = esc(t)
+      // 要划的句子里可能有已经填上的空，所以先划线再填空
+      for (const w of hi) h = h.replace(esc(w), (m) => `<mark>${m}</mark>`)
+      const done = fills(), now = steps[at].n
+      return h.replace(/\{(\d+)\}/g, (m, n) => (done[n] ? `<b class="en-in">${done[n]}</b>` : `<b class="en-hole${+n === now ? " now" : ""}">${n}</b>`))
     }
-    box.addEventListener("input", show)
+    const say = (s) =>
+      s.split("\n\n").map((b) => {
+        const rows = b.split("\n"), items = rows.filter((l) => /^\d\. /.test(l))
+        return items.length > 1 ? `${rows[0] === items[0] ? "" : `<p>${rich(rows[0])}</p>`}<ol>${items.map((l) => `<li>${rich(l.slice(3))}</li>`).join("")}</ol>` : `<p>${rich(b)}</p>`
+      }).join("")
+    // 合成一篇：前面几段改过才重新合，否则留着在这一步改过的样子
+    const whole = () => {
+      const joined = steps.map((s, i) => (s.write ? (drafts[i] ?? "").trim() : "")).filter(Boolean).join("\n\n")
+      if (drafts.from !== joined) (drafts.from = joined), (drafts.all = joined), save("draft-" + name, drafts)
+      return drafts.all ?? ""
+    }
+    const show = (jump) => {
+      const s = steps[at], open = !(s.ask || s.write) || picked.has(at) || shown.has(at), one = s.x !== undefined
+      const text = one ? `<p>${mark(s.x, s.hi)}</p>` : (s.p ?? []).map((n) => `<p>${mark(it.text[n - 1], s.hi)}</p>`).join("")
+      const ask = s.ask && `<fieldset class="en-ask"><legend>${esc(s.ask.q)}</legend>${s.ask.o.map((o, j) => {
+        const mine = picked.get(at)
+        return `<button type="button" data-a="pick" data-j="${j}"${open ? " disabled" : ""} class="${open ? (j === s.ask.a ? "yes" : j === mine ? "no" : "") : ""}"><span>${abcd[j]}. ${esc(o)}</span>${open ? `<small>${rich(s.ask.why[j])}</small>` : ""}</button>`
+      }).join("")}</fieldset>`
+      const write = s.write && `<textarea rows="${it.kind === "small" ? 4 : 6}" lang="en" spellcheck="false" data-k="${at}" aria-label="${s.t}">${esc(drafts[at] ?? "")}</textarea>${open ? `<div class="en-model"><p lang="en">${esc(s.write.model).replace(/\n/g, "<br>")}</p><ul>${s.write.pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>` : ""}`
+      const check = s.check && `<textarea rows="14" lang="en" spellcheck="false" data-k="all" aria-label="合在一起的作文">${esc(whole())}</textarea><ul class="en-notes" role="status">${essayNotes(whole(), ...sizes)}</ul>`
+      box.innerHTML = `<p class="np-count">${at + 1} / ${steps.length}</p><h4 class="en-step" tabindex="-1">${s.t}</h4>${it.task && (at === 0 || s.write) ? `<p class="en-task">${it.task}</p>` : ""}${it.fig && !s.check ? `<div class="tp-fig">${fig(it.fig)}</div>` : ""}${text ? `<div class="en-text en-part" lang="en">${text}</div>` : ""}<div class="en-say">${say(s.say)}</div>${ask || write || check || ""}<div class="np-bar">${at ? button("prev", "上一步") : ""}${s.write && !open ? button("model", "看参考写法") : ""}${s.ask && !open ? "" : at < steps.length - 1 ? button("next", "下一步") : button("again", "从头再走一遍")}</div>`
+      save(key, steps[at].ask && open && at === steps.length - 1 ? 0 : at) // 最后一题答完，下次从头开始
+      if (!jump) return
+      box.scrollIntoView({ block: "start" })
+      $(".en-step", box).focus({ preventScroll: true })
+    }
+    onAct(box, (a, b) => {
+      if (a === "pick" || a === "model") {
+        a === "pick" ? picked.set(at, +b.dataset.j) : shown.add(at)
+        show()
+        return $(".np-bar button:last-child", box).focus({ preventScroll: true })
+      }
+      if (a === "again") picked.clear(), shown.clear()
+      at = a === "again" ? 0 : at + (a === "next" ? 1 : -1)
+      show(true)
+    })
+    box.addEventListener("input", (e) => {
+      const k = e.target.dataset.k
+      if (!k) return
+      drafts[k] = e.target.value
+      save("draft-" + name, drafts)
+      if (k === "all") $(".en-notes", box).innerHTML = essayNotes(e.target.value, ...sizes)
+    })
+    show()
   },
 
   // 四个阶段的过关清单

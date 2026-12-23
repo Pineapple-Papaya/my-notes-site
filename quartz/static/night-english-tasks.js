@@ -55,10 +55,28 @@ export const readings = {
       { q: "Which of the following would the author most probably agree with?", o: ["The drawer problem will be solved by better filing.", "Registration should be made voluntary for young scientists.", "New rules will achieve little unless careers also reward negative results.", "Confirming that something does not work is a waste of time."], a: 2, at: 5, why: ["和原文相反：not a flaw in the filing system。", "无中生有。", "对应 Until those who hire and fund are prepared to count a careful \"no\" as an achievement, better rules will be ... evaded in spirit。", "和原文相反：作者说这样做 served the field well。"] },
     ],
   },
+  three: {
+    level: "第三篇：照刚才的步骤，自己走一遍",
+    text: [
+      "Ask a taxi driver of the old school how to cross the city and he will close his eyes before he answers. He is not being rude. He is looking at a map that exists nowhere but in his head, built up street by street over years of wrong turns. His younger colleague, guided by a voice from the dashboard, may well arrive sooner. The two of them have made the same journey, but only one could make it again without help.",
+      "It is tempting to conclude that navigation software is making us stupid. The charge is an old one; it was brought against the printed map, and before that against writing itself. In one sense it is plainly false. A skill that is no longer needed is not a faculty that has decayed, and nobody mourns the lost art of lighting a fire with two sticks. If satellites can be trusted to remember the streets, the mind is free to attend to other things.",
+      "The trouble is that finding one's way was never only about arriving. Someone who studies a map must decide what matters: which bridge, which church tower, which side of the river. Such decisions tie places to one another, and it is these ties, rather than the places themselves, that make a city feel like a whole. A traveller who merely obeys instructions sees a series of corners. Drop her a mile from home with a dead battery, and she may find that she has lived for years in a town she has never met.",
+      "None of this is an argument for throwing the telephone into the river. What daily life suggests is something more modest: a tool that gives answers should sometimes be asked for less. A few designers have begun to build programs that show the whole route first and then fall silent, speaking up only when the user has gone badly astray. Early users grumbled. Most of them, after a month, had stopped looking at the screen.",
+      "The same choice awaits us with every machine that offers to think on our behalf. The question is not whether it does the job better than we do, since it usually will. The question is whether doing the job was teaching us something we still want to know.",
+    ],
+    qs: [
+      { q: "The old taxi driver closes his eyes because he", o: ["does not want to talk to passengers.", "is recalling a route from memory.", "distrusts his younger colleague.", "has taken too many wrong turns."], a: 1, at: 1, why: ["说反了：原文说 He is not being rude。", "对应 looking at a map that exists nowhere but in his head。", "无中生有：两人只是拿来对比。", "张冠李戴：years of wrong turns 是他记住路的过程，不是闭眼的原因。"] },
+      { q: "The author mentions lighting a fire with two sticks to suggest that", o: ["giving up an unnecessary skill does not mean the mind has weakened.", "old skills should be taught in schools.", "satellites are less reliable than maps.", "writing has damaged human memory."], a: 0, at: 2, why: ["例证题，看例子前面的观点：A skill that is no longer needed is not a faculty that has decayed。", "无中生有。", "说反了：这里假设 satellites can be trusted。", "这是别人的指责，作者说 plainly false。"] },
+      { q: "By saying that a traveller \"sees a series of corners\" (Paragraph 3), the author means that she", o: ["drives too fast to notice the buildings.", "prefers small streets to main roads.", "has never owned a printed map.", "fails to see how places are connected."], a: 3, at: 3, why: ["无中生有。", "望文生义：corners 不是说她爱走小路。", "无中生有：说的是照着指令走。", "前一句说把地方连起来的是 these ties；只看到一个个路口，就是没有看到联系。"] },
+      { q: "The programs described in Paragraph 4 are designed to", o: ["shorten the journey as much as possible.", "correct every small mistake at once.", "let users find their own way whenever they can.", "take the place of printed maps."], a: 2, at: 4, why: ["无中生有：没有说更快。", "说反了：speaking up only when the user has gone badly astray。", "先给全图，然后 fall silent，让人自己认路。", "无中生有。"] },
+      { q: "The text is mainly concerned with", o: ["the history of map-making.", "what we may lose when tools do our thinking for us.", "why taxi drivers are losing their jobs.", "how to choose a navigation program."], a: 1, at: 5, why: ["以偏概全：只在第 2 段提了一句。", "末段从导航推到 every machine that offers to think on our behalf，落点是 teaching us something we still want to know。", "无中生有：没有说丢工作。", "以偏概全：第 4 段只是举例。"] },
+    ],
+  },
 }
 
-// 完形：正文里 {n} 是第 n 空；每空 [正确, 另外三个], 解释
-export const cloze = {
+// 选词填空：正文里 {n} 是第 n 空；每空 [正确, 另外三个], 解释。one、two 是整篇完形，near 是近义词单句
+export const clozes = {
+ one: {
   text: [
     "Few people would describe boredom as a gift. We treat it as a gap to be {1}, and modern life supplies the filling with remarkable {2}. A phone will turn any empty minute {3} something to look at. {4} a growing number of psychologists suspect that something is lost when every pause is {5} so quickly.",
     "Boredom, they argue, is best {6} as a signal. Just as hunger tells us that the body {7} food, boredom tells us that what we are doing has {8} to hold our attention. The feeling is unpleasant {9} a reason: it pushes us to look for something better. If we {10} the signal the moment it sounds, we may never ask what it was {11} to.",
@@ -88,6 +106,73 @@ export const cloze = {
     [["rather", "otherwise", "hardly", "seldom"], "前面说“不是在为无聊辩护”，这里说“其实是”：the point is rather that。"],
     [["lead", "cost", "owe", "last"], "see where your thoughts lead：看看思绪把你带到哪里。"],
   ],
+ },
+ two: {
+  text: [
+    "Things used to be mended because they were expensive. Today they are thrown away because mending them is. A kettle that costs fifteen pounds to {1} may cost forty to repair, and few people are willing to pay {2} to keep an old object than to buy a new one. {3} in hundreds of towns, volunteers now meet once a month to do exactly that, and they do it for {4}.",
+    "The idea is simple. Visitors bring along a broken lamp, a silent radio or a coat with a torn pocket, and someone who {5} how such things work sits down beside them. The visitor is not {6} to leave the object and come back later. He or she is expected to stay, hold the torch and ask {7}. The aim is {8} only to save the lamp but to pass on the skill.",
+    "Not everything can be {9}. Many modern products are glued shut, and some makers {10} to sell spare parts. When a repair fails, {11}, the evening is not wasted. Opening a machine shows how it was made, and people who have seen the inside of a cheap toaster tend to choose more {12} the next time they go shopping.",
+    "Perhaps the greatest benefit has {13} to do with objects. The meetings bring together people who would {14} never have met: a retired engineer, a student, a mother with a broken pushchair. While the glue {15}, they talk. Some regular visitors, it is said, have run {16} of broken things and now come with objects that work perfectly {17}.",
+    "It would be wrong to {18} that a few volunteers can change the way factories work. But habits change before laws do, and someone who has once brought a dead radio back to {19} will find it harder to believe that everything is made to be {20}.",
+  ],
+  q: [
+    [["replace", "repeat", "return", "refuse"], "和后面的 repair 相对：换新的 15 镑，修要 40 镑。"],
+    [["more", "less", "much", "most"], "后面有 than，用比较级；没人愿意花更多的钱留旧的。"],
+    [["Yet", "Thus", "Hence", "Likewise"], "前面说没人愿意修，后面说几百个镇上有人修，意思转折。"],
+    [["nothing", "anything", "everything", "something"], "for nothing：不要钱。volunteers 是提示。"],
+    [["knows", "asks", "forgets", "imagines"], "坐下来帮忙的，是懂行的人。"],
+    [["allowed", "afraid", "proud", "slow"], "后一句 is expected to stay 是要求留下，所以这里是“不许放下就走”。"],
+    [["questions", "permission", "money", "directions"], "目的是学会手艺，所以在旁边提问。"],
+    [["not", "ever", "just", "even"], "后面有 but，构成 not only ... but (also)。"],
+    [["saved", "sold", "found", "named"], "复现：上一段刚说 save the lamp。"],
+    [["refuse", "agree", "offer", "hope"], "这一句在讲修不了的原因：粘死了，厂家又不肯卖零件。"],
+    [["however", "therefore", "moreover", "otherwise"], "修不好，却没有白来，转折。"],
+    [["carefully", "quickly", "cheaply", "rarely"], "看过便宜货的里面，下次会挑得更仔细。"],
+    [["nothing", "much", "something", "everything"], "have nothing to do with：和……无关。后面讲的都是人，不是东西。"],
+    [["otherwise", "likewise", "therefore", "indeed"], "otherwise：要不是这样。would never have met 是虚拟语气。"],
+    [["dries", "breaks", "melts", "runs"], "等胶水干的时候聊天。"],
+    [["out", "away", "up", "down"], "run out of：用完了。坏东西都修完了。"],
+    [["well", "hard", "late", "near"], "work perfectly well：好好的，没有毛病。"],
+    [["claim", "deny", "doubt", "forget"], "后面的 But 说习惯会先变，所以前面是“说志愿者能改变工厂，就言过其实了”。"],
+    [["life", "light", "order", "sight"], "dead 的反面：bring ... back to life，让它重新能用。"],
+    [["discarded", "admired", "repaired", "shared"], "和开头的 thrown away 呼应：discard 就是扔掉。"],
+  ],
+ },
+ near: {
+  lines: true, // 一句一题，不折算成完形的分数
+  text: [
+    "The company decided to {1} the price of its tickets.",
+    "Lack of sleep can {2} the way we make decisions.",
+    "The small car is very {3}: it uses half as much petrol as the old one.",
+    "It was {4} of her to keep a copy of the contract.",
+    "The fire caused {5} damage to the roof.",
+    "The signing of the treaty was a {6} moment for both countries.",
+    "Many schools have {7} the new method.",
+    "Please {8} that all the windows are closed before you leave.",
+    "His silence seemed to {9} that he disagreed.",
+    "The {10} reason for the delay was the weather.",
+    "After the meeting they returned to their {11} offices.",
+    "A good sauce should {12} the fish, not hide its taste.",
+    "She found the letter {13} on the floor.",
+    "Do not {14} sight of the main question.",
+  ],
+  q: [
+    [["raise", "rise", "arise", "arouse"], "后面有宾语 the price，用 raise；rise 自己涨，不带宾语。"],
+    [["affect", "effect", "infect", "afford"], "affect 是动词“影响”；effect 多作名词，作动词时是“实现”。"],
+    [["economical", "economic", "economics", "economy"], "economical：省钱的；economic：经济方面的。"],
+    [["sensible", "sensitive", "sensational", "senseless"], "sensible：明智的；sensitive：敏感的。"],
+    [["considerable", "considerate", "considered", "considering"], "considerable：相当大的；considerate：体贴的。"],
+    [["historic", "historical", "historian", "history"], "historic：有历史意义的；historical：历史上的，有关历史的。"],
+    [["adopted", "adapted", "adept", "added"], "adopt：采用；adapt：改编，使适应。"],
+    [["ensure", "assure", "insure", "endure"], "ensure that：确保；assure 后面先要接人：assure him that。"],
+    [["imply", "infer", "reply", "apply"], "imply：（话里）暗示；infer：（听的人）推断。"],
+    [["principal", "principle", "principled", "prince"], "principal：主要的；principle：原则，是名词。"],
+    [["respective", "respectful", "respectable", "respected"], "respective：各自的；respectful：恭敬的；respectable：体面的。"],
+    [["complement", "compliment", "complain", "comply"], "complement：补足，相配；compliment：称赞。差一个字母。"],
+    [["lying", "laying", "laid", "lied"], "lie（躺，在）的现在分词是 lying；lay 是放，要带宾语。"],
+    [["lose", "loose", "loss", "lost"], "lose sight of：忘了，看不见；loose 是形容词“松的”。"],
+  ],
+ },
 }
 
 // 新题型：gaps 是每个空的正确选项；text 里 {n} 是空，[X] 是已经给出的段

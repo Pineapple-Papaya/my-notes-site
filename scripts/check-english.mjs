@@ -1,7 +1,8 @@
 // 考研英语练习的自查：改了卡片、文章或题目之后跑一遍 node scripts/check-english.mjs
 import fs from "node:fs"
 import { decks, probe } from "../quartz/static/night-english-cards.js"
-import { cloze, matches, readings, sections, sentences, stages, translations } from "../quartz/static/night-english-tasks.js"
+import { clozes, matches, readings, sections, sentences, stages, translations } from "../quartz/static/night-english-tasks.js"
+import { walks } from "../quartz/static/night-english-walks.js"
 
 const bad = []
 const must = (ok, msg) => ok || bad.push(msg)
@@ -31,9 +32,29 @@ for (const [n, r] of Object.entries(readings)) {
   })
 }
 const marks = (list) => list.flatMap((t) => [...t.matchAll(/\{(\d+)\}/g)].map((m) => +m[1])).join()
-must(marks(cloze.text) === cloze.q.map((_, i) => i + 1).join() && cloze.q.length === 20, "完形的空和题对不上")
-for (const [i, [o]] of cloze.q.entries()) must(new Set(o).size === 4, `完形第 ${i + 1} 空选项不对`)
-console.log(`完形：${count(cloze.text.join(" ").replace(/[{}]/g, ""))} 词`)
+for (const [k, c] of Object.entries(clozes)) {
+  must(marks(c.text) === c.q.map((_, i) => i + 1).join() && c.q.length === (c.lines ? 14 : 20), `选词 ${k} 的空和题对不上`)
+  for (const [i, [o, why]] of c.q.entries()) must(new Set(o).size === 4 && why, `选词 ${k} 第 ${i + 1} 空选项不对`)
+  console.log(`选词 ${k}：${count(c.text.join(" ").replace(/\{\d+\}/g, "x"))} 词`)
+}
+// 带做：划线的原文要真的在那一段里，答案序号和解释齐全，参考写法合起来字数合适
+for (const [k, w] of Object.entries(walks)) {
+  const filled = [], spread = [0, 0, 0, 0]
+  for (const [i, st] of w.steps.entries()) {
+    const at = `带做 ${k} 第 ${i + 1} 步`, seen = st.x ?? (st.p ?? []).map((n) => w.text[n - 1]).join("\n")
+    must(st.t && (st.say || st.check), `${at} 没有讲解`)
+    for (const h of st.hi ?? []) must(seen.includes(h), `${at} 划线不在原文里：${h}`)
+    if (st.ask) {
+      must(st.ask.o.length === st.ask.why.length && st.ask.a < st.ask.o.length && new Set(st.ask.o).size === st.ask.o.length, `${at} 选项和解释不齐`)
+      spread[st.ask.a]++
+    }
+    if (st.n) must(seen.includes(`{${st.n}}`), `${at} 那一段没有第 ${st.n} 空`), filled.push(st.n)
+  }
+  if (w.text && marks(w.text)) must(filled.sort((a, b) => a - b).join() === marks(w.text), `带做 ${k} 有空没讲到`)
+  const essay = w.steps.filter((s) => s.write).map((s) => s.write.model).join("\n\n"), n = count(essay)
+  if (essay) must(w.kind === "small" ? n >= 90 && n <= 130 : n >= 160 && n <= 200, `带做 ${k} 参考写法 ${n} 词`)
+  console.log(`带做 ${k}：${w.steps.length} 步，答案分布 ${spread.join("/")}${essay ? `，参考 ${n} 词` : ""}${w.text ? `，原文 ${count(w.text.join(" "))} 词` : ""}`)
+}
 for (const [n, m] of Object.entries(matches)) {
   const L = Object.keys(m.options), ans = Object.values(m.gaps).map((g) => g[0])
   must(marks(m.text ?? m.flow) === "41,42,43,44,45" && L.length === 7 && new Set(ans).size === 5 && ans.every((a) => L.includes(a)), `新题型 ${n} 对不上`)

@@ -167,4 +167,23 @@ export const decks = {
     ["This is good for our health and it is good for our mind.", "This **benefits both body and mind**.", "两句合成一句，字更少"],
     ["In a word, we must do something now.", "**What is needed now is** not another report **but** action.", "What 从句作主语，加 not...but"],
   ],
+  // 常见错句：正面是错的，粗体是出错的地方
+  fix: [
+    ["**There are** many people **like** reading.", "Many people **like** reading.", "一句话两个谓语。要么去掉 There are，要么加 who：There are many people who like reading."],
+    ["The number of students **are** growing.", "The number of students **is** growing.", "主语是 the number，用单数；a number of students 才用复数"],
+    ["**Although** he was tired, **but** he went on.", "**Although** he was tired, he went on.", "although 和 but 只留一个"],
+    ["**Because of he was ill**, he stayed at home.", "**Because he was ill**, he stayed at home.", "because of 后面接名词：because of his illness"],
+    ["I **very like** this book.", "I like this book **very much**.", "very 不能直接修饰动词"],
+    ["He **suggested me to take** the course.", "He **suggested that I take** the course.", "suggest 后面不接 sb to do；从句里用动词原形"],
+    ["The **price** is very **expensive**.", "The price is very **high**.", "price 只能说 high 或 low；东西才说 expensive"],
+    ["We should **do an effort** to save water.", "We should **make an effort** to save water.", "固定搭配 make an effort"],
+    ["**In the picture shows** a man reading.", "**The picture shows** a man reading.", "in the picture 不能当主语；也可以写 In the picture, a man is reading."],
+    ["It is important for students **keep** healthy.", "It is important for students **to keep** healthy.", "It is ... for sb to do"],
+    ["**Every students have** a dream.", "**Every student has** a dream.", "every 后面用单数"],
+    ["**Not only he works** hard, but he also helps others.", "**Not only does he work** hard, but he also helps others.", "Not only 在句首，要倒装"],
+    ["Sales rose from 20% **in** 50%.", "Sales rose from 20% **to** 50%.", "from ... to ...；涨了多少用 by：rose by 30 percentage points"],
+    ["I look forward to **hear** from you.", "I look forward to **hearing** from you.", "这里的 to 是介词，后面用 -ing"],
+    ["This made me **to feel** proud.", "This made me **feel** proud.", "make sb do，不带 to"],
+    ["Students **who lives** on campus save time.", "Students **who live** on campus save time.", "who 指 students，从句动词跟着用复数"],
+  ],
 }

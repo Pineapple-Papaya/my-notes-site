@@ -756,6 +756,115 @@ html:not(.n-still) .np-no svg {
   outline: 2px solid var(--sk-teal);
   outline-offset: 2px;
 }
+/* 带做：一步一步 */
+.np-en {
+  scroll-margin-top: 20px;
+}
+.np .en-step {
+  margin: 4px 0 14px;
+  text-align: center;
+  font: 900 23px/1.4 var(--sk-serif);
+  color: var(--dark);
+  outline: none;
+}
+.np .en-task {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: var(--sk-wash-b);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.np-en .tp-fig {
+  margin: 10px 0 16px;
+}
+.en-part {
+  padding: 4px 0 2px;
+}
+.en-part mark {
+  padding: 1px 0;
+  background: var(--sk-wash-a);
+  box-shadow: inset 0 -2px 0 var(--sk-plum);
+  color: inherit;
+}
+.en-hole {
+  display: inline-block;
+  min-width: 2.4em;
+  border-bottom: 2px solid var(--gray);
+  text-align: center;
+  font: 16px var(--sk-hand);
+  color: var(--gray);
+}
+.en-hole.now {
+  border-color: var(--sk-plum);
+  background: var(--sk-wash-a);
+  color: var(--sk-plum);
+}
+.en-in {
+  color: var(--sk-teal);
+}
+.np .en-say p {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.np .en-say ol {
+  margin: 0 0 12px;
+}
+.np fieldset.en-ask {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.np .en-ask legend {
+  margin-bottom: 8px;
+  font: 700 17px/1.6 var(--bodyFont);
+  color: var(--dark);
+}
+.en-ask button {
+  display: grid;
+  gap: 2px;
+  padding: 9px 14px;
+  border: 1.5px solid var(--dark);
+  border-radius: var(--sk-wobble);
+  background: var(--n-card);
+  font: 17px/1.6 var(--bodyFont);
+  text-align: left;
+  color: var(--dark);
+  cursor: pointer;
+}
+.en-ask button:hover:not(:disabled) {
+  background: var(--sk-wash-b);
+}
+.en-ask button:disabled {
+  border-style: dashed;
+  color: var(--dark);
+  cursor: default;
+}
+.en-ask button.yes {
+  border: 1.5px solid var(--sk-teal);
+  background: var(--sk-wash-b);
+}
+.en-ask button.no {
+  border: 1.5px solid var(--sk-plum);
+  background: var(--sk-wash-a);
+}
+.en-ask small {
+  font-size: 15px;
+  color: var(--gray);
+}
+.en-ask button.yes small {
+  color: var(--dark);
+}
+.en-model {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--sk-teal);
+  background: var(--sk-wash-b);
+}
+.np .en-model ul {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+}
 @media (max-width: 480px) {
   .en-opts {
     grid-template-columns: 1fr;

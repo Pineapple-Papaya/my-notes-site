@@ -98,6 +98,29 @@ export const englishFigures = {
     p.wash("M96 70L96 26A44 44 0 0 1 138 82Z", "a"); p.ink(oval(96, 70, 44)); p.ink(line(96, 70, 96, 26) + line(96, 70, 138, 82) + line(96, 70, 64, 100)); [[36, "a"], [58, "b"], [26, "b"]].forEach(([h, c], i) => { const x = 40 + i * 40; p.wash(block(x + 2, 232 - h, 24, h - 2), c); p.ink(rect(x, 230 - h, 28, h)) }); p.ink(line(28, 231, 172, 231))
     ;[["第一段", "最大、最小、差得最多的", "约 60 词"], ["第二段", "为什么会这样，两个原因", "约 80 词"], ["第三段", "你怎么看，该怎么办", "约 50 词"]].forEach(([a, b, c], i) => { const y = 16 + i * 80; box(p, 262, y, 384, 64, i === 1 ? "a" : "b", i === 1 ? "sk-a" : ""); p.text(306, y + 38, a, "sk-strong"); p.text(464, y + 38, b); p.text(608, y + 38, c, "sk-soft") }); p.ink(arrow([180, 130], [216, 124], [252, 128])); p.text(454, 264, "数字只挑三四个写，不要全抄", "sk-note")
   }],
+  // 一个词学到什么程度
+  "en-word": [660, 280, (p) => {
+    p.wash(disc(330, 136, 82, 40), "a"); p.ink(oval(330, 136, 84, 42), "sk-a sk-bold"); p.text(330, 143, "maintain", "sk-strong")
+    ;[[112, 52, "意思", "保持；维修；坚持认为"], [548, 52, "搭配", "maintain that ..."], [112, 214, "同根", "contain、sustain"], [548, 214, "变形", "maintenance 维护"]].forEach(([x, y, a, b], i) => { const r = x > 330; p.wash(block(x - 97, y - 27, 194, 54), i % 3 ? "a" : "b"); p.ink(rect(x - 100, y - 30, 200, 60)); p.text(x, y - 5, a, "sk-strong"); p.text(x, y + 19, b, "sk-soft"); p.ink(line(r ? 394 : 266, y < 136 ? 108 : 164, r ? 446 : 214, y < 136 ? 76 : 190), "sk-b") })
+    p.text(330, 272, "先认得意思，再记搭配，最后才用它写句子", "sk-note")
+  }],
+  // 完形：两句话往哪边走
+  "en-logic": [660, 290, (p) => {
+    ;[["顺着走", "and、also、similarly", 0], ["掉头", "but、however、yet", 1], ["前因后果", "so、therefore、thus", 2], ["让一步", "although、while、even if", 3]].forEach(([a, b, i]) => { const x = 14 + (i % 2) * 324, y = 10 + Math.floor(i / 2) * 124; p.wash(block(x + 3, y + 3, 100, 98), i % 2 ? "a" : "b"); p.ink(rect(x, y, 308, 104)); p.text(x + 208, y + 44, a, "sk-strong"); p.text(x + 208, y + 74, b, "sk-soft"); const c = i % 2 ? "sk-a" : "sk-b"
+      if (i === 0) p.ink(arrow([x + 18, y + 38], [x + 50, y + 36], [x + 86, y + 38]) + arrow([x + 18, y + 68], [x + 50, y + 66], [x + 86, y + 68]), c)
+      if (i === 1) p.ink(arrow([x + 18, y + 32], [x + 60, y + 28], [x + 82, y + 52], [x + 60, y + 76], [x + 20, y + 74]), c)
+      if (i === 2) p.ink(oval(x + 28, y + 52, 13) + oval(x + 78, y + 52, 13) + arrow([x + 43, y + 52], [x + 52, y + 50], [x + 63, y + 52]), c)
+      if (i === 3) p.ink(arrow([x + 74, y + 74], [x + 50, y + 80], [x + 26, y + 72]) + arrow([x + 20, y + 44], [x + 52, y + 32], [x + 88, y + 34]), c) })
+    p.text(330, 280, "先判断方向，再去看选项", "sk-note")
+  }],
+  // 图表作文的题目：运动的饼图和柱状图（数字是虚构的）
+  "en-fit": [660, 270, (p) => {
+    // 47%、35%、18%，从正上方顺时针
+    const cx = 120, cy = 112, R = 78, at = (f) => [cx + R * Math.sin(f * 2 * Math.PI), cy - R * Math.cos(f * 2 * Math.PI)], f1 = (n) => n.toFixed(1), slice = (a, b) => `M${cx} ${cy}L${at(a).map(f1).join(" ")}A${R} ${R} 0 ${b - a > 0.5 ? 1 : 0} 1 ${at(b).map(f1).join(" ")}Z`
+    p.wash(slice(0, 0.47), "a"); p.wash(slice(0.47, 0.82), "b"); p.ink(oval(cx, cy, R)); [0, 0.47, 0.82].forEach((a) => p.ink(line(cx, cy, ...at(a))))
+    T(p, [[158, 116, "47%", "sk-strong"], [84, 152, "35%", "sk-strong"], [90, 78, "18%", "sk-strong"], [274, 96, "几乎不运动 47%", "sk-soft"], [274, 122, "一周一两次 35%", "sk-soft"], [274, 148, "三次或更多 18%", "sk-soft"], [150, 226, "多久运动一次", "sk-strong"]])
+    ;[["没时间", 58, "a"], ["没人一起", 41, "b"], ["没有场地", 22, "b"]].forEach(([n, v, c], i) => { const x = 400 + i * 88, h = v * 2.6; p.wash(block(x + 2, 180 - h, 48, h - 2), c); p.ink(rect(x, 178 - h, 52, h)); p.text(x + 26, 168 - h, v + "%", "sk-strong"); p.text(x + 26, 202, n, "sk-soft") }); p.ink(line(382, 179, 648, 179)); p.text(516, 236, "很少运动的原因", "sk-strong")
+  }],
 }
 
 // 考研英语七组的小图（88 × 64），顺序和 scripts/topics.mjs 里的 groups 一致；「单词、阅读、翻译和完形、写作」四张沿用原来的
