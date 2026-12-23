@@ -2,7 +2,7 @@
 .pp-head {
   display: grid;
   gap: 4px;
-  margin: 0 0 28px;
+  margin: 14px 0 28px;
   padding: 14px 18px;
   border-left: 3px solid var(--sk-plum);
   background: var(--sk-wash-a);
@@ -42,6 +42,10 @@
   border-radius: 10px;
   color: var(--dark);
   background: none;
+  text-decoration: none;
+}
+/* 盖过正文链接的下划线：这里整行都能点 */
+body #quartz-root .center article a.pp-bar.pp-bar.internal {
   text-decoration: none;
 }
 #quartz-root a.pp-bar:is(:hover, :focus-visible) {
@@ -109,6 +113,10 @@
   padding: 8px 0;
   border-bottom: 1px dashed var(--lightgray);
   line-height: 1.6;
+}
+/* 建站时会在每个 li 前面加一个圆点元素，会占掉一格 */
+.pp-holes .list-bullet {
+  display: none;
 }
 .pp-holes li small {
   margin-left: 8px;
