@@ -166,7 +166,13 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
     images.set(to, file)
     return to
   }
-  const inline = (p, s) =>
+  // 表格里的 | 会被当成分列，所以先还原 [[…]] 里的 \|，改完链接再加回去
+  const inline = (p, s) => {
+    if (!/^\s*\|/.test(s)) return links(p, s)
+    const each = (t, from, to) => t.replace(/\[\[[^\]]*\]\]/g, (m) => m.replace(from, to))
+    return each(links(p, each(s, /\\\|/g, "|")), /\|/g, "\\|")
+  }
+  const links = (p, s) =>
     s
       .replace(/!\[\[([^\]|#]+)(#[^\]|]*)?(\|[^\]]*)?\]\]/g, (m, t, h = "", a = "") => {
         if (/\.(png|jpe?g|gif|webp|svg|avif|bmp|pdf)$/i.test(t.trim())) {
