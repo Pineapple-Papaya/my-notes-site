@@ -752,7 +752,7 @@ html:not(.n-still) .np-no svg {
   align-items: center;
   font: 17px/1.6 var(--bodyFont);
 }
-.np-en :is(button, select, input, textarea, summary):focus-visible {
+.np-en :is(button, select, input, textarea, summary, [role="button"]):focus-visible {
   outline: 2px solid var(--sk-teal);
   outline-offset: 2px;
 }
@@ -1000,6 +1000,113 @@ html:not(.n-still) .np-no svg {
 }
 .en-covered .en-hide:not(.open) > small > * {
   color: transparent;
+}
+/* 整句的词表：上下两行 */
+#quartz-root .np.en-long .en-words li {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+.en-long .en-words .en-hide {
+  grid-column: 2;
+}
+.en-long .en-words b {
+  font-weight: 400;
+}
+.np.en-long .en-word {
+  font-size: 21px;
+}
+/* 背范文 */
+.en-picks,
+.en-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.en-modes {
+  justify-content: center;
+  margin: 14px 0;
+}
+.en-picks button,
+.en-modes button {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--lightgray);
+  border-radius: var(--sk-wobble);
+  background: none;
+  font: 17px var(--sk-hand);
+  color: var(--dark);
+  cursor: pointer;
+}
+.en-picks button.ok {
+  border-color: var(--sk-teal);
+}
+:is(.en-picks, .en-modes) button[aria-pressed="true"] {
+  border-color: var(--dark);
+  background: var(--sk-wash-b);
+}
+.np .en-essay p {
+  line-height: 1.95;
+}
+.np .en-essay .en-zh {
+  margin: -4px 0 16px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+.en-essay b {
+  color: var(--sk-plum);
+}
+.en-line[role="button"] {
+  border-radius: 4px;
+  cursor: pointer;
+}
+.en-line[role="button"]:hover,
+.en-line.now {
+  background: var(--sk-wash-b);
+}
+.en-blank {
+  border-bottom: 1.5px solid var(--sk-plum);
+  letter-spacing: 0.04em;
+  color: var(--sk-plum);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.np .en-picks + .en-task {
+  margin-top: 14px;
+}
+#quartz-root .en-back2 {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#quartz-root .en-back2 li {
+  margin: 0;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--lightgray);
+}
+#quartz-root .en-back2 li::before {
+  content: none;
+}
+.en-back2 button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: 17px/1.7 var(--bodyFont);
+  text-align: left;
+  color: var(--sk-teal);
+  cursor: pointer;
+}
+.en-back2 button > b {
+  display: none;
+  font-weight: 400;
+  color: var(--dark);
+}
+.en-back2 button b b {
+  color: var(--sk-plum);
+}
+.en-back2 button[aria-expanded="true"] > b {
+  display: inline;
+}
+.en-back2 button[aria-expanded="true"] > span {
+  display: none;
 }
 .en-opts button.yes {
   border-color: var(--sk-teal);

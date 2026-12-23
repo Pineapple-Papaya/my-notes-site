@@ -80,6 +80,7 @@ export const groupArt = {
     (p) => { p.wash(block(9, 10, 28, 28), "a"); p.ink(rect(8, 8, 28, 28)); p.text(22, 28, "A"); p.ink(rect(52, 28, 28, 28)); p.text(66, 48, "文"); p.ink(arrow([42, 14], [60, 12], [66, 22]) + arrow([46, 50], [26, 54], [22, 42]), "sk-b") },
     // 写作：一支笔写出一行
     (p) => { p.wash(block(12, 34, 58, 20), "a"); p.ink(line(12, 54, 70, 54) + line(12, 44, 44, 44)); p.ink(poly([46, 46], [50, 34], [72, 8], [80, 14], [58, 41], [46, 46])); p.ink(line(50, 34, 58, 41)); p.ink(curve([14, 34], [22, 28], [28, 36], [36, 29]), "sk-a") },
+    englishGroups.recite,
     englishGroups.shelf,
   ],
   "kaoyan/math": [

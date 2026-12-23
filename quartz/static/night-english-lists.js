@@ -1,5 +1,5 @@
 // 考研英语的成套词表，都是自己整理的，例子也是自己写的，不是真题原句。由 night-play-english.js 的 book 画出来，# 开头的行是分组。
-// poly：词|常见的意思|考试里的意思|例子|例子的意思；phrase、link：英文|意思；same：词|同义的说法|意思。改动后跑一遍 node scripts/check-english.mjs。
+// poly：词|常见的意思|考试里的意思|例子|例子的意思；phrase、link、frame（句式）、idea（话题素材）、saying（谚语）：英文|意思；same、swap（写作换词）：词|同义的说法|意思。改动后跑一遍 node scripts/check-english.mjs。
 export const poly = `#动词
 address|地址|v. 处理，应对|address the shortage of nurses|解决护士短缺问题
 champion|冠军|v. 支持，捍卫|champion the rights of tenants|捍卫租客的权利
@@ -785,3 +785,290 @@ overall|总的来说
 to sum up|总结一下
 on balance|总的来看
 all in all|总的来说`
+
+export const frame = `#开头：描述图表
+The pie chart shows how ..., while the bar chart explains why ...|饼图说明怎么样，柱状图说明为什么
+As can be seen from the chart, the number of ... rose from A to B.|从图中可以看出，……的数量从 A 升到 B
+... more than doubled between 2018 and 2024.|2018 年到 2024 年增加了一倍多
+... accounts for 44%, followed by ... at 27%.|……占 44%，其次是……，占 27%
+... ranks first at 41%, ahead of ... at 33%.|……以 41% 居首，高于……的 33%
+By contrast, only 8% of them ...|相比之下，只有 8% 的人……
+The gap between A and B has narrowed / widened.|A 和 B 的差距缩小了 / 扩大了
+The figure remained stable at around 30%.|数字稳定在 30% 左右
+#开头：描述图画
+The drawing consists of two parts.|这幅画由两部分组成
+On the left, a man is ...; on the right, the same man is ...|左边，一个人正在……；右边，同一个人……
+In the drawing, a girl is standing in front of ..., with ... in her hand.|画中，一个女孩站在……前面，手里拿着……
+What catches the eye is the look on his face.|最引人注意的是他脸上的表情
+The caption reads, "..."|图下的文字写着“……”
+#点题：说出含义
+What the drawing tells us is that ...|这幅画告诉我们……
+The message is clear: ...|含义很清楚：……
+The point could hardly be plainer: ...|道理再明白不过：……
+These figures suggest that ...|这些数字说明……
+Behind the numbers is a change in the way we ...|数字背后，是我们……方式的变化
+What is striking is that ...|引人注意的是……
+#讲原因
+Several factors lie behind this change.|这一变化背后有几个原因
+Two factors help to explain the rise.|有两个因素能解释这种增长
+One reason is that ...; another, less obvious, is that ...|一个原因是……；另一个不那么明显的原因是……
+This has much to do with ...|这和……很有关系
+... contributes to / gives rise to ...|……促成了 / 引起了……
+It is partly because ... and partly because ...|一部分是因为……，一部分是因为……
+#举例
+A student who ..., for instance, is likely to ...|例如，一个……的学生，很可能……
+Take ... as an example.|以……为例
+The same is true of ...|……也是这样
+We meet the same scene in ...|在……我们会遇到同样的场面
+#让步和转折
+There is nothing wrong with ...; the mistake is to ...|……没有什么不对，错误在于……
+It is true that ..., but it does not follow that ...|……是真的，但不能因此就说……
+Useful as it is, ... cannot replace ...|尽管有用，……不能代替……
+Convenient though it may be, ...|虽然方便，……
+The other side of the picture should not be overlooked.|另一面也不应忽视
+#对比
+The question is not A but B.|问题不在 A，而在 B
+A matters more than B.|A 比 B 更重要
+Few habits matter as much as ...|很少有习惯像……这样重要
+Instead of asking ..., we might ask ...|与其问……，不如问……
+..., whereas ...|……，而……
+#强调
+It is patience that makes the difference.|起作用的正是耐心
+Only when ... will it ...|只有当……，它才会……
+Only by working together can we ...|只有合作，我们才能……
+Not until ... did he realise ...|直到……，他才意识到……
+What matters in the end is whether ...|最终重要的是是否……
+No single day would have looked important.|没有哪一天看上去是重要的
+#提建议
+It is time that we took ... seriously.|是我们认真对待……的时候了
+The sensible course is to ...|明智的做法是……
+A sensible first step would be to ...|合理的第一步是……
+Schools could make better use of ...|学校可以更好地利用……
+What is needed is not A but B.|需要的不是 A，而是 B
+It is worth making ... easier to ...|值得让……更容易……
+#结尾
+After all, the value of ... lies not in A but in B.|毕竟，……的价值不在 A，而在 B
+If we want ..., the surest way is to begin with ourselves.|如果想要……，最可靠的办法是从自己开始
+I have made a modest start myself, with ...|我自己已经从……开始了
+In the long run, ... will benefit us all.|从长远看，……会让所有人受益
+#书信：开头
+I am writing to invite you to / apply for / thank you for ...|我写信是为了邀请你 / 申请 / 感谢你……
+Thank you for your letter asking about ...|谢谢你来信询问……
+I am sorry to hear that ...|听说……，我很难过
+Please accept my sincere apologies for not being able to ...|没能……，请接受我诚挚的歉意
+I would be grateful if you could ...|如果您能……，我将不胜感激
+#书信：结尾
+I look forward to hearing from you.|期待你的回复
+Please let me know by Friday whether you can come.|请在星期五之前告诉我你能不能来
+If there is anything I can do to help, please let me know.|如果有什么我能帮上忙的，请告诉我
+Thank you for your time and consideration.|感谢您抽时间考虑
+I would welcome the chance to discuss it in person.|很希望有机会当面谈谈`
+
+export const idea = `#坚持和努力
+Great changes are usually made of small ones.|巨大的改变通常由微小的改变组成
+Progress is too slow to be seen from day to day.|进步慢得一天天看不出来
+give up just before the results begin to show|在结果快要显现时放弃
+persevere in the face of difficulty|面对困难坚持下去
+steady effort rather than sudden enthusiasm|靠稳定的努力，而不是一时的热情
+Talent may open the door, but only persistence keeps it open.|天赋也许能开门，但只有坚持能让门一直开着
+learn from failure instead of hiding it|从失败中学习，而不是掩盖它
+#合作和竞争
+pull in the same direction|往同一个方向使劲
+Effort without agreement is wasted.|没有共识的努力是白费的
+share both the credit and the blame|功劳和责任都一起承担
+Competition shows us our limits; cooperation helps us pass them.|竞争让我们看到极限，合作帮我们越过极限
+bring different strengths together|把不同的长处合在一起
+the willingness to listen|倾听的意愿
+reach a compromise that both sides can accept|达成双方都能接受的折中
+#传统文化
+pass a skill on to the next generation|把一门手艺传给下一代
+A tradition stays alive only when people use it.|传统只有被人使用才会活着
+give an old art a new form|给古老的艺术一种新的形式
+take pride in one's cultural roots|为自己的文化根源自豪
+Festivals tie us to our families and to the past.|节日把我们和家人、和过去连在一起
+preserve historic buildings|保护历史建筑
+an appreciation of traditional crafts|对传统手艺的欣赏
+cultural confidence|文化自信
+#文化交流
+A culture grows by meeting others.|文化在与别的文化相遇中成长
+see one's own country through other people's eyes|透过别人的眼睛看自己的国家
+promote mutual understanding|增进相互理解
+Learning a language means learning another way of thinking.|学一门语言，就是学另一种思考方式
+borrow ideas without losing one's own identity|借鉴想法而不失去自己的特色
+break down stereotypes|打破刻板印象
+#科技和人工智能
+Technology is a good servant but a bad master.|科技是好仆人，却是坏主人
+save us from repetitive work|让我们摆脱重复劳动
+An answer that comes too easily leaves nothing behind.|来得太容易的答案什么也留不下
+become dependent on ready-made answers|依赖现成的答案
+protect personal data from misuse|防止个人信息被滥用
+The tool points out the mistake; the learning remains ours.|工具指出错误，学到的东西仍是我们自己的
+the digital divide between the young and the old|年轻人和老年人之间的数字鸿沟
+use new tools with a critical mind|带着批判的头脑使用新工具
+#手机和人际关系
+bring distant people closer and push close people apart|拉近远方的人，推远身边的人
+be constantly interrupted by messages|不断被消息打断
+face-to-face conversation|面对面的交谈
+give someone one's full attention|全心全意地对待某人
+Being together is more than sharing a table.|在一起不只是同坐一张桌子
+set aside an hour a day without screens|每天留出一小时不看屏幕
+#读书和学习
+Reading gives us a chance to live more than one life.|读书让我们有机会活不止一种人生
+turn spare minutes into reading time|把零碎时间变成阅读时间
+a book that deserves careful attention|一本值得细读的书
+broaden one's horizons|开阔眼界
+lifelong learning|终身学习
+curiosity rather than marks|好奇心，而不是分数
+think independently|独立思考
+apply knowledge to real problems|把知识用到真实问题上
+#健康和运动
+Good health is built up slowly and lost quickly.|健康积累得慢，失去得快
+lead a sedentary life|过久坐的生活
+make exercise part of the daily routine|让运动成为日常的一部分
+relieve stress|缓解压力
+a balanced diet and enough sleep|均衡的饮食和充足的睡眠
+mental health deserves as much care as physical health|心理健康和身体健康一样值得关心
+Sport teaches us how to lose as well as how to win.|运动教我们怎样赢，也教我们怎样输
+#环境保护
+waste is a resource in the wrong place|垃圾是放错地方的资源
+cut down on single-use plastic|减少一次性塑料
+live in harmony with nature|与自然和谐相处
+reduce one's carbon footprint|减少碳足迹
+Convenience today may be a bill for tomorrow.|今天的方便，可能是明天的账单
+Small habits, multiplied by millions, make a difference.|小习惯乘以千百万人，就会产生影响
+sustainable development|可持续发展
+#选择和职业
+make a choice for oneself rather than follow the crowd|自己作选择，而不是随大流
+strike a balance between interest and income|在兴趣和收入之间取得平衡
+Interest keeps us working when nobody is watching.|没人看着的时候，兴趣让我们继续努力
+gain hands-on experience|获得实际经验
+be well prepared for the job market|为就业做好准备
+a sense of purpose|目标感
+No choice comes with a guarantee.|没有哪个选择带着保证书
+#家庭和榜样
+Children learn from what we do, not from what we say.|孩子学我们怎么做，而不是怎么说
+set a good example|树立好榜样
+A habit is caught rather than taught.|习惯是感染来的，不是教出来的
+spend time with ageing parents|多陪陪年老的父母
+independence cannot be learned under constant protection|时时受保护，学不会独立
+the generation gap|代沟
+#社会责任和公德
+help others without expecting anything in return|帮助别人而不求回报
+A society can be judged by whom it waits for.|评价一个社会，可以看它肯等谁
+a sense of responsibility|责任感
+care for the disadvantaged|关心弱势群体
+Honesty is tested when nobody is looking.|没人看见时，才是对诚实的考验
+build trust between strangers|在陌生人之间建立信任
+take an active part in community life|积极参与社区生活
+#消费和生活
+the pressure to keep up with others|攀比的压力
+buy for use rather than for show|为使用而买，不为炫耀而买
+live within one's means|量入为出
+spending on experiences rather than things|把钱花在体验上，而不是东西上
+be misled by advertising|被广告误导
+A simple life leaves more room for what matters.|简单的生活给重要的事留出更多空间
+#乐观和心态
+see an opportunity in every setback|在每次挫折中看到机会
+The same bottle is half empty to one and half full to another.|同一个瓶子，有人看是半空，有人看是半满
+keep a sense of perspective|保持看问题的分寸
+turn pressure into motivation|把压力变成动力
+We cannot choose the weather, but we can choose our coat.|我们不能选天气，但能选外套`
+
+export const swap = `#常用形容词
+good|beneficial, favourable, rewarding, sound|好的
+bad|harmful, damaging, undesirable|坏的
+important|vital, essential, crucial|重要的
+big|considerable, substantial, enormous|大的
+small|slight, modest, limited|小的
+many|numerous, a wealth of, a wide range of|许多
+some|certain, a number of|一些
+interesting|absorbing, engaging, appealing|有趣的
+difficult|demanding, challenging, tough|困难的
+easy|effortless, straightforward|容易的
+different|distinct, diverse|不同的
+popular|widespread, sought-after, in fashion|流行的
+useful|valuable, practical, of great help|有用的
+clear|evident, obvious, plain|明显的
+famous|well known, celebrated|有名的
+beautiful|charming, graceful, delightful|美的
+rich|well off, wealthy|富有的
+poor|disadvantaged, in need|贫困的
+lazy|idle, unwilling to make an effort|懒的
+busy|occupied, tied up|忙的
+#常用动词
+think|believe, maintain, hold the view that|认为
+show|reveal, illustrate, demonstrate|表明
+get|obtain, acquire, gain|获得
+give|offer, provide, grant|给
+use|employ, make use of, turn to|使用
+help|assist, enable, contribute to|帮助
+make|cause, lead to, bring about|使
+change|alter, transform, reshape|改变
+improve|enhance, strengthen, raise|改善
+solve|address, tackle, settle|解决
+like|be fond of, take pleasure in, be keen on|喜欢
+want|intend, hope, be eager to|想要
+need|require, call for|需要
+try|attempt, make an effort to|尝试
+learn|master, pick up, become familiar with|学会
+keep|maintain, preserve|保持
+stop|cease, put an end to, prevent|停止
+increase|rise, grow, climb|增加
+decrease|fall, decline, drop|减少
+tell|inform, remind|告诉
+say|state, point out, remark|说
+see|notice, observe, witness|看见
+#常用副词和连接
+very|highly, extremely, remarkably|非常
+more and more|an increasing number of, increasingly|越来越多
+a lot of|plenty of, a great deal of|很多
+always|constantly, invariably|总是
+often|frequently, regularly|经常
+now|at present, these days, nowadays|现在
+so|therefore, as a result, consequently|所以
+but|however, yet, nevertheless|但是
+also|besides, moreover, in addition|而且
+because|since, as, now that|因为
+for example|for instance, such as|例如
+at last|eventually, in the end|最后
+only|merely, nothing but|只是
+maybe|perhaps, probably, may well|也许
+#常用名词
+people|individuals, the public, citizens|人们
+young people|the young, the younger generation|年轻人
+old people|the elderly, senior citizens|老年人
+problem|issue, concern, challenge|问题
+way|approach, means, method|办法
+advantage|benefit, strength, merit|好处
+disadvantage|drawback, weakness|坏处
+result|outcome, consequence, effect|结果
+chance|opportunity, prospect|机会`
+
+export const saying = `#努力和坚持
+Practice makes perfect.|熟能生巧
+Rome was not built in a day.|罗马不是一天建成的
+Constant dripping wears away a stone.|水滴石穿
+Where there is a will, there is a way.|有志者，事竟成
+A journey of a thousand miles begins with a single step.|千里之行，始于足下
+Slow and steady wins the race.|稳扎稳打，才能取胜
+No pains, no gains.|不劳无获
+Well begun is half done.|好的开始是成功的一半
+#合作和朋友
+Many hands make light work.|人多好办事
+Two heads are better than one.|两个人的主意胜过一个人的
+A friend in need is a friend indeed.|患难见真情
+United we stand, divided we fall.|合则立，分则亡
+#学习和经验
+Live and learn.|活到老，学到老
+Experience is the best teacher.|经验是最好的老师
+Easier said than done.|说起来容易做起来难
+Actions speak louder than words.|行动胜于言语
+All work and no play makes Jack a dull boy.|只工作不玩耍，聪明孩子也变傻
+#心态和选择
+Every cloud has a silver lining.|乌云背后总有一线光明
+Look before you leap.|三思而后行
+A stitch in time saves nine.|小洞不补，大洞吃苦
+Health is better than wealth.|健康胜过财富
+Honesty is the best policy.|诚实为上策
+Prevention is better than cure.|预防胜于治疗
+You reap what you sow.|种瓜得瓜，种豆得豆`

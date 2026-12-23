@@ -4,6 +4,7 @@ import { decks, probe } from "../quartz/static/night-english-cards.js"
 import { clozes as mainClozes, matches, readings as mainReadings, sections, sentences, stages, translations } from "../quartz/static/night-english-tasks.js"
 import { walks as mainWalks } from "../quartz/static/night-english-walks.js"
 import { kindLines, sorts, typeReadings, typeWalks } from "../quartz/static/night-english-types.js"
+import { essays } from "../quartz/static/night-english-essays.js"
 import * as lists from "../quartz/static/night-english-lists.js"
 import * as high from "../quartz/static/night-english-words.js"
 import * as rest from "../quartz/static/night-english-words-rest.js"
@@ -75,7 +76,7 @@ const rowsOf = (t) => t.split("\n").filter((l) => l[0] !== "#").map((l) => l.spl
 const whole = [high.hot, high.warm, rest.more, rest.base, rest.rest].flatMap(rowsOf)
 must(whole.length === 5532 && new Set(whole.map((r) => r[0])).size === 5532, `大纲词 ${whole.length} 个，或有重复`)
 for (const r of whole) must(r.length === 3 && r[0] && r[2], `词表这一行不完整：${r.join("|")}`)
-for (const [k, n] of [["poly", 5], ["phrase", 2], ["same", 3], ["link", 2]]) {
+for (const [k, n] of [["poly", 5], ["phrase", 2], ["same", 3], ["link", 2], ["frame", 2], ["idea", 2], ["swap", 3], ["saying", 2]]) {
   const rows = rowsOf(lists[k])
   must(rows.every((r) => r.length === n && r.every(Boolean)), `${k} 有不完整的行：${rows.find((r) => r.length !== n || !r.every(Boolean))}`)
   must(new Set(rows.map((r) => r[0])).size === rows.length, `${k} 有重复`)
@@ -86,9 +87,17 @@ for (const [k, s] of Object.entries(sorts)) {
   must(s.q.every((x) => x.length === 3 && x[1] < s.t.length && x[2]) && new Set(s.q.map((x) => x[1])).size === s.t.length, `认题型 ${k} 不完整`)
   console.log(`认题型 ${k}：${s.q.length} 个`)
 }
+// 背诵范文：字数在要求里，每句有中文，图表题的数字都在题目里出现过
+for (const [k, list] of Object.entries(essays)) for (const e of list) {
+  const rows = e.p.flat(), text = rows.map((r) => r[0]).join(" "), n = count(text.replace(/\*\*/g, ""))
+  must(k === "letter" ? n >= 90 && n <= 130 : n >= 160 && n <= 200, `范文「${e.t}」${n} 词`)
+  must(rows.every((r) => r.length === 2 && r[0] && /[\u4e00-\u9fff]/.test(r[1]) && (r[0].match(/\*\*/g) ?? []).length % 2 === 0), `范文「${e.t}」有句子缺中文或粗体没配对`)
+  must([...text.matchAll(/\*\*(.+?)\*\*/g)].length >= 5 && ![...text.matchAll(/\*\*(.+?)\*\*/g)].some((m) => /["<>&]/.test(m[1])), `范文「${e.t}」整块的说法太少，或里面有引号`)
+  if (k === "chart") for (const [x] of text.matchAll(/\d+%/g)) must(e.ask.includes(x), `范文「${e.t}」的 ${x} 不在题目里`)
+}
 // 页面上写的个数要和词表一样
 const note = (f) => fs.readFileSync(new URL("./starters/kaoyan/english/" + encodeURIComponent(f) + ".md", import.meta.url), "utf8")
-for (const [f, n] of [["高频词", rowsOf(high.hot).length + rowsOf(high.warm).length], ["真题里的其余词", rowsOf(rest.more).length], ["大纲剩下的词", rowsOf(rest.base).length + rowsOf(rest.rest).length], ["熟词僻义", rowsOf(lists.poly).length], ["高频词组", rowsOf(lists.phrase).length], ["同义替换", rowsOf(lists.same).length], ["逻辑词", rowsOf(lists.link).length]]) must(note(f).includes(` ${n} `), `「${f}」页上的个数不是 ${n}`)
+for (const [f, n] of [["高频词", rowsOf(high.hot).length + rowsOf(high.warm).length], ["真题里的其余词", rowsOf(rest.more).length], ["大纲剩下的词", rowsOf(rest.base).length + rowsOf(rest.rest).length], ["熟词僻义", rowsOf(lists.poly).length], ["高频词组", rowsOf(lists.phrase).length], ["同义替换", rowsOf(lists.same).length], ["逻辑词", rowsOf(lists.link).length], ["高分句式", rowsOf(lists.frame).length], ["话题素材", rowsOf(lists.idea).length], ["话题素材", rowsOf(lists.saying).length], ["写作换词", rowsOf(lists.swap).length], ["图表范文", essays.chart.length], ["图画范文", essays.drawing.length], ["书信范文", essays.letter.length]]) must(note(f).includes(` ${n} `), `「${f}」页上的个数不是 ${n}`)
 // 范文字数
 const dir = new URL("./starters/kaoyan/english/", import.meta.url)
 for (const [f, lo, hi] of [["小作文.md", 90, 130], ["大作文.md", 160, 200]])

@@ -48,7 +48,7 @@ export const areas = [
     "id": "english",
     "name": "考研英语",
     "sub": "单词、阅读、翻译、写作",
-    "meta": "100 分，55 篇笔记",
+    "meta": "100 分，63 篇笔记",
     "href": "kaoyan/english/"
    },
    {

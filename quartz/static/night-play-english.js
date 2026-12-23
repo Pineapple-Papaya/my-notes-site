@@ -1,4 +1,4 @@
-// 考研英语笔记里能动手的部分：配分、排周数、词汇摸底、卡片、单词本、拆句、带做、阅读、完形、新题型、翻译、作文自查、过关清单。
+// 考研英语笔记里能动手的部分：配分、排周数、词汇摸底、卡片、单词本、背范文、拆句、带做、阅读、完形、新题型、翻译、作文自查、过关清单。
 // 笔记里写 {{play:en-cards-poly}} 这样的一行；en- 后面是种类，再后面是用哪一组内容。内容在 night-english-cards.js、night-english-tasks.js 和 night-english-walks.js。
 // 进度只存在自己的浏览器里（localStorage 的 en: 开头几项），带写作文的草稿也只存在这里；都不上传。
 import { decks, pool, probe } from "./night-english-cards.js"
@@ -54,6 +54,10 @@ const books = {
   phrase: () => import("./night-english-lists.js").then((m) => m.phrase),
   same: () => import("./night-english-lists.js").then((m) => m.same),
   link: () => import("./night-english-lists.js").then((m) => m.link),
+  frame: () => import("./night-english-lists.js").then((m) => m.frame),
+  idea: () => import("./night-english-lists.js").then((m) => m.idea),
+  swap: () => import("./night-english-lists.js").then((m) => m.swap),
+  saying: () => import("./night-english-lists.js").then((m) => m.saying),
 }
 // 每一行变成 { w 英文, s 音标或同义说法, m 要记的意思, old 常见的意思, eg 例子 }
 const entry = {
@@ -61,7 +65,12 @@ const entry = {
   phrase: ([w, m]) => ({ w, m }),
   link: ([w, m]) => ({ w, m }),
   same: ([w, s, m]) => ({ w, m, s }),
+  swap: ([w, s, m]) => ({ w, m, s }),
+  frame: ([w, m]) => ({ w, m }),
+  idea: ([w, m]) => ({ w, m }),
+  saying: ([w, m]) => ({ w, m }),
 }
+const longRows = new Set(["frame", "idea", "saying"]) // 整句的词表：英文一行，中文一行
 // 两个意思有两个连着的字相同，就不放在一起当选项
 const pairs = (t) => new Set((t.match(/[\u4e00-\u9fff]+/g) ?? []).flatMap((x) => (x.length < 2 ? [x] : [...x].slice(1).map((c, i) => x[i] + c))))
 const alike = (a, b) => a === b || [...pairs(a)].some((x) => b.includes(x))
@@ -196,6 +205,7 @@ const kinds = {
   // 单词本：分组折叠，能搜、能遮住中文、能考这一组
   async book(box, name) {
     box.innerHTML = '<p class="np-out" role="status">正在打开词表。</p>'
+    box.classList.toggle("en-long", longRows.has(name))
     const lines = (await books[name]()).split("\n"), make = entry[name] ?? (([w, s, m]) => ({ w, s: s && `/${s}/`, m }))
     const units = [], known = new Set(load("book-" + name, []))
     for (const l of lines) {
@@ -275,6 +285,78 @@ const kinds = {
       out.innerHTML = hits.length ? hits.slice(0, 60).map(row).join("") : "<li>这个词表里没有。</li>"
     })
     count()
+  },
+
+  // 背范文：通读（点一句就朗读）、挖空（只留首字母）、看中文背
+  async essay(box, name) {
+    box.innerHTML = '<p class="np-out" role="status">正在打开范文。</p>'
+    const list = (await import("./night-english-essays.js")).essays[name], voice = window.speechSynthesis
+    const learnt = new Set(load("essay-" + name, []))
+    const modes = [["read", "通读"], ["gap", "挖空"], ["back", "看中文背"]]
+    let at = 0, mode = "read", zh = false, run = 0
+    const plain = (t) => t.replace(/\*\*/g, "")
+    const lines = () => list[at].p.flat()
+    const hush = () => {
+      run++
+      voice?.cancel()
+      all(".now", box).forEach((el) => el.classList.remove("now"))
+      const b = $('[data-a="all"]', box)
+      if (b) b.textContent = "朗读全文"
+    }
+    // 一句一句读，读到哪句哪句变色；离开这一页就停
+    const speak = (from, to) => {
+      hush()
+      const mine = run, next = (i) => {
+        all(".now", box).forEach((el) => el.classList.remove("now"))
+        if (mine !== run) return
+        if (i > to || !box.isConnected) return hush()
+        $(`[data-s="${i}"]`, box)?.classList.add("now")
+        const u = new SpeechSynthesisUtterance(plain(lines()[i][0]))
+        u.lang = "en-US"
+        u.rate = 0.9
+        u.onend = () => next(i + 1)
+        u.onerror = () => mine === run && hush()
+        voice.speak(u)
+      }
+      next(from)
+      if (to > from) $('[data-a="all"]', box).textContent = "停下"
+    }
+    // 首字母留着，其余变成短线
+    const hint = (t) => t.replace(/[A-Za-z']+/g, (w) => w[0] + "_".repeat(Math.min(w.length - 1, 8)))
+    const show = () => {
+      const e = list[at]
+      let n = -1
+      const text = e.p.map((par) => {
+        const rows = par.map(([en, cn]) => {
+          n++
+          if (mode === "back") return `<li><p>${cn}</p><button type="button" data-a="flip" data-s="${n}" aria-expanded="false"><span>看英文</span><b lang="en">${rich(en)}</b></button></li>`
+          const h = mode === "gap" ? esc(en).replace(/\*\*(.+?)\*\*/g, (m, t) => `<span class="en-blank" data-a="fill" data-t="${t}" role="button" tabindex="0" aria-label="露出来">${hint(t)}</span>`) : rich(en)
+          return `<span class="en-line" data-s="${n}"${mode === "read" && voice ? ' data-a="say" role="button" tabindex="0"' : ""}>${h}</span>`
+        })
+        return mode === "back" ? rows.join("") : `<p lang="en">${rows.join(" ")}</p>${zh || mode === "gap" ? `<p class="en-zh">${par.map((x) => x[1]).join("")}</p>` : ""}`
+      }).join("")
+      box.innerHTML = `<div class="en-picks">${list.map((x, i) => `<button type="button" data-a="open" data-i="${i}" aria-pressed="${i === at}" class="${learnt.has(x.t) ? "ok" : ""}">${x.t}</button>`).join("")}</div><p class="en-task">${e.ask}</p><div class="en-modes">${modes.map(([k, t]) => button("mode", t, ` data-m="${k}" aria-pressed="${k === mode}"`)).join("")}</div>${mode === "back" ? `<ol class="en-back2">${text}</ol>` : `<div class="en-text en-essay">${text}</div>`}<div class="np-bar">${mode === "read" && voice ? button("all", "朗读全文") : ""}${mode === "read" ? button("zh", zh ? "收起中文" : "对照中文") : ""}${mode === "gap" ? button("fills", "全部露出来") : ""}${button("done", learnt.has(e.t) ? "还要再背" : "背下来了")}<span>${lines().reduce((s, x) => s + (plain(x[0]).match(/[A-Za-z]+(?:['-][A-Za-z]+)*|\d[\d.,]*%?/g) ?? []).length, 0)} 词</span></div>`
+    }
+    onAct(box, (a, b) => {
+      if (a === "say") return speak(+b.dataset.s, +b.dataset.s)
+      if (a === "all") return b.textContent === "停下" ? hush() : speak(0, lines().length - 1)
+      if (a === "fill") return b.replaceWith(Object.assign(document.createElement("b"), { textContent: b.dataset.t }))
+      if (a === "fills") return all('[data-a="fill"]', box).forEach((el) => el.click())
+      if (a === "flip") return b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded") !== "true"))
+      hush()
+      if (a === "open") at = +b.dataset.i
+      if (a === "mode") mode = b.dataset.m
+      if (a === "zh") zh = !zh
+      if (a === "done") {
+        const t = list[at].t
+        learnt.has(t) ? learnt.delete(t) : learnt.add(t)
+        save("essay-" + name, [...learnt])
+      }
+      show()
+      $(a === "open" ? `[data-a="open"][data-i="${at}"]` : a === "mode" ? `[data-m="${mode}"]` : `[data-a="${a}"]`, box)?.focus({ preventScroll: true })
+    })
+    box.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && /^(say|fill)$/.test(e.target.dataset.a) && (e.preventDefault(), e.target.click()))
+    show()
   },
 
   // 点出主干
