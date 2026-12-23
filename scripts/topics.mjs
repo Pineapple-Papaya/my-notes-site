@@ -1,8 +1,8 @@
-// 首页的三个主题（学习、考研、兴趣），以及「考研」「兴趣」两个栏目的页面。
+// 首页的三个主题（学习、考研、兴趣），以及「考研」「兴趣」「读论文」几个栏目的页面。读论文放在「学习」里，规则见 papers.mjs。
 //
 // 笔记从两处来，合在一起：
 //   scripts/starters/<栏目>/<科目>/*.md                      起步笔记，跟着网站源码走
-//   D:/Obsidian 知识库/网站公开笔记/<考研|兴趣>/<科目>/…/*.md   自己写的；和起步笔记同名就用自己的那篇
+//   D:/Obsidian 知识库/网站公开笔记/<考研|兴趣|读论文>/<科目>/…/*.md   自己写的；和起步笔记同名就用自己的那篇
 // 「网站公开笔记」整个文件夹都会公开。不想公开的一篇，在属性里写 draft: true。
 //
 // 想加一个新项目（比如 兴趣/摄影），在「网站公开笔记/兴趣」下新建一个文件夹就行：首页、目录会自动多出它。
@@ -16,8 +16,14 @@ import fs from "node:fs"
 import path from "node:path"
 import { row } from "./chapters.mjs"
 import { drawing, setSeed } from "../quartz/static/night-sketch-art.js"
-import { fig, groupArt, plainArt, topicArt } from "../quartz/static/night-sketch-topics.js"
+import { fig as topicFig, groupArt as topicGroups, plainArt, topicArt as topicCards } from "../quartz/static/night-sketch-topics.js"
+import { paperCards, paperFig, paperGroups, paperSpots } from "../quartz/static/night-sketch-papers.js"
 import { render as weiqi } from "../quartz/static/night-weiqi.js"
+import { paperHead, paperKeys, summaries } from "./papers.mjs"
+
+const fig = (name) => paperFig(name) ?? topicFig(name)
+const groupArt = { ...topicGroups, ...paperGroups }
+const topicArt = { ...topicCards, ...paperCards }
 
 // shape 是首页上的星座：ursa 大熊座、orion 猎户座、cygnus 天鹅座，还有 leo 狮子座、cassiopeia 仙后座留给以后的主题（night-sky.js）
 export const AREAS = [
@@ -47,6 +53,26 @@ export const AREAS = [
       { id: "go", folder: "围棋", title: "围棋", sub: "从气和提子开始，棋盘上能直接落子", groups: ["规则入门", "死活与手筋", "布局与定式", "对局复盘"] },
       { id: "hardware", folder: "硬件学习", title: "硬件学习", sub: "点亮第一颗 LED，再到单片机和 PLC", groups: ["电路基础", "单片机", "PLC 与自动化", "动手项目"] },
       { id: "psychology", folder: "心理学入门", title: "心理学入门", sub: "记忆、偏差，和怎么读一项研究", groups: ["先认识心理学", "学习与记忆", "思维与偏差", "读懂研究"] },
+    ],
+  },
+  {
+    // inside：不单独占一个星座，作为一项放进「学习」。一个研究方向一个文件夹
+    id: "papers",
+    inside: "study",
+    title: "读论文",
+    folder: "读论文",
+    blurb: "一篇一篇精读，找能做的题目",
+    intro: "一个研究方向一个目录。读完一篇，记下它没解决什么，再从这些空白里找题目。",
+    unit: ["方向", "个"],
+    topics: [
+      {
+        id: "semantic-segmentation",
+        folder: "语义分割",
+        title: "语义分割",
+        sub: "给每个像素一个类别",
+        groups: ["打底", "换一种问法", "开放词汇", "少标注", "公平比较", "找空白"],
+        intro: "{{fig:seg-route}}",
+      },
     ],
   },
 ]
@@ -128,19 +154,26 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
     for (const t of topics) {
       read(path.join(starters, area.id, t.id), t, true)
       if (own) for (const n of new Set([t.folder, t.title])) read(path.join(own, n), t, false)
+      // 论文的方向：按每篇笔记的属性，自动多出「论文对照」和「空白清单」两页
+      if (area.id === "papers" && pages.some((p) => p.area === area && p.topic === t && (p.fm["论文"] || p.fm["想法"])))
+        for (const [i, s] of summaries.entries())
+          if (!pages.some((p) => p.area === area && p.topic === t && path.posix.basename(p.rel, ".md") === s.name))
+            pages.push({ area, topic: t, starter: true, sum: s, from: "", rel: `${s.name}.md`, fm: { order: i + 1, description: s.description }, head: `description: ${s.description}`, title: s.name, body: "", group: "找空白" })
       t.dest = `${area.id}/${t.id}`
       t.notes = pages.filter((p) => p.area === area && p.topic === t)
     }
     area.list = topics
   }
   for (const p of pages) p.path = `${p.topic?.dest ?? p.area.id}/${p.rel}`
+  for (const p of pages) if (p.sum) p.body = p.sum.make(p.topic.notes, slugify, p.topic.groups)
 
   // ---------- 2. 改写正文 ----------
   // 双链：先在同一科里找，再找同一栏目、另一个栏目；都没有，但别的课里有同名笔记，就留给 Quartz；再没有就只留文字
   const base = (p) => path.posix.basename(p.rel, ".md")
+  const short = (p) => (p.area.id === "papers" ? p.title.split("：")[0] : p.title) // 论文笔记的标题是「简称：一句话」，正文里只写简称
   const find = (from, target) => {
     const t = target.replace(/\.md$/, "").trim()
-    const hits = pages.filter((p) => base(p) === t.split("/").pop() || p.title === t)
+    const hits = pages.filter((p) => base(p) === t.split("/").pop() || p.title === t || short(p) === t)
     return hits.find((p) => p.topic === from.topic && p.area === from.area) ?? hits.find((p) => p.area === from.area) ?? hits[0]
   }
   let everything // 整个笔记库的图片，要用到时才找
@@ -189,11 +222,16 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
       .replace(/(?<!!)\[\[([^\]|#]*)(#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, t, h = "", a) => {
         if (!t) return m
         const hit = find(p, t)
-        if (hit) return `[[${hit.path.replace(/\.md$/, "")}${h}|${a || hit.title}]]`
+        if (hit) return `[[${hit.path.replace(/\.md$/, "")}${h}|${a || short(hit)}]]`
         if (known.has(slugify(t.split("/").pop().replace(/\.md$/, "").trim()))) return m
         warn(`「${p.title}」里的链接没有公开的对应笔记，只留文字：${t}`)
         return a || t.split("/").pop()
       })
+  // 图上能点的地方：在图的上面盖一层透明的链接，位置按百分比
+  const spots = (p, name) => {
+    const list = (paperSpots[name] ?? []).flatMap(([t, ...box]) => ((hit) => (hit ? [`<a href="${slugify(hit.path)}" aria-label="${esc(short(hit))}" style="${["left", "top", "width", "height"].map((k, i) => `${k}:${box[i]}%`).join(";")}"></a>`] : []))(find(p, t)))
+    return list.length ? `<span class="sk-spots">${list.join("")}</span>` : ""
+  }
   const rewrite = (p, text) => {
     const out = []
     let fence = null
@@ -220,7 +258,7 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
       const card = line.trim().match(/^\{\{(fig|play):([\w-]+)\}\}$/)
       if (card) {
         try {
-          out.push("", card[1] === "fig" ? `<figure class="tp-fig">${fig(card[2])}</figure>` : `<div class="np np-${card[2]}" data-play="${card[2]}"><p>这里有一个能动手的${card[2].startsWith("en-") ? "练习" : "小实验"}，打开网页脚本后就会出现。</p></div>`, "")
+          out.push("", card[1] === "fig" ? `<figure class="tp-fig">${fig(card[2])}${spots(p, card[2])}</figure>` : `<div class="np np-${card[2]}" data-play="${card[2]}"><p>这里有一个能动手的${card[2].startsWith("en-") ? "练习" : "小实验"}，打开网页脚本后就会出现。</p></div>`, "")
         } catch (err) {
           warn(err.message)
         }
@@ -238,14 +276,15 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
   }
   for (const a of areas) if (a.folder) fs.rmSync(path.join(content, a.id), { recursive: true, force: true })
   for (const p of pages) {
-    const keep = p.head.split(/\r?\n/).filter((l) => l && !/^(title|group|分组|order|draft|publish|permalink|slug|cssclasses?):/.test(l))
-    write(p.path, `---\ntitle: ${JSON.stringify(p.title)}\n${keep.length ? keep.join("\n") + "\n" : ""}---\n\n${rewrite(p, p.body).trim()}\n`)
+    const keep = p.head.split(/\r?\n/).filter((l) => l && !/^(title|group|分组|order|draft|publish|permalink|slug|cssclasses?):/.test(l) && !(p.area.id === "papers" && paperKeys.test(l)))
+    const top = p.area.id === "papers" ? paperHead(p.fm) : ""
+    write(p.path, `---\ntitle: ${JSON.stringify(p.title)}\n${keep.length ? keep.join("\n") + "\n" : ""}---\n\n${top && top + "\n\n"}${rewrite(p, p.body).trim()}\n`)
   }
 
   // ---------- 3. 目录页 ----------
   const url = (rel) => slugify(rel)
   const order = (a, b) => Number(a.fm.order ?? 1e3) - Number(b.fm.order ?? 1e3) || byName(base(a), base(b))
-  const line = (p) => row(p.starter ? "起步" : "笔记", `<a href="${url(p.path)}">${esc(p.title)}</a>`, p.fm.description ? `<span class="n-desc">${esc(p.fm.description)}</span>` : "")
+  const line = (p) => row(p.sum ? "汇总" : p.starter ? "起步" : "笔记", `<a href="${url(p.path)}">${esc(p.title)}</a>`, p.fm.description ? `<span class="n-desc">${esc(p.fm.description)}</span>` : "")
   const block = (code, title, notes, art, open) => {
     const head = `${art}<span class="n-code">${code}</span><strong>${esc(title)}</strong><small>${notes.length ? `${notes.length} 篇` : "等第一篇"}</small>`
     return notes.length
@@ -291,15 +330,21 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
       })
     }
     const first = pages.filter((p) => p.area === area && !p.topic).sort(order)
+    const unit = area.unit ?? (area.id === "kaoyan" ? ["科目", "科"] : ["项目", "个"])
     page(area.id, area.title, `${area.blurb}：${area.items.map((i) => i.name).join("、")}`, area.intro, [
       first.length ? `<div class="n-outline n-first">${block("先读", "从这里开始", first, "", true)}</div>` : "",
-      `<p class="n-catalog-title">全部${area.id === "kaoyan" ? "科目" : "项目"}<span>${area.items.length} ${area.id === "kaoyan" ? "科" : "个"}</span></p>`,
+      `<p class="n-catalog-title">全部${unit[0]}<span>${area.items.length} ${unit[1]}</span></p>`,
       ...[...new Set(area.items.map((i) => i.group ?? ""))].map((g) => `${g ? `<p class="tp-group">${esc(g)}</p>` : ""}<div class="tp-cards">${area.items.filter((i) => (i.group ?? "") === g).map((i) => `<a class="tp-card" href="${i.href}">${i.art}<strong>${esc(i.name)}</strong><span>${esc(i.sub)}</span><small>${esc(i.meta)}</small></a>`).join("")}</div>`),
       foot(pages.filter((p) => p.area === area)),
     ])
   }
   for (const [to, file] of images) write(to, fs.readFileSync(file))
-  return { areas, notes: pages.length, mine: pages.filter((p) => !p.starter).length, images: images.size }
+  // 放在别的主题里面的栏目（读论文在「学习」里）：首页上只是那个主题的一项
+  const inside = (id) =>
+    areas
+      .filter((a) => a.inside === id)
+      .map((a) => ({ id: a.id, name: a.title, sub: a.blurb, meta: `${a.list.map((t) => t.title).slice(0, 3).join("、")}，${pages.filter((p) => p.area === a && p.fm["论文"]).length} 篇论文`, href: url(`${a.id}/index`) }))
+  return { areas: areas.filter((a) => !a.inside), inside, notes: pages.length, mine: pages.filter((p) => !p.starter).length, images: images.size }
 }
 
 // 首页的内容：没有脚本时，就是三份带链接的清单；night-sky.js 用 night-areas.js 画成星图

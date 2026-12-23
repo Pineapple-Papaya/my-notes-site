@@ -38,6 +38,18 @@
 - 一科超过 8 篇时，目录只展开「先读」，其余分组点开再看。
 - **考研英语**：内容按“六级刚过线，目标 80 分”来写。练习的逻辑在 `night-play-english.js`，卡片在 `night-english-cards.js`，文章和题目在 `night-english-tasks.js`，分步讲解（`en-walk-…`，先选或先写再看讲解）在 `night-english-walks.js`，每种题型的带做、小练习和认题型在 `night-english-types.js`（笔记里写 `en-walk-t…`、`en-read-t…`、`en-sort-…`），配图在 `night-sketch-english.js`。单词本写 `{{play:en-book-…}}`：`hot|warm|more|base|rest` 是大纲 5532 词，在 `night-english-words.js` 和 `night-english-words-rest.js`，数据来自 [NETEMVocabulary](https://github.com/exam-data/NETEMVocabulary)，这两个文件按 CC BY-NC-SA 4.0 共享，页面上要保留出处，不能商用；`poly|phrase|same|link|frame|idea|swap|saying` 是自己整理的词表、句式和话题素材，在 `night-english-lists.js`。背范文写 `{{play:en-essay-chart|drawing|letter}}`，范文在 `night-english-essays.js`，朗读用浏览器自带的语音，没有语音的浏览器不出现朗读按钮。文章、例句和题目都是原创的练习，不放真题原文。改动后跑 `node scripts/check-english.mjs`，它会核对题数、答案、引文和范文字数。做题进度和带写作文的草稿只存在访客自己的浏览器里（`en:` 开头）。
 
+## 读论文（`scripts/papers.mjs`，页面在 `/papers/`）
+
+放在「学习」里，不单独占一个星座（`topics.mjs` 里写了 `inside: "study"`）。目的是一篇一篇精读，最后找到能做的题目。
+
+- **一个研究方向一个目录**。起步笔记在 `scripts/starters/papers/<方向>/`，自己写的放 `网站公开笔记/读论文/<方向>/<分组>/`。新建一个方向的文件夹，就多一个目录。读法、查新、模板这些所有方向通用的，直接放在 `scripts/starters/papers/`。
+- **属性就是数据**。论文笔记写上「论文、作者、年份、发表、链接、读到哪、一句话、成绩、没解决」，想法笔记写上「想法、状态、查新」。同步时会做三件事：笔记开头放一张论文卡片；生成「论文对照」（同一个数据集的分数排在一起，条件写在旁边，按年份排，不排名次）；生成「空白清单」（只收作者自己写明的，按问题归类，几篇都碰到的排前面，注明在哪一节）。写法见 `papers.mjs` 开头和「论文笔记模板」。
+- 笔记标题写成「简称：一句大白话」。别的笔记用 `[[简称]]` 就能连过去，正文里也只显示简称。
+- 数字只从原文抄，条件（骨干、单尺度还是多尺度、用了多少标注）一定跟着写。没读全的，在「读到哪」里写明。
+- **没发表的想法不上公开网站**：自己看出来的空白和候选想法放在只有本人能看的「想法本」里，不写进这个仓库。公开页面只留已经有人做过的，当查新的例子。想法笔记的模板默认 `draft: true`。
+- 路线图（`seg-route`）上的论文名能点：位置写在 `night-sketch-papers.js` 的 `paperSpots`，同步时盖上一层透明的链接。
+- 配图 `{{fig:seg-…}}` 在 `night-sketch-papers.js`，都是自己画的，不照搬论文里的图。小实验 `{{play:seg-iou|coarse|atrous|masks|threshold|noise}}` 在 `night-play-papers.js`，样式在 `night-papers.css`；里面的画面和数据是编的例子，不是论文结果。
+
 ## 总首页：星图（`night-sky.js`、`night-sky.css`）
 
 夜空分成几大块，一个主题一块，每块是一个真实的星座。内容来自 `quartz/static/night-areas.js`，同步笔记时生成；页面里本来就有三份带链接的清单，脚本再画成星图，没有脚本也能用。
@@ -54,7 +66,7 @@
 - 「动态效果」关闭，或系统设置了“减少动态效果”，不放开场，星空静止。画布在屏幕外时停止绘制。
 - 首页在电脑上没有左侧栏，换成顶栏；手机上还是菜单按钮。
 
-## 手绘图解（四门课、考研、兴趣，`night-sketch.js`、`night-sketch-art.js`、`night-sketch.css`）
+## 手绘图解（四门课、读论文、考研、兴趣，`night-sketch.js`、`night-sketch-art.js`、`night-sketch.css`）
 
 2026-12-21 起，四门课的所有页面（课程目录、每本书的目录、每篇笔记、交互实验网页）都是「手绘图解」：同一张纸、同一种墨，深浅两套；考研和兴趣也用这一套。总首页是星图，标签页仍是 Nightfall。参考 Maggie Appleton 的个人网站。
 
@@ -69,6 +81,7 @@
 | AI 书单精读 | 棕 `#86430d`（`#e9ae74`） | 松绿 `#2b7550`（`#84cfa6`） |
 | 考研 | 朱红 `#a32a1c`（`#f39a88`） | 墨蓝 `#2f6274`（`#8fc3d6`） |
 | 兴趣 | 竹青 `#146356`（`#7fd3c0`） | 赭石 `#b0561f`（`#eba878`） |
+| 读论文 | 橄榄 `#59620f`（`#cbd37a`） | 玫红 `#a13558`（`#f2a3b9`） |
 
 - **字体**：标题用思源宋体 900（`static/fonts/noto-serif-sc/`，自托管、按需加载），手写小字用霞鹜文楷，正文仍是黑体。
 - **插图**（`night-sketch-art.js`）：`chapterArt` 是 How-Agentic 十章的小图，按章号对应；`labArt` 是另外三门课的，按目录分组或书的先后对应；`scenes` 是翻卡复习的配图，名字写在 `night-review.js` 每张卡片的 `scene` 里。都由 `line`、`rect`、`oval`、`arrow` 几个画笔函数画成。配图只画题目，不提前说出答案。

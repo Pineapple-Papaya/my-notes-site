@@ -1,4 +1,4 @@
-// 在笔记库里建好「网站公开笔记」文件夹：考研四科、兴趣三门各一个，里面按目录分好组。
+// 在笔记库里建好「网站公开笔记」文件夹：考研四科、兴趣三门、读论文的每个方向各一个，里面按目录分好组。
 // 用法：node scripts/make-folders.mjs   已经有的文件夹不动，也不会写进任何笔记。
 import fs from "node:fs"
 import path from "node:path"
@@ -16,4 +16,4 @@ for (const area of AREAS.filter((a) => a.folder))
     }
 console.log(`✓ ${PUBLIC_NOTES}：新建了 ${made} 个文件夹`)
 console.log("  这个文件夹里的笔记都会公开。不想公开的一篇，在属性里写 draft: true。")
-console.log("  想加新项目，在「兴趣」或「考研」下新建一个文件夹，放进笔记就行。")
+console.log("  想加新项目，在「兴趣」或「考研」下新建一个文件夹，放进笔记就行。新的研究方向放在「读论文」下。")

@@ -157,7 +157,7 @@ function holdAnchor(article, signal) {
   ro.observe(article)
 }
 
-const courses = ["how-agentic", "agentic-rl", "ai-infra", "ai-books", "kaoyan", "hobbies"]
+const courses = ["how-agentic", "agentic-rl", "ai-infra", "ai-books", "kaoyan", "hobbies", "papers"]
 // 书单里六本书的文件夹，顺序和 scripts/books.mjs 的 BOOKS 一致
 const books = ["nndl-v2", "nndl-ge", "nndl-practice", "llm-agent", "infra-book", "agent-book"]
 
@@ -186,6 +186,8 @@ export function sketch({ slug, article, paused, signal, url, last }) {
 
   if (article) holdAnchor(article, signal)
   // 考研、兴趣的笔记：配图看到时画一遍；棋盘和小实验换成能操作的
+  if (article && $('[data-play^="seg-"]', article))
+    import("./night-play-papers.js").then(({ setup }) => !signal.aborted && setup(article)).catch((err) => console.error("[night-play-papers]", err))
   if (article && $("[data-play]", article))
     import("./night-play.js").then(({ setup }) => !signal.aborted && setup(article)).catch((err) => console.error("[night-play]", err))
   for (const svg of all(".tp-fig .sk", article || document)) seen.observe(svg)

@@ -1,0 +1,14 @@
+---
+title: "读论文"
+description: "一篇一篇精读，找能做的题目：语义分割"
+---
+
+<p class="nb-sub">一个研究方向一个目录。读完一篇，记下它没解决什么，再从这些空白里找题目。</p>
+
+<div class="n-outline n-first"><details class="n-chapter" open><summary><span class="n-code">先读</span><strong>从这里开始</strong><small>5 篇</small></summary><div class="n-items"><div class="n-row"><span class="n-type">起步</span><a href="papers/怎么精读一篇论文">怎么精读一篇论文</a><span class="n-desc">分三遍读，每一遍只回答一个问题</span></div><div class="n-row"><span class="n-type">起步</span><a href="papers/从空白到创新点">从空白到创新点</a><span class="n-desc">五种常见的空白，和怎么把它变成能做的题目</span></div><div class="n-row"><span class="n-type">起步</span><a href="papers/查新">查新：有没有人做过</a><span class="n-desc">四个方向各搜一遍，留下记录</span></div><div class="n-row"><span class="n-type">起步</span><a href="papers/怎么证明想法有用">怎么证明想法有用</a><span class="n-desc">四层台阶，从和基线比，到换一个数据集</span></div><div class="n-row"><span class="n-type">起步</span><a href="papers/论文笔记模板">论文笔记模板</a><span class="n-desc">复制到 Obsidian，填好就会自动进对照表</span></div></div></details></div>
+
+<p class="n-catalog-title">全部方向<span>1 个</span></p>
+
+<div class="tp-cards"><a class="tp-card" href="papers/semantic-segmentation/index"><svg class="sk " viewBox="0 0 88 64" aria-hidden="true" focusable="false"><path class="sk-wash b" style="--k:0" d="M10 9L78 8L78 28C62 34 52 24 38 30C26 35 18 30 10 32Z"/><path class="sk-wash a" style="--k:0" d="M10 34C20 31 27 36 38 31C52 25 62 35 78 30L78 56L10 57Z"/><path class="sk-ink " pathLength="1" style="--k:0" d="M9.3 7.8Q44.1 6.3 78.1 8.6M78 7.5Q78.2 32.1 78 56.3M78.8 55.6Q43.9 57 9.1 56.1M9.9 55.9Q10.8 31.9 9.5 7.8"/><path class="sk-ink " pathLength="1" style="--k:1" d="M10 33C12.3 33 19.3 33.5 24 33C28.7 32.5 32.7 30.7 38 30C43.3 29.3 49.3 29.2 56 29C62.7 28.8 74.3 29 78 29"/><path class="sk-ink sk-b" pathLength="1" style="--k:2" d="M53.4 30.5C54.2 30.5 56.5 30.1 57.9 30.3C59.3 30.5 60.8 31.1 62 31.8C63.2 32.5 64.2 33.5 64.9 34.6C65.6 35.7 66.1 37 66 38.2C66 39.4 65.3 40.7 64.6 41.7C63.9 42.8 62.9 43.8 61.7 44.5C60.5 45.2 58.9 45.7 57.4 45.9C55.9 46.1 54.2 46 52.8 45.6C51.4 45.2 50 44.5 48.9 43.6C47.8 42.7 46.9 41.6 46.4 40.4C45.9 39.3 45.7 37.9 45.9 36.7C46.1 35.5 46.9 34.2 47.8 33.2C48.7 32.2 50.1 31.4 51.4 30.8C52.8 30.2 55.2 30 55.9 29.8"/><path class="sk-ink sk-a" pathLength="1" style="--k:3" d="M23.8 56.5Q24.9 48 24.2 40.3M24.1 30.1C24.6 30.2 26.1 30.2 26.9 30.5C27.8 30.8 28.6 31.3 29.2 31.9C29.8 32.5 30.4 33.4 30.7 34.2C31 35 31 36 30.9 36.9C30.8 37.8 30.4 38.8 29.9 39.5C29.4 40.3 28.6 41 27.8 41.4C27 41.8 26 42 25.1 42C24.2 42 23.1 41.8 22.3 41.4C21.5 41 20.8 40.3 20.2 39.6C19.7 38.9 19.2 38 19 37.1C18.8 36.2 19 35.2 19.2 34.3C19.5 33.4 19.9 32.5 20.5 31.8C21.1 31.1 22 30.5 22.9 30.2C23.8 29.9 25.2 30 25.7 29.9"/></svg><strong>语义分割</strong><span>给每个像素一个类别</span><small>17 篇笔记</small></a></div>
+
+<p class="nb-foot">标着「起步」的笔记是 Claude 查资料整理的，用到的资料写在篇末。</p>

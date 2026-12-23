@@ -437,7 +437,7 @@ for (const source of SOURCES.filter((s) => s.course)) {
   })
 }
 
-// 考研和兴趣（scripts/topics.mjs）。学习那几门课的笔记名字给它，双链才能连过去
+// 考研、兴趣和读论文（scripts/topics.mjs）。学习那几门课的笔记名字给它，双链才能连过去
 const slug = (p) => slugifyFilePath(p.endsWith(".md") ? p : `${p}.md`)
 const topics = buildTopics({
   content: path.join(SITE, "content"),
@@ -447,8 +447,8 @@ const topics = buildTopics({
   slugify: slug,
   known: new Set(notes.map((n) => slug(path.basename(n.rel)))),
 })
-topics.areas.find((a) => a.id === "study").items = studyItems
-console.log(`✓ 考研和兴趣：笔记 ${topics.notes} 篇（自己写的 ${topics.mine} 篇），图片 ${topics.images} 张`)
+topics.areas.find((a) => a.id === "study").items = [...studyItems, ...topics.inside("study")] // 读论文也在「学习」里
+console.log(`✓ 考研、兴趣和读论文：笔记 ${topics.notes} 篇（自己写的 ${topics.mine} 篇），图片 ${topics.images} 张`)
 
 // 总首页：三个主题的清单，加一行数字。脚本再画成星图，数据是同一份
 const labs = notes.filter((n) => n.source.course?.kind === "notes" && n.text.includes(".htm#w-")).length
