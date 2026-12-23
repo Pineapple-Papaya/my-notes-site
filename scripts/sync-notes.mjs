@@ -295,8 +295,8 @@ for (const source of SOURCES) {
           const label = path.basename(path.dirname(rel))
           text = `---\ntitle: ${JSON.stringify(label)}\n---\n\n${text}`
         }
-        // 行程和每轮回答原来没有标题，网站上全叫 itinerary、turn-1。只给发布的副本补标题，正文不动
-        if (c?.kind === "study" && /\/(itinerary|turn-\d+)\.md$/.test(rel) && !text.startsWith("---")) {
+        // 某次运行里的记录原来没有标题，网站上全叫 itinerary、turn-1，换个对照组还会重名。只给发布的副本补标题，正文不动
+        if (c?.kind === "study" && /(^|\/)运行记录\/[^/]+\/.+\.md$/.test(rel) && !text.startsWith("---")) {
           const label = path.basename(path.dirname(rel))
           text = `---\ntitle: ${JSON.stringify(`${label} · ${runLabel(path.basename(rel, ".md"))}`)}\n---\n\n${text}`
         }

@@ -11,29 +11,29 @@ export const areas = [
     "id": "how-agentic",
     "name": "How-Agentic",
     "sub": "从零开始设计智能体",
-    "href": "how-agentic/",
-    "meta": "已完成 3 / 10 章"
+    "meta": "已完成 4 / 10 章",
+    "href": "how-agentic/"
    },
    {
     "id": "agentic-rl",
     "name": "Agentic RL",
     "sub": "智能体强化学习实验",
-    "href": "agentic-rl/",
-    "meta": "20 篇笔记，20 个实验"
+    "meta": "20 篇笔记，20 个实验",
+    "href": "agentic-rl/"
    },
    {
     "id": "ai-infra",
     "name": "AI Infra",
     "sub": "在 AMD 平台上部署、微调与写算子",
-    "href": "ai-infra/",
-    "meta": "15 篇笔记，11 个实验"
+    "meta": "15 篇笔记，11 个实验",
+    "href": "ai-infra/"
    },
    {
     "id": "ai-books",
     "name": "AI 书单精读",
     "sub": "六本 AI 书的复习卡与逐节精读",
-    "href": "ai-books/",
-    "meta": "6 本书，81 篇精读"
+    "meta": "6 本书，81 篇精读",
+    "href": "ai-books/"
    },
    {
     "id": "papers",
