@@ -115,6 +115,13 @@ export const areas = [
     "sub": "先学规则和役种，再和电脑打一场",
     "meta": "57 节课，18 种练习",
     "href": "hobbies/riichi/"
+   },
+   {
+    "id": "fitness",
+    "name": "手绘健身",
+    "sub": "看图学动作，排计划，记重量，算吃什么",
+    "meta": "114 个动作，能记训练和饮食",
+    "href": "hobbies/fitness/"
    }
   ]
  }

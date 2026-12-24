@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-alone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>手绘健身</title>
+<meta name="description" content="跟着会动的手绘小人学 114 个动作，排计划、记重量、算蛋白质和维生素。">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/fonts/noto-serif-sc/900.css">
+<link rel="stylesheet" href="../../static/fonts/lxgw/wenkai.css">
+<link rel="stylesheet" href="css/site.css">
+<script>{ let t; try { t = localStorage.getItem("theme") } catch {} document.documentElement.dataset.theme = t || "dark" }</script>
+</head>
+<body>
+<header class="top"><a class="out" href="../" aria-label="回到兴趣栏目" title="回到兴趣栏目"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24.500 14.100Q14 13.500 3.800 13.900M12.200 5.400Q8.300 10 3.600 13.900Q8.200 17.900 12 22.700"/></svg></a><a class="brand" href="#today">手绘健身</a><nav id="nav" aria-label="板块"></nav><button id="theme" class="theme" type="button" aria-label="换深浅色"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="half" d="M14 4.300C8.500 4.300 4.400 8.600 4.400 14.100S8.600 23.700 14 23.700Z"/><path d="M14 4.200C8.400 4.300 4.300 8.700 4.400 14.200S8.800 23.900 14.200 23.700S23.800 19.300 23.600 13.900S19.400 4.100 13.800 4.300"/></svg></button></header>
+<p id="save" class="save" role="status" hidden></p>
+<main id="app" tabindex="-1"></main>
+<noscript>
+<div class="popover-hint">
+<h1>手绘健身</h1>
+<p>跟着会动的手绘小人学 114 个动作，排出按顺序练的计划，一组一组记重量和次数，再把蛋白质和各种维生素换算成吃什么。</p>
+</div>
+<p>这个网站需要打开 JavaScript 才能用。</p>
+<div class="popover-hint">
+<h2>胸</h2>
+<ul><li>上斜俯卧撑</li><li>跪姿俯卧撑</li><li>俯卧撑</li><li>哑铃卧推</li><li>哑铃地板卧推</li><li>杠铃卧推</li><li>坐姿推胸</li><li>上斜哑铃卧推</li><li>哑铃飞鸟</li><li>绳索夹胸</li><li>蝴蝶机夹胸</li><li>双杠臂屈伸</li><li>上斜推胸机</li><li>史密斯上斜推</li></ul>
+<h2>背</h2>
+<ul><li>弹力带划船</li><li>俯卧W字抬臂</li><li>反向划船</li><li>单臂哑铃划船</li><li>俯身哑铃划船</li><li>坐姿绳索划船</li><li>高位下拉</li><li>慢放引体</li><li>引体向上</li><li>杠铃划船</li><li>胸托哑铃划船</li><li>反手引体</li><li>直臂下压</li><li>窄握下拉</li><li>助力引体</li><li>T 杠划船</li><li>坐姿划船机（胸垫）</li><li>高位划船机</li></ul>
+<h2>肩</h2>
+<ul><li>派克俯卧撑</li><li>哑铃推举</li><li>侧平举</li><li>杠铃推举</li><li>阿诺德推举</li><li>俯身飞鸟</li><li>面拉</li><li>哑铃前平举</li><li>绳索侧平举</li><li>坐姿推肩机</li><li>反向蝴蝶机</li><li>侧平举机</li></ul>
+<h2>肱二头</h2>
+<ul><li>哑铃弯举</li><li>锤式弯举</li><li>杠铃弯举</li><li>上斜哑铃弯举</li><li>集中弯举</li><li>绳索弯举</li><li>牧师凳弯举机</li></ul>
+<h2>肱三头</h2>
+<ul><li>仰卧哑铃臂屈伸</li><li>绳索下压</li><li>过头臂屈伸</li><li>窄距俯卧撑</li><li>窄握卧推</li><li>俯身臂屈伸</li><li>坐姿臂屈伸机</li></ul>
+<h2>腹和核心</h2>
+<ul><li>平板支撑</li><li>侧平板</li><li>死虫</li><li>鸟狗</li><li>农夫行走</li><li>卷腹</li><li>反向卷腹</li><li>单车卷腹</li><li>仰卧抬腿</li><li>悬垂举膝</li><li>绳索卷腹</li><li>俄罗斯转体</li><li>卷腹机</li><li>罗马椅举腿</li><li>绳索伐木</li></ul>
+<h2>蹲和腿</h2>
+<ul><li>坐椅深蹲</li><li>徒手深蹲</li><li>高脚杯深蹲</li><li>杠铃深蹲</li><li>腿举</li><li>分腿蹲</li><li>后脚抬高分腿蹲</li><li>上台阶</li><li>提踵</li><li>哈克深蹲机</li><li>史密斯深蹲</li><li>腿伸展机</li><li>坐姿提踵机</li></ul>
+<h2>髋和臀</h2>
+<ul><li>臀桥</li><li>单腿臀桥</li><li>哑铃罗马尼亚硬拉</li><li>杠铃硬拉</li><li>杠铃臀推</li><li>坐姿腿弯举</li><li>俯卧腿弯举</li><li>坐姿髋外展</li><li>坐姿髋内收</li><li>臀推机</li><li>绳索后踢腿</li><li>罗马椅挺身</li></ul>
+<h2>有氧</h2>
+<ul><li>快走</li><li>慢跑</li><li>骑车</li><li>跳绳</li><li>划船机</li><li>椭圆机</li><li>爬楼机</li><li>跑步机爬坡走</li></ul>
+<h2>热身和拉伸</h2>
+<ul><li>猫牛式</li><li>手臂绕环</li><li>摆腿</li><li>跪姿髋屈肌拉伸</li><li>腘绳肌拉伸</li><li>门框胸部拉伸</li><li>小腿拉伸</li><li>婴儿式</li></ul>
+<h2>饮食</h2>
+<ul><li>每天要多少蛋白质</li><li>练和不练的那天怎么吃</li><li>维生素和矿物质够不够</li><li>一周菜单和采购清单</li><li>88 种食物换算</li></ul>
+<h2>图解</h2>
+<ul><li>第一个月怎么练</li><li>重量怎么选</li><li>什么时候加重</li><li>组间歇多久</li><li>五分钟热身</li><li>酸和痛怎么分</li><li>哪些情况马上停</li><li>一周动多少</li></ul>
+</div>
+</noscript>
+<div id="rest" class="rest" role="region" aria-label="组间休息" hidden></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="选项" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

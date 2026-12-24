@@ -5,7 +5,7 @@
 // 网站结构：几门课完全分开，不混放。
 //   /             总首页（content/index.md，模板 scripts/home.template.md）：学习、考研、兴趣三个主题的入口
 //   /kaoyan/      考研：英语、数学、政治、专业课（scripts/topics.mjs）
-//   /hobbies/     兴趣：围棋、日麻、硬件学习、心理学入门，以后自己加的也在这里（scripts/topics.mjs）
+//   /hobbies/     兴趣：围棋、日麻、硬件学习、心理学入门、手绘健身，以后自己加的也在这里（scripts/topics.mjs）
 //   /<dest>/      课程首页（content/<dest>/index.md，本脚本生成）：只有这门课的摘录、目录、笔记、概念
 //   /<dest>/...   这门课的笔记、附件、网页版
 import { labOutline, runLabel, studyMap, studyOutline } from "./chapters.mjs"

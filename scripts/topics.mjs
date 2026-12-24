@@ -57,6 +57,7 @@ export const AREAS = [
       { id: "hardware", folder: "硬件学习", title: "硬件学习", sub: "点亮第一颗 LED，再到单片机和 PLC", groups: ["电路基础", "单片机", "PLC 与自动化", "动手项目"] },
       { id: "psychology", folder: "心理学入门", title: "心理学入门", sub: "记忆、偏差，和怎么读一项研究", groups: ["先认识心理学", "学习与记忆", "思维与偏差", "读懂研究"] },
       { id: "riichi", app: "57 节课，18 种练习", title: "日麻", sub: "先学规则和役种，再和电脑打一场" },
+      { id: "fitness", app: "114 个动作，能记训练和饮食", title: "手绘健身", sub: "看图学动作，排计划，记重量，算吃什么" },
     ],
   },
   {
