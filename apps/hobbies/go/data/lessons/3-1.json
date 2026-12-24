@@ -1,0 +1,15 @@
+{
+ "id": "3.1",
+ "title": "放不下去的点",
+ "source": "本站自编，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "barred",
+ "remember": "放下去自己没有[[气]]，又提不掉对方，这种点叫{{禁入点}}，不能下。",
+ "figure": {"size":9,"region":"C3-G7","white":["E6","D5","F5","E4"],"marks":[{"at":"E5","kind":"cross","pen":"ochre"}]},
+ "boards": [
+  {"size":9,"ask":"四颗白子围着一个空点。把黑子放进去试试。","turn":"black","black":["C7","G3"],"white":["E6","D5","F5","E4"],"answers":["E5"],"hint":"就是四颗白子正中间的那个点。","right":"四面都是白子，一口气也没有，棋盘不让下。"},
+  {"size":9,"ask":"轮到白棋。角上有一个点，白棋下不了。是哪个？","turn":"white","black":["H9","J8","G7"],"white":["F6","G5"],"answers":["J9"],"hint":"角上的点只有两口气。","right":"角上只有两口气，都被黑子占了。"},
+  {"size":9,"ask":"黑棋有一个空点不能下，连着自己的子也没用。找找看。","turn":"black","black":["D1","G4"],"white":["C1","D2","E2","F1"],"answers":["E1"],"hint":"看看底边那颗黑子旁边。","right":"和旁边的黑子连上了，加起来还是没有气。"}
+ ],
+ "praise": {"clean":"你先看了那个点的四周，才去试。","retry":"你试出来了：有气的地方都能下，没气的点才不行。"}
+}

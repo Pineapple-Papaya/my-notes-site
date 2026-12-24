@@ -38,6 +38,21 @@
 - 一科超过 8 篇时，目录只展开「先读」，其余分组点开再看。
 - **考研英语**：内容按“六级刚过线，目标 80 分”来写。练习的逻辑在 `night-play-english.js`，卡片在 `night-english-cards.js`，文章和题目在 `night-english-tasks.js`，分步讲解（`en-walk-…`，先选或先写再看讲解）在 `night-english-walks.js`，每种题型的带做、小练习和认题型在 `night-english-types.js`（笔记里写 `en-walk-t…`、`en-read-t…`、`en-sort-…`），配图在 `night-sketch-english.js`。单词本写 `{{play:en-book-…}}`：`hot|warm|more|base|rest` 是大纲 5532 词，在 `night-english-words.js` 和 `night-english-words-rest.js`，数据来自 [NETEMVocabulary](https://github.com/exam-data/NETEMVocabulary)，这两个文件按 CC BY-NC-SA 4.0 共享，页面上要保留出处，不能商用；`poly|phrase|same|link|frame|idea|swap|saying` 是自己整理的词表、句式和话题素材，在 `night-english-lists.js`。背范文写 `{{play:en-essay-chart|drawing|letter}}`，范文在 `night-english-essays.js`，朗读用浏览器自带的语音，没有语音的浏览器不出现朗读按钮。文章、例句和题目都是原创的练习，不放真题原文。改动后跑 `node scripts/check-english.mjs`，它会核对题数、答案、引文和范文字数。做题进度和带写作文的草稿只存在访客自己的浏览器里（`en:` 开头）。
 
+## 独立网站（`apps/`）
+
+有的项目自己就是一个网站，不是笔记。它的文件放在 `apps/<栏目>/<项目>/`，原样发布到同一个地址：`apps/hobbies/go/` → `/hobbies/go/`。同步笔记只重写 `content/`，不会动这里。
+
+- **发布**：`scripts/apps.ts`，在 `quartz.ts` 里接上。它在笔记页面之后才写，同一个地址以 `apps/` 里的为准。
+- **目录**：`scripts/topics.mjs` 里的那一项写 `app`（卡片上的一句数量，如「8 关，33 节课」），不写 `folder` 和 `groups`。同步时会照样生成 `content/<栏目>/<项目>/index.md`，网页上看不到这一页，它给左侧目录、搜索和站点地图用。`was` 写被它换掉的旧笔记名，旧地址会转过来。
+- **介绍**：它的 `index.html` 里要有 `<noscript>`，介绍和目录包在 `<div class="popover-hint">` 里。搜索、悬停预览，和没开 JavaScript 的人，看到的都是这一段。
+- **跳转**：从笔记点过去是整页打开（`spa.inline.ts` 看网页的 `body` 有没有 `data-slug`）。独立网站自己要放一个回到栏目的链接。
+- **浏览器里存的东西**：深浅色和笔记共用 `theme`（`dark` 或 `light`，没有就是深色）。别的用自己的前缀，不和 `night:`、`en:` 撞名。
+- **预览**：改了 `apps/` 里的文件，重新运行 `preview.ps1` 才看得到。
+
+现在有一个：
+
+- **围棋**（`apps/hobbies/go/`）：源头在 `D:/围棋`，这里是放过来的一份，不要直接改。改完运行 `node D:/围棋/tools/publish.mjs`，再照常发布。2026-12-23 用它换掉了原来 5 篇起步笔记。自己写的围棋笔记还是放在「网站公开笔记/兴趣/围棋」，会另外列成一项「围棋笔记」。
+
 ## 读论文（`scripts/papers.mjs`，页面在 `/papers/`）
 
 放在「学习」里，不单独占一个星座（`topics.mjs` 里写了 `inside: "study"`）。目的是一篇一篇精读，最后找到能做的题目。

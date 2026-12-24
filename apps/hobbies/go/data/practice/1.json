@@ -1,0 +1,14 @@
+[
+ {"id":"1-p1","kind":"breaths","steps":1,"lesson":"1.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["H2","J2"],"white":["G2","H1"],"target":"H1"},
+ {"id":"1-p2","kind":"breaths","steps":1,"lesson":"1.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["C4"],"white":["C5","B4","D4"],"target":"C4"},
+ {"id":"1-p3","kind":"breaths","steps":1,"lesson":"1.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["B5"],"white":["C5","B4","C3"],"target":"B4"},
+ {"id":"1-p4","kind":"breaths","steps":1,"lesson":"1.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["C3","C2"],"white":["D3","D2"],"target":"C2"},
+ {"id":"1-p5","kind":"linked","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["C6","C5","C4","C3"],"white":["D6","D5"],"target":"C6"},
+ {"id":"1-p6","kind":"linked","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["G9","G8","H8"],"white":["G7"],"target":"G9"},
+ {"id":"1-p7","kind":"linked","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":[],"white":["A3","B3","C3","D2"],"target":"B3"},
+ {"id":"1-p8","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["C7"],"white":["D6","E6","C5"],"target":"D6"},
+ {"id":"1-p9","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["D9","B8"],"white":["B9","C9"],"target":"B9"},
+ {"id":"1-p10","kind":"count","steps":1,"lesson":"1.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["G8","E7","F7"],"white":["F8"],"target":"F8"},
+ {"id":"1-p11","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["F2","F1"],"white":["E2","E1"],"target":"F1"},
+ {"id":"1-p12","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["H6","G4"],"white":["G5","H5"],"target":"H5"}
+]

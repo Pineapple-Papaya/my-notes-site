@@ -91,8 +91,8 @@ export const areas = [
    {
     "id": "go",
     "name": "围棋",
-    "sub": "从气和提子开始，棋盘上能直接落子",
-    "meta": "5 篇笔记",
+    "sub": "从零开始，学到能自己下完一盘",
+    "meta": "8 关，33 节课",
     "href": "hobbies/go/"
    },
    {

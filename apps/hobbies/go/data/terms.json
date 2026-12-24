@@ -1,0 +1,1080 @@
+{
+ "气": {
+  "text": "棋子上下左右紧挨着的空点。斜着的不算。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "E5"
+   ],
+   "marks": [
+    {
+     "at": "E6",
+     "kind": "breath"
+    },
+    {
+     "at": "F5",
+     "kind": "breath"
+    },
+    {
+     "at": "E4",
+     "kind": "breath"
+    },
+    {
+     "at": "D5",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "提子": {
+  "text": "一块棋的气全被堵住，就要从棋盘上拿走。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "E6",
+    "F5",
+    "E4",
+    "D5"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "kind": "lift",
+     "color": "white",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "打吃": {
+  "text": "堵到只剩一口气。对方不管，下一手就能提掉。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "E6",
+    "D5",
+    "F5"
+   ],
+   "white": [
+    "E5"
+   ],
+   "marks": [
+    {
+     "at": "E4",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "双打吃": {
+  "text": "一手同时打吃两块棋，对方只能救一块。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "D6",
+    "F6",
+    "E5",
+    "C5",
+    "G5"
+   ],
+   "white": [
+    "D5",
+    "F5"
+   ],
+   "marks": [
+    {
+     "at": "D4",
+     "kind": "breath",
+     "pen": "ochre"
+    },
+    {
+     "at": "F4",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "禁入点": {
+  "text": "放下去自己没有气，又提不掉对方的点。规则不让下。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "white": [
+    "E6",
+    "D5",
+    "F5",
+    "E4"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "kind": "cross",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "打劫": {
+  "text": "两边能来回提同一颗子。刚被提的一方要先在别处下一手。",
+  "board": {
+   "size": 9,
+   "region": "B3-G7",
+   "black": [
+    "C5",
+    "D6",
+    "D4"
+   ],
+   "white": [
+    "D5",
+    "F5",
+    "E6",
+    "E4"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "kind": "cross",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "断点": {
+  "text": "两块棋全靠它才连得上的空点。对方占住，就断开了。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "D5",
+    "E4"
+   ],
+   "white": [
+    "D4"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "虎口": {
+  "text": "三面是自己的子，留一个口子。对方钻进来，马上被提掉。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "E6",
+    "D5",
+    "E4"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "双": {
+  "text": "两两并排。对方走这边，你就连那边。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "D6",
+    "E6",
+    "D4",
+    "E4"
+   ],
+   "marks": [
+    {
+     "at": "D5",
+     "kind": "breath"
+    },
+    {
+     "at": "E5",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "眼": {
+  "text": "被自己的棋围住的空点。有两只，对方就提不掉。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "E6",
+    "D5",
+    "F5",
+    "E4",
+    "D6",
+    "F6",
+    "D4",
+    "F4"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "真眼": {
+  "text": "旁边的子都连成一块，对方破不掉的眼。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "E6",
+    "D5",
+    "F5",
+    "E4",
+    "D6",
+    "F6",
+    "D4",
+    "F4"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "假眼": {
+  "text": "旁边有一颗子会先被提掉，看着像眼，其实不算数。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "E6",
+    "D5",
+    "F5",
+    "E4",
+    "D6"
+   ],
+   "white": [
+    "F6",
+    "F4",
+    "G5"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "直三": {
+  "text": "三个空点排成一条线。谁先占中间，谁说了算。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "C6",
+    "D6",
+    "E6",
+    "F6",
+    "G6",
+    "C5",
+    "G5",
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "marks": [
+    {
+     "at": "D5",
+     "kind": "breath"
+    },
+    {
+     "at": "E5",
+     "pen": "green"
+    },
+    {
+     "at": "F5",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "弯三": {
+  "text": "三个空点拐一个弯。要紧的是拐角那个点。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "C6",
+    "D6",
+    "E6",
+    "F6",
+    "C5",
+    "F5",
+    "C4",
+    "D4",
+    "F4",
+    "D3",
+    "E3",
+    "F3"
+   ],
+   "marks": [
+    {
+     "at": "D5",
+     "kind": "breath"
+    },
+    {
+     "at": "E5",
+     "pen": "green"
+    },
+    {
+     "at": "E4",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "直四": {
+  "text": "四个空点排成一条线。谁先下都能活。",
+  "board": {
+   "size": 9,
+   "region": "B3-H7",
+   "black": [
+    "B6",
+    "C6",
+    "D6",
+    "E6",
+    "F6",
+    "G6",
+    "B5",
+    "G5",
+    "B4",
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "marks": [
+    {
+     "at": "C5",
+     "kind": "breath"
+    },
+    {
+     "at": "D5",
+     "kind": "breath"
+    },
+    {
+     "at": "E5",
+     "kind": "breath"
+    },
+    {
+     "at": "F5",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "弯四": {
+  "text": "四个空点拐一个弯。谁先下都能活，角上要小心。",
+  "board": {
+   "size": 9,
+   "region": "B2-G7",
+   "black": [
+    "B6",
+    "C6",
+    "D6",
+    "E6",
+    "F6",
+    "B5",
+    "F5",
+    "B4",
+    "C4",
+    "D4",
+    "F4",
+    "D3",
+    "E3",
+    "F3"
+   ],
+   "marks": [
+    {
+     "at": "C5",
+     "kind": "breath"
+    },
+    {
+     "at": "D5",
+     "kind": "breath"
+    },
+    {
+     "at": "E5",
+     "kind": "breath"
+    },
+    {
+     "at": "E4",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "方四": {
+  "text": "四个空点挤成方块。自己先补一手，也只有一只眼。",
+  "board": {
+   "size": 9,
+   "region": "C2-H7",
+   "black": [
+    "D6",
+    "E6",
+    "F6",
+    "G6",
+    "D5",
+    "G5",
+    "D4",
+    "G4",
+    "D3",
+    "E3",
+    "F3",
+    "G3"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "kind": "breath",
+     "pen": "ochre"
+    },
+    {
+     "at": "F5",
+     "kind": "breath",
+     "pen": "ochre"
+    },
+    {
+     "at": "E4",
+     "kind": "breath",
+     "pen": "ochre"
+    },
+    {
+     "at": "F4",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "丁四": {
+  "text": "四个空点像个「丁」字。谁先占中间，谁说了算。",
+  "board": {
+   "size": 9,
+   "region": "C2-H7",
+   "black": [
+    "C6",
+    "D6",
+    "E6",
+    "F6",
+    "G6",
+    "C5",
+    "G5",
+    "C4",
+    "D4",
+    "F4",
+    "G4",
+    "D3",
+    "E3",
+    "F3"
+   ],
+   "marks": [
+    {
+     "at": "D5",
+     "kind": "breath"
+    },
+    {
+     "at": "E5",
+     "pen": "green"
+    },
+    {
+     "at": "F5",
+     "kind": "breath"
+    },
+    {
+     "at": "E4",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "死活": {
+  "text": "一块棋能不能做出两只真眼。能就活，不能就死。",
+  "board": {
+   "size": 9,
+   "region": "A1-J4",
+   "black": [
+    "C3",
+    "D3",
+    "E3",
+    "F3",
+    "G3",
+    "B2",
+    "H2",
+    "B1",
+    "H1"
+   ],
+   "white": [
+    "C2",
+    "D2",
+    "E2",
+    "F2",
+    "G2",
+    "C1",
+    "E1",
+    "G1"
+   ],
+   "marks": [
+    {
+     "at": "D1",
+     "kind": "breath"
+    },
+    {
+     "at": "F1",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "眼位": {
+  "text": "能用来做眼的地方。越大，越容易做出两只眼。",
+  "board": {
+   "size": 9,
+   "region": "A1-F5",
+   "black": [
+    "B3",
+    "C3",
+    "C2",
+    "B1",
+    "C1"
+   ],
+   "white": [
+    "A4",
+    "B4",
+    "C4",
+    "D3",
+    "D2",
+    "D1"
+   ],
+   "marks": [
+    {
+     "at": "A3",
+     "kind": "breath"
+    },
+    {
+     "at": "A2",
+     "kind": "breath"
+    },
+    {
+     "at": "B2",
+     "kind": "breath"
+    },
+    {
+     "at": "A1",
+     "kind": "breath"
+    }
+   ]
+  }
+ },
+ "征子": {
+  "text": "一手接一手地打吃，把对方一路赶到底。",
+  "board": {
+   "size": 9,
+   "region": "B2-J9",
+   "black": [
+    "C4",
+    "D3",
+    "E3",
+    "D5",
+    "F4",
+    "E6",
+    "G5"
+   ],
+   "white": [
+    "D4",
+    "E4",
+    "E5",
+    "F5"
+   ],
+   "marks": [
+    {
+     "at": "F6",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "枷": {
+  "text": "不贴着追，隔一步把出路罩住。",
+  "board": {
+   "size": 9,
+   "region": "B2-G7",
+   "black": [
+    "C4",
+    "D3",
+    "E3",
+    "C5",
+    "E5"
+   ],
+   "white": [
+    "D4"
+   ],
+   "marks": [
+    {
+     "at": "E5",
+     "pen": "green"
+    }
+   ]
+  }
+ },
+ "倒扑": {
+  "text": "先送一颗给对方提，再提回更多。",
+  "board": {
+   "size": 9,
+   "region": "A1-G4",
+   "black": [
+    "C2",
+    "C3",
+    "D3",
+    "E3",
+    "F2",
+    "F1",
+    "D1"
+   ],
+   "white": [
+    "B1",
+    "C1",
+    "B2",
+    "B3",
+    "D2",
+    "E2"
+   ],
+   "marks": [
+    {
+     "at": "D1",
+     "pen": "green"
+    },
+    {
+     "at": "E1",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "接不归": {
+  "text": "要连的地方不止一处，一手来不及全补上。",
+  "board": {
+   "size": 9,
+   "region": "B1-H4",
+   "black": [
+    "E1",
+    "G1"
+   ],
+   "white": [
+    "E3",
+    "D2",
+    "F2",
+    "F1"
+   ],
+   "marks": [
+    {
+     "at": "D1",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "手筋": {
+  "text": "局部里最巧的一手：看着普通，却能吃掉对方，或者救回自己。",
+  "board": {
+   "size": 9,
+   "region": "C3-H8",
+   "black": [
+    "D5",
+    "E4",
+    "F4",
+    "D6",
+    "F6"
+   ],
+   "white": [
+    "E5"
+   ],
+   "marks": [
+    {
+     "at": "F6",
+     "pen": "green"
+    }
+   ]
+  }
+ },
+ "围空": {
+  "text": "把一片空点围在自己的棋里。围住的点算自己的。",
+  "board": {
+   "size": 9,
+   "region": "A9-E5",
+   "black": [
+    "A6",
+    "B6",
+    "C6",
+    "D6",
+    "D7",
+    "D8",
+    "D9"
+   ],
+   "marks": [
+    {
+     "at": "A9",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "B9",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "C9",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "A8",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "B8",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "C8",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "A7",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "B7",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "C7",
+     "kind": "land",
+     "color": "black"
+    }
+   ]
+  }
+ },
+ "占角": {
+  "text": "开局第一手下在角附近。角上围空最省子。",
+  "board": {
+   "size": 19,
+   "region": "N19-T13",
+   "black": [
+    "Q16"
+   ],
+   "marks": [
+    {
+     "at": "Q16",
+     "pen": "green"
+    }
+   ]
+  }
+ },
+ "守角": {
+  "text": "在自己的角上再补一手，把角守牢。",
+  "board": {
+   "size": 19,
+   "region": "N19-T13",
+   "black": [
+    "R16",
+    "P17"
+   ],
+   "marks": [
+    {
+     "at": "P17",
+     "pen": "green"
+    }
+   ]
+  }
+ },
+ "挂角": {
+  "text": "去靠近对方的角，不让他轻松守住。",
+  "board": {
+   "size": 19,
+   "region": "N19-T13",
+   "black": [
+    "P17"
+   ],
+   "white": [
+    "R16"
+   ],
+   "marks": [
+    {
+     "at": "P17",
+     "pen": "green"
+    }
+   ]
+  }
+ },
+ "拆边": {
+  "text": "从自己的棋出发，沿着边隔几路下一手，把边上围起来。",
+  "board": {
+   "size": 19,
+   "region": "C7-L1",
+   "black": [
+    "D4",
+    "K3"
+   ],
+   "marks": [
+    {
+     "at": "K3",
+     "pen": "green"
+    }
+   ]
+  }
+ },
+ "布局": {
+  "text": "开局怎么占地方：先角，再边，最后中间。",
+  "board": {
+   "size": 19,
+   "region": "A19-T10",
+   "black": [
+    "R16",
+    "P17",
+    "K17"
+   ],
+   "white": [
+    "C16",
+    "D14"
+   ],
+   "marks": [
+    {
+     "at": "P17",
+     "pen": "green"
+    },
+    {
+     "at": "K17",
+     "pen": "green"
+    }
+   ]
+  }
+ },
+ "弱棋": {
+  "text": "气少，没有眼，又跑不远的棋。不管它，很快会被吃。",
+  "board": {
+   "size": 9,
+   "region": "C3-H8",
+   "black": [
+    "E6",
+    "E5"
+   ],
+   "white": [
+    "D6",
+    "D5",
+    "E7",
+    "F7",
+    "F4"
+   ],
+   "marks": [
+    {
+     "at": "F6",
+     "kind": "breath",
+     "pen": "ochre"
+    },
+    {
+     "at": "F5",
+     "kind": "breath",
+     "pen": "ochre"
+    },
+    {
+     "at": "E4",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "官子": {
+  "text": "快下完时，把两边还没定的边界定下来。",
+  "board": {
+   "size": 9,
+   "region": "B1-H5",
+   "black": [
+    "D5",
+    "D4",
+    "D3",
+    "D2"
+   ],
+   "white": [
+    "F5",
+    "F4",
+    "F3",
+    "F2"
+   ],
+   "marks": [
+    {
+     "at": "E2",
+     "pen": "green"
+    },
+    {
+     "at": "E1",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "先手": {
+  "text": "下了以后，对方不能不应。应完还轮到你。",
+  "board": {
+   "size": 9,
+   "region": "C3-H7",
+   "black": [
+    "D6",
+    "E7",
+    "D5",
+    "F6"
+   ],
+   "white": [
+    "E6",
+    "E5",
+    "F4"
+   ],
+   "marks": [
+    {
+     "at": "F6",
+     "pen": "green"
+    },
+    {
+     "at": "F5",
+     "kind": "breath",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "数子": {
+  "text": "活着的子加上围住的空点，合起来就是一方的总数。",
+  "board": {
+   "size": 9,
+   "region": "A5-E1",
+   "black": [
+    "A3",
+    "B3",
+    "C3",
+    "C2",
+    "C1"
+   ],
+   "white": [
+    "A4",
+    "B4",
+    "C4",
+    "D4",
+    "D3",
+    "D2",
+    "D1"
+   ],
+   "marks": [
+    {
+     "at": "A2",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "B2",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "A1",
+     "kind": "land",
+     "color": "black"
+    },
+    {
+     "at": "B1",
+     "kind": "land",
+     "color": "black"
+    }
+   ]
+  }
+ },
+ "贴子": {
+  "text": "黑棋先下占便宜，数完要还给白棋几颗，才公平。",
+  "board": {
+   "size": 9,
+   "region": "C3-G7",
+   "black": [
+    "C5",
+    "D5",
+    "E5",
+    "F5"
+   ],
+   "marks": [
+    {
+     "at": "D6",
+     "kind": "label",
+     "text": "还",
+     "pen": "ochre"
+    },
+    {
+     "at": "F5",
+     "kind": "lift",
+     "color": "black",
+     "pen": "ochre"
+    }
+   ]
+  }
+ },
+ "死子": {
+  "text": "还在棋盘上，可是怎么下都活不了的子。数子前先拿掉。",
+  "board": {
+   "size": 9,
+   "region": "A1-E5",
+   "black": [
+    "B2"
+   ],
+   "white": [
+    "A4",
+    "B4",
+    "C4",
+    "D4",
+    "D3",
+    "D2",
+    "D1",
+    "C1"
+   ],
+   "marks": [
+    {
+     "at": "B2",
+     "kind": "cross",
+     "pen": "ochre"
+    }
+   ]
+  }
+ }
+}

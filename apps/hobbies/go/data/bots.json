@@ -1,0 +1,29 @@
+{
+  "komi": 7,
+  "playouts": {
+    "basic": 150,
+    "strong": 3000
+  },
+  "table": [
+    {
+      "strong": "basic",
+      "weak": "easy",
+      "games": 120,
+      "win": 119,
+      "draw": 0,
+      "lose": 1,
+      "asBlack": 60,
+      "asWhite": 59
+    },
+    {
+      "strong": "strong",
+      "weak": "basic",
+      "games": 120,
+      "win": 118,
+      "draw": 1,
+      "lose": 1,
+      "asBlack": 59,
+      "asWhite": 59
+    }
+  ]
+}

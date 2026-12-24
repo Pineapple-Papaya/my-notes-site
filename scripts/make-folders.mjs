@@ -7,7 +7,7 @@ import { PUBLIC_NOTES } from "./paths.mjs"
 
 let made = 0
 for (const area of AREAS.filter((a) => a.folder))
-  for (const t of area.topics)
+  for (const t of area.topics.filter((t) => t.folder)) // 独立网站（写了 app 的）没有文件夹
     for (const g of t.groups) {
       const dir = path.join(PUBLIC_NOTES, area.folder, t.folder, g)
       if (fs.existsSync(dir)) continue

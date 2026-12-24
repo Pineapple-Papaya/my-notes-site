@@ -1,0 +1,16 @@
+{
+ "id": "7.5",
+ "title": "数一数谁赢了",
+ "source": "局面取自本站电脑自我对局（2026-12-22）终局，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "pick",
+ "remember": "活着的子，加上围住的空点，就是一方的总数，这叫{{数子}}。黑棋先下占便宜，数完要还给白棋一些，叫{{贴子}}。",
+ "figure": {"size":9,"region":"A5-E1","black":["A3","B3","C3","C2","C1"],"white":["A4","B4","C4","D4","D3","D2","D1"],"marks":[{"at":"A2","kind":"land","color":"black"},{"at":"B2","kind":"land","color":"black"},{"at":"A1","kind":"land","color":"black"},{"at":"B1","kind":"land","color":"black"},{"at":"E4","kind":"land","color":"white"},{"at":"E3","kind":"land","color":"white"},{"at":"E2","kind":"land","color":"white"},{"at":"E1","kind":"land","color":"white"},{"at":"A5","kind":"land","color":"white"},{"at":"B5","kind":"land","color":"white"},{"at":"C5","kind":"land","color":"white"},{"at":"D5","kind":"land","color":"white"},{"at":"E5","kind":"land","color":"white"}]},
+ "boards": [
+  {"size":9,"ask":"棋下完了。黑棋有 30 颗活子，还围住了几个空点？都点出来。","turn":"black","black":["F9","G9","H9","J9","F8","E7","F7","D6","E6","B5","C5","D5","E5","F5","D4","E4","B3","C3","D3","F3","G3","H3","B2","D2","E2","G2","A1","B1","G1","H1"],"white":["A9","D9","E9","B8","D8","E8","G8","H8","J8","B7","C7","D7","G7","J7","A6","B6","C6","F6","G6","H6","A5","G5","A4","B4","C4","F4","G4","H4","J4","A3","J3","A2","H2","J2","J1"],"all":true,"answers":["E3","C2","F2","C1","D1","E1","F1"],"count":{"black":37},"after":"land","hint":"四周只挨着黑子的空点，才是黑棋的。","right":"30 颗子，加 7 个空点，黑棋一共 37。","miss":{"no":"这里不是黑棋围住的空点。"},"missed":"黑棋的空点还没有找全。"},
+  {"size":9,"kind":"choice","ask":"带三角的黑子困在白棋里面。数子的时候，它怎么算？","turn":"black","black":["A9","B9","C9","E9","F9","A8","C8","D8","E8","F8","G8","C7","D7","D6","E6","D5","F5","H5","E4","F4","G4","H4","F3","G3","H3","J3","G2","H2","C1","H1"],"white":["G9","H9","J9","B8","H8","A7","B7","E7","F7","G7","J7","B6","C6","F6","G6","H6","J6","B5","C5","G5","J5","B4","D4","J4","A3","C3","E3","B2","D2","F2","D1","E1","F1","G1"],"tri":["C1"],"target":"C1","dead":["C1"],"after":"land","options":["算黑棋的一颗子","先拿掉，那里算白棋的"],"answer":1,"why":["它跑不出去，也做不出[[眼]]，早晚会被提掉，不能算数。","它是{{死子}}：两边都同意它活不了，就先拿掉，再数空点。"],"hint":"让黑棋先下，救得活它吗？"},
+  {"size":9,"kind":"choice","ask":"黑棋数出来是 43，白棋是 38。黑棋要贴给白棋 3.5 子，谁赢？","turn":"black","black":["E9","D8","F8","H8","D7","E7","H7","J7","E6","G6","H6","E5","F5","G5","C4","D4","A3","B3","C3","D3","E3","F3","C2","E2","B1","E1","F1"],"white":["B9","C9","D9","C8","B7","C7","A6","B6","D6","J6","B5","C5","D5","H5","J5","A4","B4","E4","F4","G4","H4","J4","G3","F2","G2","H2","G1"],"land":true,"count":{"black":43},"options":["黑棋赢","白棋赢"],"answer":1,"why":["43 比 38 多，可是还没有减掉[[贴子]]。","黑棋 43 减 3.5，剩 39.5。白棋 38 加 3.5，有 41.5，白棋赢。"],"hint":"黑棋减掉 3.5，白棋加上 3.5，再比。"}
+ ],
+ "praise": {"clean":"你先数子，再数空，一步没落。","retry":"你数清楚了：先拿死子，再数，最后减贴子。"},
+ "cite": {"text":"9 路棋贴 3.5 子，参考 {link}：按数子规则，黑棋先下大约占 7 目的便宜。这是程序分析的结果，不是证明。","label":"KataGo 9 路开局库","href":"https://katagobooks.org/9x9highlights.html"}
+}

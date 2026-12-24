@@ -1,0 +1,15 @@
+{
+ "id": "6.1",
+ "title": "一路追着打吃",
+ "source": "本站自编，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "tree",
+ "remember": "一手接一手地[[打吃]]，把对方赶到底，叫{{征子}}。追之前先看前面：有对方的子接应，就追不到。",
+ "figure": {"size":9,"region":"B2-J9","black":["C4","D3","E3","D5","F4","E6","G5","F7"],"white":["D4","E4","E5","F5","F6"],"marks":[{"at":"G6","pen":"ochre"}]},
+ "boards": [
+  {"kind":"tree","size":9,"goal":"chase","type":"ladder","near":"B2-G7","ask":"带三角的白子有两口气。黑棋从哪边[[打吃]]，能一路追到底？","turn":"black","target":"D4","black":["C4","D3","E3"],"white":["D4"],"hint":"让它往有黑子的那一边跑。","right":"每一手都打吃，它越跑越长，最后还是撞到边上。","wrong":"这边没有黑子挡着，它多出一口气，追不上了。","steps":19,"tree":{"ok":{"D5":[["E4",{"ok":{"F4":[["E5",{"ok":{"E6":[]},"no":{"F5":"E6"},"else":"E6","end":{"E6":"F5 G5 F6 F7 G6 H6 G7 G8 H7 H8 J7 J8 J6 J5"}}]]},"no":{"E5":"F4"},"else":"F4"}]]},"no":{"E4":"D5"},"else":"D5"}},
+  {"kind":"tree","size":9,"goal":"chase","type":"ladder","near":"B3-G8","ask":"轮到白棋。前面站着一颗黑子，该往哪边赶？","turn":"white","target":"D6","black":["D6","D3"],"white":["C6","D7","E7","C5"],"other":"这样也行：不追，直接罩住它。下一课专门讲。","hint":"把两条路都在心里走几步，看哪条会碰上黑子。","right":"你让它走的那条路上，没有人接应。","wrong":"前面那颗黑子接应上了，追不到。","steps":21,"also":["E5","E4"],"say":{"E5":"这样也行：不追，直接罩住它。下一课专门讲。","E4":"这样也行：不追，直接罩住它。下一课专门讲。"},"tree":{"ok":{"D5":[["E6",{"ok":{"F6":[["E5",{"ok":{"E4":[]},"no":{"F5":"E4"},"else":"E4","end":{"E4":"F5 G5 F4 F3 G4 H4 G3 G2 H3 J3 H2 J2 H1 G1 停 J1"}}]]},"no":{"E5":"F6"},"else":"F6"}]],"E5":[],"E4":[]},"no":{"E6":"D5 E5 D4","F6":"D5","F5":"D5","G5":"D5","F4":"D5"},"else":"E6","far":["F6","F5","G5","F4"]}},
+  {"kind":"tree","size":9,"goal":"chase","type":"ladder","near":"C3-H8","ask":"已经追了几步，黑棋接着打吃。堵哪一边？","turn":"black","target":"D4","black":["C4","D3","E3","D5","F4"],"white":["D4","E4","E5","C7"],"hint":"别让它走到空的地方去。","right":"方向对了，后面就是同一个样子。","wrong":"它跑到空地里，气一下子多了。","steps":15,"tree":{"ok":{"E6":[["F5",{"ok":{"G5":[["F6",{"ok":{"F7":[]},"no":{"G6":"F7"},"else":"F7","end":{"F7":"G6 H6 G7 G8 H7 H8 J7 J8 J6 J5"}}]]},"no":{"F6":"G5"},"else":"G5"}]]},"no":{"F5":"E6"},"else":"E6"}}
+ ],
+ "praise": {"clean":"你先看了前面的路，再开始追。","retry":"你看到了：方向错一步，就再也追不上。"}
+}

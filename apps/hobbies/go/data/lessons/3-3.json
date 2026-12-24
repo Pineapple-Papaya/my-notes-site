@@ -1,0 +1,15 @@
+{
+ "id": "3.3",
+ "title": "打劫",
+ "source": "本站自编，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "retake",
+ "remember": "两边能来回提同一颗子，叫{{打劫}}。刚被提的一方不能马上提回来，要先在别处下一手。",
+ "figure": {"size":9,"region":"B3-G7","black":["C5","D6","D4"],"white":["D5","F5","E6","E4"],"marks":[{"at":"E5","kind":"cross","pen":"ochre"}]},
+ "boards": [
+  {"size":9,"ask":"白棋刚提走你一颗黑子。你也提回来，试试看。","turn":"white","lead":["D5"],"target":"E5","fill":"E5","black":["C5","D6","D4","E5"],"white":["E6","F5","E4"],"reply":["G3","C2","G8","B8","H6"],"hint":"刚才被提走的那颗，在圈的旁边。"},
+  {"size":9,"ask":"这回轮到白棋。黑棋刚在边上提了一颗，提得回来吗？","turn":"black","lead":["A5"],"target":"A4","fill":"A4","white":["A6","B5","A4","D7"],"black":["B4","A3","D3"],"reply":["F3","G7","E5","G5","C8"],"hint":"马上提不行，就先去别处下一手。"},
+  {"size":9,"ask":"角上也会这样。白棋刚提了你一颗，现在怎么办？","turn":"white","lead":["J9"],"target":"J8","fill":"J8","black":["H9","J8","G9","E7"],"white":["H8","J7","G7","F4"],"reply":["C3","D6","C7","E3","G3"],"hint":"先在别处下一手，再回来。"}
+ ],
+ "praise": {"clean":"你先去别处下了一手，再回来提。","retry":"你试出来了：马上提不行，隔一手就可以。"}
+}

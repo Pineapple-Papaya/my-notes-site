@@ -1,0 +1,15 @@
+{
+ "id": "4.4",
+ "title": "要不要马上连",
+ "source": "本站自编，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "choice",
+ "remember": "断开以后有一边会被吃，就马上连。断你的那颗子自己先被吃，就可以先不管。",
+ "figure": {"size":9,"region":"C3-G7","black":["D5","E4","F5"],"white":["D4","F3","E5"],"marks":[{"at":"E6","kind":"breath","pen":"ochre"}]},
+ "boards": [
+  {"kind":"choice","size":9,"ask":"黑棋中间有个[[断点]]。现在就连，还是先不管？","options":["现在就连","先不管，去别处"],"answer":0,"cut":"D5","black":["B5","C5","D4","E4"],"white":["B6","C6","E5","B4","C4","D3","E3"],"turn":"black","must":{"target":"B5","area":["A3-A7","B7","C7","D5-D7","E6"]},"elsewhere":"G7","hint":"替白棋在断点上下一手，看看左边两颗还有几口气。","why":["不连的话，白棋一断，左边两颗就跑不掉了。","白棋断在这里，左边两颗只剩一口气，跑不掉了。"],"show":[["D5"],["G7","D5","A5","A6","A4","A3"]]},
+  {"kind":"choice","size":9,"ask":"这里也有个断点。黑棋要不要马上连？","options":["现在就连","先不管，去别处"],"answer":1,"cut":"E5","black":["D5","E4","F5","C3"],"white":["D4","D6","F3","G6"],"turn":"black","idle":{"link":["D5","E4"],"area":"D3-F6"},"elsewhere":"G3","hint":"白棋断进来的那颗子，自己有几口气？","why":["连上也行，可是白白花了一手。白棋断进来，自己先被提掉。","白棋断进来只有一口气，你马上能提掉它，不用急。"],"show":[["E5"],["G3","E5","E6"]]},
+  {"kind":"choice","size":9,"ask":"轮到白棋。两颗带三角的子之间，要不要马上连？","options":["现在就连","先不管，去别处"],"answer":0,"turn":"white","goal":"link","black":["F4","G3","H3","J2"],"white":["G4","H4","J3","H2"],"area":"E1-J6","link":["G4","J3"],"depth":3,"must":{"target":"J3","area":"G2-J6"},"elsewhere":"D5","cut":"J4","tri":["G4","J3"],"hint":"替黑棋断一下，看看哪一颗跑不掉。","why":["不连的话，黑棋一断，边上那颗就跑不掉了。","黑棋断在这里，边上那颗已经没有地方跑了。"],"show":[["J4"],["D5","J4"]]}
+ ],
+ "praise": {"clean":"你先替对方断了一下，再决定要不要补。","retry":"你现在会先看：断了以后，谁先被吃。"}
+}

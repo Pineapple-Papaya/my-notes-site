@@ -1,0 +1,15 @@
+{
+ "id": "4.1",
+ "title": "断点在哪里",
+ "source": "本站自编，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "pick",
+ "remember": "两块棋全靠一个空点才连得上，这个点叫{{断点}}。对方占住它，两边就断开了。",
+ "figure": {"size":9,"region":"C3-G7","black":["D5","E4"],"white":["D4"],"marks":[{"at":"E5","kind":"breath","pen":"ochre"}]},
+ "boards": [
+  {"size":9,"ask":"两颗黑子斜着挨在一起。白棋下哪里，它们就连不上了？","turn":"white","black":["D5","E4"],"white":["F6","D4"],"answers":["E5"],"miss":{"no":"下在这里断不开，它们补一手就连上了。"},"follow":["E5"],"hint":"找一个点，同时挨着两颗黑子。","right":"白棋占住这里，两颗黑子就分成了两块。"},
+  {"size":9,"ask":"这四颗白子，黑棋从哪里能断开？","turn":"black","white":["C6","D6","E5","F5"],"black":["D5","G7"],"answers":["E6"],"miss":{"no":"下在这里断不开，它们补一手就连上了。"},"follow":["E6"],"hint":"两颗两颗已经连好了，看它们中间。","right":"左边两颗，右边两颗，从这里分开。"},
+  {"size":9,"ask":"这次不止一个。黑棋有几个断点？都点出来。","turn":"white","all":true,"black":["C4","D5","E6"],"white":["D4","E5"],"answers":["C5","D6"],"miss":{"no":"这里断不开。再看看哪两颗黑子全靠一个空点连着。"},"hint":"三颗黑子，两两看一遍。","right":"两个都是。白棋占住哪一个，黑棋就断在哪里。"}
+ ],
+ "praise": {"clean":"你是两颗两颗看过去的，没有漏。","retry":"你现在知道了：两块棋都挨着的那个空点才算。"}
+}

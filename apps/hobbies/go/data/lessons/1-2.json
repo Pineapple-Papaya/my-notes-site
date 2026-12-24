@@ -1,0 +1,94 @@
+{
+ "id": "1.2",
+ "title": "数一数气",
+ "source": "本站自编，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "breaths",
+ "remember": "棋子上下左右紧挨着的空点，叫{{气}}。在中间有 4 口，靠边 3 口，角上只有 2 口。",
+ "figure": {
+  "size": 9,
+  "region": "A1-F6",
+  "black": [
+   "A1",
+   "E1",
+   "D5"
+  ],
+  "marks": [
+   {
+    "at": "A2",
+    "kind": "breath"
+   },
+   {
+    "at": "B1",
+    "kind": "breath"
+   },
+   {
+    "at": "D1",
+    "kind": "breath"
+   },
+   {
+    "at": "F1",
+    "kind": "breath"
+   },
+   {
+    "at": "E2",
+    "kind": "breath"
+   },
+   {
+    "at": "D6",
+    "kind": "breath"
+   },
+   {
+    "at": "D4",
+    "kind": "breath"
+   },
+   {
+    "at": "C5",
+    "kind": "breath"
+   },
+   {
+    "at": "E5",
+    "kind": "breath"
+   }
+  ]
+ },
+ "boards": [
+  {
+   "ask": "哪些空点紧挨着这颗黑子？一个个点出来。",
+   "size": 9,
+   "black": [
+    "E5"
+   ],
+   "target": "E5",
+   "hint": "沿着线走一步能到的，才算紧挨着。",
+   "right": "一共 4 个，上下左右各一个。"
+  },
+  {
+   "ask": "这颗白子靠着边。它旁边有几个空点？",
+   "size": 9,
+   "white": [
+    "A5"
+   ],
+   "target": "A5",
+   "hint": "棋盘外面没有点。",
+   "right": "少了一面，只有 3 口气。"
+  },
+  {
+   "ask": "黑子在角上，旁边来了一颗白子。它还剩几口气？",
+   "size": 9,
+   "black": [
+    "J9"
+   ],
+   "white": [
+    "J8"
+   ],
+   "target": "J9",
+   "hint": "白子占住的地方，就不是空点了。",
+   "right": "角上只有 2 口，又被白子占掉一口，只剩 1 口。"
+  }
+ ],
+ "praise": {
+  "clean": "你一次也没有把斜着的点算进去，气数得很准。",
+  "retry": "你现在分得清了：斜着的不算，有子的也不算。"
+ }
+}

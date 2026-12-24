@@ -1,0 +1,16 @@
+{
+ "id": "8.2",
+ "title": "先找两三个候选点",
+ "source": "局面取自本站电脑自我对局（2026-12-22），由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "cands",
+ "remember": "别看到一个就下。先找两三个点，想想各自好在哪里，再挑一个。",
+ "figure": {"size":9,"region":"B2-J8","black":["C5","D5","E6"],"white":["D4","F6","G5"],"marks":[{"at":"F5","kind":"label","text":"1"},{"at":"E4","kind":"label","text":"2"},{"at":"G7","kind":"label","text":"3"}]},
+ "boards": [
+  {"size":9,"kind":"cands","turn":"black","black":["G7","F6","C5","E5","D4","E4"],"white":["D7","C6","E6","D5","F5","C4"],"points":[{"at":"B5","gain":3,"loss":0,"sort":"补强","why":"救出自己的 1 颗，不然会被吃掉。"},{"at":"D6","gain":2,"loss":1.2,"sort":"吃子","why":"提掉 1 颗。"}],"ask":"黑棋下一手，先别急着下。点出两三个你觉得好的点。","hint":"先找能提的，再找自己危险的。"},
+  {"size":9,"kind":"cands","turn":"white","black":["D7","F7","E6","D5","F5","F3"],"white":["D6","G6","G4","E3","D2"],"points":[{"at":"F4","gain":3,"loss":0,"sort":"切断","why":"占住断点，把{他}的棋分成两块。"},{"at":"G3","gain":2,"loss":0.7,"sort":"围空","why":"围大自己的空，也压小{他}那边的空。"}],"ask":"换白棋。也找两三个候选点，最想下的先点。","hint":"先看断点，再看哪边的空还没定。"},
+  {"size":9,"kind":"cands","turn":"black","black":["D6","B5","C5","D4","E4","F3"],"white":["C6","E6","D5","E5","C4","F5"],"points":[{"at":"D7","gain":3,"loss":0,"sort":"补强","why":"救出自己的 1 颗，不然会被吃掉。"},{"at":"C3","gain":2,"loss":0,"sort":"吃子","why":"打吃{他}的 1 颗。"}],"ask":"再来一次。最想下的先点。","hint":"先看自己有没有快跑不掉的棋，再看对方的。"}
+ ],
+ "praise": {"clean":"你先列出几个点，再比哪个最好。","retry":"你比过了：多看两处，常常会有更好的点。"},
+ "words": {"best":"第一个就是最好的点。","other":"这个点也说得通。","near":"方向对了，差一路。","none":"这几个点收获不大。看看参考下法各自好在哪里。"}
+}

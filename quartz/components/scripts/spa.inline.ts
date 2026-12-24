@@ -170,6 +170,13 @@ async function _navigate(url: URL, isBack: boolean = false) {
 
   if (!contents) return
 
+  const html = p.parseFromString(contents, "text/html")
+  // Not one of Quartz's own pages (a standalone site in apps/): it can't be swapped into this one
+  if (!html.body.dataset.slug) {
+    window.location.assign(finalUrl)
+    return
+  }
+
   // Keep the position of the page being left, for Back. (On Back, the entry has
   // already changed: what's on screen belongs to another entry.)
   if (!isBack) saveScroll()
@@ -182,7 +189,6 @@ async function _navigate(url: URL, isBack: boolean = false) {
   cleanupFns.forEach((fn) => fn())
   cleanupFns.clear()
 
-  const html = p.parseFromString(contents, "text/html")
   normalizeRelativeURLs(html, finalUrl)
 
   let title = html.querySelector("title")?.textContent

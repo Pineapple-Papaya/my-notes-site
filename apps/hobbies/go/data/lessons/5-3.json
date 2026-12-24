@@ -1,0 +1,15 @@
+{
+ "id": "5.3",
+ "title": "先占中间",
+ "source": "本站自编，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "tree",
+ "remember": "三个空点连在一起，排成{{直三}}或{{弯三}}，都看谁先下中间：自己占到是两只眼，对方占到只剩一只。",
+ "figure": {"size":9,"region":"A1-J4","black":["C3","D3","E3","F3","G3","B2","H2","B1","H1"],"white":["C2","D2","E2","F2","G2","C1","E1","G1"],"marks":[{"at":"E1","pen":"green"}]},
+ "boards": [
+  {"kind":"tree","size":9,"type":"kill","ask":"白棋里面有三个空点。黑棋先下，怎么让它只剩一只眼？","turn":"black","goal":"kill","target":"D2","black":["C3","D3","E3","F3","G3","B2","H2","B1","H1"],"white":["C2","D2","E2","F2","G2","C1","G1"],"area":["D1","E1","F1"],"depth":20,"hint":"哪一个点，占住以后两边都做不成眼？","right":"中间被占，左右就分不开了。","wrong":"{他}占住中间，左右各一只眼，活了。","steps":1,"tree":{"ok":{"E1":[]},"no":{"D1":"E1","F1":"E1"},"else":"E1"}},
+  {"kind":"tree","size":9,"type":"live","ask":"轮到你做活，也就是做出两只眼。三个空点拐了个弯，黑棋先下哪里？","turn":"black","goal":"live","target":"A3","black":["A3","B3","B2","C2","C1"],"white":["A4","B4","C4","C3","D2","D1"],"area":["A1","A2","B1"],"depth":20,"hint":"拐角的那一个，就是中间。","right":"占住拐角，两边各成一只眼。","steps":1,"tree":{"ok":{"A1":[]},"no":{"A2":"A1","B1":"A2"},"else":"A1"}},
+  {"kind":"tree","size":9,"type":"kill","ask":"换到棋盘中间，轮到白棋。怎么让黑棋活不了？","turn":"white","goal":"kill","target":"D7","black":["D7","E7","F7","D6","F6","G6","D5","G5","D4","E4","F4","G4"],"white":["D8","E8","F8","C7","G7","C6","H6","C5","H5","C4","H4","D3","E3","F3","G3"],"area":["E6","E5","F5"],"depth":20,"hint":"三个空点里，挨着另外两个的那一个。","right":"形状转了方向，要紧的还是中间。","wrong":"{他}占住中间，做出两只眼，活了。","steps":1,"tree":{"ok":{"E5":[]},"no":{"E6":"E5","F5":"E5"},"else":"E5"}}
+ ],
+ "praise": {"clean":"你先找到了三个点的正中间。","retry":"你看到了：中间让给对方，结果就反过来。"}
+}

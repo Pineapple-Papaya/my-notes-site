@@ -1,0 +1,14 @@
+[
+ {"id":"3-p1","kind":"legal","type":"suicide","steps":1,"lesson":"3.1","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"black","black":[],"white":["A2","B1","C1"],"target":"A1"},
+ {"id":"3-p2","kind":"legal","type":"suicide","steps":1,"lesson":"3.1","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"black","black":[],"white":["G8","F7","H7","G6"],"target":"G7"},
+ {"id":"3-p3","kind":"legal","type":"suicide","steps":1,"lesson":"3.1","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"white","black":["D4","C3","E3","D2"],"white":["C5","F5"],"target":"D3"},
+ {"id":"3-p4","kind":"legal","type":"take","steps":1,"lesson":"3.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"black","black":["J2"],"white":["H2","G1","J1"],"target":"H1"},
+ {"id":"3-p5","kind":"legal","type":"take","steps":1,"lesson":"3.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"white","black":["A4","C1"],"white":["A5","B4","B3","A2"],"target":"A3"},
+ {"id":"3-p6","kind":"legal","type":"take","steps":1,"lesson":"3.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"black","black":["D5","D4","F4","E3"],"white":["E6","C5","F5","E4"],"target":"E5"},
+ {"id":"3-p7","kind":"legal","type":"take","steps":1,"lesson":"3.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"white","black":["F3","G3","F2","H2","H1","J1"],"white":["J4","H3","J2","G1"],"target":"G2"},
+ {"id":"3-p8","kind":"legal","type":"ko","steps":1,"lesson":"3.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"white","black":["J2","H1"],"white":["H2","G1"],"lead":["J1"],"target":"H1"},
+ {"id":"3-p9","kind":"legal","type":"ko","steps":1,"lesson":"3.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"white","black":["A5","B4","A3"],"white":["A6","B6","B5"],"lead":["A4"],"target":"A5"},
+ {"id":"3-p10","kind":"legal","type":"ko","steps":1,"lesson":"3.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"white","black":["F3","G3","F2","H2","G1"],"white":["H3","J2","H1"],"lead":["G2"],"target":"H2"},
+ {"id":"3-p11","kind":"legal","type":"air","steps":1,"lesson":"3.1","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"white","black":["J8"],"white":["H9"],"target":"J9"},
+ {"id":"3-p12","kind":"legal","type":"air","steps":1,"lesson":"3.1","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"turn":"black","black":["C9","D8","E7"],"white":["E9"],"target":"D9"}
+]

@@ -1,0 +1,15 @@
+{
+ "id": "7.3",
+ "title": "先看自己的弱棋",
+ "source": "局面取自本站电脑自我对局（2026-12-22）第 73、80、23 盘，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "pick",
+ "remember": "气少、没有[[眼]]、又跑不远的棋，叫{{弱棋}}。轮到你，先看自己的弱棋，再看对方的弱棋。",
+ "figure": {"size":9,"region":"A8-H2","black":["B5","C5","G5","D4","E4","F4"],"white":["C6","E6","D5","F5","C4","B6"],"marks":[{"at":"B5","pen":"ochre"},{"at":"C5","pen":"ochre"}]},
+ "boards": [
+  {"kind":"pick","size":9,"ask":"轮到黑棋。先看自己：哪块黑棋最危险？","turn":"black","black":["B5","C5","G5","D4","E4","F4"],"white":["C6","E6","D5","F5","C4","B6"],"answers":["B5"],"other":["G5","D4"],"fact":{"goal":"kill","turn":"white","target":"B5","area":"A3-E7","escape":4,"depth":3},"hint":"一块一块数气，再看有没有地方跑。","right":"这两颗只有两口气，白棋先动手就跑不掉。","miss":{"no":"这块气还多，或者跑得出去。"},"follow":["B4","D6","D7","E5","A5"]},
+  {"kind":"tree","size":9,"type":"escape","ask":"换白棋。带三角的两颗是弱棋，补在哪里？","turn":"white","black":["E7","C6","F6","C5","E5","F5","D4","G4"],"white":["G8","F7","H7","B6","D6","E6","G6","G5"],"goal":"live","target":"D6","area":"B4-G8","escape":4,"depth":3,"hint":"哪一点你下了气变多，他下了你就跑不掉？","right":"先把弱棋走强，别的地方晚一点也来得及。","wrong":"别处再大也先放一放，这块棋被吃掉了。","steps":1,"tree":{"ok":{"D7":[]},"no":{"B8":"D7","C8":"D7","D8":"D7 C7 D5","E8":"D7 C7 D5","F8":"D7","B7":"D7","C7":"D7 D8 D5","G7":"D7","B5":"D7","D5":"D7","B4":"D7","C4":"D7","E4":"D7 F4 D5","F4":"D7 E4 D5"},"else":"D7"}},
+  {"kind":"tree","size":9,"type":"catch","tri":[],"ask":"黑棋自己都安稳了。对方哪块弱？下一手让它跑不掉。","turn":"black","black":["C7","D6","E6","B5","C5","E5","F5","G4","F3"],"white":["D7","E7","F7","B6","C6","G6","D5","D4","E4"],"goal":"kill","target":"B6","area":"A4-E8","escape":4,"depth":3,"hint":"找气最少的那块白棋。","right":"自己没有弱棋，才放心去攻对方。","wrong":"它还有 {气} 口气，跑出去了。","steps":1,"tree":{"ok":{"B7":[]},"no":{"A8":"B7 B8 C8","B8":"B7 A6 C8 A7 C7","C8":"B7 A6 B8","D8":"B7","E8":"B7","A7":"B7 A6 B8","A6":"B7 A7 B8","A5":"B7 B8 C8","A4":"B7","B4":"B7","C4":"B7"},"else":"B7","end":{"B7":"A6 A7 A5 A4"},"also":["B8","C8"]}}
+ ],
+ "praise": {"clean":"你先看自己，再看对方，顺序没有乱。","retry":"你看到了：弱棋放着不管，下一手就晚了。"}
+}

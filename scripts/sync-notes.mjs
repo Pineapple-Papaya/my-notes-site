@@ -442,6 +442,7 @@ const slug = (p) => slugifyFilePath(p.endsWith(".md") ? p : `${p}.md`)
 const topics = buildTopics({
   content: path.join(SITE, "content"),
   starters: path.join(SITE, "scripts", "starters"),
+  apps: path.join(SITE, "apps"),
   mine: PUBLIC_NOTES,
   attachRoot: NOTES_ROOT,
   slugify: slug,

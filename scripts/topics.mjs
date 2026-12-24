@@ -12,6 +12,9 @@
 // 笔记里可以用：```weiqi 棋谱代码块（写法见 quartz/static/night-weiqi.js）、
 // {{fig:图名}}（图在 quartz/static/night-sketch-topics.js）、{{play:ohm|led|plc|stroop}} 小实验，
 // {{play:en-…}} 考研英语的练习（种类见 quartz/static/night-play-english.js）。
+//
+// 写了 app 的项目自己就是一个网站，文件在 apps/<栏目>/<项目>/（怎么发布见 scripts/apps.ts）。app 写卡片上的一句数量；
+// 搜索用的介绍取自它 index.html 里的 <noscript>；was 是原来那几篇笔记的名字，旧地址会转过来。
 import fs from "node:fs"
 import path from "node:path"
 import { row } from "./chapters.mjs"
@@ -50,7 +53,7 @@ export const AREAS = [
     blurb: "不为考试，学着玩",
     intro: "不为考试，学着玩。棋盘和小实验都能直接动手。",
     topics: [
-      { id: "go", folder: "围棋", title: "围棋", sub: "从气和提子开始，棋盘上能直接落子", groups: ["规则入门", "死活与手筋", "布局与定式", "对局复盘"] },
+      { id: "go", app: "8 关，33 节课", title: "围棋", sub: "从零开始，学到能自己下完一盘", was: ["01 气和提子", "02 禁入点和打劫", "03 两只眼才能活", "04 怎么算输赢", "05 开局先占角"] },
       { id: "hardware", folder: "硬件学习", title: "硬件学习", sub: "点亮第一颗 LED，再到单片机和 PLC", groups: ["电路基础", "单片机", "PLC 与自动化", "动手项目"] },
       { id: "psychology", folder: "心理学入门", title: "心理学入门", sub: "记忆、偏差，和怎么读一项研究", groups: ["先认识心理学", "学习与记忆", "思维与偏差", "读懂研究"] },
     ],
@@ -107,7 +110,7 @@ const folders = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTyp
 // 只有图片的文件夹（附件、images……）不算一个项目
 const hasNotes = (dir) => walk(dir).some((f) => f.endsWith(".md"))
 
-export function buildTopics({ content, starters, mine, attachRoot, slugify, known = new Set(), log = console }) {
+export function buildTopics({ content, starters, apps, mine, attachRoot, slugify, known = new Set(), log = console }) {
   const has = Boolean(mine) && fs.existsSync(mine)
   if (!has) log.log(`  还没有「${mine}」文件夹，考研和兴趣先只放起步笔记。要自己加笔记，先运行 node scripts/make-folders.mjs`)
   const warn = (s) => log.warn(`    ! ${s}`)
@@ -118,11 +121,12 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
   // ---------- 1. 读 ----------
   for (const area of areas.filter((a) => a.folder)) {
     const own = has ? path.join(mine, area.folder) : ""
-    const topics = area.topics.map((t) => ({ ...t }))
+    const topics = area.topics.map((t) => ({ groups: [], ...t }))
     if (own)
       for (const name of folders(own)) {
-        if (topics.some((t) => [t.folder, t.title].includes(name)) || !hasNotes(path.join(own, name))) continue
-        topics.push({ id: slugify(name).toLowerCase(), folder: name, title: name, sub: "", groups: [], added: true })
+        if (topics.some((t) => !t.app && [t.folder, t.title].includes(name)) || !hasNotes(path.join(own, name))) continue
+        const taken = topics.some((t) => t.app && t.title === name) // 同名的已经是独立网站，自己写的笔记另成一项
+        topics.push({ id: slugify(name).toLowerCase(), folder: name, title: taken ? `${name}笔记` : name, sub: "", groups: [], added: true })
       }
     const read = (dir, topic, starter) => {
       if (!fs.existsSync(dir)) return
@@ -153,7 +157,7 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
     if (own && fs.existsSync(own)) read(own, null, false)
     for (const t of topics) {
       read(path.join(starters, area.id, t.id), t, true)
-      if (own) for (const n of new Set([t.folder, t.title])) read(path.join(own, n), t, false)
+      if (own && !t.app) for (const n of new Set([t.folder, t.title])) read(path.join(own, n), t, false)
       // 论文的方向：按每篇笔记的属性，自动多出「论文对照」和「空白清单」两页
       if (area.id === "papers" && pages.some((p) => p.area === area && p.topic === t && (p.fm["论文"] || p.fm["想法"])))
         for (const [i, s] of summaries.entries())
@@ -293,8 +297,16 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
   }
   const thumb = (seed, art) => `<span class="sk-thumb">${svg(seed, art)}</span>`
   const foot = (notes) => (notes.some((p) => p.starter) ? `<p class="nb-foot">标着「起步」的笔记是 Claude 查资料整理的，用到的资料写在篇末。</p>` : "")
-  const page = (dest, title, description, sub, body) =>
-    write(`${dest}/index.md`, `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n---\n\n<p class="nb-sub">${esc(sub)}</p>\n\n${body.filter(Boolean).join("\n\n")}\n`)
+  const page = (dest, title, description, sub, body, aliases) =>
+    write(`${dest}/index.md`, `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n${aliases ? `aliases: ${JSON.stringify(aliases)}\n` : ""}---\n\n<p class="nb-sub">${esc(sub)}</p>\n\n${body.filter(Boolean).join("\n\n")}\n`)
+
+  // 独立网站的介绍：它 index.html 里的 .popover-hint，去掉大标题。网页本身会盖住这一页，写它是为了左侧目录、搜索和站点地图
+  const intro = (t) => {
+    const html = fs.readFileSync(path.join(apps, t.dest, "index.html"), "utf8")
+    const text = [...html.matchAll(/<div class="popover-hint">([\s\S]+?)<\/div>/g)].map((m) => m[1].replace(/<h1>.*?<\/h1>/, "").trim()).join("\n\n")
+    if (!text) warn(`apps/${t.dest}/index.html 里没有介绍，搜索时找不到它`)
+    return text
+  }
 
   for (const area of areas.filter((a) => a.folder)) {
     for (const [ti, t] of area.list.entries()) {
@@ -313,18 +325,18 @@ export function buildTopics({ content, starters, mine, attachRoot, slugify, know
           .sort((a, b) => Math.sign(b[0]) - Math.sign(a[0]))
           .map((x) => x[1]),
       ]
-      page(t.dest, t.title, t.sub || `${area.title}：${t.title}`, t.sub, [
+      page(t.dest, t.title, t.sub || `${area.title}：${t.title}`, t.sub, t.app ? [intro(t)] : [
         t.intro ? rewrite({ area, topic: t, from: path.join(mine || "", area.folder, t.folder, INTRO), title: t.title }, t.intro) : "",
         `<p class="n-catalog-title">笔记目录<span>${t.notes.length} 篇</span></p>`,
         `<div class="n-outline n-topic">${outline.join("")}</div>`,
         foot(t.notes),
-      ])
+      ], t.was?.map((n) => `${t.dest}/${n}`))
       area.items.push({
         id: t.id,
         name: t.title,
         sub: t.sub,
         group: t.group,
-        meta: [t.tag, `${t.notes.length} 篇笔记`].filter(Boolean).join("，"),
+        meta: [t.tag, t.app ?? `${t.notes.length} 篇笔记`].filter(Boolean).join("，"),
         href: url(`${t.dest}/index`),
         art: svg(ti * 977 + 11, topicArt[area.id]?.[ti] ?? plainArt),
       })

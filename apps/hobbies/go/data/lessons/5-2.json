@@ -1,0 +1,15 @@
+{
+ "id": "5.2",
+ "title": "有的眼是假的",
+ "source": "本站自编，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "pick",
+ "remember": "眼旁边的子都连成一块，才是{{真眼}}。有一颗会先被提掉，这只眼就是{{假眼}}，不算数。",
+ "figure": {"size":9,"region":"A1-H4","black":["A3","B3","C3","D3","E2","F2","G1"],"white":["A2","B2","C2","D2","B1","C1","E1","F1"],"marks":[{"at":"D1","kind":"breath","pen":"ochre"},{"at":"A1","kind":"breath"}]},
+ "boards": [
+  {"kind":"pick","size":9,"ask":"白棋好像有两只眼，其中一只靠不住。是哪一只？","turn":"black","black":["A3","B3","C3","D3","E2","F2"],"white":["A2","B2","C2","D2","B1","C1","E1","F1"],"answers":["D1"],"keep":true,"follow":["G1","D1","A1"],"fact":{"turn":"black","goal":"kill","target":"B2","area":["A1","D1","G1"],"depth":20},"hint":"看看每只眼旁边的子，是不是都连在一起。","right":"右边两颗没和大部队连上。黑棋一打吃，白棋只好自己把眼填掉。","say":{"A1":"这只是真的，旁边的白子都连在一起。"},"miss":{"no":"这里不是眼。看看被白子围住的空点。"}},
+  {"kind":"pick","size":9,"ask":"轮到看黑棋。哪一只眼是假的？","turn":"white","black":["C9","E9","D8","C8","E8","E7","D7","D6","E5","D5","F6"],"white":["B9","B8","C7","C6","C5","D4","E4","F5","F7","F8","F9"],"answers":["E6"],"keep":true,"follow":["G6","E6","D9"],"fact":{"turn":"white","goal":"kill","target":"D7","area":["D9","E6","G6"],"depth":20},"hint":"右边那颗黑子，斜着的两个点都被白棋占了。","right":"右边那颗黑子落了单，会先被打吃。","say":{"D9":"上面这只是真的，四周的黑子都连着。"},"miss":{"no":"这里不是眼。看看被黑子围住的空点。"}},
+  {"kind":"tree","size":9,"type":"kill","custom":"假眼剩下的那个劫只有一方要紧，按通行的说法算死","ask":"右边这只眼还没定。黑棋先下，怎么让它变成假眼？","turn":"black","goal":"kill","target":"B2","black":["A3","B3","C3","D3","E3","F2","G2","G1"],"white":["A2","B2","C2","D2","B1","C1","E1","F1"],"area":["A1","D1","E2"],"depth":20,"hint":"占住能把两边断开的那个点。","right":"这里一断，右边两颗连不回去，眼就假了。","wrong":"{他}把两边连上了，两只都是真眼。","steps":1,"tree":{"ok":{"E2":[]},"no":{},"else":"E2"}}
+ ],
+ "praise": {"clean":"你看的是眼旁边的子连没连上。","retry":"你现在会先找那颗落单的子了。"}
+}

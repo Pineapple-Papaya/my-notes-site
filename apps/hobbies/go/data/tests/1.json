@@ -1,0 +1,22 @@
+[
+ {"id":"1-t1","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["B7"],"white":["B6","B5","C5"],"target":"B6"},
+ {"id":"1-t2","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":[],"white":["B3","C3","C2","C1"],"target":"C1"},
+ {"id":"1-t3","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["G6","G5"],"white":["G7","H7"],"target":"G6"},
+ {"id":"1-t4","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":[],"white":["D4","A3","B3","C3"],"target":"C3"},
+ {"id":"1-t5","kind":"count","steps":1,"lesson":"1.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["C7","C6","D6"],"white":["D7"],"target":"D7"},
+ {"id":"1-t6","kind":"count","steps":1,"lesson":"1.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["H3","G2","H1"],"white":["H2"],"target":"H2"},
+ {"id":"1-t7","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["A4","B4"],"white":["C4","B3"],"target":"A4"},
+ {"id":"1-t8","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["H8"],"white":["H7","J7","J6"],"target":"J7"},
+ {"id":"1-t9","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["E7"],"white":["F8","G8","F7"],"target":"G8"},
+ {"id":"1-t10","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":[],"white":["C9","B8","C8","A7","B7","B6"],"target":"C8"},
+ {"id":"1-t11","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["H3","H2","J2","J1"],"white":[],"target":"H2"},
+ {"id":"1-t12","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["B9","B8","A7","B7"],"white":[],"target":"A7"},
+ {"id":"1-t13","kind":"count","steps":1,"lesson":"1.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["E7","D6"],"white":["F7","E6"],"target":"E6"},
+ {"id":"1-t14","kind":"count","steps":1,"lesson":"1.2","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["C1"],"white":["C2","D2","B1"],"target":"C1"},
+ {"id":"1-t15","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["C9"],"white":["D9","E9","C8"],"target":"E9"},
+ {"id":"1-t16","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["C5","C4"],"white":["C6","D4"],"target":"C4"},
+ {"id":"1-t17","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["E9","C8","D8","E7"],"white":[],"target":"C8"},
+ {"id":"1-t18","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["E5","H4"],"white":["F4","G4","G3","G2"],"target":"G4"},
+ {"id":"1-t19","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":[],"white":["A4","B4","A3","B2"],"target":"A4"},
+ {"id":"1-t20","kind":"count","steps":1,"lesson":"1.3","source":"本站电脑自我对局截取，规则程序给出答案","license":"随本站","size":9,"black":["E8","E7","E6"],"white":["E5"],"target":"E7"}
+]

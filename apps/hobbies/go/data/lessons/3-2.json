@@ -1,0 +1,15 @@
+{
+ "id": "3.2",
+ "title": "能提子，就能下",
+ "source": "本站自编，由 tests/lessons.test.js 验证",
+ "license": "随本站",
+ "kind": "capture",
+ "remember": "看着像[[禁入点]]，只要放下去能[[提子]]，就可以下。",
+ "figure": {"size":9,"region":"C3-J9","white":["D5","F5","E4"],"black":["D6","D7","F6","F7","E8","E5"],"marks":[{"at":"E6","kind":"lift","color":"white","pen":"ochre"},{"at":"E7","kind":"lift","color":"white","pen":"ochre"}]},
+ "boards": [
+  {"size":9,"ask":"这个点四面都是白子，看着也放不下去。黑棋下进去试试。","turn":"black","target":"E6","tri":["E6"],"white":["E6","E7","D5","F5","E4"],"black":["D6","D7","F6","F7","E8"],"answers":["E5"],"hint":"先数一数，带三角的白子还剩几口气。","right":"先提掉两颗白子，提完自己就有气了。"},
+  {"size":9,"ask":"轮到白棋。角上那两颗黑子，白棋提得掉吗？","turn":"white","target":"J8","tri":["J8"],"black":["J8","J7","H9","G9","F9"],"white":["H8","H7","J6"],"answers":["J9"],"hint":"它们只剩一口气了，在哪里？","right":"角上看着没有气，提掉两颗以后就有了。"},
+  {"size":9,"ask":"换到底边。黑棋下哪里，能提掉两颗白子？","turn":"black","target":"F1","tri":["F1"],"white":["D1","E2","F1","G1"],"black":["F2","G2","H1"],"answers":["E1"],"hint":"顺着带三角的白子往左看。","right":"先提子，再看自己有没有气，所以能下。"}
+ ],
+ "praise": {"clean":"你先数了对方剩几口气，再决定下不下。","retry":"你看到了：慢一手，对方就把那口气补上了。"}
+}

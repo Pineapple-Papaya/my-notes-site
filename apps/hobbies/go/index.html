@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从零学围棋</title>
+<meta name="description" content="给完全没下过棋的人：先在棋盘上动手，再讲一两句道理，学到能自己下完一盘 9 路棋。">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/serif-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>{ let t; try { t = localStorage.getItem("theme") } catch {} document.documentElement.dataset.theme = t || "dark" }</script>
+</head>
+<body>
+<div class="bar">
+<a class="out" href="../" aria-label="回到兴趣栏目" title="回到兴趣栏目"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="ink" d="M24.6 14.2C17.600 13.500 11 14.500 3.700 13.900"/><path class="ink" d="M12.300 5.300C9.700 8.300 6.700 11.200 3.500 13.800 6.300 16.400 9.500 19.700 12.100 22.800"/></svg></a>
+<nav aria-label="全站"><a href="#/">地图</a><a href="#/practice">练习</a><a href="#/guess">预判</a><a href="#/play">下棋</a><a href="#/progress">进度</a></nav>
+<button class="theme" type="button" aria-label="换成深色">
+  <svg viewBox="0 0 28 28" aria-hidden="true"><path class="half" d="M14 4.2C8.4 4.4 4.3 8.7 4.4 14.1c.1 5.5 4.3 9.5 9.7 9.600C14.3 17 13.8 10.5 14 4.200Z"/><path class="ink" d="M14.3 4.100C8.5 4.2 4.2 8.6 4.4 14.200c.2 5.6 4.6 9.7 10 9.5 5.5-.2 9.5-4.6 9.3-10C23.5 8.1 19.4 4 13.6 4.4"/><path class="ink" d="M14 4.300c-.3 6.4.2 12.9 0 19.3"/></svg>
+</button>
+</div>
+<main id="app"></main>
+<noscript>
+<div class="popover-hint">
+<h1>从零学围棋</h1>
+<p>给完全没下过棋的人：先在棋盘上动手，再讲一两句道理，学到能自己下完一盘 9 路棋。</p>
+</div>
+<p>这个网站需要打开 JavaScript 才能下棋。</p>
+<div class="popover-hint">
+<h2>第 1 关　认识棋盘</h2>
+<p>棋子下在哪里，什么是气。</p>
+<ul><li>棋子下在交叉点上</li><li>数一数气</li><li>连在一起，气也共用</li></ul>
+<h2>第 2 关　吃子</h2>
+<p>把对方的气堵完，把子拿走。</p>
+<ul><li>堵住最后一口气</li><li>只剩一口气</li><li>自己快被吃了</li><li>一手威胁两边</li></ul>
+<h2>第 3 关　特殊规则</h2>
+<p>哪些点不能下，打劫怎么办。</p>
+<ul><li>放不下去的点</li><li>能提子，就能下</li><li>打劫</li></ul>
+<h2>第 4 关　连接与切断</h2>
+<p>把自己连起来，把对方切开。</p>
+<ul><li>断点在哪里</li><li>三种连法</li><li>断开以后，看哪边危险</li><li>要不要马上连</li></ul>
+<h2>第 5 关　死活</h2>
+<p>两只真眼，就吃不掉。</p>
+<ul><li>一只眼不够</li><li>有的眼是假的</li><li>先占中间</li><li>四个空点，四种结果</li><li>做活和杀棋的三个办法</li></ul>
+<h2>第 6 关　吃子技巧</h2>
+<p>征子、枷、倒扑、接不归。</p>
+<ul><li>一路追着打吃</li><li>罩住出路</li><li>先送一颗</li><li>来不及全部连上</li><li>用哪一种</li></ul>
+<h2>第 7 关　下完一盘棋</h2>
+<p>从占角到数子。</p>
+<ul><li>角上最省子</li><li>开局三件事</li><li>先看自己的弱棋</li><li>收官先下大的</li><li>数一数谁赢了</li></ul>
+<h2>第 8 关　实战思考</h2>
+<p>我下哪里，对手应哪里。</p>
+<ul><li>对手这手想干什么</li><li>先找两三个候选点</li><li>替对手想最强的应法</li><li>现在该做什么</li></ul>
+</div>
+</noscript>
+<script>
+if (location.protocol === "file:") document.querySelector("#app").textContent = "请不要直接双击打开这个文件。在网站文件夹里运行 npm start，再用浏览器打开 http://localhost:5190。"
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
