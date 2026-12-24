@@ -130,7 +130,7 @@ export function trim(items, mins) {
   return o;
 }
 // 先练上半身的一周：先放最要紧的五个，时间还够、那块肌肉还没练太多，再加两个
-function buildFocus(prof) {
+function buildFocus(prof, lean) {
   const used = {}, n = prof.days, x = prof.exp, notes = [], CAP = ["chest", "back", "shoulder", "biceps", "triceps", "abs"];
   const list = FS[n].map(() => []), week = () => weekSets(list.map((items) => ({ items }))), one = (items) => weekSets([{ items }]);
   const add = (k, slot, i, extra) => {
@@ -141,7 +141,10 @@ function buildFocus(prof) {
     used[m.id] = (used[m.id] || 0) + 1; list[k].push(it);
   };
   FS[n].forEach((key, k) => FT[key][1].slice(0, 5).forEach((slot, i) => add(k, slot, i, false)));
-  for (const i of [5, 6]) FS[n].forEach((key, k) => FT[key][1][i] && add(k, FT[key][1][i], i, true));
+  // 只选了几个部位：没选的少排一点，省下的时间给选了的
+  const some = prof.focus.length < Object.keys(FOCUS).length, isF = (q) => focused(BY[q.id], prof), upper = (q) => BY[q.id].main.some((k) => CAP.includes(k) || k === "upper");
+  if (lean) list.forEach((o, k) => { list[k] = o.map((q) => (upper(q) && !isF(q) && q.sets > 3 ? { ...q, sets: 3 } : q)); });
+  for (const i of [5, 6]) FS[n].forEach((key, k) => { if (!FT[key][1][i]) return; const c = list[k].length; add(k, FT[key][1][i], i, true); const q = list[k][c]; if (lean && q && upper(q) && !isF(q) && BY[q.id].main.every((m) => !CAP.includes(m) || week()[m] - q.sets >= 9)) { list[k].pop(); used[q.id]--; } });
   const days = FS[n].map((key, k) => {
     let o = list[k];
     while (estMin(o) > prof.mins + 2 && o.length > 3) o = o.slice(0, -1);
@@ -154,10 +157,33 @@ function buildFocus(prof) {
     return { id: "d" + k, name: FT[key][0], items: o };
   });
   if (n > 3) notes.push("legs");
+  if (lean && x) {
+    const parts = prof.focus.flatMap((f) => FM[f]).filter((k) => CAP.includes(k) || k === "upper");
+    for (let more = true; more;) {
+      more = false;
+      for (const d of days) d.items.forEach((q, i) => {
+        if (!isF(q) || q.sets > 4 || BY[q.id].hold) return;
+        const o = d.items.with(i, { ...q, sets: q.sets + 1 }); if (estMin(o) > prof.mins + 2) return;
+        const w = weekSets(days.map((e) => (e === d ? { items: o } : e))), t = one(o); if (parts.some((k) => w[k] > 20 || t[k] > 12.5)) return;
+        d.items = o; more = true;
+      });
+    }
+  }
+  // 从最想先练的那次开始，后面的顺序不变
+  if (some) {
+    const amount = days.map((d) => d.items.reduce((a, q) => a + (isF(q) ? q.sets : 0), 0)), at = amount.indexOf(Math.max(...amount));
+    days.push(...days.splice(0, at)); days.forEach((d, k) => { d.id = "d" + k; });
+  }
   return finish(prof, days, notes);
 }
+// 只选了几个部位时排两种，偏向选了的那种没有把它们排少、也没有排过头，才用它
+function bestFocus(prof) {
+  const a = buildFocus(prof, false); if (prof.focus.length === Object.keys(FOCUS).length) return a;
+  const b = buildFocus(prof, true), of = (days) => prof.focus.map((f) => Math.max(...FM[f].map((k) => weekSets(days)[k] || 0))), peak = (p) => Math.max(...p.days.flatMap((d) => of([d]))), va = of(a.days), vb = of(b.days);
+  return vb.every((v, i) => v >= va[i] && v <= Math.max(22, va[i])) && peak(b) <= Math.max(13, peak(a)) && b.days.every((d) => d.items.length > 2) ? b : a;
+}
 export function makePlan(prof) {
-  if (prof.goal === "muscle" && prof.focus?.length) { const f = buildFocus(prof); if (f.days.every((d) => d.items.length >= 3) && ["chest", "upper", "abs"].every((k) => weekSets(f.days)[k])) return f; }
+  if (prof.goal === "muscle" && prof.focus?.length) { const f = bestFocus(prof); if (f.days.every((d) => d.items.length >= 3) && ["chest", "upper", "abs"].every((k) => weekSets(f.days)[k])) return f; }
   const a = build(prof, SPLIT[prof.days]);
   // 器械太少或要避开的太多，分开练凑不够动作：改成每次都练全身
   if (prof.days > 3 && a.days.some((d) => d.items.length < 4)) { const b = build(prof, ["fullA", "fullB", "fullC", "fullA", "fullB"].slice(0, prof.days)); b.notes.push("full"); return b; }
