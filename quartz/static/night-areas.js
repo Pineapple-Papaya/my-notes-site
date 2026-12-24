@@ -39,7 +39,7 @@ export const areas = [
     "id": "papers",
     "name": "读论文",
     "sub": "一篇一篇精读，找能做的题目",
-    "meta": "语义分割，11 篇论文",
+    "meta": "语义分割，19 篇论文",
     "href": "papers/"
    }
   ]

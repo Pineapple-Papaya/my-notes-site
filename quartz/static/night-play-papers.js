@@ -220,6 +220,117 @@ const games = {
     box.addEventListener("click", (e) => { if (e.target.dataset.a) turn++, show() })
     show()
   },
+
+  // 注意力就是核回归：问一个位置，近的多听一点
+  attn(box) {
+    const r = rng(23), W = 520, H = 220, X = (x) => 20 + x * 480, Y = (y) => 112 - y * 62
+    const real = (x) => Math.sin(x * 7.5) * (0.6 + 0.6 * x)
+    const pts = Array.from({ length: 26 }, (_, i) => { const x = (i + 0.2 + 0.6 * r()) / 26; return [x, real(x) + 0.32 * normal(r)] })
+    box.innerHTML = `<svg class="pp-line" viewBox="0 0 ${W} ${H}" role="img" aria-label="样本点和加权平均出来的曲线"></svg>
+<label>要问的位置 q <output data-o="q"></output><input type="range" data-i="q" min="0" max="1" step="0.01" value="0.4"></label>
+<label>温度 τ <output data-o="t"></output><input type="range" data-i="t" min="-5" max="0" step="0.05" value="-2.9"></label><p class="np-out" role="status"></p>`
+    const show = () => {
+      const q = +$('[data-i="q"]', box).value, t = 10 ** +$('[data-i="t"]', box).value
+      const weigh = (x) => { const d = pts.map(([k]) => (x - k) ** 2 / (2 * t)), m = Math.min(...d), w = d.map((v) => Math.exp(m - v)), sum = w.reduce((a, b) => a + b, 0); return w.map((v) => v / sum) }
+      const ask = (x) => weigh(x).reduce((a, w, i) => a + w * pts[i][1], 0)
+      const path = (fn) => Array.from({ length: 161 }, (_, i) => `${i ? "L" : "M"}${X(i / 160).toFixed(1)} ${Y(fn(i / 160)).toFixed(1)}`).join("")
+      const w = weigh(q), top = Math.max(...w), few = 1 / w.reduce((a, v) => a + v * v, 0)
+      $("svg", box).innerHTML = `<path class="real" d="${path(real)}"/><path class="fit" d="${path(ask)}"/><path class="ask" d="M${X(q)} 8V${H - 8}"/>${pts.map(([x, y], i) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${(3 + 9 * Math.sqrt(w[i] / top) * (w[i] > 0.004)).toFixed(1)}"${w[i] > 0.004 ? ' class="on"' : ""}/>`).join("")}<circle class="out" cx="${X(q)}" cy="${Y(ask(q))}" r="6"/>`
+      $('[data-o="q"]', box).textContent = q.toFixed(2)
+      $('[data-o="t"]', box).textContent = t.toPrecision(2)
+      const miss = Math.sqrt(Array.from({ length: 81 }, (_, i) => (ask(i / 80) - real(i / 80)) ** 2).reduce((a, b) => a + b, 0) / 81)
+      $(".np-out", box).innerHTML = `大约听了 <b>${few.toFixed(1)}</b> 个样本的意见。粗线和虚线（真实的样子）平均差 <b>${miss.toFixed(2)}</b>${few < 1.6 ? "，几乎只听最近的一个，跟着噪声跳" : few > 14 ? "，听得太多，起伏都抹平了" : ""}`
+    }
+    box.addEventListener("input", show)
+    show()
+  },
+
+  // 最优传输：两边各乘一串数，行和列和就对上了
+  sinkhorn(box) {
+    const n = 14, size = 20, x0 = 78, y0 = 78
+    const bump = (list) => { const v = Array.from({ length: n }, (_, i) => 0.02 + list.reduce((a, [m, s, h]) => a + h * Math.exp(-(((i - m) / s) ** 2) / 2), 0)), t = v.reduce((a, b) => a + b, 0); return v.map((x) => x / t) }
+    const a = bump([[3, 1.5, 1], [9, 1.2, 0.6]]), b = bump([[5, 1.4, 0.5], [10.5, 1.6, 1]])
+    box.innerHTML = `<svg class="pp-ot" viewBox="0 0 ${x0 + n * size + 8} ${y0 + n * size + 8}" role="img" aria-label="搬运表：每一格是从左边这堆搬到上面那个坑的量"></svg>
+<label>熵的权重 ε <output data-o="e"></output><input type="range" data-i="e" min="-2.6" max="0.6" step="0.05" value="-1.3"></label>
+<label>轮流缩放 <output data-o="k"></output><input type="range" data-i="k" min="0" max="60" step="1" value="3"></label><p class="np-out" role="status"></p>`
+    const show = () => {
+      const eps = 10 ** +$('[data-i="e"]', box).value, rounds = +$('[data-i="k"]', box).value
+      const C = (i, j) => ((i - j) / (n - 1)) ** 2, K = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => Math.exp(-C(i, j) / eps)))
+      let u = a.map(() => 1), v = b.map(() => 1)
+      for (let k = 0; k < rounds; k++) { u = a.map((x, i) => x / K[i].reduce((s, y, j) => s + y * v[j], 0)); v = b.map((x, j) => x / K.reduce((s, row, i) => s + row[j] * u[i], 0)) }
+      let P = K.map((row, i) => row.map((y, j) => u[i] * y * v[j]))
+      const all1 = P.flat().reduce((s, y) => s + y, 0)
+      if (!rounds) P = P.map((row) => row.map((y) => y / all1))
+      const rows = P.map((row) => row.reduce((s, y) => s + y, 0)), cols = b.map((_, j) => P.reduce((s, row) => s + row[j], 0)), top = Math.max(...P.flat()), big = Math.max(...a, ...b)
+      const off = rows.reduce((s, y, i) => s + Math.abs(y - a[i]), 0) + cols.reduce((s, y, j) => s + Math.abs(y - b[j]), 0), cost = P.reduce((s, row, i) => s + row.reduce((t, y, j) => t + y * C(i, j), 0), 0)
+      const L = (v) => (Math.min(v, big * 1.3) / big) * 52
+      $("svg", box).innerHTML = P.flatMap((row, i) => row.map((y, j) => (y / top > 0.01 ? `<rect class="cell" x="${x0 + j * size}" y="${y0 + i * size}" width="${size}" height="${size}" style="fill-opacity:${(y / top).toFixed(2)}"/>` : ""))).join("") + `<rect class="frame" x="${x0}" y="${y0}" width="${n * size}" height="${n * size}"/>` +
+        a.map((y, i) => `<rect class="want a" x="${x0 - 8 - L(y)}" y="${y0 + i * size + 2}" width="${L(y)}" height="${size - 4}"/><path class="got" d="M${x0 - 8 - L(rows[i])} ${y0 + i * size + 1}v${size - 2}"/>`).join("") + b.map((y, j) => `<rect class="want b" x="${x0 + j * size + 2}" y="${y0 - 8 - L(y)}" width="${size - 4}" height="${L(y)}"/><path class="got" d="M${x0 + j * size + 1} ${y0 - 8 - L(cols[j])}h${size - 2}"/>`).join("")
+      $('[data-o="e"]', box).textContent = eps.toPrecision(2)
+      $('[data-o="k"]', box).textContent = `${rounds} 轮`
+      $(".np-out", box).innerHTML = `色条是要的量，短线是现在搬的量。两边一共还差 <b>${off < 0.0005 ? "不到 0.001" : off.toFixed(3)}</b>，运费 <b>${cost.toFixed(4)}</b>`
+    }
+    box.addEventListener("input", show)
+    show()
+  },
+
+  // Dirichlet：同样的比例，证据多少不一样
+  evidence(box) {
+    const names = ["猫", "狗", "草"], N = 44, at = [[210, 14], [24, 326], [396, 326]]
+    const lg = (z) => { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.001208650973866179, -0.000005395239384953]; let y = z, t = z + 5.5; t -= (z + 0.5) * Math.log(t); let s = 1.000000000190015; for (const k of c) s += k / ++y; return -t + Math.log((2.5066282746310005 * s) / z) }
+    box.innerHTML = `<svg class="pp-tri" viewBox="0 0 420 356" role="img" aria-label="三角形里越深的地方，模型越相信比例在那里"></svg>
+${names.map((n, i) => `<label>${n}的证据 <output></output><input type="range" data-i="${i}" min="0" max="60" step="1" value="${[7, 3, 0][i]}"></label>`).join("")}<p class="np-out" role="status"></p>
+<div class="np-bar"><button type="button" data-a="0,0,0">什么都没见过</button><button type="button" data-a="30,30,0">证据打架</button><button type="button" data-a="50,1,1">证据很足</button></div>`
+    const XY = (p) => [0, 1].map((k) => p.reduce((s, v, i) => s + v * at[i][k], 0))
+    const show = () => {
+      const e = all("input", box).map((i) => +i.value), al = e.map((v) => v + 1), S = al.reduce((x, y) => x + y, 0), mean = al.map((v) => v / S), u = 3 / S
+      all("output", box).forEach((o, i) => (o.textContent = e[i]))
+      const base = lg(S) - al.reduce((s, v) => s + lg(v), 0), cells = []
+      for (let i = 0; i < N; i++) for (let j = 0; i + j < N; j++) for (const up of [0, 1]) {
+        if (up && i + j > N - 2) continue
+        const p = up ? [(i + 2 / 3) / N, (j + 2 / 3) / N] : [(i + 1 / 3) / N, (j + 1 / 3) / N], q = [...p, 1 - p[0] - p[1]]
+        const c = up ? [[i + 1, j], [i, j + 1], [i + 1, j + 1]] : [[i, j], [i + 1, j], [i, j + 1]]
+        cells.push([Math.exp(base + q.reduce((s, v, k) => s + (al[k] - 1) * Math.log(v), 0)), c.map(([a, b]) => XY([a / N, b / N, 1 - (a + b) / N]).map((v) => v.toFixed(1)).join(" ")).join("L")])
+      }
+      const top = Math.max(...cells.map((c) => c[0])), flat = top < 2.001 ? 0.35 : 1, m = XY(mean)
+      const deep = [0.06, 0.14, 0.26, 0.4, 0.56, 0.74, 0.92].map((o, k, l) => `<path class="heat" style="fill-opacity:${flat === 1 ? o : 0.3}" d="${cells.filter(([d]) => { const z = (d / top) * flat * 7; return Math.min(6, Math.floor(z)) === k && d / top > 0.02 }).map((c) => `M${c[1]}Z`).join("")}"/>`).join("")
+      $("svg", box).innerHTML = `${deep}<path class="frame" d="M${at.map((q) => q.join(" ")).join("L")}Z"/><circle cx="${m[0]}" cy="${m[1]}" r="6"/><text x="236" y="26">猫</text><text x="24" y="350">狗</text><text x="396" y="350">草</text>`
+      const word = u > 0.5 ? "不知道，再给点图" : Math.max(...mean) < 0.6 ? "很确定，就是难分" : "有把握"
+      $(".np-out", box).innerHTML = `平均的比例：猫 <b>${pct(mean[0], 0)}</b>，狗 <b>${pct(mean[1], 0)}</b>，草 <b>${pct(mean[2], 0)}</b>。还剩多少“不知道”：u = <b>${u.toFixed(2)}</b>，它在说「${word}」`
+    }
+    box.addEventListener("input", show)
+    box.addEventListener("click", (ev) => { const a = ev.target.dataset.a; if (!a) return; a.split(",").forEach((v, i) => ($(`[data-i="${i}"]`, box).value = v)); show() })
+    show()
+  },
+
+  // 切在哪里 Dice 最高
+  dicecut(box) {
+    const W = 48, H = 26, size = 10, PH = 120
+    const shape = Array.from({ length: W * H }, (_, i) => { const x = (i % W) - 16, y = Math.floor(i / W) - 13, g = (a, b, s) => Math.exp(-(((x - a) ** 2 + (y - b) ** 2) / (2 * s * s))); return Math.max(g(0, 0, 4.2), 0.8 * g(8, 3, 2.6), 0.55 * g(20, -5, 2.2)) })
+    box.innerHTML = `<svg class="pp-cutmap" viewBox="0 0 ${W * size} ${H * size}" role="img" aria-label="概率图，粗线里是画出来的"></svg><svg class="pp-cutline" viewBox="0 0 ${W * size} ${PH + 30}" role="img" aria-label="横着是切点，竖着是期望的 Dice"></svg>
+<label>最有把握的地方，概率是 <output data-o="m"></output><input type="range" data-i="m" min="0.2" max="1" step="0.01" value="0.9"></label>
+<label>切在 <output data-o="t"></output><input type="range" data-i="t" min="0.01" max="0.99" step="0.01" value="0.5"></label><p class="np-out" role="status"></p><div class="np-bar"><button type="button" data-a="best">切在最好的地方</button><button type="button" data-a="half">切在 0.5</button></div>`
+    let best = 0.5
+    const show = () => {
+      const m = +$('[data-i="m"]', box).value, t = +$('[data-i="t"]', box).value, p = shape.map((v) => v * m), P = p.reduce((a, b) => a + b, 0)
+      const dice = (c) => { let T = 0, n = 0; for (const v of p) if (v >= c) T += v, n++; return n ? (2 * T) / (n + P) : 0 }
+      const line = Array.from({ length: 99 }, (_, i) => dice((i + 1) / 100)), top = Math.max(...line)
+      best = (line.indexOf(top) + 1) / 100
+      const on = p.map((v) => (v >= t ? 1 : 0)), is = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 0 : on[y * W + x])
+      let edge = ""
+      for (let y = 0; y <= H; y++) for (let x = 0; x <= W; x++) { if (is(x, y) !== is(x - 1, y)) edge += `M${x * size} ${y * size}v${size}`; if (is(x, y) !== is(x, y - 1)) edge += `M${x * size} ${y * size}h${size}` }
+      $(".pp-cutmap", box).innerHTML = Array.from({ length: 10 }, (_, k) => `<path class="heat" style="fill-opacity:${(k + 0.5) / 10}" d="${runs(p.map((v) => (v > 0.02 && Math.min(9, Math.floor(v * 10)) === k ? 1 : 0)), W, size)}"/>`).join("") + `<path class="pp-truth" d="${edge}"/>`
+      const X = (c) => c * W * size, Y = (d) => PH + 4 - d * PH
+      $(".pp-cutline", box).innerHTML = `<path class="axis" d="M0 ${PH + 4}H${W * size}"/><path class="fit" d="${line.map((d, i) => `${i ? "L" : "M"}${X((i + 1) / 100)} ${Y(d).toFixed(1)}`).join("")}"/><path class="now" d="M${X(t)} 4V${PH + 4}"/><circle cx="${X(best)}" cy="${Y(top)}" r="7"/><text x="0" y="${PH + 26}">0</text><text x="${X(0.5)}" y="${PH + 26}">切在 0.5</text><text x="${W * size}" y="${PH + 26}">1</text>`
+      $('[data-o="m"]', box).textContent = m.toFixed(2)
+      $('[data-o="t"]', box).textContent = t.toFixed(2)
+      const now = dice(t)
+      $(".np-out", box).innerHTML = `现在的 Dice <b>${pct(now)}</b>${now === 0 ? "，<b>什么都没画出来</b>" : ""}。最好能到 <b>${pct(top)}</b>，切在 <b>${best.toFixed(2)}</b>，正好在它的一半附近`
+    }
+    box.addEventListener("input", show)
+    box.addEventListener("click", (e) => { const a = e.target.dataset.a; if (!a) return; $('[data-i="t"]', box).value = a === "best" ? best : 0.5; show() })
+    show()
+  },
 }
 
 export const names = Object.keys(games)

@@ -156,7 +156,7 @@ body #quartz-root .center article a.pp-bar.pp-bar.internal {
     right: auto;
     width: 540px;
     height: auto;
-    aspect-ratio: 640 / 388;
+    aspect-ratio: 640 / 611;
   }
 }
 
@@ -284,6 +284,86 @@ body #quartz-root .center article a.pp-bar.pp-bar.internal {
 .pp-dots .new {
   fill: var(--sk-teal);
   stroke: var(--sk-teal);
+}
+.pp-line path,
+.pp-cutline path {
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 1.5;
+}
+.pp-line .real {
+  stroke: var(--gray);
+  stroke-dasharray: 5 6;
+}
+.pp-line .fit,
+.pp-cutline .fit {
+  stroke: var(--sk-teal);
+  stroke-width: 3.5;
+}
+.pp-line .ask,
+.pp-cutline .now {
+  stroke: var(--sk-plum);
+  stroke-width: 2.5;
+}
+.pp-line circle {
+  fill: var(--gray);
+  fill-opacity: 0.4;
+}
+.pp-line circle.on {
+  fill: var(--sk-plum);
+  fill-opacity: 0.6;
+}
+.pp-line circle.out,
+.pp-cutline circle {
+  fill: var(--sk-teal);
+  fill-opacity: 1;
+}
+.np svg.pp-ot,
+.np svg.pp-tri {
+  max-width: 380px;
+}
+.pp-ot .cell {
+  fill: var(--sk-teal);
+}
+.pp-ot .frame,
+.pp-tri .frame {
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 1.5;
+}
+.pp-ot .want {
+  fill: var(--sk-plum);
+  fill-opacity: 0.4;
+}
+.pp-ot .got {
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 2.5;
+}
+.pp-tri .heat {
+  fill: var(--sk-teal);
+}
+.pp-tri circle {
+  fill: var(--dark);
+}
+.pp-tri text,
+.pp-cutline text {
+  font: 17px var(--sk-hand);
+  fill: var(--dark);
+  text-anchor: middle;
+}
+.pp-cutline text:first-of-type {
+  text-anchor: start;
+}
+.pp-cutline text:last-of-type {
+  text-anchor: end;
+}
+.pp-cutmap {
+  border: 1.5px solid var(--dark);
+  border-radius: 4px;
+}
+.pp-cutmap .heat {
+  fill: var(--sk-teal);
 }
 @media (max-width: 640px) {
   .pp-row {
