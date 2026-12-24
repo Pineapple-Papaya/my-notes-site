@@ -1,0 +1,64 @@
+{
+  "default": "majsoul",
+  "sets": {
+    "majsoul": {
+      "name": "雀魂四人段位场",
+      "source": "玩家整理，不是官方文件：雀魂四人麻雀公式ルールについて（2021 年发布，2022 年修订）",
+      "url": "https://note.com/qar13ktk20/n/nf9c7cf0eb025",
+      "start": 25000, "back": 25000, "goal": 30000, "extra": true, "extraEndsAtOnce": true, "bust": true,
+      "uma": [15, 5, -5, -15],
+      "red": true, "openTanyao": true, "ippatsu": true, "ura": true, "kanDora": true, "swapCall": false,
+      "nagashi": true, "tripleRon": true, "abort": { "nine": true, "winds": true, "riichi": true, "kans": true, "tripleRon": false },
+      "doubleWindFu": 4, "roundUp": false, "counted": true, "doubleYakuman": true, "heavenlyBest": true,
+      "robClosedKan": true, "lastDealerStops": true,
+      "honbaTo": "first", "sticksTo": "first", "riichiNeeds": 4, "riichiKan": "sameWaits", "rinshanFu": true,
+      "leftoverSticks": "first", "paoCombined": false, "ownFourIsNoten": true
+    },
+    "tenhou": {
+      "name": "天凤段位战",
+      "source": "天鳳マニュアル",
+      "url": "https://tenhou.net/man/",
+      "start": 25000, "back": 30000, "goal": 30000, "extra": true, "extraEndsAtOnce": false, "bust": true,
+      "uma": [20, 10, -10, -20],
+      "red": true, "openTanyao": true, "ippatsu": true, "ura": true, "kanDora": true, "swapCall": false,
+      "nagashi": true, "tripleRon": false, "abort": { "nine": true, "winds": true, "riichi": true, "kans": true, "tripleRon": true },
+      "doubleWindFu": 4, "roundUp": false, "counted": true, "doubleYakuman": false, "heavenlyBest": false,
+      "robClosedKan": false, "lastDealerStops": true,
+      "honbaTo": "first", "sticksTo": "first", "riichiNeeds": 4, "riichiKan": "sameWaits", "rinshanFu": true,
+      "leftoverSticks": "first", "paoCombined": true, "ownFourIsNoten": true
+    }
+  },
+  "unsure": {
+    "majsoul": ["honbaTo", "riichiNeeds", "riichiKan", "rinshanFu", "leftoverSticks", "paoCombined", "ownFourIsNoten"],
+    "tenhou": ["riichiNeeds"],
+    "more": ["sameTurn", "paoHonba"]
+  },
+  "items": [
+    { "key": "openTanyao", "label": "吃碰以后断幺也算" },
+    { "key": "red", "label": "赤宝牌，万筒条各一张" },
+    { "key": "ippatsu", "label": "一发" },
+    { "key": "ura", "label": "里宝牌" },
+    { "key": "kanDora", "label": "杠宝牌" },
+    { "key": "swapCall", "label": "允许食替" },
+    { "key": "nagashi", "label": "流局满贯" },
+    { "key": "tripleRon", "label": "三家可以同时荣和（关掉就算流局）" },
+    { "key": "doubleYakuman", "label": "四暗刻单骑、国士十三面、纯正九莲宝灯、大四喜算双倍役满" },
+    { "key": "roundUp", "label": "切上满贯：4 番 30 符、3 番 60 符算满贯" },
+    { "key": "counted", "label": "13 番以上算累计役满" },
+    { "key": "extra", "label": "没人到 30000 点就进入延长局" },
+    { "key": "bust", "label": "有人点数低于 0 就结束" },
+    { "key": "lastDealerStops", "label": "最后一局庄家第一名并达到 30000 点，和牌或听牌后就结束" },
+    { "key": "robClosedKan", "label": "国士无双可以抢暗杠" }
+  ],
+  "notes": {
+    "honbaTo": "几家同时荣和时，本场点数只给放铳者下家方向最近的一家",
+    "riichiNeeds": "牌山至少还剩 4 张才能立直",
+    "riichiKan": "立直后只能用刚摸到的牌暗杠，而且听的牌不能变",
+    "rinshanFu": "岭上开花也加自摸的 2 符",
+    "leftoverSticks": "整场结束时剩下的供托归第一名",
+    "paoCombined": "包牌的人只赔那一种役满，叠在一起的其他役满照平常付",
+    "ownFourIsNoten": "要和的牌四张都在自己手里，流局时不算听牌",
+    "sameTurn": "同一巡放过一张以后，要等自己再摸牌才能荣和；中间自己吃碰，不算解除",
+    "paoHonba": "包牌的手从别人那里荣和时，两人各付一半，本场点数由打出那张牌的人付"
+  }
+}

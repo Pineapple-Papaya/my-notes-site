@@ -1,0 +1,98 @@
+{
+ "day": "2026-12-22",
+ "rows": [
+  {
+   "games": 1200,
+   "diff": -0.137,
+   "error": 0.037,
+   "sides": [
+    {
+     "level": "练习",
+     "rank": 2.568,
+     "first": 22.8,
+     "last": 27,
+     "win": 17.1,
+     "deal": 10.7,
+     "riichi": 29.7,
+     "open": 10.7,
+     "points": 6007,
+     "dealt": 5077
+    },
+    {
+     "level": "普通",
+     "rank": 2.432,
+     "first": 27.2,
+     "last": 23,
+     "win": 19.7,
+     "deal": 9.5,
+     "riichi": 21.6,
+     "open": 26.6,
+     "points": 5839,
+     "dealt": 4875
+    }
+   ]
+  },
+  {
+   "games": 1200,
+   "diff": -0.164,
+   "error": 0.037,
+   "sides": [
+    {
+     "level": "普通",
+     "rank": 2.582,
+     "first": 21.8,
+     "last": 26.9,
+     "win": 18.5,
+     "deal": 12.1,
+     "riichi": 20.6,
+     "open": 27.3,
+     "points": 5587,
+     "dealt": 4532
+    },
+    {
+     "level": "进阶",
+     "rank": 2.418,
+     "first": 28.3,
+     "last": 23.1,
+     "win": 22.8,
+     "deal": 12.4,
+     "riichi": 22.3,
+     "open": 34.4,
+     "points": 5236,
+     "dealt": 4843
+    }
+   ]
+  },
+  {
+   "games": 1200,
+   "diff": -0.35,
+   "error": 0.036,
+   "sides": [
+    {
+     "level": "练习",
+     "rank": 2.675,
+     "first": 18.7,
+     "last": 29.6,
+     "win": 16.5,
+     "deal": 12.2,
+     "riichi": 28.9,
+     "open": 11.4,
+     "points": 6004,
+     "dealt": 4851
+    },
+    {
+     "level": "进阶",
+     "rank": 2.325,
+     "first": 31.3,
+     "last": 20.4,
+     "win": 23.6,
+     "deal": 11.5,
+     "riichi": 22,
+     "open": 34.6,
+     "points": 5402,
+     "dealt": 4846
+    }
+   ]
+  }
+ ]
+}

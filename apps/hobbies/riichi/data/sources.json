@@ -1,0 +1,50 @@
+{
+  "sites": [
+    { "name": "雀魂", "url": "https://www.maj-soul.com/", "what": "主要去这里打。打完回来，自己动手记一场。" },
+    { "name": "天凤", "url": "https://tenhou.net/", "what": "另一个能对战的地方，规则和雀魂有几处不同。" },
+    { "name": "Mahjong Efficiency Trainer", "url": "https://euophrys.itch.io/mahjong-efficiency-trainer", "what": "在浏览器里练何切和弃和，有简体中文。" },
+    { "name": "Riichi Book I", "url": "https://dainachiba.github.io/RiichiBooks/", "what": "可以免费看的英文书，许可只限非商业使用。" }
+  ],
+  "reviews": {
+    "how": "在雀魂大厅点「牌谱」，找到那一场，点分享，复制链接，贴进下面任意一家。它会一步一步比给你看：你打了什么，电脑会打什么。选得不一样，不一定就是你错，先看差得最多的几步。",
+    "sites": [
+      { "name": "Miai", "url": "https://riichi.miai.moe/?lang=zh-Hans", "what": "先用这家。免费，不用登录；四麻三麻、半庄东风都收；每一步写明差多少。" },
+      { "name": "mjai-reviewer", "url": "https://mjai.ekyu.moe/zh-cn.html", "what": "免费，不用登录，只收四麻半庄。报告留 15 天。" },
+      { "name": "极雀", "url": "https://gokujan.com/analyze", "what": "四麻三麻都收，会给这一场评等级。不登录每天能免费看 30 局，更强的电脑要登录或付费。" },
+      { "name": "听雀", "url": "https://tingque.ai/", "what": "四麻三麻都收，点「为什么」会用中文讲理由。免费，要用邮箱注册；不注册能试一次。页面上有「实时出牌建议」的广告，那是在对局里作弊，别碰。" },
+      { "name": "雀魂牌谱屋", "url": "https://amae-koromo.sapk.ch/", "what": "看长期数据：顺位、和率、铳率。只有金之间以上的段位场。每场旁边有「AI 检讨」，直接送去最上面两家。" }
+    ],
+    "note": "都是第三方网站，在新标签页打开，只在打完以后用。雀魂条款里没看到允许这样用，自己权衡；贴了链接，四家的昵称也会一起交过去。"
+  },
+  "danger": {
+    "name": "天鳳鳳凰卓の牌の危険度表", "by": "koba::blog", "url": "https://blog.kobalab.net/entry/2021/01/16/130716",
+    "text": "取自天凤凤凰卓 2019 年的东南战，171650 场半庄，约 130 万次立直。说的是立直宣言后，这张牌在对方听牌里的比例，不是点炮的比例。只看牌河，没算副露和手切摸切。那里的水平和你平时打的场不一样，所以只拿来排先后。"
+  },
+  "attack": {
+    "name": "Push or fold", "by": "npmahjong.com", "url": "https://npmahjong.com/learn/push-or-fold",
+    "text": "攻守起点表按这一课整理。作者是日本职业麻将协会的认证选手，数字同样来自天凤凤凰卓。它只管一家立直、自己是闲家的时候，点差和巡目都没算进去，所以答案写「参考」。",
+    "rows": [["两面追立直", 48, 16], ["坎张这类窄听追立直", 32, 21]]
+  },
+  "check": {
+    "text": "每道题的答案都由一段计算程序算出来，不凭印象写。这段程序自己也对过答案。",
+    "rows": [
+      ["写好的标准答案", "29 条", "全部一致"],
+      ["随机手牌的向听数", "20000 副", "和开源库一致"],
+      ["随机和牌的番、符、点数", "40000 次", "和开源库一致"],
+      ["随机手牌听什么", "20000 副", "和开源库一致"]
+    ],
+    "library": { "name": "@kobalab/majiang-core 1.4.1", "url": "https://www.npmjs.com/package/@kobalab/majiang-core", "text": "MIT 许可。随机牌里没碰到天和、地和、绿一色、清老头和九莲宝灯，这几种另外用手写的例子核对。" }
+  },
+  "list": [
+    { "name": "雀魂四人麻雀公式ルールについて", "url": "https://note.com/qar13ktk20/n/nf9c7cf0eb025", "what": "雀魂四人段位场规则。玩家整理，不是官方文件，和游戏里不同时以游戏为准。" },
+    { "name": "Mahjong Soul Terms of Service", "url": "https://mahjongsoul.yo-star.com/terms_of_service", "what": "雀魂英文服条款，把对局录像列为它的专有内容，不许抓取和复制。所以本站不读它的牌谱。" },
+    { "name": "天鳳マニュアル", "url": "https://tenhou.net/man/", "what": "天凤规则，还有牌谱的使用规定。" },
+    { "name": "天鳳 役統計", "url": "https://tenhou.net/sc/prof.html", "what": "每个役有多常见，天凤自己公布的表。只用了里面的百分比。" },
+    { "name": "天鳳鳳凰卓の牌の危険度表", "url": "https://blog.kobalab.net/entry/2021/01/16/130716", "what": "危险度表。koba::blog，2021 年 1 月。" },
+    { "name": "リーチ宣言牌のスジは危険？", "url": "https://blog.kobalab.net/entry/2021/11/19/201332", "what": "「看懂对手」里，立直宣言牌附近危险不危险。" },
+    { "name": "裏スジは危険？", "url": "https://blog.kobalab.net/entry/2021/11/21/121835", "what": "「看懂对手」里，早打出的牌旁边危险不危险。" },
+    { "name": "Push or fold", "url": "https://npmahjong.com/learn/push-or-fold", "what": "攻守起点表。同一个网站还看了听牌和一向听两课。" },
+    { "name": "@kobalab/majiang-ai 1.3.0", "url": "https://www.npmjs.com/package/@kobalab/majiang-ai", "what": "进阶电脑算手牌用的开源程序，作者 Satoshi Kobayashi，MIT 许可。点差、防鸣牌和默听是本站补的。" }
+  ],
+  "own": "这是个人做的练习网站，和雀魂、天凤没有关系。牌、插图和声音都是这个网站自己画、自己合成的，没有用任何游戏的牌面、角色和配音，也没有抄别处的题目和牌谱。字体是思源宋体、思源黑体和霞鹜文楷，都用 SIL Open Font License 1.1。"
+}

@@ -108,6 +108,13 @@ export const areas = [
     "sub": "记忆、偏差，和怎么读一项研究",
     "meta": "5 篇笔记",
     "href": "hobbies/psychology/"
+   },
+   {
+    "id": "riichi",
+    "name": "日麻",
+    "sub": "先学规则和役种，再和电脑打一场",
+    "meta": "57 节课，18 种练习",
+    "href": "hobbies/riichi/"
    }
   ]
  }
