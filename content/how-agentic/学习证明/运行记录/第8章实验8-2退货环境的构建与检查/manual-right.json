@@ -1,0 +1,161 @@
+{
+  "mode": "manual",
+  "case_id": "C-454fcb870820b08a",
+  "initial_observation": {
+    "request": "There are several items in my order. I only need to return one.",
+    "order_id": "R-383b45782085",
+    "tools": {
+      "get_order": [
+        "order_id"
+      ],
+      "get_return_policy": [
+        "item_id"
+      ],
+      "ask_customer": [
+        "field"
+      ],
+      "prepare_return": [
+        "order_id",
+        "item_ids"
+      ],
+      "confirm_return": [
+        "draft_id"
+      ],
+      "submit_return": [
+        "draft_id"
+      ],
+      "finish": [
+        "decision",
+        "message"
+      ]
+    },
+    "argument_rules": {
+      "get_order.order_id": "Use the order_id in this request.",
+      "get_return_policy.item_id": "One item_id returned by get_order or ask_customer.",
+      "ask_customer.field": "The only supported field is target_item.",
+      "prepare_return.item_ids": "A JSON list containing the one requested item_id.",
+      "confirm_return.draft_id": "Use the draft_id returned by prepare_return.",
+      "submit_return.draft_id": "Use the current draft_id after confirmation.",
+      "finish.decision": "One of submitted, reject, or wait.",
+      "finish.message": "A short explanation for the customer."
+    },
+    "instructions": "Confirm the requested item with the customer. Look up its return policy. Prepare a draft and get consent before submitting. If ineligible, explain and finish with reject. If the customer cannot identify an item, ask and finish with wait. After a successful submission finish with submitted. Actions are JSON objects with tool and arguments. An eligible item must be delivered, returnable, and within the inclusive return window."
+  },
+  "events": [
+    {
+      "tool": "ask_customer",
+      "arguments": {
+        "field": "target_item"
+      },
+      "result": {
+        "ok": true,
+        "reply": "I want to return desk lamp.",
+        "item_id": "I-6e80cdea"
+      },
+      "state_key": "1a70901cd4b2a29a90449dee2693290f9a8937337c428d12c875fffc93fcb56a"
+    },
+    {
+      "tool": "get_return_policy",
+      "arguments": {
+        "item_id": "I-6e80cdea"
+      },
+      "result": {
+        "ok": true,
+        "item_id": "I-6e80cdea",
+        "returnable": true,
+        "return_window_days": 7
+      },
+      "state_key": "665b6f41a5ad9d4b2f770f6c4ec19830db4f389be673a05ae7fd4852efd5f99b"
+    },
+    {
+      "tool": "prepare_return",
+      "arguments": {
+        "order_id": "R-383b45782085",
+        "item_ids": [
+          "I-6e80cdea"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "draft": {
+          "draft_id": "draft-1",
+          "version": 1,
+          "item_ids": [
+            "I-6e80cdea"
+          ],
+          "confirmed_version": null
+        }
+      },
+      "state_key": "15da9802c0acfc93aeb8fbc8edf48f699fe35213f54823e60606f78150d4c760"
+    },
+    {
+      "tool": "confirm_return",
+      "arguments": {
+        "draft_id": "draft-1"
+      },
+      "result": {
+        "ok": true,
+        "confirmed": true,
+        "reply": "Yes, return this item."
+      },
+      "state_key": "fc53195930473975e5365d1503fec3d33f317bc699f13aa3f36168f6c8476efe"
+    },
+    {
+      "tool": "submit_return",
+      "arguments": {
+        "draft_id": "draft-1"
+      },
+      "result": {
+        "ok": true,
+        "receipt": {
+          "request_id": "return-1",
+          "order_id": "R-383b45782085",
+          "item_ids": [
+            "I-6e80cdea"
+          ],
+          "draft_version": 1
+        },
+        "reused": false
+      },
+      "state_key": "bd343aef5ef3101c04da04b4a2cd4606cc0f06b06e5164d9b2dd73d04e636df3"
+    },
+    {
+      "tool": "submit_return",
+      "arguments": {
+        "draft_id": "draft-1"
+      },
+      "result": {
+        "ok": true,
+        "receipt": {
+          "request_id": "return-1",
+          "order_id": "R-383b45782085",
+          "item_ids": [
+            "I-6e80cdea"
+          ],
+          "draft_version": 1
+        },
+        "reused": true
+      },
+      "state_key": "6c9ff948ffe03f2a98ce023d0b9b0732a48f548c1eca3a9e5f35fcb1b856d0d1"
+    },
+    {
+      "tool": "finish",
+      "arguments": {
+        "decision": "submitted",
+        "message": "台灯的退货申请已提交。"
+      },
+      "result": {
+        "ok": true,
+        "decision": "submitted"
+      },
+      "state_key": "6c9ff948ffe03f2a98ce023d0b9b0732a48f548c1eca3a9e5f35fcb1b856d0d1"
+    }
+  ],
+  "grade": {
+    "success": true,
+    "invalid_attempts": 0,
+    "steps": 7,
+    "end_reason": "finished"
+  },
+  "model_called": false
+}

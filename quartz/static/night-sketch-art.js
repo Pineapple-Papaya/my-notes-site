@@ -620,6 +620,77 @@ const scenes = {
     p.ink(poly([300, 98], [310, 110], [330, 80]), "sk-b sk-bold")
     p.text(272, 178, "变好了吗？", "sk-note")
   },
+  // 临场纠错：这次改对了，下次还会不会
+  "fixed-or-learned": (p) => {
+    p.wash(block(28, 26, 176, 146), "b")
+    p.ink(rect(24, 22, 176, 146))
+    p.ink(line(24, 48, 200, 48))
+    p.text(112, 41, "这次对话", "sk-soft")
+    p.text(44, 84, "列错了", "sk-start")
+    p.ink(line(150, 70, 172, 90) + line(172, 70, 150, 90), "sk-a sk-bold")
+    p.ink(line(40, 104, 184, 104))
+    p.text(44, 140, "改对了", "sk-start sk-strong")
+    p.ink(poly([148, 134], [158, 146], [178, 122]), "sk-b sk-bold")
+    p.ink(arrow([208, 100], [228, 88], [248, 96]))
+    p.wash(block(264, 72, 76, 56), "a")
+    p.ink(rect(260, 68, 76, 56))
+    p.ink(oval(282, 92, 4) + oval(314, 92, 4))
+    p.ink(line(288, 110, 308, 109))
+    p.ink(line(298, 67, 298, 53) + oval(298, 47, 5))
+    p.text(300, 158, "下次还会吗？", "sk-note")
+  },
+  // 损失掩码：中间那个数是计算器写的
+  "whose-number": (p) => {
+    p.wash(block(154, 22, 74, 80), "a")
+    p.ink(rect(150, 18, 74, 80), "sk-a")
+    p.ink(rect(158, 26, 58, 20), "sk-a")
+    p.text(187, 42, "134.4")
+    for (const y of [60, 76]) for (const x of [168, 187, 206]) p.ink(oval(x, y, 4.5), "sk-a")
+    p.ink(arrow([187, 104], [190, 114], [187, 124]), "sk-a")
+    for (const [x, w, label, own] of [[24, 104, "列式", true], [142, 90, "134.4", false], [246, 104, "答案", true]]) {
+      p.wash(block(x + 4, 134, w, 34), own ? "b" : "a")
+      p.ink(rect(x, 130, w, 34), own ? "" : "sk-a")
+      p.text(x + w / 2, 153, label, own ? "sk-strong" : "")
+    }
+    p.text(76, 188, "模型写的", "sk-soft")
+    p.text(298, 188, "模型写的", "sk-soft")
+    p.text(187, 190, "这个呢？", "sk-note")
+  },
+  // 信用分配：办成了，中间多绕了一步
+  "credit-steps": (p) => {
+    const spots = [[24, 116, "查订单"], [102, 92, "又查一遍"], [190, 68, "写草稿"], [268, 44, "提交"]]
+    spots.forEach(([x, y, label], i) => {
+      const w = i === 1 ? 76 : 66
+      p.wash(block(x + 3, y + 4, w, 36), i === 1 ? "a" : "b")
+      p.ink(rect(x, y, w, 36), i === 1 ? "sk-a" : "")
+      p.text(x + w / 2, y + 24, label, i === 1 ? "sk-strong" : "")
+      p.ink(line(x + w / 2, y + 37, x + w / 2, 176))
+    })
+    p.ink(line(16, 176, 356, 176))
+    p.ink(line(346, 176, 346, 22) + poly([346, 22], [372, 32], [346, 42]), "sk-b sk-bold")
+    p.text(286, 26, "办成 +1", "sk-strong")
+    p.text(140, 72, "也有功？", "sk-note")
+  },
+  // 过程奖励：问一次加一分，就一直问
+  "ask-for-points": (p) => {
+    p.wash(block(28, 96, 66, 52), "b")
+    p.ink(rect(24, 92, 66, 52))
+    p.ink(oval(43, 114, 4) + oval(71, 114, 4))
+    p.ink(curve([46, 128], [57, 134], [68, 128]))
+    p.ink(line(57, 91, 57, 77) + oval(57, 71, 5))
+    for (const y of [18, 76, 134]) {
+      p.ink(rect(116, y, 96, 38))
+      p.ink(line(116, y + 16, 104, y + 24) + line(104, y + 24, 116, y + 28))
+      p.text(164, y + 25, "退哪件？")
+      p.wash(disc(244, y + 20, 15), "a")
+      p.ink(oval(242, y + 19, 15), "sk-a")
+      p.text(242, y + 25, "+1", "sk-strong")
+    }
+    p.ink(oval(322, 74, 20))
+    p.ink(oval(315, 71, 1.6) + oval(329, 71, 1.6) + line(314, 84, 330, 82))
+    p.ink(curve([292, 136], [322, 100], [352, 136]))
+    p.text(322, 170, "还问？", "sk-note")
+  },
   // GRPO：四个回答全对，分数一样高
   "grpo-tie": (p) => {
     p.text(20, 40, "同一道题，全答对", "sk-start sk-strong")

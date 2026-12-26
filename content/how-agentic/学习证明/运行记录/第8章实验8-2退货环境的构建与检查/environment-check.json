@@ -1,0 +1,23 @@
+{
+  "kind": "CPU environment acceptance; no model inference or training",
+  "reference_paths_passed": {
+    "train": 3072,
+    "dev": 192,
+    "test": 384
+  },
+  "source_order_overlap": 0,
+  "invariants": [
+    "hidden target absent from initial observation/key",
+    "repeat-query anchor",
+    "unidentified customer reply changes state",
+    "same observed state groups across trajectories",
+    "unconfirmed write blocked",
+    "revision invalidates consent",
+    "wrong-item consent refused",
+    "idempotent submission",
+    "malformed actions handled",
+    "budget exhaustion",
+    "reset isolation"
+  ],
+  "gpu_ready": false
+}

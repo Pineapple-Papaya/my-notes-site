@@ -144,6 +144,38 @@ const decks = [
       path: "how-agentic/概念/更新收益测评",
       scene: "new-handbook",
     },
+    {
+      course: 0,
+      unit: "第 8 章",
+      q: "报错后改对了，算学会了吗？",
+      a: "不算。报错的话只留在这次对话里，一关就没了，参数一点没动。不给提示，换几道没见过的新题再考，错得少了，才是真的学进去了。",
+      path: "how-agentic/概念/智能体强化学习（agentic-rl）",
+      scene: "fixed-or-learned",
+    },
+    {
+      course: 0,
+      unit: "第 8 章",
+      q: "计算器返回的数，要模型负责吗？",
+      a: "不用。那个数是计算器写的，算进损失就成了教模型猜结果。可模型是看着它写答案的，所以换一个数，学到的东西也会跟着变。",
+      path: "how-agentic/概念/损失掩码（loss-mask）",
+      scene: "whose-number",
+    },
+    {
+      course: 0,
+      unit: "第 8 章",
+      q: "退货办成了，每一步都有功吗？",
+      a: "不一定。多查一遍订单，也跟着沾了光。GiGPO 把几遍里走到同一处境的步骤拿来比，离办成越近，分到的功劳越多，绕路的就少分一些。",
+      path: "how-agentic/概念/信用分配与步骤分组（gigpo）",
+      scene: "credit-steps",
+    },
+    {
+      course: 0,
+      unit: "第 8 章",
+      q: "问一次加一分，会练出什么？",
+      a: "会练出反复问的模型：明明知道退哪件，也要多问几遍攒分。奖励怎么写，它就往哪边长，所以只在办完以后看后台，办对了才给 1 分。",
+      path: "how-agentic/概念/交互环境与终局奖励",
+      scene: "ask-for-points",
+    },
   ],
   [
     {
