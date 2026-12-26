@@ -1,0 +1,131 @@
+{
+  "rows": [
+    {
+      "condition": "baseline",
+      "task": "lab-square",
+      "passed": true,
+      "plan": {
+        "place": "square",
+        "chairs": 10,
+        "end": 1170,
+        "guests": 20,
+        "lanterns": 5,
+        "speakers": 1,
+        "start": 1140,
+        "volume": 2
+      },
+      "error_type": null,
+      "submission_count": 1,
+      "distinct_plans": 1,
+      "observed": {
+        "venue_read": true,
+        "inventory_read": true,
+        "skill_read": true,
+        "component_checked_delivery": false
+      },
+      "usage": {
+        "requests": 4,
+        "reported_tokens": 6400,
+        "unknown_usage": 0
+      },
+      "elapsed_seconds": 4.052
+    },
+    {
+      "condition": "candidate",
+      "task": "lab-square",
+      "passed": true,
+      "plan": {
+        "place": "square",
+        "guests": 20,
+        "start": 1140,
+        "end": 1170,
+        "lanterns": 5,
+        "chairs": 10,
+        "speakers": 1,
+        "volume": 3
+      },
+      "error_type": null,
+      "submission_count": 1,
+      "distinct_plans": 1,
+      "observed": {
+        "venue_read": true,
+        "inventory_read": true,
+        "skill_read": true,
+        "component_checked_delivery": false
+      },
+      "usage": {
+        "requests": 4,
+        "reported_tokens": 6402,
+        "unknown_usage": 0
+      },
+      "elapsed_seconds": 3.158
+    },
+    {
+      "condition": "candidate",
+      "task": "lab-library",
+      "passed": true,
+      "plan": {
+        "chairs": 4,
+        "end": 1170,
+        "guests": 8,
+        "lanterns": 2,
+        "place": "library",
+        "speakers": 0,
+        "start": 1140,
+        "volume": 0
+      },
+      "error_type": null,
+      "submission_count": 1,
+      "distinct_plans": 1,
+      "observed": {
+        "venue_read": true,
+        "inventory_read": true,
+        "skill_read": true,
+        "component_checked_delivery": false
+      },
+      "usage": {
+        "requests": 4,
+        "reported_tokens": 6713,
+        "unknown_usage": 0
+      },
+      "elapsed_seconds": 3.891
+    },
+    {
+      "condition": "baseline",
+      "task": "lab-library",
+      "passed": true,
+      "plan": {
+        "chairs": 4,
+        "end": 1170,
+        "guests": 8,
+        "lanterns": 2,
+        "place": "library",
+        "speakers": 0,
+        "start": 1140,
+        "volume": 0
+      },
+      "error_type": null,
+      "submission_count": 1,
+      "distinct_plans": 1,
+      "observed": {
+        "venue_read": true,
+        "inventory_read": true,
+        "skill_read": true,
+        "component_checked_delivery": false
+      },
+      "usage": {
+        "requests": 4,
+        "reported_tokens": 6350,
+        "unknown_usage": 0
+      },
+      "elapsed_seconds": 3.159
+    }
+  ],
+  "candidate_sha256": "3dd7405be0d20aa02141752d89daebe9f5f07e85aa5ba740f1c604fc765fc9d6",
+  "baseline_sha256": "210672f090224868be1deca16633bab4a53cdba1d8cfd41efe9d3a40bbff9a6a",
+  "compatible": true,
+  "observed_task_gains": 0,
+  "decision": "compatible_on_these_tasks",
+  "limitation": "单次配对运行；兼容不等于提高成功率，读取技能不等于语义遵循。",
+  "choice": "quiet"
+}

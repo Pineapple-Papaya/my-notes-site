@@ -551,6 +551,75 @@ const scenes = {
     p.text(305, 45, "去喝茶吧")
     p.text(330, 192, "怎么没变？", "sk-note")
   },
+  // 经验的出处：编号是真的，话说得对不对
+  "true-source": (p) => {
+    p.wash(block(28, 26, 186, 76), "b")
+    p.ink(rect(24, 22, 186, 76))
+    p.text(117, 54, "音量越大，", "sk-strong")
+    p.text(117, 82, "功率越高", "sk-strong")
+    p.ink(line(72, 99, 72, 124) + line(162, 99, 162, 124))
+    p.wash(block(54, 128, 130, 34), "a")
+    p.ink(rect(50, 124, 130, 34), "sk-a")
+    p.text(104, 147, "出处 e006")
+    p.ink(poly([152, 141], [159, 149], [172, 131]), "sk-b sk-bold")
+    p.ink(rect(262, 62, 58, 92))
+    p.ink(oval(291, 84, 11) + oval(291, 126, 18))
+    p.ink(curve([334, 88], [344, 108], [334, 128]) + curve([346, 76], [361, 108], [346, 140]), "sk-a")
+    p.text(292, 188, "真的吗？", "sk-note")
+  },
+  // 反馈：退回去，重写，又退回来
+  "try-again": (p) => {
+    p.wash(block(30, 64, 104, 88), "a")
+    p.ink(rect(26, 60, 104, 88))
+    p.text(78, 86, "核对程序", "sk-soft")
+    p.ink(line(60, 102, 96, 134) + line(96, 102, 60, 134), "sk-a sk-bold")
+    p.ink(arrow([140, 78], [186, 54], [236, 76]), "sk-a")
+    p.text(186, 42, "退回：不对", "sk-soft")
+    p.ink(arrow([236, 132], [188, 154], [140, 134]))
+    p.text(188, 178, "第 7 次重写", "sk-soft")
+    p.wash(block(252, 78, 78, 58), "b")
+    p.ink(rect(248, 74, 78, 58))
+    p.ink(oval(271, 98, 4) + oval(303, 98, 4))
+    p.ink(line(276, 117, 298, 115))
+    p.ink(line(287, 73, 287, 58) + oval(287, 52, 5))
+    p.text(312, 164, "再来一次？", "sk-note")
+  },
+  // 版本回退：手册换回旧版，灯笼还挂着
+  "rollback-lanterns": (p) => {
+    p.wash(block(30, 20, 62, 72), "a")
+    p.ink(rect(26, 16, 62, 72))
+    p.ink(line(36, 16, 36, 88))
+    p.text(63, 58, "v2", "sk-strong")
+    p.ink(arrow([98, 52], [122, 42], [146, 52]), "sk-a")
+    p.wash(block(158, 20, 62, 72), "b")
+    p.ink(rect(154, 16, 62, 72))
+    p.ink(line(164, 16, 164, 88))
+    p.text(191, 58, "v1", "sk-strong")
+    p.text(258, 58, "换回来了", "sk-start sk-soft")
+    p.ink(curve([24, 118], [146, 136], [268, 118]))
+    for (const [x, y] of [[62, 125], [118, 130], [174, 130], [230, 125]]) {
+      p.ink(line(x, y, x, y + 9))
+      p.wash(block(x - 13, y + 11, 30, 32), "a")
+      p.ink(rect(x - 15, y + 9, 30, 32), "sk-a")
+      p.ink(line(x, y + 42, x, y + 52))
+    }
+    p.text(318, 162, "要撤吗？", "sk-note")
+  },
+  // 更新收益：新手册一次就过，能说明什么
+  "new-handbook": (p) => {
+    p.wash(block(32, 48, 92, 104), "a")
+    p.ink(rect(28, 44, 92, 104))
+    p.ink(line(42, 44, 42, 148))
+    p.text(81, 82, "新手册", "sk-strong")
+    p.ink(line(54, 98, 108, 98) + line(54, 114, 98, 114) + line(54, 130, 104, 130))
+    p.ink(arrow([130, 94], [164, 80], [198, 92]))
+    p.wash(block(212, 60, 132, 78), "b")
+    p.ink(rect(208, 56, 132, 78))
+    p.text(256, 92, "河岸活动", "sk-soft")
+    p.text(256, 118, "一次通过")
+    p.ink(poly([300, 98], [310, 110], [330, 80]), "sk-b sk-bold")
+    p.text(272, 178, "变好了吗？", "sk-note")
+  },
   // GRPO：四个回答全对，分数一样高
   "grpo-tie": (p) => {
     p.text(20, 40, "同一道题，全答对", "sk-start sk-strong")

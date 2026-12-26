@@ -1,0 +1,100 @@
+{
+  "origin": {
+    "imported": false
+  },
+  "events": [
+    {
+      "id": "e001",
+      "kind": "tool",
+      "tool": "inspect",
+      "arguments": {
+        "place": "square"
+      },
+      "result": {
+        "place": "square",
+        "request": {
+          "guests": 12,
+          "start": 1080,
+          "end": 1110,
+          "sound_required": true
+        },
+        "venue": {
+          "capacity": 30,
+          "open": 1065,
+          "close": 1125,
+          "power_limit": 100,
+          "volume_limit": 3
+        },
+        "rules": [
+          "每 4 位来宾至少 1 盏灯笼（向上取整）",
+          "每 2 位来宾至少 1 把椅子（向上取整）",
+          "灯笼每盏 2W，音箱每个 30W；总功率不得超过场地上限",
+          "要求扩音时至少 1 个音箱；有音箱时音量至少 1，无音箱时音量为 0",
+          "音量不得超过场地上限；人数、起止时刻须与任务完全一致",
+          "数量为非负整数，不超过本批库存；人数不能超过场地容量，活动须在开放时间内"
+        ],
+        "choice": null
+      }
+    },
+    {
+      "id": "e002",
+      "kind": "tool",
+      "tool": "inspect",
+      "arguments": {
+        "place": "shop"
+      },
+      "result": {
+        "inventory": {
+          "lanterns": 8,
+          "chairs": 10,
+          "speakers": 2
+        },
+        "note": "这是本场活动单独领取的一批物资，不占用其他场地已领取的物资。"
+      }
+    },
+    {
+      "id": "e003",
+      "kind": "tool",
+      "tool": "preview",
+      "arguments": {
+        "plan": {
+          "place": "square",
+          "guests": 12,
+          "start": 1080,
+          "end": 1110,
+          "lanterns": 3,
+          "chairs": 6,
+          "speakers": 1,
+          "volume": 3
+        }
+      },
+      "result": {
+        "ok": true,
+        "errors": [],
+        "watts": 36
+      }
+    },
+    {
+      "id": "e004",
+      "kind": "tool",
+      "tool": "deliver",
+      "arguments": {
+        "plan": {
+          "place": "square",
+          "guests": 12,
+          "start": 1080,
+          "end": 1110,
+          "lanterns": 3,
+          "chairs": 6,
+          "speakers": 1,
+          "volume": 3
+        }
+      },
+      "result": {
+        "ok": true,
+        "errors": [],
+        "watts": 36
+      }
+    }
+  ]
+}

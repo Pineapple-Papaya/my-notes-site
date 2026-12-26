@@ -11,7 +11,7 @@ export const areas = [
     "id": "how-agentic",
     "name": "How-Agentic",
     "sub": "从零开始设计智能体",
-    "meta": "已完成 4 / 10 章",
+    "meta": "已完成 5 / 10 章",
     "href": "how-agentic/"
    },
    {
