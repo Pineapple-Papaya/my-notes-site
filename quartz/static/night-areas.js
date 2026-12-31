@@ -104,9 +104,9 @@ export const areas = [
    },
    {
     "id": "psychology",
-    "name": "心理学入门",
-    "sub": "记忆、偏差，和怎么读一项研究",
-    "meta": "5 篇笔记",
+    "name": "手绘心理学",
+    "sub": "先自己做实验，再看原理",
+    "meta": "四站，96 题",
     "href": "hobbies/psychology/"
    },
    {
